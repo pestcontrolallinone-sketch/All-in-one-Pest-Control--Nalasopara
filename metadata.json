@@ -1,0 +1,6 @@
+{
+  "name": "All In One Pest Control Service",
+  "description": "Trusted residential and commercial pest control across Vasai, Virar, Nalasopara, Naigaon, Palghar, Thane, and Mumbai by Vivek Kumar Jha.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

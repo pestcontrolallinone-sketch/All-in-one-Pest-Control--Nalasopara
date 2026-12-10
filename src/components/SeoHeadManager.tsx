@@ -1,0 +1,97 @@
+import { useEffect } from 'react';
+import { BUSINESS } from '../data/business';
+
+interface SeoHeadManagerProps {
+  seoTitle: string;
+  metaDescription: string;
+  canonicalPath: string;
+  ogType?: 'website' | 'article';
+  ogImageUrl?: string;
+  ogImageAlt?: string;
+  geoPlacename?: string;
+  geoPosition?: string;
+  jsonLd: Record<string, unknown>;
+}
+
+function upsertMeta(attrName: 'name' | 'property', key: string, value: string) {
+  let el = document.head.querySelector(`meta[${attrName}="${key}"]`) as HTMLMetaElement | null;
+  if (!el) {
+    el = document.createElement('meta');
+    el.setAttribute(attrName, key);
+    document.head.appendChild(el);
+  }
+  el.setAttribute('content', value);
+}
+
+export default function SeoHeadManager({
+  seoTitle,
+  metaDescription,
+  canonicalPath,
+  ogType = 'website',
+  ogImageUrl,
+  ogImageAlt,
+  geoPlacename = 'Nalasopara, Vasai-Virar, Maharashtra',
+  geoPosition = '19.4182;72.8256',
+  jsonLd,
+}: SeoHeadManagerProps) {
+  useEffect(() => {
+    document.title = seoTitle;
+
+    const origin =
+      typeof window !== 'undefined' && window.location?.origin
+        ? window.location.origin
+        : BUSINESS.domain;
+    const fullCanonical = `${origin}${canonicalPath}`;
+    const resolvedImage =
+      ogImageUrl
+        ? ogImageUrl.replace(BUSINESS.domain, origin)
+        : `${origin}/assets/aistudio/All_in_one_pestv_control__Interial_Images_Nalasopara_4b62307f.jpeg`;
+    const resolvedAlt = ogImageAlt || `${BUSINESS.brandName} — Verified Pest Control Services`;
+
+    upsertMeta('name', 'description', metaDescription);
+    upsertMeta('name', 'geo.region', 'IN-MH');
+    upsertMeta('name', 'geo.placename', geoPlacename);
+    upsertMeta('name', 'geo.position', geoPosition);
+    upsertMeta('name', 'ICBM', geoPosition.replace(';', ', '));
+    upsertMeta('property', 'og:type', ogType);
+    upsertMeta('property', 'og:locale', 'en_IN');
+    upsertMeta('property', 'article:modified_time', '2026-12-09T00:00:00+05:30');
+    upsertMeta('property', 'og:title', seoTitle);
+    upsertMeta('property', 'og:description', metaDescription);
+    upsertMeta('property', 'og:url', fullCanonical);
+    upsertMeta('property', 'og:image', resolvedImage);
+    upsertMeta('property', 'og:image:alt', resolvedAlt);
+    upsertMeta('name', 'twitter:title', seoTitle);
+    upsertMeta('name', 'twitter:description', metaDescription);
+    upsertMeta('name', 'twitter:image', resolvedImage);
+
+    let canonicalEl = document.head.querySelector('link[rel="canonical"]') as HTMLLinkElement | null;
+    if (!canonicalEl) {
+      canonicalEl = document.createElement('link');
+      canonicalEl.setAttribute('rel', 'canonical');
+      document.head.appendChild(canonicalEl);
+    }
+    canonicalEl.setAttribute('href', fullCanonical);
+
+    let schemaEl = document.getElementById('dynamic-page-jsonld') as HTMLScriptElement | null;
+    if (!schemaEl) {
+      schemaEl = document.createElement('script');
+      schemaEl.id = 'dynamic-page-jsonld';
+      schemaEl.type = 'application/ld+json';
+      document.head.appendChild(schemaEl);
+    }
+    schemaEl.textContent = JSON.stringify(jsonLd);
+  }, [
+    seoTitle,
+    metaDescription,
+    canonicalPath,
+    ogType,
+    ogImageUrl,
+    ogImageAlt,
+    geoPlacename,
+    geoPosition,
+    jsonLd,
+  ]);
+
+  return null;
+}
