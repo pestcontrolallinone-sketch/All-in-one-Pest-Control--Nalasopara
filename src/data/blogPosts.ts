@@ -39,7 +39,7 @@ export const BLOG_POSTS: BlogPostRecord[] = [
       },
     ],
     image: makeImageSpec(
-      'cockroachGel',
+      'workCockroachKitchen',
       'blog-cockroach-gel-modular-kitchen-hygiene.jpg',
       'Technician applying low-odor cockroach gel bait inside a modular kitchen cabinet hinge',
       'Discreet gel dots inside cabinet hinges keep kitchens clean without heavy spray odor.'
@@ -145,7 +145,7 @@ export const BLOG_POSTS: BlogPostRecord[] = [
       },
     ],
     image: makeImageSpec(
-      'bedbugBedroom',
+      'brandBedbugBedroom',
       'blog-bed-bug-joint-inspection-guide.jpg',
       'Technician inspecting wooden bed frame seams and mattress piping with an inspection light',
       'Flashlight seam inspection locates hidden bed bug harbourages accurately.'
@@ -378,7 +378,7 @@ export const BLOG_POSTS: BlogPostRecord[] = [
       },
     ],
     image: makeImageSpec(
-      'heroInspection',
+      'brandCockroachKitchen',
       'blog-move-in-flat-pest-inspection-nalasopara-naigaon.jpg',
       'Technician inspecting an empty modular kitchen corner prior to family move-in',
       'Pre-shifting inspection protects new woodwork and kitchen corners from day one.'

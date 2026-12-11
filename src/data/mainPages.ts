@@ -554,14 +554,14 @@ export const MAIN_PAGES: PageRecord[] = [
     ],
     technicalSeoNotes: [
       'Canonical URL: https://ais-pre-ys5oolt7b7fyetcajd7nf2-683958082575.asia-northeast1.run.app/service-areas/',
-      'Hub page linking cleanly to all 36 City & Locality SEO pages.',
+      'Hub page linking cleanly to all 24 City Hubs and 280+ City & Neighborhood SEO pages.',
     ],
     images: [
       makeImageSpec(
-        'vasaiVirarArea',
+        'areaNalasoparaSociety',
         'service-areas-vasai-virar-palghar-mumbai-pest-control.jpg',
-        'Suburban apartment clusters across Vasai-Virar and Palghar corridor',
-        'Coordinated technician routes from Virar and Palghar down to Mumbai suburbs.'
+        'All In One Pest Control technician arriving at a residential housing society courtyard across Vasai-Virar and MMR',
+        'Four local branches open 24/7 in Nalasopara, Vasai, Virar, and Naigaon, plus scheduled Mumbai & Thane coverage.'
       ),
     ],
     internalLinks: [
@@ -579,7 +579,7 @@ export const MAIN_PAGES: PageRecord[] = [
       },
     ],
     primaryBranchId: 'nalasopara',
-    availabilityNote: '36 dedicated locality guides organized by dispatch zone.',
+    availabilityNote: '280 dedicated city & famous neighborhood guides across 24 cities.',
     schemaType: 'WebPage',
   },
   {
@@ -794,7 +794,7 @@ export const MAIN_PAGES: PageRecord[] = [
     ],
     images: [
       makeImageSpec(
-        'heroInspection',
+        'brandCockroachKitchen',
         'contact-all-in-one-pest-control-inspection-booking.jpg',
         'Pest control technician arriving for a scheduled home inspection',
         'Fast local coordination from Nalasopara, Vasai, Virar, and Naigaon branches.'
@@ -951,10 +951,10 @@ export const MAIN_PAGES: PageRecord[] = [
         'Verified Naigaon East Branch office shopfront and signboard (Mob: 9650816145).'
       ),
       makeImageSpec(
-        'heroInspection',
-        'gallery-kitchen-cabinet-inspection-flashlight.jpg',
-        'Technician performing a detailed flashlight inspection inside a modular kitchen cabinet',
-        'Precision cabinet hinge and moisture inspection before gel placement.'
+        'locVasai',
+        'gallery-vasai-cooperative-society-dispatch.jpg',
+        'All In One Pest Control field specialist arriving at a residential co-operative housing society gate in Vasai',
+        'Local field dispatch from our Vasai Branch at Shree Sai Plaza near Vartak College Road.'
       ),
       makeImageSpec(
         'termiteWood',
@@ -963,13 +963,13 @@ export const MAIN_PAGES: PageRecord[] = [
         'Protecting wooden frames and wardrobes from concealed termite damage.'
       ),
       makeImageSpec(
-        'cockroachGel',
+        'workCockroachKitchen',
         'gallery-odorless-cockroach-gel-baiting.jpg',
         'Clean Indian modular kitchen treated with discreet cockroach gel drops inside corners',
         'Odorless gel baiting keeps family kitchens undisturbed.'
       ),
       makeImageSpec(
-        'bedbugBedroom',
+        'workBedbugSteaming',
         'gallery-bed-bug-mattress-seam-inspection.jpg',
         'Bedroom mattress piping and wooden cot frame prepared for bed bug inspection',
         'Detailed mattress seam and headboard inspection for bed bug control.'
@@ -1252,7 +1252,7 @@ export const MAIN_PAGES: PageRecord[] = [
     ],
     images: [
       makeImageSpec(
-        'heroInspection',
+        'workTermiteDrilling',
         'our-process-4-step-pest-inspection.jpg',
         'Technician carrying out flashlight inspection of kitchen cabinets during Step 2',
         'Thorough inspection ensures accurate placement and minimal disruption.'

@@ -14,6 +14,7 @@ import {
 } from 'lucide-react';
 import { BRANCHES, BUSINESS, FOUNDER, makeImageSpec } from '../data/business';
 import { LOCATION_PAGES } from '../data/locationPages';
+import { REGION_GROUP_TABS, RegionGroupId, SERVICE_REGIONS } from '../data/serviceRegions';
 import { BLOG_POSTS } from '../data/blogPosts';
 import { PageRecord } from '../types/seo';
 import ResilientImage from './ResilientImage';
@@ -23,6 +24,7 @@ import ServicesDirectorySection from './ServicesDirectorySection';
 import SocialProfilesSection from './SocialProfilesSection';
 import GallerySection from './GallerySection';
 import NalasoparaReviewsCarousel from './NalasoparaReviewsCarousel';
+import BeforeAfterShowcase from './BeforeAfterShowcase';
 
 const BranchMapSection = lazy(() => import('./BranchMapSection'));
 
@@ -31,26 +33,17 @@ interface HomeViewProps {
   onNavigate: (url: string) => void;
 }
 
-type ZoneFilter = 'All' | 'Same-Day Local' | 'Mira-Bhayandar' | 'Mumbai Suburbs' | 'Thane & Palghar';
-
 export default function HomeView({ page, onNavigate }: HomeViewProps) {
-  const [zoneFilter, setZoneFilter] = useState<ZoneFilter>('All');
+  const [regionGroup, setRegionGroup] = useState<'all' | RegionGroupId>('all');
 
   const handleNav = (e: React.MouseEvent<HTMLAnchorElement>, url: string) => {
     e.preventDefault();
     onNavigate(url);
   };
 
-  const filteredLocations = LOCATION_PAGES.filter((loc) => {
-    const zone = loc.locationMeta?.regionZone;
-    if (zoneFilter === 'All') return true;
-    if (zoneFilter === 'Same-Day Local') return loc.locationMeta?.dispatchType === 'Same-Day Local Branch Dispatch';
-    if (zoneFilter === 'Mira-Bhayandar') return zone === 'Mira-Bhayandar Belt';
-    if (zoneFilter === 'Mumbai Suburbs') {
-      return zone === 'Mumbai Western Suburbs' || zone === 'Mumbai Central & Eastern Suburbs';
-    }
-    return zone === 'Thane & Metro' || zone === 'Palghar Belt';
-  });
+  const filteredRegions = SERVICE_REGIONS.filter((reg) =>
+    regionGroup === 'all' ? true : reg.group === regionGroup
+  );
 
   return (
     <div className="space-y-20 pb-20">
@@ -105,7 +98,7 @@ export default function HomeView({ page, onNavigate }: HomeViewProps) {
                   Est. {BUSINESS.establishedYear} · Sole Owner: {BUSINESS.ownerName} · Udyam (MSME):{' '}
                   <span className="font-mono text-slate-700">{BUSINESS.udyamRegistration}</span> ·{' '}
                   <strong className="font-semibold text-slate-700">Open 24/7 (Monday – Sunday)</strong> ·{' '}
-                  <time dateTime="2026-12-09">Updated Dec 2026</time>
+                  <time dateTime="2026-12-11">Updated Dec 2026</time>
                 </p>
               </div>
             </div>
@@ -488,79 +481,147 @@ export default function HomeView({ page, onNavigate }: HomeViewProps) {
         </div>
       </section>
 
-      {/* 7. Our Service Areas (All 36 Locations with Unique Natural Human Photos) */}
-      <section className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 space-y-6">
-        <div className="flex flex-col justify-between gap-4 lg:flex-row lg:items-end">
-          <div className="space-y-2">
-            <p className="text-xs font-medium text-teal-800">
-              Our Service Areas · Same-Day Local &amp; Scheduled Regional Dispatch
-            </p>
-            <h2 className="font-display text-2xl font-bold tracking-tight text-slate-900 sm:text-3xl">
-              36 Service Areas Covered Across Vasai-Virar, Palghar, Thane &amp; Mumbai
-            </h2>
-          </div>
+      {/* Before & After Comparison Showcase */}
+      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <BeforeAfterShowcase onNavigate={onNavigate} />
+      </div>
 
-          <div className="flex flex-wrap items-center gap-3">
-            <div className="flex flex-wrap items-center gap-1 rounded-lg bg-slate-200/70 p-1">
-              {(
-                ['All', 'Same-Day Local', 'Mira-Bhayandar', 'Mumbai Suburbs', 'Thane & Palghar'] as ZoneFilter[]
-              ).map((tab) => (
-                <button
-                  key={tab}
-                  type="button"
-                  onClick={() => setZoneFilter(tab)}
-                  className={`rounded-md px-3 py-1.5 text-xs font-medium transition-colors whitespace-nowrap shrink-0 ${
-                    zoneFilter === tab
-                      ? 'bg-white text-slate-900 shadow-sm'
-                      : 'text-slate-600 hover:text-slate-900'
-                  }`}
-                >
-                  {tab === 'All' ? 'All (36)' : tab}
-                </button>
-              ))}
+      {/* 7. Our Service Areas (24 Separate City Hubs · 65 Locality Pages) */}
+      <section className="border-y border-slate-800 bg-slate-900 py-16 text-white">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 space-y-8">
+          <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
+            <div className="space-y-2.5">
+              <p className="text-xs font-semibold tracking-wider text-teal-300 uppercase">
+                Our Service Areas · Dedicated Page For Every City
+              </p>
+              <h2 className="font-display text-2xl font-bold tracking-tight text-white sm:text-4xl">
+                {SERVICE_REGIONS.length} Separate City Pages &amp; {LOCATION_PAGES.length} Total Area Guides
+              </h2>
+              <p className="max-w-2xl text-sm leading-relaxed text-slate-300 sm:text-base">
+                Each city—including Dahisar, Borivali, Kandivali, Malad, Goregaon, Jogeshwari, Mira Road, Bhayandar, Nalasopara, Vasai, Virar, Naigaon, Thane, and Palghar—has its own standalone page, unique city photos, and tailored FAQs.
+              </p>
             </div>
+
             <a
               href="/service-areas/"
               onClick={(e) => handleNav(e, '/service-areas/')}
-              className="inline-flex items-center gap-1 text-xs font-semibold text-teal-700 hover:text-teal-800 whitespace-nowrap shrink-0"
+              className="inline-flex items-center gap-1.5 text-sm font-semibold text-teal-300 hover:text-white whitespace-nowrap shrink-0"
             >
-              Full directory
-              <ArrowRight className="h-3.5 w-3.5" />
+              Search All {LOCATION_PAGES.length} Service Area Pages
+              <ArrowRight className="h-4 w-4" />
             </a>
           </div>
-        </div>
 
-        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4">
-          {filteredLocations.map((loc) => (
-            <a
-              key={loc.url}
-              href={loc.url}
-              onClick={(e) => handleNav(e, loc.url)}
-              className="group overflow-hidden rounded-xl border border-slate-200 bg-white transition-colors hover:border-teal-600"
-            >
-              <div className="border-b border-slate-200">
-                <ResilientImage
-                  image={loc.images[0]}
-                  borderless={true}
-                  showCaption={false}
-                  className="aspect-[4/3] w-full object-cover object-top transition-transform duration-300 group-hover:scale-[1.02]"
-                />
-              </div>
-              <div className="p-4">
-                <p className="text-[11px] font-medium text-slate-500">
-                  {loc.locationMeta?.dispatchType === 'Same-Day Local Branch Dispatch'
-                    ? 'Same-Day Local'
-                    : 'Scheduled Dispatch'}
-                </p>
-                <h3 className="mt-1 font-display text-sm font-bold text-slate-900 group-hover:text-teal-700">
-                  Pest Control {loc.locationMeta?.cityOrArea}
-                </h3>
-                <p className="mt-1 text-xs text-slate-600">
-                  {loc.locationMeta?.commonPests.slice(0, 2).join(' · ')}
-                </p>
-              </div>
-            </a>
-          ))}
+          <div className="inline-flex flex-wrap items-center gap-1 rounded-lg border border-slate-700 bg-slate-800 p-1">
+            {REGION_GROUP_TABS.map((tab) => (
+              <button
+                key={tab.id}
+                type="button"
+                onClick={() => setRegionGroup(tab.id)}
+                className={`rounded-md px-3.5 py-1.5 text-xs font-medium transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
+                  regionGroup === tab.id
+                    ? 'bg-teal-700 text-white shadow-sm'
+                    : 'text-slate-300 hover:text-white'
+                }`}
+              >
+                {tab.label}
+              </button>
+            ))}
+          </div>
+
+          <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
+            {filteredRegions.map((reg) => {
+              const branch = BRANCHES[reg.branchId];
+              const visibleLocalities = reg.localities.slice(0, 6);
+              const extraCount = reg.localities.length - visibleLocalities.length;
+
+              return (
+                <div
+                  key={reg.id}
+                  className="group flex flex-col justify-between overflow-hidden rounded-xl border border-slate-700 bg-slate-800/75 transition-colors hover:border-teal-400/70"
+                >
+                  <div>
+                    <a
+                      href={reg.hubUrl}
+                      onClick={(e) => handleNav(e, reg.hubUrl)}
+                      className="block aspect-[4/3] w-full overflow-hidden border-b border-slate-700 bg-slate-800"
+                    >
+                      <ResilientImage
+                        image={reg.image}
+                        borderless={true}
+                        showCaption={false}
+                        className="h-full w-full object-cover object-top transition-transform duration-300 group-hover:scale-[1.02]"
+                      />
+                    </a>
+                    <div className="p-6 pb-3">
+                      <div className="flex flex-wrap items-center gap-2 text-xs text-slate-400">
+                        <span className="font-mono font-semibold text-teal-300 tabular-nums">
+                          {reg.number}
+                        </span>
+                        <span aria-hidden="true">·</span>
+                        <span>{reg.isSameDayLocal ? 'Same-Day Local Branch' : 'Scheduled Regional Route'}</span>
+                        <span aria-hidden="true">·</span>
+                        <span className="font-mono text-slate-300 tabular-nums">{branch.phone}</span>
+                      </div>
+
+                      <h3 className="mt-1.5 font-display text-xl font-semibold text-white">
+                        <a
+                          href={reg.hubUrl}
+                          onClick={(e) => handleNav(e, reg.hubUrl)}
+                          className="transition-colors hover:text-teal-300"
+                        >
+                          {reg.regionName}
+                        </a>
+                      </h3>
+
+                      <p className="mt-2 line-clamp-2 text-sm leading-relaxed text-slate-300">
+                        {reg.summary}
+                      </p>
+
+                      <div className="mt-4 flex flex-wrap gap-x-3 gap-y-1.5 border-t border-slate-700/80 pt-3 text-xs">
+                        {visibleLocalities.map((loc) => (
+                          <a
+                            key={loc.url}
+                            href={loc.url}
+                            onClick={(e) => handleNav(e, loc.url)}
+                            className="text-slate-300 hover:text-teal-300 hover:underline underline-offset-4"
+                          >
+                            {loc.label}
+                          </a>
+                        ))}
+                        {extraCount > 0 && (
+                          <a
+                            href={reg.hubUrl}
+                            onClick={(e) => handleNav(e, reg.hubUrl)}
+                            className="font-medium text-teal-300 hover:underline underline-offset-4"
+                          >
+                            +{extraCount} more
+                          </a>
+                        )}
+                      </div>
+                    </div>
+                  </div>
+
+                  <div className="flex items-center justify-between gap-3 px-6 pt-3 pb-6">
+                    <a
+                      href={reg.hubUrl}
+                      onClick={(e) => handleNav(e, reg.hubUrl)}
+                      className="inline-flex items-center gap-1.5 text-xs font-semibold text-teal-300 hover:text-white"
+                    >
+                      <span>Open {reg.regionName} Page</span>
+                      <ArrowRight className="h-3.5 w-3.5" />
+                    </a>
+                    <a
+                      href={`tel:${branch.phoneDigits}`}
+                      className="text-xs font-medium text-slate-400 hover:text-white tabular-nums"
+                    >
+                      Call Branch
+                    </a>
+                  </div>
+                </div>
+              );
+            })}
+          </div>
         </div>
       </section>
 

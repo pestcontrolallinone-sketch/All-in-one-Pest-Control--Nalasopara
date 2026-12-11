@@ -8,10 +8,12 @@ import {
   MapPin,
   MessageCircle,
   Phone,
+  Search,
   User,
 } from 'lucide-react';
 import { BRANCHES, BUSINESS, FOUNDER, makeImageSpec } from '../data/business';
 import { LOCATION_PAGES } from '../data/locationPages';
+import { REGION_GROUP_TABS, RegionGroupId, SERVICE_REGIONS } from '../data/serviceRegions';
 import { BLOG_POSTS } from '../data/blogPosts';
 import { ALL_66_PAGES } from '../data/allPages';
 import { PageRecord } from '../types/seo';
@@ -23,6 +25,7 @@ import ServicesDirectorySection from './ServicesDirectorySection';
 import SocialProfilesSection from './SocialProfilesSection';
 import GallerySection from './GallerySection';
 import NalasoparaReviewsCarousel from './NalasoparaReviewsCarousel';
+import BeforeAfterShowcase, { BeforeAfterServiceId } from './BeforeAfterShowcase';
 
 const BranchMapSection = lazy(() => import('./BranchMapSection'));
 
@@ -33,7 +36,8 @@ interface SubPageViewProps {
 
 export default function SubPageView({ page, onNavigate }: SubPageViewProps) {
   const [blogFilter, setBlogFilter] = useState<'All' | 'Service Guide' | 'Local Hygiene Guide'>('All');
-  const [areaFilter, setAreaFilter] = useState<'All' | 'Same-Day Local' | 'Scheduled Regional'>('All');
+  const [regionGroup, setRegionGroup] = useState<'all' | RegionGroupId>('all');
+  const [areaSearch, setAreaSearch] = useState('');
 
   const branch = BRANCHES[page.primaryBranchId];
 
@@ -46,12 +50,19 @@ export default function SubPageView({ page, onNavigate }: SubPageViewProps) {
     blogFilter === 'All' ? true : post.category === blogFilter
   );
 
-  const filteredAreas = LOCATION_PAGES.filter((loc) => {
-    if (areaFilter === 'All') return true;
-    if (areaFilter === 'Same-Day Local') {
-      return loc.locationMeta?.dispatchType === 'Same-Day Local Branch Dispatch';
-    }
-    return loc.locationMeta?.dispatchType === 'Priority Scheduled Dispatch';
+  const nalasoparaClusterPages = LOCATION_PAGES.filter(
+    (loc) => loc.url === '/pest-control-nalasopara/' || Boolean(loc.locationMeta?.subLocalityGroup)
+  );
+
+  const searchQ = areaSearch.trim().toLowerCase();
+  const filteredRegions = SERVICE_REGIONS.filter((reg) => {
+    if (regionGroup !== 'all' && reg.group !== regionGroup) return false;
+    if (!searchQ) return true;
+    return (
+      reg.regionName.toLowerCase().includes(searchQ) ||
+      reg.summary.toLowerCase().includes(searchQ) ||
+      reg.localities.some((loc) => loc.label.toLowerCase().includes(searchQ))
+    );
   });
 
   return (
@@ -68,8 +79,35 @@ export default function SubPageView({ page, onNavigate }: SubPageViewProps) {
               Home
             </a>
             <ChevronRight className="h-3.5 w-3.5" />
-            <span>{page.phase}</span>
-            <ChevronRight className="h-3.5 w-3.5" />
+            {page.locationMeta ? (
+              <>
+                <a
+                  href="/service-areas/"
+                  onClick={(e) => handleNav(e, '/service-areas/')}
+                  className="hover:text-teal-700 hover:underline underline-offset-4"
+                >
+                  Service Areas
+                </a>
+                <ChevronRight className="h-3.5 w-3.5" />
+                {page.locationMeta.subLocalityGroup && (
+                  <>
+                    <a
+                      href="/pest-control-nalasopara/"
+                      onClick={(e) => handleNav(e, '/pest-control-nalasopara/')}
+                      className="hover:text-teal-700 hover:underline underline-offset-4"
+                    >
+                      Pest Control Nalasopara
+                    </a>
+                    <ChevronRight className="h-3.5 w-3.5" />
+                  </>
+                )}
+              </>
+            ) : (
+              <>
+                <span>{page.phase}</span>
+                <ChevronRight className="h-3.5 w-3.5" />
+              </>
+            )}
             <span className="font-medium text-slate-800">{page.title}</span>
           </nav>
 
@@ -89,7 +127,7 @@ export default function SubPageView({ page, onNavigate }: SubPageViewProps) {
               <div data-aio-summary="true" className="rounded-xl border border-slate-200 bg-slate-50 p-4">
                 <div className="flex flex-wrap items-center justify-between gap-2 text-xs font-semibold text-slate-700">
                   <span>Quick Answer · Open 24/7 (Mon–Sun)</span>
-                  <time dateTime="2026-12-09" className="text-teal-800">
+                  <time dateTime="2026-12-11" className="text-teal-800">
                     Updated Dec 2026
                   </time>
                 </div>
@@ -368,58 +406,174 @@ export default function SubPageView({ page, onNavigate }: SubPageViewProps) {
 
         {/* Specialized Layout: /service-areas/ */}
         {page.url === '/service-areas/' && (
-          <section className="space-y-6">
-            <div className="flex flex-wrap items-center justify-between gap-4">
-              <h2 className="font-display text-2xl font-bold text-slate-900">
-                All 36 Service Areas ({filteredAreas.length})
-              </h2>
-              <div className="flex items-center gap-1 rounded-lg bg-slate-200/70 p-1">
-                {(['All', 'Same-Day Local', 'Scheduled Regional'] as const).map((tab) => (
+          <section className="space-y-8">
+            <div className="space-y-4">
+              <div className="relative max-w-xl">
+                <Search className="pointer-events-none absolute top-1/2 left-3.5 h-4 w-4 -translate-y-1/2 text-slate-400" />
+                <input
+                  type="search"
+                  value={areaSearch}
+                  onChange={(e) => setAreaSearch(e.target.value)}
+                  aria-label="Search any Nalasopara, Vasai, Virar, Naigaon, Mira Road, Mumbai, Thane, or Palghar locality"
+                  placeholder="Search any area (e.g., Shanti Nagar, IC Colony, Thakur Village, Hiranandani, Lokhandwala)..."
+                  className="w-full rounded-lg border border-slate-300 bg-white py-2.5 pr-4 pl-10 text-sm text-slate-900 focus:border-teal-700 focus:ring-2 focus:ring-teal-700/20 focus:outline-none"
+                />
+              </div>
+
+              <div className="inline-flex flex-wrap items-center gap-1 rounded-lg bg-slate-200/70 p-1">
+                {REGION_GROUP_TABS.map((tab) => (
                   <button
-                    key={tab}
+                    key={tab.id}
                     type="button"
-                    onClick={() => setAreaFilter(tab)}
-                    className={`rounded-md px-3 py-1.5 text-xs font-medium transition-colors whitespace-nowrap shrink-0 ${
-                      areaFilter === tab ? 'bg-white text-slate-900 shadow-sm' : 'text-slate-600 hover:text-slate-900'
+                    onClick={() => setRegionGroup(tab.id)}
+                    className={`rounded-md px-3.5 py-1.5 text-xs font-medium transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
+                      regionGroup === tab.id
+                        ? 'bg-white text-slate-900 shadow-sm'
+                        : 'text-slate-600 hover:text-slate-900'
                     }`}
                   >
-                    {tab}
+                    {tab.label}
                   </button>
                 ))}
               </div>
             </div>
-            <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
-              {filteredAreas.map((loc) => (
-                <a
-                  key={loc.url}
-                  href={loc.url}
-                  onClick={(e) => handleNav(e, loc.url)}
-                  className="group overflow-hidden rounded-xl border border-slate-200 bg-white transition-colors hover:border-teal-600"
+
+            {filteredRegions.length === 0 ? (
+              <div className="rounded-xl border border-slate-200 bg-white p-8 text-center space-y-3">
+                <p className="text-base font-semibold text-slate-900">
+                  No listed locality matched “{areaSearch}”.
+                </p>
+                <p className="text-sm text-slate-600">
+                  We still accept enquiries for surrounding areas in Vasai-Virar, Palghar, Thane &amp; Mumbai. Call{' '}
+                  <a href="tel:917250384494" className="font-mono font-semibold text-teal-700 underline tabular-nums">
+                    +91 7250384494
+                  </a>{' '}
+                  to check technician arrival timing at your address.
+                </p>
+                <button
+                  type="button"
+                  onClick={() => {
+                    setAreaSearch('');
+                    setRegionGroup('all');
+                  }}
+                  className="rounded-lg bg-slate-100 px-4 py-2 text-xs font-medium text-slate-800 hover:bg-slate-200 cursor-pointer"
                 >
-                  <div className="border-b border-slate-200">
-                    <ResilientImage
-                      image={loc.images[0]}
-                      borderless={true}
-                      showCaption={false}
-                      className="aspect-[4/3] w-full object-cover object-top transition-transform duration-300 group-hover:scale-[1.02]"
-                    />
-                  </div>
-                  <div className="p-5">
-                    <div className="flex items-center justify-between gap-2 text-xs text-slate-500">
-                      <span>{loc.locationMeta?.regionZone}</span>
-                      <span className="tabular-nums">Page {loc.pageNumber}</span>
-                    </div>
-                    <h3 className="mt-1.5 font-display text-base font-bold text-slate-900 group-hover:text-teal-700">
-                      {loc.title}
-                    </h3>
-                    <p className="mt-1 text-xs text-slate-600">{loc.locationMeta?.dispatchType}</p>
-                    <p className="mt-2 text-xs font-medium text-teal-700">
-                      Hub: {loc.locationMeta?.nearestBranchLabel}
-                    </p>
-                  </div>
-                </a>
-              ))}
-            </div>
+                  Reset search &amp; filters
+                </button>
+              </div>
+            ) : (
+              <div className="space-y-6">
+                {filteredRegions.map((reg) => {
+                  const regBranch = BRANCHES[reg.branchId];
+                  const matchedLocalities = reg.localities.filter(
+                    (loc) =>
+                      !searchQ ||
+                      reg.regionName.toLowerCase().includes(searchQ) ||
+                      loc.label.toLowerCase().includes(searchQ)
+                  );
+
+                  return (
+                    <article
+                      key={reg.id}
+                      className="overflow-hidden rounded-xl border border-slate-200 bg-white"
+                    >
+                      <div className="grid grid-cols-1 lg:grid-cols-12">
+                        <div className="aspect-[4/3] border-b border-slate-200 bg-slate-100 lg:col-span-4 lg:aspect-auto lg:border-r lg:border-b-0">
+                          <ResilientImage
+                            image={reg.image}
+                            borderless={true}
+                            showCaption={false}
+                            className="h-full w-full object-cover object-top"
+                          />
+                        </div>
+
+                        <div className="flex flex-col justify-between p-6 sm:p-8 lg:col-span-8">
+                          <div>
+                            <div className="flex flex-wrap items-baseline justify-between gap-2">
+                              <div className="flex flex-wrap items-center gap-2 text-xs text-slate-500">
+                                <span className="font-mono font-semibold text-teal-800 tabular-nums">
+                                  City {reg.number}
+                                </span>
+                                <span aria-hidden="true">·</span>
+                                <span>
+                                  {reg.isSameDayLocal
+                                    ? 'Same-Day Local Branch (Open 24/7)'
+                                    : 'Priority Scheduled Route (Open 24/7)'}
+                                </span>
+                                <span aria-hidden="true">·</span>
+                                <span className="font-medium text-slate-700 tabular-nums">
+                                  {regBranch.name}: {regBranch.phone}
+                                </span>
+                              </div>
+                              <a
+                                href={reg.hubUrl}
+                                onClick={(e) => handleNav(e, reg.hubUrl)}
+                                className="inline-flex items-center gap-1 text-xs font-semibold text-slate-900 hover:text-teal-700 underline underline-offset-4 whitespace-nowrap shrink-0"
+                              >
+                                <span>Open {reg.regionName} Page</span>
+                                <ArrowRight className="h-3.5 w-3.5" />
+                              </a>
+                            </div>
+
+                            <h2 className="mt-2 font-display text-2xl font-bold text-slate-900 sm:text-3xl">
+                              <a
+                                href={reg.hubUrl}
+                                onClick={(e) => handleNav(e, reg.hubUrl)}
+                                className="hover:text-teal-700 transition-colors"
+                              >
+                                Pest Control {reg.regionName}
+                              </a>
+                            </h2>
+
+                            <p className="mt-2.5 text-sm leading-relaxed text-slate-600">
+                              {reg.summary}
+                            </p>
+
+                            <div className="mt-5 border-t border-slate-200 pt-4">
+                              <p className="mb-3 text-xs font-semibold text-slate-700">
+                                Dedicated Pages in {reg.regionName} ({matchedLocalities.length})
+                              </p>
+                              <div className="grid grid-cols-2 gap-2 sm:grid-cols-3">
+                                {matchedLocalities.map((loc) => (
+                                  <a
+                                    key={loc.url}
+                                    href={loc.url}
+                                    onClick={(e) => handleNav(e, loc.url)}
+                                    className="inline-flex items-center gap-1.5 rounded-lg border border-slate-200 bg-slate-50/70 px-3 py-2 text-xs font-medium text-slate-800 transition-colors hover:border-teal-600 hover:bg-white hover:text-teal-700"
+                                  >
+                                    <MapPin className="h-3.5 w-3.5 shrink-0 text-teal-700" />
+                                    <span className="truncate">{loc.label}</span>
+                                  </a>
+                                ))}
+                              </div>
+                            </div>
+                          </div>
+
+                          <div className="mt-6 flex flex-wrap items-center gap-3 border-t border-slate-100 pt-4">
+                            <a
+                              href={`tel:${regBranch.phoneDigits}`}
+                              className="inline-flex min-h-10 items-center gap-1.5 rounded-lg bg-teal-700 px-3.5 py-2 text-xs font-semibold text-white hover:bg-teal-800 tabular-nums"
+                            >
+                              <Phone className="h-3.5 w-3.5" />
+                              Call {regBranch.shortName}: {regBranch.phone}
+                            </a>
+                            <a
+                              href={regBranch.whatsappUrl}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              className="inline-flex min-h-10 items-center gap-1.5 rounded-lg border border-slate-300 bg-white px-3.5 py-2 text-xs font-semibold text-slate-800 hover:bg-slate-50"
+                            >
+                              <MessageCircle className="h-3.5 w-3.5 text-teal-700" />
+                              WhatsApp Branch
+                            </a>
+                          </div>
+                        </div>
+                      </div>
+                    </article>
+                  );
+                })}
+              </div>
+            )}
           </section>
         )}
 
@@ -643,7 +797,99 @@ export default function SubPageView({ page, onNavigate }: SubPageViewProps) {
                   </div>
                 ))}
 
-            {/* Specialized: Location Local Context */}
+            {/* Specialized: Location Work Gallery & Local Context */}
+            {page.images.length > 1 && (
+              <div className="space-y-4">
+                <div className="space-y-1">
+                  <p className="text-xs font-medium text-teal-800">Actual Treatment Work Photos</p>
+                  <h2 className="font-display text-xl font-bold text-slate-900">
+                    Service Work &amp; Field Execution in {page.locationMeta?.cityOrArea || page.title}
+                  </h2>
+                </div>
+                <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
+                  {page.images.slice(1).map((img) => (
+                    <ResilientImage
+                      key={img.filename}
+                      image={img}
+                      showCaption={true}
+                      className="aspect-[4/3] w-full object-cover object-top"
+                    />
+                  ))}
+                </div>
+              </div>
+            )}
+
+            {(page.url === '/pest-control-nalasopara/' ||
+              page.url === '/pest-control-nalasopara-east/' ||
+              page.url === '/pest-control-nalasopara-west/') && (
+              <div className="rounded-xl border border-slate-200 bg-white p-6 space-y-4">
+                <div className="space-y-1">
+                  <p className="text-xs font-medium text-teal-800">Nalasopara Local Coverage Directory</p>
+                  <h2 className="font-display text-xl font-bold text-slate-900">
+                    Nalasopara East &amp; West Localities Covered
+                  </h2>
+                </div>
+                <div className="grid grid-cols-2 gap-2.5 text-sm sm:grid-cols-3">
+                  {nalasoparaClusterPages
+                    .filter((loc) => loc.url !== page.url)
+                    .map((loc) => (
+                      <a
+                        key={loc.url}
+                        href={loc.url}
+                        onClick={(e) => handleNav(e, loc.url)}
+                        className="inline-flex items-center gap-1.5 rounded-lg border border-slate-200 px-3 py-2 text-xs font-medium text-slate-800 transition-colors hover:border-teal-600 hover:text-teal-700"
+                      >
+                        <MapPin className="h-3.5 w-3.5 shrink-0 text-teal-700" />
+                        <span className="truncate">{loc.title.replace('Pest Control ', '')}</span>
+                      </a>
+                    ))}
+                </div>
+              </div>
+            )}
+
+            {page.locationMeta &&
+              page.url !== '/pest-control-nalasopara/' &&
+              page.url !== '/pest-control-nalasopara-east/' &&
+              page.url !== '/pest-control-nalasopara-west/' &&
+              (() => {
+                const matchedRegion = SERVICE_REGIONS.find(
+                  (r) =>
+                    r.hubUrl === page.url ||
+                    (page.locationMeta?.parentCityUrl && r.hubUrl === page.locationMeta.parentCityUrl) ||
+                    r.localities.some((l) => l.url === page.url)
+                );
+                if (!matchedRegion) return null;
+                const subLinks = matchedRegion.localities.filter(
+                  (l) => l.url !== page.url && !l.url.startsWith('/branches/')
+                );
+                if (subLinks.length === 0) return null;
+                return (
+                  <div className="rounded-xl border border-slate-200 bg-white p-6 space-y-4">
+                    <div className="space-y-1">
+                      <p className="text-xs font-medium text-teal-800">
+                        {matchedRegion.regionName} Local Coverage Directory
+                      </p>
+                      <h2 className="font-display text-xl font-bold text-slate-900">
+                        Famous {matchedRegion.regionName} Areas With Dedicated Pages ({subLinks.length})
+                      </h2>
+                    </div>
+                    <div className="grid grid-cols-2 gap-2.5 text-sm sm:grid-cols-3">
+                      {subLinks.map((loc) => (
+                        <a
+                          key={loc.url}
+                          href={loc.url}
+                          onClick={(e) => handleNav(e, loc.url)}
+                          className="inline-flex items-center gap-1.5 rounded-lg border border-slate-200 px-3 py-2 text-xs font-medium text-slate-800 transition-colors hover:border-teal-600 hover:text-teal-700"
+                        >
+                          <MapPin className="h-3.5 w-3.5 shrink-0 text-teal-700" />
+                          <span className="truncate">{loc.label}</span>
+                        </a>
+                      ))}
+                    </div>
+                  </div>
+                );
+              })()}
+
             {page.locationMeta && (
               <div className="rounded-xl border border-slate-200 bg-white p-6 space-y-4">
                 <div className="flex items-center gap-2 text-sm font-semibold text-teal-800">
@@ -684,6 +930,43 @@ export default function SubPageView({ page, onNavigate }: SubPageViewProps) {
 
             {/* Specialized: Reviews Feedback Form */}
             {page.url === '/reviews/' && <FeedbackForm />}
+
+            {/* Specialized: Before & After Service Results on All Service & Service Area Pages */}
+            {(Boolean(page.locationMeta) ||
+              Boolean(page.serviceMeta) ||
+              page.url === '/service-areas/' ||
+              page.url === '/pest-control-services/' ||
+              page.url === '/our-process/' ||
+              page.url === '/safety-guidelines/' ||
+              page.url === '/gallery/') && (() => {
+              const url = page.url;
+              const defaultTab: BeforeAfterServiceId = url.includes('bed-bug')
+                ? 'bedbug'
+                : url.includes('termite')
+                  ? 'termite'
+                  : url.includes('mosquito')
+                    ? 'mosquito'
+                    : url.includes('rat') || url.includes('rodent')
+                      ? 'rats'
+                      : url.includes('ant-')
+                        ? 'ants'
+                        : url.includes('lizard') || url.includes('spider')
+                          ? 'lizard'
+                          : url.includes('cockroach') || Boolean(page.locationMeta) || url === '/service-areas/'
+                            ? 'cockroach'
+                            : 'allservices';
+              return (
+                <BeforeAfterShowcase
+                  key={`${page.url}-${defaultTab}`}
+                  defaultTab={defaultTab}
+                  areaLabel={
+                    page.locationMeta?.cityOrArea ||
+                    (url === '/service-areas/' ? 'Vasai-Virar, Mumbai & Thane' : undefined)
+                  }
+                  onNavigate={onNavigate}
+                />
+              );
+            })()}
 
             {/* Specialized: About / Owner / Contact Social Media Profiles */}
             {(page.url === '/about-us/' ||

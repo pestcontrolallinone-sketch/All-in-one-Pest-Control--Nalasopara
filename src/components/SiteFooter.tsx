@@ -136,7 +136,7 @@ export default function SiteFooter({ onNavigate }: SiteFooterProps) {
                   onClick={(e) => handleNav(e, '/service-areas/')}
                   className="font-medium text-teal-400 hover:underline"
                 >
-                  All 36 Areas
+                  All {LOCATION_PAGES.length} Areas
                 </a>
               </div>
             </div>
@@ -162,10 +162,8 @@ export default function SiteFooter({ onNavigate }: SiteFooterProps) {
         </div>
 
         <div className="mt-12 flex flex-col items-start justify-between gap-4 border-t border-slate-800 pt-8 text-xs text-slate-500 sm:flex-row sm:items-center">
-          <p>
-            &copy; {new Date().getFullYear()} {BUSINESS.brandName}. Sole Owner: {BUSINESS.ownerName}. Udyam (MSME): {BUSINESS.udyamRegistration}.
-          </p>
-          <p>Est. {BUSINESS.establishedYear} · {BUSINESS.serviceHours}</p>
+          <p>&copy; {new Date().getFullYear()} {BUSINESS.brandName}.</p>
+          <p className="text-slate-400">Developed &amp; Managed by All In One – Digital Marketing</p>
         </div>
       </div>
     </footer>

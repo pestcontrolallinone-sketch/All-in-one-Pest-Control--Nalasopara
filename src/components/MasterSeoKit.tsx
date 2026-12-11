@@ -58,7 +58,7 @@ export default function MasterSeoKit({ onNavigate }: MasterSeoKitProps) {
     const url = URL.createObjectURL(blob);
     const a = document.createElement('a');
     a.href = url;
-    a.download = 'all-in-one-pest-control-66-pages-master.txt';
+    a.download = `all-in-one-pest-control-${ALL_66_PAGES.length}-pages-master.txt`;
     document.body.appendChild(a);
     a.click();
     document.body.removeChild(a);
@@ -125,7 +125,7 @@ export default function MasterSeoKit({ onNavigate }: MasterSeoKitProps) {
                   phase === ph ? 'bg-white text-slate-900 shadow-sm' : 'text-slate-600 hover:text-slate-900'
                 }`}
               >
-                {ph === 'All' ? 'All (66)' : ph.replace('Phase ', 'P').split('–')[0].trim()}
+                {ph === 'All' ? `All (${ALL_66_PAGES.length})` : ph.replace('Phase ', 'P').split('–')[0].trim()}
               </button>
             ))}
           </div>

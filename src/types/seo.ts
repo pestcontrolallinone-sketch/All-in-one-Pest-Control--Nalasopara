@@ -79,6 +79,9 @@ export interface PageRecord {
   locationMeta?: {
     cityOrArea: string;
     regionZone: 'Vasai-Virar Core' | 'Palghar Belt' | 'Mira-Bhayandar Belt' | 'Mumbai Western Suburbs' | 'Mumbai Central & Eastern Suburbs' | 'Thane & Metro';
+    subLocalityGroup?: 'Nalasopara East' | 'Nalasopara West' | 'Vasai-Nalasopara Industrial Belt';
+    parentCityName?: string;
+    parentCityUrl?: string;
     dispatchType: 'Same-Day Local Branch Dispatch' | 'Priority Scheduled Dispatch';
     nearestBranchLabel: string;
     localFactors: string[];

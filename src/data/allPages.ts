@@ -4,6 +4,7 @@ import { SERVICE_PAGES } from './servicePages';
 import { LOCATION_PAGES } from './locationPages';
 import { BLOG_POSTS } from './blogPosts';
 import { BRANCHES, BUSINESS, SOCIAL_PROFILES } from './business';
+import { MICRO_LOCALITY_GEO } from './cityMicroLocalities';
 import { BlogPostRecord, ImageSeoSpec, PageRecord } from '../types/seo';
 
 export const ALL_66_PAGES: PageRecord[] = [
@@ -107,6 +108,36 @@ const LOCALITY_GEO: Record<string, { latitude: number; longitude: number; placen
   '/pest-control-mumbai/': { latitude: 19.0760, longitude: 72.8777, placename: 'Mumbai, Maharashtra' },
   '/pest-control-thane/': { latitude: 19.2183, longitude: 72.9781, placename: 'Thane, Maharashtra' },
   '/pest-control-palghar/': { latitude: 19.6967, longitude: 72.7699, placename: 'Palghar, Maharashtra' },
+  '/pest-control-achole-road/': { latitude: 19.4176, longitude: 72.8251, placename: 'Achole Road, Nalasopara East, Maharashtra' },
+  '/pest-control-tulinj-road/': { latitude: 19.4148, longitude: 72.8232, placename: 'Tulinj Road, Nalasopara East, Maharashtra' },
+  '/pest-control-central-park-nalasopara/': { latitude: 19.4235, longitude: 72.8286, placename: 'Central Park, Nalasopara East, Maharashtra' },
+  '/pest-control-moregaon/': { latitude: 19.4262, longitude: 72.8248, placename: 'Moregaon, Nalasopara East, Maharashtra' },
+  '/pest-control-yashvant-viva/': { latitude: 19.4182, longitude: 72.8256, placename: 'Yashvant Viva Township, Nalasopara East, Maharashtra' },
+  '/pest-control-oswal-nagari/': { latitude: 19.4241, longitude: 72.8312, placename: 'Oswal Nagari, Nalasopara East, Maharashtra' },
+  '/pest-control-santosh-bhuvan/': { latitude: 19.4112, longitude: 72.8384, placename: 'Santosh Bhuvan, Nalasopara East, Maharashtra' },
+  '/pest-control-pelhar/': { latitude: 19.4265, longitude: 72.8624, placename: 'Pelhar, Nalasopara East, Maharashtra' },
+  '/pest-control-bilalpada/': { latitude: 19.4224, longitude: 72.8476, placename: 'Bilalpada, Nalasopara East, Maharashtra' },
+  '/pest-control-dhaniv/': { latitude: 19.4171, longitude: 72.8521, placename: 'Dhaniv, Nalasopara East, Maharashtra' },
+  '/pest-control-waliv/': { latitude: 19.4114, longitude: 72.8568, placename: 'Waliv, Vasai-Virar, Maharashtra' },
+  '/pest-control-nilemore/': { latitude: 19.4231, longitude: 72.8054, placename: 'Nilemore, Nalasopara West, Maharashtra' },
+  '/pest-control-sopara-gaon/': { latitude: 19.4186, longitude: 72.7962, placename: 'Sopara Gaon, Nalasopara West, Maharashtra' },
+  '/pest-control-samel-pada/': { latitude: 19.4165, longitude: 72.8072, placename: 'Samel Pada, Nalasopara West, Maharashtra' },
+  '/pest-control-patankar-park/': { latitude: 19.4192, longitude: 72.8136, placename: 'Patankar Park, Nalasopara West, Maharashtra' },
+  '/pest-control-panchal-nagar/': { latitude: 19.4214, longitude: 72.8118, placename: 'Panchal Nagar, Nalasopara West, Maharashtra' },
+  '/pest-control-sri-prastha/': { latitude: 19.4252, longitude: 72.8112, placename: 'Sri Prastha, Nalasopara West, Maharashtra' },
+  '/pest-control-evershine-city/': { latitude: 19.3948, longitude: 72.8421, placename: 'Evershine City, Vasai East, Maharashtra' },
+  '/pest-control-vasant-nagari/': { latitude: 19.3982, longitude: 72.8388, placename: 'Vasant Nagari, Vasai East, Maharashtra' },
+  '/pest-control-navghar-manikpur/': { latitude: 19.3839, longitude: 72.8254, placename: 'Navghar-Manikpur, Vasai West, Maharashtra' },
+  '/pest-control-sativali/': { latitude: 19.3915, longitude: 72.8638, placename: 'Sativali, Vasai East, Maharashtra' },
+  '/pest-control-global-city-virar/': { latitude: 19.4622, longitude: 72.8004, placename: 'Global City, Virar West, Maharashtra' },
+  '/pest-control-bolinj-virar/': { latitude: 19.4591, longitude: 72.7962, placename: 'Bolinj & Agashi, Virar West, Maharashtra' },
+  '/pest-control-sahakar-nagar-virar/': { latitude: 19.4559, longitude: 72.8165, placename: 'Sahakar Nagar, Virar East, Maharashtra' },
+  '/pest-control-arnala-virar/': { latitude: 19.4638, longitude: 72.7392, placename: 'Arnala, Virar West, Maharashtra' },
+  '/pest-control-rashmi-star-city/': { latitude: 19.3516, longitude: 72.8482, placename: 'Rashmi Star City, Naigaon East, Maharashtra' },
+  '/pest-control-sunteck-westworld/': { latitude: 19.3508, longitude: 72.8371, placename: 'Sunteck WestWorld, Naigaon West, Maharashtra' },
+  '/pest-control-ghodbunder-road/': { latitude: 19.2571, longitude: 72.9762, placename: 'Ghodbunder Road, Thane, Maharashtra' },
+  '/pest-control-boisar/': { latitude: 19.7968, longitude: 72.7565, placename: 'Boisar, Palghar, Maharashtra' },
+  ...MICRO_LOCALITY_GEO,
 };
 
 function buildImageObject(img: ImageSeoSpec, representativeOfPage: boolean): Record<string, unknown> {
@@ -323,26 +354,50 @@ export function buildPageJsonLd(page: PageRecord): Record<string, unknown> {
     ),
   };
 
+  const breadcrumbItems: { '@type': 'ListItem'; position: number; name: string; item: string }[] = [
+    {
+      '@type': 'ListItem',
+      position: 1,
+      name: 'Home',
+      item: `${BUSINESS.domain}/`,
+    },
+  ];
+
+  if (page.url !== '/') {
+    if (page.locationMeta) {
+      breadcrumbItems.push({
+        '@type': 'ListItem',
+        position: breadcrumbItems.length + 1,
+        name: 'Service Areas',
+        item: `${BUSINESS.domain}/service-areas/`,
+      });
+      if (page.locationMeta.subLocalityGroup) {
+        breadcrumbItems.push({
+          '@type': 'ListItem',
+          position: breadcrumbItems.length + 1,
+          name: 'Pest Control Nalasopara',
+          item: `${BUSINESS.domain}/pest-control-nalasopara/`,
+        });
+      } else if (page.locationMeta.parentCityUrl && page.locationMeta.parentCityName) {
+        breadcrumbItems.push({
+          '@type': 'ListItem',
+          position: breadcrumbItems.length + 1,
+          name: `Pest Control ${page.locationMeta.parentCityName}`,
+          item: `${BUSINESS.domain}${page.locationMeta.parentCityUrl}`,
+        });
+      }
+    }
+    breadcrumbItems.push({
+      '@type': 'ListItem',
+      position: breadcrumbItems.length + 1,
+      name: page.title,
+      item: canonicalUrl,
+    });
+  }
+
   const breadcrumb = {
     '@type': 'BreadcrumbList',
-    itemListElement: [
-      {
-        '@type': 'ListItem',
-        position: 1,
-        name: 'Home',
-        item: `${BUSINESS.domain}/`,
-      },
-      ...(page.url !== '/'
-        ? [
-            {
-              '@type': 'ListItem',
-              position: 2,
-              name: page.title,
-              item: canonicalUrl,
-            },
-          ]
-        : []),
-    ],
+    itemListElement: breadcrumbItems,
   };
 
   const speakable = {
@@ -395,7 +450,7 @@ export function buildPageJsonLd(page: PageRecord): Record<string, unknown> {
       url: canonicalUrl,
       inLanguage: 'en-IN',
       datePublished: '2026-01-15',
-      dateModified: '2026-12-09',
+      dateModified: '2026-12-11',
       isPartOf: { '@id': `${BUSINESS.domain}/#website` },
       about: { '@id': `${BUSINESS.domain}/#organization` },
       primaryImageOfPage: primaryImageObject,
@@ -416,7 +471,7 @@ export function buildPageJsonLd(page: PageRecord): Record<string, unknown> {
       name: page.seoTitle,
       url: canonicalUrl,
       datePublished: '2026-01-15',
-      dateModified: '2026-12-09',
+      dateModified: '2026-12-11',
       inLanguage: 'en-IN',
       primaryImageOfPage: primaryImageObject,
       speakable,
@@ -429,7 +484,7 @@ export function buildPageJsonLd(page: PageRecord): Record<string, unknown> {
       url: canonicalUrl,
       inLanguage: 'en-IN',
       datePublished: '2026-01-15',
-      dateModified: '2026-12-09',
+      dateModified: '2026-12-11',
       isPartOf: { '@id': `${BUSINESS.domain}/#website` },
       mainEntity: { '@id': `${BUSINESS.domain}/#organization` },
       primaryImageOfPage: primaryImageObject,
@@ -499,7 +554,7 @@ export function buildBlogJsonLd(post: BlogPostRecord): Record<string, unknown> {
         description: post.metaDescription,
         image: articleImageObject,
         datePublished: '2026-12-01',
-        dateModified: '2026-12-09',
+        dateModified: '2026-12-11',
         inLanguage: 'en-IN',
         speakable: {
           '@type': 'SpeakableSpecification',
@@ -560,9 +615,8 @@ export function resolveSeoForPath(rawPath: string): ResolvedSeoPayload {
 
   if (currentPath === '/seo-master-index/' || currentPath === '/sitemap/') {
     return {
-      title: '66-Page Master SEO & Copy-Paste Index | All In One Pest Control',
-      description:
-        'Browse and copy all 66 website pages, blog guides, keywords, image SEO tags, and JSON-LD schemas for All In One Pest Control.',
+      title: `${ALL_66_PAGES.length}-Page Master SEO & Copy-Paste Index | All In One Pest Control`,
+      description: `Browse and copy all ${ALL_66_PAGES.length} website pages, blog guides, keywords, image SEO tags, and JSON-LD schemas for All In One Pest Control.`,
       canonical: '/seo-master-index/',
       ogType: 'website',
       ogImageUrl: defaultImg,
@@ -572,9 +626,9 @@ export function resolveSeoForPath(rawPath: string): ResolvedSeoPayload {
       jsonLd: {
         '@context': 'https://schema.org',
         '@type': 'WebPage',
-        name: '66-Page Master SEO Index',
+        name: `${ALL_66_PAGES.length}-Page Master SEO Index`,
         datePublished: '2026-01-15',
-        dateModified: '2026-12-09',
+        dateModified: '2026-12-11',
         url: `${BUSINESS.domain}/seo-master-index/`,
       },
     };
