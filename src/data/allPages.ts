@@ -173,9 +173,14 @@ export function buildPageJsonLd(page: PageRecord): Record<string, unknown> {
     alt: 'All In One Pest Control Nalasopara office storefront and consultation desk',
     caption: 'Verified All In One Pest Control Nalasopara office storefront and customer consultation desk.',
   };
-  const pageImages = page.images.length > 0 ? page.images : [fallbackImage];
+  const pageImages = page.images.length > 0 ? page.images.slice(0, 2) : [fallbackImage];
   const imageObjects = pageImages.map((img, idx) => buildImageObject(img, idx === 0));
   const primaryImageObject = imageObjects[0];
+  const isRichDirectoryRoute =
+    page.url === '/' ||
+    page.url === '/branches/' ||
+    page.url === '/contact-us/' ||
+    page.url === '/pest-control-services/';
 
   const faqSchema =
     page.faqs.length > 0
@@ -192,52 +197,39 @@ export function buildPageJsonLd(page: PageRecord): Record<string, unknown> {
         }
       : null;
 
-  const allBranchSchemas = Object.values(BRANCHES).map((b) => {
-    const coords = BRANCH_GEO[b.id];
-    return {
-      '@type': ['LocalBusiness', 'HomeAndConstructionBusiness'],
-      '@id': `${BUSINESS.domain}/branches/${b.id}/#branch`,
-      name: `${BUSINESS.brandName} – ${b.name}`,
-      url: `${BUSINESS.domain}/branches/${b.id}/`,
-      telephone: b.phone,
-      email: BUSINESS.email,
-      priceRange: '₹₹',
-      hasMap: b.googleMapsUrl,
-      sameAs: b.googleMapsUrl ? [b.googleMapsUrl] : undefined,
-      openingHours: 'Mo-Su 00:00-23:59',
-      openingHoursSpecification: {
-        '@type': 'OpeningHoursSpecification',
-        dayOfWeek: [
-          'Monday',
-          'Tuesday',
-          'Wednesday',
-          'Thursday',
-          'Friday',
-          'Saturday',
-          'Sunday',
-        ],
-        opens: '00:00',
-        closes: '23:59',
-      },
-      areaServed: {
-        '@type': 'AdministrativeArea',
-        name: b.coverageSummary,
-      },
-      geo: {
-        '@type': 'GeoCoordinates',
-        latitude: coords.latitude,
-        longitude: coords.longitude,
-      },
-      address: {
-        '@type': 'PostalAddress',
-        streetAddress: b.address,
-        addressLocality: b.shortName,
-        addressRegion: 'Maharashtra',
-        postalCode: b.pincode,
-        addressCountry: 'IN',
-      },
-    };
-  });
+  const allBranchSchemas = isRichDirectoryRoute
+    ? Object.values(BRANCHES).map((b) => {
+        const coords = BRANCH_GEO[b.id];
+        return {
+          '@type': ['LocalBusiness', 'HomeAndConstructionBusiness'],
+          '@id': `${BUSINESS.domain}/branches/${b.id}/#branch`,
+          name: `${BUSINESS.brandName} – ${b.name}`,
+          url: `${BUSINESS.domain}/branches/${b.id}/`,
+          telephone: b.phone,
+          email: BUSINESS.email,
+          priceRange: '₹₹',
+          hasMap: b.googleMapsUrl,
+          openingHours: 'Mo-Su 00:00-23:59',
+          areaServed: {
+            '@type': 'AdministrativeArea',
+            name: b.coverageSummary,
+          },
+          geo: {
+            '@type': 'GeoCoordinates',
+            latitude: coords.latitude,
+            longitude: coords.longitude,
+          },
+          address: {
+            '@type': 'PostalAddress',
+            streetAddress: b.address,
+            addressLocality: b.shortName,
+            addressRegion: 'Maharashtra',
+            postalCode: b.pincode,
+            addressCountry: 'IN',
+          },
+        };
+      })
+    : undefined;
 
   const websiteSchema = {
     '@type': 'WebSite',
@@ -256,54 +248,47 @@ export function buildPageJsonLd(page: PageRecord): Record<string, unknown> {
     },
   };
 
-  const siteNavSchema = {
-    '@type': 'SiteNavigationElement',
-    name: 'Primary Navigation',
-    hasPart: SITE_NAV_ITEMS.map((item) => ({
-      '@type': 'WebPage',
-      name: item.name,
-      url: `${BUSINESS.domain}${item.url}`,
-    })),
-  };
-
-  const offerCatalog = {
-    '@type': 'OfferCatalog',
-    name: 'Professional Residential & Commercial Pest Control Services',
-    itemListElement: [
-      {
-        '@type': 'Offer',
-        itemOffered: { '@type': 'Service', name: 'Residential Pest Control', url: `${BUSINESS.domain}/residential-pest-control/` },
-      },
-      {
-        '@type': 'Offer',
-        itemOffered: { '@type': 'Service', name: 'Commercial Pest Control', url: `${BUSINESS.domain}/commercial-pest-control/` },
-      },
-      {
-        '@type': 'Offer',
-        itemOffered: { '@type': 'Service', name: 'Cockroach Pest Control Near Me', url: `${BUSINESS.domain}/cockroach-pest-control/` },
-      },
-      {
-        '@type': 'Offer',
-        itemOffered: { '@type': 'Service', name: 'Anti-Termite Drilling & Barrier Treatment', url: `${BUSINESS.domain}/termite-control/` },
-      },
-      {
-        '@type': 'Offer',
-        itemOffered: { '@type': 'Service', name: 'Bed Bug Steam & Residual Treatment', url: `${BUSINESS.domain}/bed-bug-pest-control/` },
-      },
-      {
-        '@type': 'Offer',
-        itemOffered: { '@type': 'Service', name: 'Rodent Proofing & Baiting Control', url: `${BUSINESS.domain}/rat-rodent-control/` },
-      },
-      {
-        '@type': 'Offer',
-        itemOffered: { '@type': 'Service', name: 'Mosquito Fogging & Larvicide Control', url: `${BUSINESS.domain}/mosquito-control/` },
-      },
-      {
-        '@type': 'Offer',
-        itemOffered: { '@type': 'Service', name: 'Annual Maintenance Contract (AMC)', url: `${BUSINESS.domain}/annual-maintenance-contract/` },
-      },
-    ],
-  };
+  const offerCatalog =
+    page.url === '/' || page.url === '/pest-control-services/'
+      ? {
+          '@type': 'OfferCatalog',
+          name: 'Professional Residential & Commercial Pest Control Services',
+          itemListElement: [
+            {
+              '@type': 'Offer',
+              itemOffered: { '@type': 'Service', name: 'Residential Pest Control', url: `${BUSINESS.domain}/residential-pest-control/` },
+            },
+            {
+              '@type': 'Offer',
+              itemOffered: { '@type': 'Service', name: 'Commercial Pest Control', url: `${BUSINESS.domain}/commercial-pest-control/` },
+            },
+            {
+              '@type': 'Offer',
+              itemOffered: { '@type': 'Service', name: 'Cockroach Pest Control Near Me', url: `${BUSINESS.domain}/cockroach-pest-control/` },
+            },
+            {
+              '@type': 'Offer',
+              itemOffered: { '@type': 'Service', name: 'Anti-Termite Drilling & Barrier Treatment', url: `${BUSINESS.domain}/termite-control/` },
+            },
+            {
+              '@type': 'Offer',
+              itemOffered: { '@type': 'Service', name: 'Bed Bug Steam & Residual Treatment', url: `${BUSINESS.domain}/bed-bug-pest-control/` },
+            },
+            {
+              '@type': 'Offer',
+              itemOffered: { '@type': 'Service', name: 'Rodent Proofing & Baiting Control', url: `${BUSINESS.domain}/rat-rodent-control/` },
+            },
+            {
+              '@type': 'Offer',
+              itemOffered: { '@type': 'Service', name: 'Mosquito Fogging & Larvicide Control', url: `${BUSINESS.domain}/mosquito-control/` },
+            },
+            {
+              '@type': 'Offer',
+              itemOffered: { '@type': 'Service', name: 'Annual Maintenance Contract (AMC)', url: `${BUSINESS.domain}/annual-maintenance-contract/` },
+            },
+          ],
+        }
+      : undefined;
 
   const baseBusiness = {
     '@type': ['Organization', 'LocalBusiness', 'HomeAndConstructionBusiness'],
@@ -315,7 +300,7 @@ export function buildPageJsonLd(page: PageRecord): Record<string, unknown> {
       '@type': 'ImageObject',
       url: `${BUSINESS.domain}/assets/aistudio/All_in_one_pestv_control__Interial_Images_Nalasopara_4b62307f.jpeg`,
     },
-    image: imageObjects.length === 1 ? primaryImageObject : imageObjects,
+    image: primaryImageObject,
     email: BUSINESS.email,
     priceRange: '₹₹',
     foundingDate: String(BUSINESS.establishedYear),
@@ -328,7 +313,6 @@ export function buildPageJsonLd(page: PageRecord): Record<string, unknown> {
       '@type': 'Person',
       name: BUSINESS.ownerName,
       url: `${BUSINESS.domain}/owner-vivek-kumar-jha/`,
-      homeLocation: { '@type': 'Place', name: 'Nalasopara, Mumbai, Maharashtra' },
       alumniOf: { '@type': 'CollegeOrUniversity', name: 'Patliputra University, Patna, Bihar' },
     },
     telephone: branch.phone,
@@ -338,28 +322,24 @@ export function buildPageJsonLd(page: PageRecord): Record<string, unknown> {
       latitude: branchGeo.latitude,
       longitude: branchGeo.longitude,
     },
-    contactPoint: Object.values(BRANCHES).map((b) => ({
-      '@type': 'ContactPoint',
-      telephone: b.phone,
-      email: BUSINESS.email,
-      contactType: 'customer service',
-      areaServed: b.coverageSummary,
-      availableLanguage: ['English', 'Hindi', 'Marathi'],
-    })),
-    knowsAbout: [
-      'Integrated Pest Management (IPM)',
-      'Termite Soil & Wood Barrier Protection',
-      'Odourless Cockroach Gel Baiting',
-      'Bed Bug Thermal & Crack Treatment',
-      'Rodent Exclusion & Monitoring',
-      'FSSAI Pest Hygiene Compliance',
-    ],
-    hasOfferCatalog: offerCatalog,
-    areaServed: [
-      { '@type': 'AdministrativeArea', name: 'Mumbai Metropolitan Region, Maharashtra' },
-      { '@type': 'AdministrativeArea', name: 'Vasai-Virar, Palghar & Thane, Maharashtra' },
-      { '@type': 'AdministrativeArea', name: 'Maharashtra, India' },
-    ],
+    contactPoint: isRichDirectoryRoute
+      ? Object.values(BRANCHES).map((b) => ({
+          '@type': 'ContactPoint',
+          telephone: b.phone,
+          email: BUSINESS.email,
+          contactType: 'customer service',
+          areaServed: b.shortName,
+          availableLanguage: ['English', 'Hindi', 'Marathi'],
+        }))
+      : {
+          '@type': 'ContactPoint',
+          telephone: branch.phone,
+          email: BUSINESS.email,
+          contactType: 'customer service',
+          availableLanguage: ['English', 'Hindi', 'Marathi'],
+        },
+    ...(offerCatalog ? { hasOfferCatalog: offerCatalog } : {}),
+    areaServed: { '@type': 'AdministrativeArea', name: 'Mumbai Metropolitan Region, Maharashtra' },
     address: {
       '@type': 'PostalAddress',
       streetAddress: branch.address,
@@ -371,19 +351,11 @@ export function buildPageJsonLd(page: PageRecord): Record<string, unknown> {
     openingHours: 'Mo-Su 00:00-23:59',
     openingHoursSpecification: {
       '@type': 'OpeningHoursSpecification',
-      dayOfWeek: [
-        'Monday',
-        'Tuesday',
-        'Wednesday',
-        'Thursday',
-        'Friday',
-        'Saturday',
-        'Sunday',
-      ],
+      dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'],
       opens: '00:00',
       closes: '23:59',
     },
-    subOrganization: allBranchSchemas,
+    ...(allBranchSchemas ? { subOrganization: allBranchSchemas } : {}),
     sameAs: SOCIAL_PROFILES.filter((s) => s.id !== 'whatsapp' && s.id !== 'google_reviews').map(
       (s) => s.url
     ),
@@ -432,7 +404,23 @@ export function buildPageJsonLd(page: PageRecord): Record<string, unknown> {
     cssSelector: ['h1', '[data-aio-summary="true"]', '[data-aio-faq="true"]'],
   };
 
-  const graph: Record<string, unknown>[] = [websiteSchema, siteNavSchema, baseBusiness, breadcrumb];
+  const graph: Record<string, unknown>[] =
+    page.url === '/'
+      ? [
+          websiteSchema,
+          {
+            '@type': 'SiteNavigationElement',
+            name: 'Primary Navigation',
+            hasPart: SITE_NAV_ITEMS.map((item) => ({
+              '@type': 'WebPage',
+              name: item.name,
+              url: `${BUSINESS.domain}${item.url}`,
+            })),
+          },
+          baseBusiness,
+          breadcrumb,
+        ]
+      : [websiteSchema, baseBusiness, breadcrumb];
 
   const collectionList = buildCollectionListForUrl(page.url);
 

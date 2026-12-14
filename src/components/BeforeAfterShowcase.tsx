@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { ArrowRight, CheckCircle2, Eye, SlidersHorizontal } from 'lucide-react';
-import { makeImageSpec } from '../data/business';
+import { getResponsiveImageMeta, makeImageSpec } from '../data/business';
 import { ImageSeoSpec } from '../types/seo';
 import ResilientImage from './ResilientImage';
 
@@ -415,33 +415,45 @@ export default function BeforeAfterShowcase({
       {viewMode === 'slider' && activeCase.supportsSlider ? (
         <div className="space-y-3">
           <div className="relative aspect-[4/3] max-h-[460px] w-full overflow-hidden rounded-xl border border-slate-200 bg-slate-100 select-none">
-            <img
-              src={activeCase.afterImage.src}
-              alt={activeCase.afterImage.alt}
-              title={activeCase.afterImage.caption}
-              width={1200}
-              height={900}
-              loading="lazy"
-              decoding="async"
-              referrerPolicy="no-referrer"
-              className="h-full w-full object-cover"
-            />
-            <div
-              className="absolute inset-0 overflow-hidden"
-              style={{ clipPath: `inset(0 ${100 - sliderPos}% 0 0)` }}
-            >
-              <img
-                src={activeCase.beforeImage.src}
-                alt={activeCase.beforeImage.alt}
-                title={activeCase.beforeImage.caption}
-                width={1200}
-                height={900}
-                loading="lazy"
-                decoding="async"
-                referrerPolicy="no-referrer"
-                className="h-full w-full object-cover"
-              />
-            </div>
+            {(() => {
+              const afterMeta = getResponsiveImageMeta(activeCase.afterImage.src);
+              const beforeMeta = getResponsiveImageMeta(activeCase.beforeImage.src);
+              return (
+                <>
+                  <img
+                    src={activeCase.afterImage.src}
+                    srcSet={afterMeta.srcSet}
+                    sizes="(max-width: 768px) 92vw, 760px"
+                    alt={activeCase.afterImage.alt}
+                    title={activeCase.afterImage.caption}
+                    width={afterMeta.width}
+                    height={afterMeta.height}
+                    loading="lazy"
+                    decoding="async"
+                    referrerPolicy="no-referrer"
+                    className="h-full w-full object-cover"
+                  />
+                  <div
+                    className="absolute inset-0 overflow-hidden"
+                    style={{ clipPath: `inset(0 ${100 - sliderPos}% 0 0)` }}
+                  >
+                    <img
+                      src={activeCase.beforeImage.src}
+                      srcSet={beforeMeta.srcSet}
+                      sizes="(max-width: 768px) 92vw, 760px"
+                      alt={activeCase.beforeImage.alt}
+                      title={activeCase.beforeImage.caption}
+                      width={beforeMeta.width}
+                      height={beforeMeta.height}
+                      loading="lazy"
+                      decoding="async"
+                      referrerPolicy="no-referrer"
+                      className="h-full w-full object-cover"
+                    />
+                  </div>
+                </>
+              );
+            })()}
 
             <div
               className="pointer-events-none absolute inset-y-0 w-0.5 bg-white shadow-md"

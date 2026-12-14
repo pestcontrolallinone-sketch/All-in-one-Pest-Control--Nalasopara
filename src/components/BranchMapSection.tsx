@@ -2,6 +2,7 @@ import { Suspense, lazy, useEffect, useMemo, useRef, useState } from 'react';
 import type LType from 'leaflet';
 import { ExternalLink, Layers, Mail, MapPin, MessageCircle, Navigation, Phone } from 'lucide-react';
 import { BRANCHES, BRANCH_GEO, BUSINESS } from '../data/business';
+import ProtectedEmailLink from './ProtectedEmailLink';
 
 type BranchId = 'nalasopara' | 'vasai' | 'virar' | 'naigaon';
 type MapViewMode = 'all' | BranchId;
@@ -231,12 +232,7 @@ export default function BranchMapSection({
               </div>
               <div className="flex items-center gap-2">
                 <Mail className="h-4 w-4 shrink-0 text-teal-700" />
-                <a
-                  href={`mailto:${BUSINESS.email}`}
-                  className="font-medium text-slate-800 hover:text-teal-700"
-                >
-                  {BUSINESS.email}
-                </a>
+                <ProtectedEmailLink className="font-medium text-slate-800 hover:text-teal-700" />
               </div>
             </div>
 

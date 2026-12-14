@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { ArrowRight, ChevronLeft, ChevronRight, Expand, X } from 'lucide-react';
-import { SITE_IMAGES } from '../data/business';
+import { SITE_IMAGES, getResponsiveImageMeta } from '../data/business';
 import { ImageSeoSpec } from '../types/seo';
 import ResilientImage from './ResilientImage';
 
@@ -279,7 +279,7 @@ export default function GallerySection({ onNavigate, variant = 'full' }: Gallery
 
   const visiblePool =
     variant === 'preview'
-      ? GALLERY_ITEMS.filter((item) => item.featured)
+      ? GALLERY_ITEMS.filter((item) => item.featured).slice(0, 5)
       : GALLERY_ITEMS;
   const filteredItems =
     category === 'All'
@@ -361,15 +361,24 @@ export default function GallerySection({ onNavigate, variant = 'full' }: Gallery
               <button
                 type="button"
                 onClick={() => setLightboxIndex(idx)}
-                className="relative block w-full overflow-hidden border-b border-slate-200 text-left focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-teal-700"
+                className={`relative block w-full overflow-hidden border-b border-slate-200 text-left focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-teal-700 ${
+                  item.id === 'nalasopara-office-signboard'
+                    ? 'flex aspect-[4/3] items-center justify-center bg-slate-100'
+                    : ''
+                }`}
                 aria-label={`Open full view of ${item.title}`}
               >
                 <ResilientImage
                   image={item.image}
                   borderless={true}
                   showCaption={false}
+                  sizes="(max-width: 640px) 92vw, (max-width: 1024px) 46vw, 340px"
                   className={`w-full object-cover object-top transition-transform duration-300 group-hover:scale-[1.02] ${
-                    isHeroTile ? 'aspect-[4/3] lg:h-full lg:min-h-[380px]' : 'aspect-[4/3]'
+                    item.id === 'nalasopara-office-signboard'
+                      ? 'aspect-[16/9]'
+                      : isHeroTile
+                        ? 'aspect-[4/3] lg:h-full lg:min-h-[380px]'
+                        : 'aspect-[4/3]'
                   }`}
                 />
                 <span className="pointer-events-none absolute right-3 bottom-3 inline-flex items-center gap-1 rounded-md bg-slate-900/75 px-2.5 py-1 text-[11px] font-medium text-white opacity-0 transition-opacity duration-150 group-hover:opacity-100">
@@ -446,16 +455,23 @@ export default function GallerySection({ onNavigate, variant = 'full' }: Gallery
             </div>
 
             <div className="relative bg-black">
-              <img
-                src={activeLightboxItem.image.src}
-                alt={activeLightboxItem.image.alt}
-                title={activeLightboxItem.image.caption}
-                width={1200}
-                height={900}
-                decoding="async"
-                referrerPolicy="no-referrer"
-                className="mx-auto max-h-[68vh] w-full object-contain"
-              />
+              {(() => {
+                const lbMeta = getResponsiveImageMeta(activeLightboxItem.image.src);
+                return (
+                  <img
+                    src={activeLightboxItem.image.src}
+                    srcSet={lbMeta.srcSet}
+                    sizes="90vw"
+                    alt={activeLightboxItem.image.alt}
+                    title={activeLightboxItem.image.caption}
+                    width={lbMeta.width}
+                    height={lbMeta.height}
+                    decoding="async"
+                    referrerPolicy="no-referrer"
+                    className="mx-auto max-h-[68vh] w-full object-contain"
+                  />
+                );
+              })()}
 
               {filteredItems.length > 1 && (
                 <>

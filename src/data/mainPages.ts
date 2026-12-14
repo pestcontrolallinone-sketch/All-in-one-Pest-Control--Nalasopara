@@ -102,7 +102,7 @@ export const MAIN_PAGES: PageRecord[] = [
       'Honest IPM expectations: focuses on control, exclusion, and ongoing prevention rather than unrealistic lifetime claims.',
     ],
     technicalSeoNotes: [
-      'Canonical URL: https://ais-pre-ys5oolt7b7fyetcajd7nf2-683958082575.asia-northeast1.run.app/',
+      'Canonical URL: https://all-in-one-pest-control.ai.studio/',
       'Primary Schema: LocalBusiness + Organization + WebSite + OfferCatalog + SpeakableSpecification + FAQPage',
       'Core Web Vitals: Preconnected Google Fonts, optimized aspect-ratio hero image with descriptive alt text.',
     ],
@@ -246,7 +246,7 @@ export const MAIN_PAGES: PageRecord[] = [
       'MSME Udyam Registration Number: UDYAM-MH-17-0196761.',
     ],
     technicalSeoNotes: [
-      'Canonical URL: https://ais-pre-ys5oolt7b7fyetcajd7nf2-683958082575.asia-northeast1.run.app/about-us/',
+      'Canonical URL: https://all-in-one-pest-control.ai.studio/about-us/',
       'Schema: AboutPage + Organization + Person',
     ],
     images: [
@@ -334,18 +334,18 @@ export const MAIN_PAGES: PageRecord[] = [
             bullets: [
               'Explain the inspection findings and exact quote before beginning any treatment.',
               'Share realistic prevention steps—such as sealing drain gaps or checking damp woodwork—alongside chemical or bait application.',
-              'Remain reachable by direct branch phone, WhatsApp, and email (Pestcontrolallinone@gmail.com) for post-visit questions.',
+              'Remain reachable by direct branch phone, WhatsApp, and email (Pestcontrolallinone [at] gmail [dot] com) for post-visit questions.',
             ],
           },
         ],
       },
     ],
     eeatNotes: [
-      'Founder: Vivek Kumar Jha (All Branches — Established 2019, Udyam MSME: UDYAM-MH-17-0196761, Email: Pestcontrolallinone@gmail.com).',
+      'Founder: Vivek Kumar Jha (All Branches — Established 2019, Udyam MSME: UDYAM-MH-17-0196761, Email: Pestcontrolallinone [at] gmail [dot] com).',
       'Education: Patliputra University, Patna, Bihar · Hometown: Madhepur, Madhubani, Bihar – 847408 · Current Residence: Nalasopara, Mumbai, Maharashtra.',
     ],
     technicalSeoNotes: [
-      'Canonical URL: https://ais-pre-ys5oolt7b7fyetcajd7nf2-683958082575.asia-northeast1.run.app/owner-vivek-kumar-jha/',
+      'Canonical URL: https://all-in-one-pest-control.ai.studio/owner-vivek-kumar-jha/',
       'Schema: Person + worksFor Organization',
     ],
     images: [
@@ -366,7 +366,7 @@ export const MAIN_PAGES: PageRecord[] = [
       {
         question: 'How can I escalate a service question directly to management?',
         answer:
-          'You can email Pestcontrolallinone@gmail.com or call your nearest branch number (+91 7250384494, +91 85418 12412, +91 9031384494, or +91 9650816145) and request a callback from Founder Vivek Kumar Jha.',
+          'You can email Pestcontrolallinone [at] gmail [dot] com or call your nearest branch number (+91 7250384494, +91 85418 12412, +91 9031384494, or +91 9650816145) and request a callback from Founder Vivek Kumar Jha.',
       },
     ],
     primaryBranchId: 'nalasopara',
@@ -426,7 +426,7 @@ export const MAIN_PAGES: PageRecord[] = [
       '100% consistent NAP (Name, Address, Phone) across all four verified branches under sole owner Mr. Vivek Kumar Jha (Established 2019).',
     ],
     technicalSeoNotes: [
-      'Canonical URL: https://ais-pre-ys5oolt7b7fyetcajd7nf2-683958082575.asia-northeast1.run.app/branches/',
+      'Canonical URL: https://all-in-one-pest-control.ai.studio/branches/',
       'Schema: Multi-location LocalBusiness subOrganization nodes',
     ],
     images: [
@@ -504,7 +504,7 @@ export const MAIN_PAGES: PageRecord[] = [
       'Supervised directly by sole owner Mr. Vivek Kumar Jha with 4 verified branches open 24/7.',
     ],
     technicalSeoNotes: [
-      'Canonical URL: https://ais-pre-ys5oolt7b7fyetcajd7nf2-683958082575.asia-northeast1.run.app/pest-control-services/',
+      'Canonical URL: https://all-in-one-pest-control.ai.studio/pest-control-services/',
       'Schema: ItemList + Service + OfferCatalog + SpeakableSpecification + FAQPage',
     ],
     images: [
@@ -575,7 +575,7 @@ export const MAIN_PAGES: PageRecord[] = [
       'Honest coverage framing: explicitly marks which areas are immediate local dispatch vs. scheduled appointment zones.',
     ],
     technicalSeoNotes: [
-      'Canonical URL: https://ais-pre-ys5oolt7b7fyetcajd7nf2-683958082575.asia-northeast1.run.app/service-areas/',
+      'Canonical URL: https://all-in-one-pest-control.ai.studio/service-areas/',
       'Hub page linking cleanly to all 32 dedicated City & Maharashtra Regional Landing Pages across Vasai-Virar, Palghar, Mira-Bhayandar, Thane, Mumbai & Maharashtra.',
     ],
     images: [
@@ -638,7 +638,7 @@ export const MAIN_PAGES: PageRecord[] = [
       'Original articles grounded in coastal Maharashtra apartment realities—no AI fluff or unrealistic miracle cures.',
     ],
     technicalSeoNotes: [
-      'Canonical URL: https://ais-pre-ys5oolt7b7fyetcajd7nf2-683958082575.asia-northeast1.run.app/blog/',
+      'Canonical URL: https://all-in-one-pest-control.ai.studio/blog/',
       'Schema: Blog + Article links',
     ],
     images: [
@@ -698,7 +698,7 @@ export const MAIN_PAGES: PageRecord[] = [
       'Direct, cautious safety guidance—never claims chemical treatments are edible or zero-precaution.',
     ],
     technicalSeoNotes: [
-      'Canonical URL: https://ais-pre-ys5oolt7b7fyetcajd7nf2-683958082575.asia-northeast1.run.app/faqs/',
+      'Canonical URL: https://all-in-one-pest-control.ai.studio/faqs/',
       'Schema: FAQPage',
     ],
     images: [
@@ -751,7 +751,7 @@ export const MAIN_PAGES: PageRecord[] = [
     primaryKeyword: 'contact All In One Pest Control',
     secondaryKeywords: [
       'book pest inspection Vasai Virar',
-      'Pestcontrolallinone@gmail.com',
+      'Pestcontrolallinone [at] gmail [dot] com',
     ],
     longTailKeywords: [
       'book cockroach or termite inspection near me Vasai Virar',
@@ -760,7 +760,7 @@ export const MAIN_PAGES: PageRecord[] = [
     leadSummary:
       'Connect directly with our Nalasopara, Vasai, Virar, or Naigaon branch by phone, WhatsApp, email, or the inspection request form below.',
     aeoDirectAnswer:
-      'Contact All In One Pest Control by calling +91 7250384494 (Nalasopara), +91 85418 12412 (Vasai), +91 9031384494 (Virar), or +91 9650816145 (Naigaon), or emailing Pestcontrolallinone@gmail.com.',
+      'Contact All In One Pest Control by calling +91 7250384494 (Nalasopara), +91 85418 12412 (Vasai), +91 9031384494 (Virar), or +91 9650816145 (Naigaon), or emailing Pestcontrolallinone [at] gmail [dot] com.',
     sections: [
       {
         h2: 'Direct Branch Contacts & Response Times',
@@ -772,8 +772,8 @@ export const MAIN_PAGES: PageRecord[] = [
             h3: '1. Nalasopara Branch',
             body: BRANCHES.nalasopara.address,
             bullets: [
-              `Phone / WhatsApp: ${BRANCHES.nalasopara.phone}`,
-              `Email ID: ${BUSINESS.email}`,
+              'Phone / WhatsApp: +91 7250384494',
+              'Email ID: Pestcontrolallinone [at] gmail [dot] com',
               `Opening Hours: ${BRANCHES.nalasopara.hours}`,
             ],
           },
@@ -782,7 +782,7 @@ export const MAIN_PAGES: PageRecord[] = [
             body: BRANCHES.vasai.address,
             bullets: [
               `Phone / WhatsApp: ${BRANCHES.vasai.phone}`,
-              `Email ID: ${BUSINESS.email}`,
+              `Email ID: Pestcontrolallinone [at] gmail [dot] com`,
               `Opening Hours: ${BRANCHES.vasai.hours}`,
             ],
           },
@@ -791,7 +791,7 @@ export const MAIN_PAGES: PageRecord[] = [
             body: BRANCHES.virar.address,
             bullets: [
               `Phone / WhatsApp: ${BRANCHES.virar.phone}`,
-              `Email ID: ${BUSINESS.email}`,
+              `Email ID: Pestcontrolallinone [at] gmail [dot] com`,
               `Opening Hours: ${BRANCHES.virar.hours}`,
             ],
           },
@@ -800,7 +800,7 @@ export const MAIN_PAGES: PageRecord[] = [
             body: BRANCHES.naigaon.address,
             bullets: [
               `Phone / WhatsApp: ${BRANCHES.naigaon.phone}`,
-              `Email ID: ${BUSINESS.email}`,
+              `Email ID: Pestcontrolallinone [at] gmail [dot] com`,
               `Opening Hours: ${BRANCHES.naigaon.hours}`,
             ],
           },
@@ -811,7 +811,7 @@ export const MAIN_PAGES: PageRecord[] = [
       'Verified branch street addresses, phone numbers, and official email address.',
     ],
     technicalSeoNotes: [
-      'Canonical URL: https://ais-pre-ys5oolt7b7fyetcajd7nf2-683958082575.asia-northeast1.run.app/contact-us/',
+      'Canonical URL: https://all-in-one-pest-control.ai.studio/contact-us/',
       'Schema: ContactPage + LocalBusiness ContactPoint',
     ],
     images: [
@@ -858,7 +858,7 @@ export const MAIN_PAGES: PageRecord[] = [
     leadSummary:
       'We publish zero fabricated testimonials. Every customer review is collected organically via our official branch WhatsApp feedback check-in or verified Google Business Profile listings.',
     aeoDirectAnswer:
-      'All In One Pest Control maintains a strict anti-fake-review policy: customers receive a post-visit feedback check-in and can submit authentic ratings directly on our branch Google profiles or via email at Pestcontrolallinone@gmail.com.',
+      'All In One Pest Control maintains a strict anti-fake-review policy: customers receive a post-visit feedback check-in and can submit authentic ratings directly on our branch Google profiles or via email at Pestcontrolallinone [at] gmail [dot] com.',
     sections: [
       {
         h2: 'Why You Will Not See Invented 5-Star Quotes Here',
@@ -883,7 +883,7 @@ export const MAIN_PAGES: PageRecord[] = [
       '100% compliant with no-fake-reviews policy: transparent quality criteria and interactive real customer feedback submission form.',
     ],
     technicalSeoNotes: [
-      'Canonical URL: https://ais-pre-ys5oolt7b7fyetcajd7nf2-683958082575.asia-northeast1.run.app/reviews/',
+      'Canonical URL: https://all-in-one-pest-control.ai.studio/reviews/',
       'No misleading AggregateRating schema markup without verified live third-party data.',
     ],
     images: [
@@ -903,7 +903,7 @@ export const MAIN_PAGES: PageRecord[] = [
       {
         question: 'How can I share feedback after my treatment visit?',
         answer:
-          'You can submit your visit feedback directly using the feedback form on this page, reply to your branch WhatsApp message, or email Pestcontrolallinone@gmail.com.',
+          'You can submit your visit feedback directly using the feedback form on this page, reply to your branch WhatsApp message, or email Pestcontrolallinone [at] gmail [dot] com.',
       },
     ],
     primaryBranchId: 'nalasopara',
@@ -944,7 +944,7 @@ export const MAIN_PAGES: PageRecord[] = [
       'Includes verified Nalasopara and Vasai Branch office storefronts alongside service execution and local area photographs.',
     ],
     technicalSeoNotes: [
-      'Canonical URL: https://ais-pre-ys5oolt7b7fyetcajd7nf2-683958082575.asia-northeast1.run.app/gallery/',
+      'Canonical URL: https://all-in-one-pest-control.ai.studio/gallery/',
       'ImageObject structured metadata.',
     ],
     images: [
@@ -1077,13 +1077,13 @@ export const MAIN_PAGES: PageRecord[] = [
           },
           {
             h3: 'Data Updates & Deletion Requests',
-            body: 'To update or delete your contact record, email Pestcontrolallinone@gmail.com with your name and phone number.',
+            body: 'To update or delete your contact record, email Pestcontrolallinone [at] gmail [dot] com with your name and phone number.',
           },
         ],
       },
     ],
     eeatNotes: ['Clear, plain-English privacy terms naming the real business email and branches.'],
-    technicalSeoNotes: ['Canonical URL: https://ais-pre-ys5oolt7b7fyetcajd7nf2-683958082575.asia-northeast1.run.app/privacy-policy/'],
+    technicalSeoNotes: ['Canonical URL: https://all-in-one-pest-control.ai.studio/privacy-policy/'],
     images: [
       makeImageSpec(
         'commercialFacility',
@@ -1142,7 +1142,7 @@ export const MAIN_PAGES: PageRecord[] = [
       },
     ],
     eeatNotes: ['Realistic legal terms avoiding misleading lifetime guarantees.'],
-    technicalSeoNotes: ['Canonical URL: https://ais-pre-ys5oolt7b7fyetcajd7nf2-683958082575.asia-northeast1.run.app/terms-and-conditions/'],
+    technicalSeoNotes: ['Canonical URL: https://all-in-one-pest-control.ai.studio/terms-and-conditions/'],
     images: [
       makeImageSpec(
         'termiteWood',
@@ -1194,7 +1194,7 @@ export const MAIN_PAGES: PageRecord[] = [
       },
     ],
     eeatNotes: ['Explicit compliance with honest, non-exaggerated pest control claims.'],
-    technicalSeoNotes: ['Canonical URL: https://ais-pre-ys5oolt7b7fyetcajd7nf2-683958082575.asia-northeast1.run.app/disclaimer/'],
+    technicalSeoNotes: ['Canonical URL: https://all-in-one-pest-control.ai.studio/disclaimer/'],
     images: [
       makeImageSpec(
         'vasaiVirarArea',
@@ -1270,7 +1270,7 @@ export const MAIN_PAGES: PageRecord[] = [
       'Documents real IPM workflow without exaggerated promises.',
     ],
     technicalSeoNotes: [
-      'Canonical URL: https://ais-pre-ys5oolt7b7fyetcajd7nf2-683958082575.asia-northeast1.run.app/our-process/',
+      'Canonical URL: https://all-in-one-pest-control.ai.studio/our-process/',
     ],
     images: [
       makeImageSpec(
@@ -1378,7 +1378,7 @@ export const MAIN_PAGES: PageRecord[] = [
       'Clear CIB&RC-aligned household safety and ventilation guidance.',
     ],
     technicalSeoNotes: [
-      'Canonical URL: https://ais-pre-ys5oolt7b7fyetcajd7nf2-683958082575.asia-northeast1.run.app/safety-guidelines/',
+      'Canonical URL: https://all-in-one-pest-control.ai.studio/safety-guidelines/',
     ],
     images: [
       makeImageSpec(
@@ -1474,7 +1474,7 @@ export const MAIN_PAGES: PageRecord[] = [
       'Zero misleading timers or exaggerated percentage claims; clear quote confirmed upfront.',
     ],
     technicalSeoNotes: [
-      'Canonical URL: https://ais-pre-ys5oolt7b7fyetcajd7nf2-683958082575.asia-northeast1.run.app/offers/',
+      'Canonical URL: https://all-in-one-pest-control.ai.studio/offers/',
     ],
     images: [
       makeImageSpec(
@@ -1547,7 +1547,7 @@ export const MAIN_PAGES: PageRecord[] = [
     ],
     eeatNotes: ['Clear, plain-English disclosure matching minimal storage usage.'],
     technicalSeoNotes: [
-      'Canonical URL: https://ais-pre-ys5oolt7b7fyetcajd7nf2-683958082575.asia-northeast1.run.app/cookie-policy/',
+      'Canonical URL: https://all-in-one-pest-control.ai.studio/cookie-policy/',
     ],
     images: [
       makeImageSpec(
@@ -1602,14 +1602,14 @@ export const MAIN_PAGES: PageRecord[] = [
           },
           {
             h3: 'Post-Treatment Follow-Up Support',
-            body: 'If pest activity persists beyond the normal bait/barrier settling period covered by a written warranty/AMC invoice, we prioritize an inspection and targeted touch-up visit rather than leaving customers unsupported. Write to Pestcontrolallinone@gmail.com for direct resolution.',
+            body: 'If pest activity persists beyond the normal bait/barrier settling period covered by a written warranty/AMC invoice, we prioritize an inspection and targeted touch-up visit rather than leaving customers unsupported. Write to Pestcontrolallinone [at] gmail [dot] com for direct resolution.',
           },
         ],
       },
     ],
     eeatNotes: ['Direct accountability under Founder Vivek Kumar Jha with email escalation.'],
     technicalSeoNotes: [
-      'Canonical URL: https://ais-pre-ys5oolt7b7fyetcajd7nf2-683958082575.asia-northeast1.run.app/refund-cancellation-policy/',
+      'Canonical URL: https://all-in-one-pest-control.ai.studio/refund-cancellation-policy/',
     ],
     images: [
       makeImageSpec(

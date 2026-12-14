@@ -8,33 +8,45 @@ import ResilientImage from './ResilientImage';
 interface ServicesDirectorySectionProps {
   onNavigate: (url: string) => void;
   defaultExpandAll?: boolean;
+  variant?: 'preview' | 'full';
 }
 
 type CardTab = 'overview' | 'checklist' | 'faqs';
 
+const PREVIEW_SERVICE_URLS = new Set([
+  '/cockroach-pest-control/',
+  '/termite-control/',
+  '/bed-bug-pest-control/',
+]);
+
 export default function ServicesDirectorySection({
   onNavigate,
   defaultExpandAll = false,
+  variant = 'full',
 }: ServicesDirectorySectionProps) {
+  const [showAllCards, setShowAllCards] = useState(variant === 'full');
   const [expandedCards, setExpandedCards] = useState<Record<string, boolean>>(() => {
     const initial: Record<string, boolean> = {};
-    SERVICE_PAGES.forEach((svc, idx) => {
-      initial[svc.url] = defaultExpandAll || idx === 0;
+    SERVICE_PAGES.forEach((svc) => {
+      initial[svc.url] = defaultExpandAll;
     });
     return initial;
   });
 
   const [activeTabs, setActiveTabs] = useState<Record<string, CardTab>>({});
-  const [openFaqKey, setOpenFaqKey] = useState<string | null>(
-    `${SERVICE_PAGES[0].url}::0`
-  );
+  const [openFaqKey, setOpenFaqKey] = useState<string | null>(null);
 
-  const allExpanded = SERVICE_PAGES.every((svc) => expandedCards[svc.url]);
+  const visibleServices =
+    variant === 'preview' && !showAllCards
+      ? SERVICE_PAGES.filter((svc) => PREVIEW_SERVICE_URLS.has(svc.url))
+      : SERVICE_PAGES;
+
+  const allExpanded = visibleServices.every((svc) => expandedCards[svc.url]);
 
   const handleToggleAll = () => {
     const nextState = !allExpanded;
-    const updated: Record<string, boolean> = {};
-    SERVICE_PAGES.forEach((svc) => {
+    const updated: Record<string, boolean> = { ...expandedCards };
+    visibleServices.forEach((svc) => {
       updated[svc.url] = nextState;
     });
     setExpandedCards(updated);
@@ -58,22 +70,34 @@ export default function ServicesDirectorySection({
     <div className="space-y-6">
       <div className="flex flex-wrap items-center justify-between gap-3 border-b border-slate-200 pb-4">
         <p className="text-sm text-slate-600">
-          All <span className="font-semibold text-slate-900 tabular-nums">{SERVICE_PAGES.length}</span> specialized pest treatments with inspection process, preparation &amp; aftercare steps, safety guidance, and FAQs.
+          Showing <span className="font-semibold text-slate-900 tabular-nums">{visibleServices.length}</span> of{' '}
+          <span className="font-semibold text-slate-900 tabular-nums">{SERVICE_PAGES.length}</span> specialized pest treatments with inspection steps &amp; safety FAQs.
         </p>
-        <button
-          type="button"
-          onClick={handleToggleAll}
-          className="inline-flex min-h-10 items-center gap-1.5 rounded-lg border border-slate-300 bg-white px-3.5 py-2 text-xs font-semibold text-slate-800 transition-colors hover:bg-slate-50 whitespace-nowrap shrink-0"
-        >
-          {allExpanded ? 'Collapse Service Details' : `Expand All ${SERVICE_PAGES.length} Guides & FAQs`}
-          <ChevronDown
-            className={`h-3.5 w-3.5 transition-transform duration-150 ${allExpanded ? 'rotate-180' : ''}`}
-          />
-        </button>
+        <div className="flex flex-wrap items-center gap-2">
+          {variant === 'preview' && (
+            <button
+              type="button"
+              onClick={() => setShowAllCards((prev) => !prev)}
+              className="inline-flex min-h-10 items-center gap-1.5 rounded-lg bg-teal-700 px-3.5 py-2 text-xs font-semibold text-white transition-colors hover:bg-teal-800 whitespace-nowrap shrink-0 cursor-pointer"
+            >
+              {showAllCards ? 'Show Top 3 Services' : `Show All ${SERVICE_PAGES.length} Services`}
+            </button>
+          )}
+          <button
+            type="button"
+            onClick={handleToggleAll}
+            className="inline-flex min-h-10 items-center gap-1.5 rounded-lg border border-slate-300 bg-white px-3.5 py-2 text-xs font-semibold text-slate-800 transition-colors hover:bg-slate-50 whitespace-nowrap shrink-0 cursor-pointer"
+          >
+            {allExpanded ? 'Collapse Details' : 'Expand Guides & FAQs'}
+            <ChevronDown
+              className={`h-3.5 w-3.5 transition-transform duration-150 ${allExpanded ? 'rotate-180' : ''}`}
+            />
+          </button>
+        </div>
       </div>
 
-      <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
-        {SERVICE_PAGES.map((svc, idx) => (
+      <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
+        {visibleServices.map((svc, idx) => (
           <ServiceShowcaseCard
             key={svc.url}
             svc={svc}
@@ -130,12 +154,14 @@ function ServiceShowcaseCard({
         >
           <ResilientImage
             image={svc.images[0]}
-            className="h-56 w-full object-cover object-top transition-transform duration-300 hover:scale-[1.02]"
+            borderless={true}
+            className="aspect-[4/3] w-full object-cover object-top transition-transform duration-300 hover:scale-[1.02]"
+            sizes="(max-width: 640px) 92vw, (max-width: 1024px) 46vw, 390px"
             showCaption={false}
           />
         </a>
 
-        <div className="p-6 space-y-4">
+        <div className="p-5 space-y-3.5">
           <div className="space-y-2">
             <p className="text-xs font-medium text-teal-800 tabular-nums">
               {String(index + 1).padStart(2, '0')} · {svc.serviceMeta?.recommendedFor.slice(0, 3).join(' · ')}
@@ -152,38 +178,44 @@ function ServiceShowcaseCard({
             <p className="text-sm leading-relaxed text-slate-600">{svc.leadSummary}</p>
           </div>
 
-          {/* Inline quick tabs + expand control */}
+          {/* Expandable guides control */}
           <div className="flex flex-wrap items-center justify-between gap-2 border-t border-slate-200 pt-3">
-            <div className="flex flex-wrap items-center gap-1 rounded-lg bg-slate-100 p-1">
-              {(
-                [
-                  { id: 'overview', label: 'Process & Safety' },
-                  { id: 'checklist', label: 'Prep & Aftercare' },
-                  { id: 'faqs', label: `FAQs (${svc.faqs.length})` },
-                ] as { id: CardTab; label: string }[]
-              ).map((tab) => {
-                const isSelected = isExpanded && activeTab === tab.id;
-                return (
-                  <button
-                    key={tab.id}
-                    type="button"
-                    onClick={() => onSelectTab(tab.id)}
-                    className={`rounded-md px-2.5 py-1 text-xs font-medium transition-colors whitespace-nowrap shrink-0 tabular-nums ${
-                      isSelected
-                        ? 'bg-white text-slate-900 shadow-sm'
-                        : 'text-slate-600 hover:text-slate-900'
-                    }`}
-                  >
-                    {tab.label}
-                  </button>
-                );
-              })}
-            </div>
+            {isExpanded ? (
+              <div className="flex flex-wrap items-center gap-1 rounded-lg bg-slate-100 p-1">
+                {(
+                  [
+                    { id: 'overview', label: 'Process & Safety' },
+                    { id: 'checklist', label: 'Prep & Aftercare' },
+                    { id: 'faqs', label: `FAQs (${svc.faqs.length})` },
+                  ] as { id: CardTab; label: string }[]
+                ).map((tab) => {
+                  const isSelected = activeTab === tab.id;
+                  return (
+                    <button
+                      key={tab.id}
+                      type="button"
+                      onClick={() => onSelectTab(tab.id)}
+                      className={`rounded-md px-2.5 py-1 text-xs font-medium transition-colors whitespace-nowrap shrink-0 tabular-nums ${
+                        isSelected
+                          ? 'bg-white text-slate-900 shadow-sm'
+                          : 'text-slate-600 hover:text-slate-900'
+                      }`}
+                    >
+                      {tab.label}
+                    </button>
+                  );
+                })}
+              </div>
+            ) : (
+              <span className="text-xs text-slate-500">
+                Process, Safety &amp; FAQs ({svc.faqs.length})
+              </span>
+            )}
 
             <button
               type="button"
               onClick={onToggleExpand}
-              className="inline-flex items-center gap-1 text-xs font-semibold text-teal-700 hover:text-teal-800 whitespace-nowrap shrink-0"
+              className="inline-flex items-center gap-1 text-xs font-semibold text-teal-700 hover:text-teal-800 whitespace-nowrap shrink-0 cursor-pointer"
             >
               {isExpanded ? 'Hide details' : 'Show content'}
               <ChevronDown

@@ -23,6 +23,9 @@ export default function InspectionForm({
   const [error, setError] = useState('');
   const [submitted, setSubmitted] = useState(false);
 
+  const [referenceId, setReferenceId] = useState('');
+  const [submitting, setSubmitting] = useState(false);
+
   useEffect(() => {
     setArea(defaultArea);
   }, [defaultArea]);
@@ -33,14 +36,14 @@ export default function InspectionForm({
 
   const selectedBranch = BRANCHES[branchId];
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     const cleanedPhone = phone.replace(/\D/g, '');
     if (name.trim().length < 2) {
       setError('Please enter your name so our branch coordinator can address your request.');
       return;
     }
-    if (cleanedPhone.length < 10) {
+    if (cleanedPhone.length < 10 || cleanedPhone.length > 13) {
       setError('Please enter a valid 10-digit mobile number.');
       return;
     }
@@ -49,12 +52,39 @@ export default function InspectionForm({
       return;
     }
     setError('');
-    setSubmitted(true);
+    setSubmitting(true);
+    try {
+      const resp = await fetch('/api/enquiry', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          name: name.trim(),
+          phone: cleanedPhone,
+          area: area.trim(),
+          propertyType,
+          service,
+          branchId,
+          notes: notes.trim(),
+        }),
+      });
+      if (resp.ok) {
+        const data = (await resp.json()) as { ok?: boolean; referenceId?: string };
+        if (data?.referenceId) {
+          setReferenceId(data.referenceId);
+        }
+      }
+    } catch {
+      // Keep direct WhatsApp/Call fallback active seamlessly even offline
+    } finally {
+      setSubmitting(false);
+      setSubmitted(true);
+    }
   };
 
   if (submitted) {
+    const refText = referenceId ? `\nRef ID: ${referenceId}` : '';
     const whatsappMessage = encodeURIComponent(
-      `Hello All In One Pest Control (${selectedBranch.shortName}),\nName: ${name}\nPhone: ${phone}\nLocality: ${area}\nProperty: ${propertyType}\nService: ${service}${notes ? `\nNotes: ${notes}` : ''}`
+      `Hello All In One Pest Control (${selectedBranch.shortName}),${refText}\nName: ${name}\nPhone: ${phone}\nLocality: ${area}\nProperty: ${propertyType}\nService: ${service}${notes ? `\nNotes: ${notes}` : ''}`
     );
     return (
       <div className="rounded-xl border border-teal-200 bg-teal-50/60 p-6">
@@ -65,7 +95,7 @@ export default function InspectionForm({
               Inspection Request Ready for {selectedBranch.name}
             </h3>
             <p className="text-sm leading-relaxed text-slate-700">
-              Thank you, {name}. Send your details directly to our {selectedBranch.shortName} coordinator via WhatsApp or call now to lock in your preferred arrival window.
+              Thank you, {name}.{referenceId ? ` Reference ${referenceId} prepared.` : ''} Send your details directly to our {selectedBranch.shortName} coordinator via WhatsApp or call now to lock in your preferred arrival window.
             </p>
             <div className="flex flex-wrap gap-3 pt-1">
               <a
@@ -238,9 +268,10 @@ export default function InspectionForm({
 
       <button
         type="submit"
-        className="inline-flex min-h-11 w-full items-center justify-center rounded-lg bg-teal-700 px-5 py-2.5 text-sm font-medium text-white transition-colors duration-150 hover:bg-teal-800 sm:w-auto"
+        disabled={submitting}
+        className="inline-flex min-h-11 w-full items-center justify-center rounded-lg bg-teal-700 px-5 py-2.5 text-sm font-medium text-white transition-colors duration-150 hover:bg-teal-800 disabled:opacity-60 sm:w-auto"
       >
-        Prepare Inspection Request
+        {submitting ? 'Preparing Request...' : 'Prepare Inspection Request'}
       </button>
     </form>
   );

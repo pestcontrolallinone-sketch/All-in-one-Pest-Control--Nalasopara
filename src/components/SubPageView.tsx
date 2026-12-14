@@ -1,4 +1,4 @@
-import { Suspense, lazy, useState } from 'react';
+import { type ComponentType, useEffect, useState } from 'react';
 import {
   ArrowRight,
   CheckCircle2,
@@ -13,13 +13,14 @@ import {
   ShieldCheck,
   User,
 } from 'lucide-react';
-import { BRANCHES, BUSINESS, FOUNDER, makeImageSpec } from '../data/business';
+import { BRANCHES, BUSINESS, FOUNDER, getResponsiveImageMeta, makeImageSpec } from '../data/business';
 import { getCityFamousAreas } from '../data/locationPages';
 import { SERVICE_PAGES } from '../data/servicePages';
 import { REGION_GROUP_TABS, RegionGroupId, SERVICE_REGIONS } from '../data/serviceRegions';
 import { BLOG_POSTS } from '../data/blogPosts';
 import { PageRecord } from '../types/seo';
 import ResilientImage from './ResilientImage';
+import ProtectedEmailLink from './ProtectedEmailLink';
 import InspectionForm from './InspectionForm';
 import FeedbackForm from './FeedbackForm';
 import FaqAccordion from './FaqAccordion';
@@ -29,7 +30,11 @@ import GallerySection from './GallerySection';
 import NalasoparaReviewsCarousel from './NalasoparaReviewsCarousel';
 import BeforeAfterShowcase, { BeforeAfterServiceId } from './BeforeAfterShowcase';
 
-const BranchMapSection = lazy(() => import('./BranchMapSection'));
+interface BranchMapProps {
+  initialBranchId?: 'nalasopara' | 'vasai' | 'virar' | 'naigaon';
+  singleBranchOnly?: boolean;
+  onNavigate?: (url: string) => void;
+}
 
 interface SubPageViewProps {
   page: PageRecord;
@@ -44,6 +49,22 @@ export default function SubPageView({ page, onNavigate }: SubPageViewProps) {
     return new URLSearchParams(window.location.search).get('q') || '';
   });
   const [selectedCityArea, setSelectedCityArea] = useState<string>('');
+  const [BranchMapComp, setBranchMapComp] = useState<ComponentType<BranchMapProps> | null>(null);
+
+  useEffect(() => {
+    const needsMap =
+      page.url === '/branches/' ||
+      page.url === '/contact-us/' ||
+      page.phase === 'Phase 2 – Branch Pages';
+    if (!needsMap || BranchMapComp) return;
+    let cancelled = false;
+    import('./BranchMapSection').then((mod) => {
+      if (!cancelled) setBranchMapComp(() => mod.default);
+    });
+    return () => {
+      cancelled = true;
+    };
+  }, [page.url, page.phase, BranchMapComp]);
 
   const branch = BRANCHES[page.primaryBranchId];
   const cityFamousAreas = page.locationMeta ? getCityFamousAreas(page.url) : [];
@@ -238,16 +259,26 @@ export default function SubPageView({ page, onNavigate }: SubPageViewProps) {
               )}
             </div>
 
-            {page.images[0] && (
-              <div className="lg:col-span-5">
-                <ResilientImage
-                  image={page.images[0]}
-                  priority={true}
-                  className="h-64 w-full object-cover object-top lg:h-full"
-                  showCaption={true}
-                />
-              </div>
-            )}
+            {page.images[0] && (() => {
+              const heroMeta = getResponsiveImageMeta(page.images[0].src);
+              const aspectClass =
+                heroMeta.width / heroMeta.height > 1.5
+                  ? 'aspect-[16/9] w-full object-cover object-center'
+                  : heroMeta.height > heroMeta.width
+                    ? 'aspect-[3/4] w-full object-cover object-top'
+                    : 'aspect-[4/3] w-full object-cover object-top';
+              return (
+                <div className="flex flex-col justify-center lg:col-span-5">
+                  <ResilientImage
+                    image={page.images[0]}
+                    priority={true}
+                    sizes="(max-width: 1024px) 92vw, 500px"
+                    className={aspectClass}
+                    showCaption={true}
+                  />
+                </div>
+              );
+            })()}
           </div>
         </div>
       </section>
@@ -294,11 +325,20 @@ export default function SubPageView({ page, onNavigate }: SubPageViewProps) {
                 >
                   <div>
                     {officePhoto && (
-                      <div className="border-b border-slate-200 bg-slate-100">
+                      <div
+                        className={`border-b border-slate-200 bg-slate-100 ${
+                          b.id === 'nalasopara' ? 'flex aspect-[4/3] items-center justify-center' : ''
+                        }`}
+                      >
                         <ResilientImage
                           image={officePhoto}
                           borderless={true}
-                          className="aspect-[4/3] w-full object-cover"
+                          sizes="(max-width: 1024px) 92vw, 580px"
+                          className={
+                            b.id === 'nalasopara'
+                              ? 'aspect-[16/9] w-full object-cover'
+                              : 'aspect-[4/3] w-full object-cover'
+                          }
                           showCaption={false}
                         />
                       </div>
@@ -346,29 +386,36 @@ export default function SubPageView({ page, onNavigate }: SubPageViewProps) {
           </section>
         )}
 
-        {page.url === '/branches/' && (
-          <Suspense fallback={<div className="h-[400px] rounded-xl border border-slate-200 bg-slate-100" />}>
-            <BranchMapSection onNavigate={onNavigate} />
-          </Suspense>
-        )}
+        {page.url === '/branches/' &&
+          (BranchMapComp ? (
+            <BranchMapComp onNavigate={onNavigate} />
+          ) : (
+            <div className="flex h-[400px] items-center justify-center rounded-xl border border-slate-200 bg-slate-100 text-xs font-medium text-slate-600">
+              Loading branch locations map...
+            </div>
+          ))}
 
         {/* Specialized Layout: Individual Branch Pages (/branches/nalasopara/, etc.) */}
-        {page.phase === 'Phase 2 – Branch Pages' && (
-          <Suspense fallback={<div className="h-[400px] rounded-xl border border-slate-200 bg-slate-100" />}>
-            <BranchMapSection
+        {page.phase === 'Phase 2 – Branch Pages' &&
+          (BranchMapComp ? (
+            <BranchMapComp
               initialBranchId={page.primaryBranchId}
               singleBranchOnly={true}
               onNavigate={onNavigate}
             />
-          </Suspense>
-        )}
+          ) : (
+            <div className="flex h-[400px] items-center justify-center rounded-xl border border-slate-200 bg-slate-100 text-xs font-medium text-slate-600">
+              Loading branch location map...
+            </div>
+          ))}
 
         {/* Specialized Layout: /contact-us/ (All 4 Branches Full Directory + Interactive Map) */}
         {page.url === '/contact-us/' && (
           <section className="space-y-8">
             <div className="space-y-1.5">
               <p className="text-xs font-medium text-teal-800">
-                All Four Branches Under Sole Owner {BUSINESS.ownerName} · Official Email: {BUSINESS.email}
+                All Four Branches Under Sole Owner {BUSINESS.ownerName} · Email:{' '}
+                <ProtectedEmailLink className="font-semibold text-teal-800 hover:underline" />
               </p>
               <h2 className="font-display text-2xl font-bold tracking-tight text-slate-900">
                 Branch Offices, Addresses, Phone Numbers &amp; Email ID
@@ -416,12 +463,7 @@ export default function SubPageView({ page, onNavigate }: SubPageViewProps) {
                       </p>
                       <p className="flex items-center gap-2">
                         <Mail className="h-4 w-4 shrink-0 text-teal-700" />
-                        <a
-                          href={`mailto:${BUSINESS.email}`}
-                          className="font-medium text-slate-800 hover:text-teal-700"
-                        >
-                          {BUSINESS.email}
-                        </a>
+                        <ProtectedEmailLink className="font-medium text-slate-800 hover:text-teal-700" />
                       </p>
                     </div>
 
@@ -463,16 +505,23 @@ export default function SubPageView({ page, onNavigate }: SubPageViewProps) {
               ))}
             </div>
 
-            <Suspense fallback={<div className="h-[400px] rounded-xl border border-slate-200 bg-slate-100" />}>
-              <BranchMapSection onNavigate={onNavigate} />
-            </Suspense>
+            {BranchMapComp ? (
+              <BranchMapComp onNavigate={onNavigate} />
+            ) : (
+              <div className="flex h-[400px] items-center justify-center rounded-xl border border-slate-200 bg-slate-100 text-xs font-medium text-slate-600">
+                Loading branch locations map...
+              </div>
+            )}
           </section>
         )}
 
         {/* Specialized Layout: /pest-control-services/ */}
         {page.url === '/pest-control-services/' && (
-          <section className="space-y-10">
-            <ServicesDirectorySection onNavigate={onNavigate} defaultExpandAll={true} />
+          <section className="space-y-6">
+            <h2 className="font-display text-2xl font-bold tracking-tight text-slate-900">
+              Complete Directory of {SERVICE_PAGES.length} Pest Control Treatments
+            </h2>
+            <ServicesDirectorySection onNavigate={onNavigate} defaultExpandAll={false} />
           </section>
         )}
 
@@ -577,6 +626,8 @@ export default function SubPageView({ page, onNavigate }: SubPageViewProps) {
                       reg.regionName.toLowerCase().includes(searchQ) ||
                       loc.label.toLowerCase().includes(searchQ)
                   );
+                  const shownLocalities = searchQ ? matchedLocalities : matchedLocalities.slice(0, 6);
+                  const extraLocCount = matchedLocalities.length - shownLocalities.length;
 
                   return (
                     <article
@@ -584,16 +635,17 @@ export default function SubPageView({ page, onNavigate }: SubPageViewProps) {
                       className="overflow-hidden rounded-xl border border-slate-200 bg-white"
                     >
                       <div className="grid grid-cols-1 lg:grid-cols-12">
-                        <div className="aspect-[4/3] border-b border-slate-200 bg-slate-100 lg:col-span-4 lg:aspect-auto lg:border-r lg:border-b-0">
+                        <div className="flex items-center border-b border-slate-200 bg-slate-100 lg:col-span-4 lg:border-r lg:border-b-0">
                           <ResilientImage
                             image={reg.image}
                             borderless={true}
                             showCaption={false}
-                            className="h-full w-full object-cover object-top"
+                            sizes="(max-width: 1024px) 92vw, 380px"
+                            className="aspect-[4/3] w-full object-cover object-top"
                           />
                         </div>
 
-                        <div className="flex flex-col justify-between p-6 sm:p-8 lg:col-span-8">
+                        <div className="flex flex-col justify-between p-6 sm:p-7 lg:col-span-8">
                           <div>
                             <div className="flex flex-wrap items-baseline justify-between gap-2">
                               <div className="flex flex-wrap items-center gap-2 text-xs text-slate-500">
@@ -616,8 +668,7 @@ export default function SubPageView({ page, onNavigate }: SubPageViewProps) {
                                 onClick={(e) => handleNav(e, reg.hubUrl)}
                                 className="inline-flex items-center gap-1 text-xs font-semibold text-slate-900 hover:text-teal-700 underline underline-offset-4 whitespace-nowrap shrink-0"
                               >
-                                <span>Open {reg.regionName} Page</span>
-                                <ArrowRight className="h-3.5 w-3.5" />
+                                Open {reg.regionName} Page →
                               </a>
                             </div>
 
@@ -631,36 +682,39 @@ export default function SubPageView({ page, onNavigate }: SubPageViewProps) {
                               </a>
                             </h2>
 
-                            <p className="mt-2.5 text-sm leading-relaxed text-slate-600">
+                            <p className="mt-2 text-sm leading-relaxed text-slate-600">
                               {reg.summary}
                             </p>
 
-                            <div className="mt-5 border-t border-slate-200 pt-4">
-                              <p className="mb-3 text-xs font-semibold text-slate-700">
-                                Famous {reg.regionName} Areas Covered ({matchedLocalities.length})
-                              </p>
-                              <div className="grid grid-cols-2 gap-2 sm:grid-cols-3">
-                                {matchedLocalities.map((loc) => (
-                                  <a
-                                    key={`${reg.id}-${loc.label}`}
-                                    href={loc.url}
-                                    onClick={(e) => handleNav(e, loc.url)}
-                                    className="inline-flex items-center gap-1.5 rounded-lg border border-slate-200 bg-slate-50/70 px-3 py-2 text-xs font-medium text-slate-800 transition-colors hover:border-teal-600 hover:bg-white hover:text-teal-700"
-                                  >
-                                    <MapPin className="h-3.5 w-3.5 shrink-0 text-teal-700" />
-                                    <span className="truncate">{loc.label}</span>
-                                  </a>
-                                ))}
-                              </div>
+                            <div className="mt-4 flex flex-wrap items-center gap-2 border-t border-slate-200 pt-3 text-xs">
+                              <span className="font-semibold text-slate-700">Covered Areas:</span>
+                              {shownLocalities.map((loc) => (
+                                <a
+                                  key={`${reg.id}-${loc.label}`}
+                                  href={loc.url}
+                                  onClick={(e) => handleNav(e, loc.url)}
+                                  className="rounded-md border border-slate-200 bg-slate-50 px-2.5 py-1 font-medium text-slate-800 transition-colors hover:border-teal-600 hover:bg-white hover:text-teal-700"
+                                >
+                                  {loc.label}
+                                </a>
+                              ))}
+                              {extraLocCount > 0 && (
+                                <a
+                                  href={reg.hubUrl}
+                                  onClick={(e) => handleNav(e, reg.hubUrl)}
+                                  className="font-semibold text-teal-800 hover:underline"
+                                >
+                                  +{extraLocCount} more
+                                </a>
+                              )}
                             </div>
                           </div>
 
-                          <div className="mt-6 flex flex-wrap items-center gap-3 border-t border-slate-100 pt-4">
+                          <div className="mt-5 flex flex-wrap items-center gap-3 border-t border-slate-100 pt-4">
                             <a
                               href={`tel:${regBranch.phoneDigits}`}
                               className="inline-flex min-h-10 items-center gap-1.5 rounded-lg bg-teal-700 px-3.5 py-2 text-xs font-semibold text-white hover:bg-teal-800 tabular-nums"
                             >
-                              <Phone className="h-3.5 w-3.5" />
                               Call {regBranch.shortName}: {regBranch.phone}
                             </a>
                             <a
@@ -669,7 +723,6 @@ export default function SubPageView({ page, onNavigate }: SubPageViewProps) {
                               rel="noopener noreferrer"
                               className="inline-flex min-h-10 items-center gap-1.5 rounded-lg border border-slate-300 bg-white px-3.5 py-2 text-xs font-semibold text-slate-800 hover:bg-slate-50"
                             >
-                              <MessageCircle className="h-3.5 w-3.5 text-teal-700" />
                               WhatsApp Branch
                             </a>
                           </div>
@@ -756,16 +809,23 @@ export default function SubPageView({ page, onNavigate }: SubPageViewProps) {
             <div className="grid grid-cols-1 items-start gap-8 lg:grid-cols-12">
               <div className="lg:col-span-4">
                 <div className="overflow-hidden rounded-xl border border-slate-200 bg-slate-100">
-                  <img
-                    src={FOUNDER.photo}
-                    alt={`${FOUNDER.name} – ${FOUNDER.designation}`}
-                    title={`${FOUNDER.name} – ${FOUNDER.designation}`}
-                    width={900}
-                    height={1200}
-                    loading="lazy"
-                    decoding="async"
-                    className="aspect-[3/4] w-full object-cover object-top"
-                  />
+                  {(() => {
+                    const founderMeta = getResponsiveImageMeta(FOUNDER.photo);
+                    return (
+                      <img
+                        src={FOUNDER.photo}
+                        srcSet={founderMeta.srcSet}
+                        sizes="(max-width: 1024px) 92vw, 340px"
+                        alt={`${FOUNDER.name} – ${FOUNDER.designation}`}
+                        title={`${FOUNDER.name} – ${FOUNDER.designation}`}
+                        width={founderMeta.width}
+                        height={founderMeta.height}
+                        loading="lazy"
+                        decoding="async"
+                        className="aspect-[3/4] w-full object-cover object-top"
+                      />
+                    );
+                  })()}
                   <div className="border-t border-slate-200 bg-slate-50 px-4 py-3">
                     <p className="font-display text-base font-bold text-slate-900">{FOUNDER.name}</p>
                     <p className="mt-0.5 text-xs font-medium text-teal-800">{FOUNDER.designation}</p>
@@ -1241,10 +1301,7 @@ export default function SubPageView({ page, onNavigate }: SubPageViewProps) {
                 ))}
               </ul>
               <p className="pt-1 text-xs text-slate-500">
-                Email:{' '}
-                <a href={`mailto:${BUSINESS.email}`} className="text-teal-700 hover:underline">
-                  {BUSINESS.email}
-                </a>
+                Email: <ProtectedEmailLink className="text-teal-700 hover:underline" />
               </p>
             </div>
 

@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { CheckCircle2 } from 'lucide-react';
-import { BUSINESS } from '../data/business';
+import ProtectedEmailLink, { buildObfuscatedEmailHref } from './ProtectedEmailLink';
 
 export default function FeedbackForm() {
   const [customerName, setCustomerName] = useState('');
@@ -22,9 +22,7 @@ export default function FeedbackForm() {
   };
 
   if (sent) {
-    const mailBody = encodeURIComponent(
-      `Customer Name: ${customerName}\nLocality: ${locality}\nService: ${serviceUsed}\nRating: ${rating}\nFeedback: ${comments}`
-    );
+    const mailBody = `Customer Name: ${customerName}\nLocality: ${locality}\nService: ${serviceUsed}\nRating: ${rating}\nFeedback: ${comments}`;
     return (
       <div className="rounded-xl border border-teal-200 bg-teal-50/70 p-6 space-y-3">
         <div className="flex items-center gap-2 text-teal-800 font-semibold">
@@ -33,13 +31,14 @@ export default function FeedbackForm() {
         </div>
         <p className="text-sm text-slate-700">
           Thank you, {customerName}. Send this feedback directly to owner Vivek Kumar Jha at{' '}
-          {BUSINESS.email} so our team can record your visit review.
+          <ProtectedEmailLink /> so our team can record your visit review.
         </p>
         <div className="flex flex-wrap gap-3">
           <a
-            href={`mailto:${BUSINESS.email}?subject=${encodeURIComponent(
-              `Customer Visit Feedback – ${locality || 'Service Visit'}`
-            )}&body=${mailBody}`}
+            href={buildObfuscatedEmailHref(
+              `Customer Visit Feedback – ${locality || 'Service Visit'}`,
+              mailBody
+            )}
             className="inline-flex min-h-11 items-center rounded-lg bg-teal-700 px-4 py-2 text-sm font-medium text-white hover:bg-teal-800"
           >
             Send Feedback via Email

@@ -1,11 +1,53 @@
 import { BRANCHES, BUSINESS, SOCIAL_PROFILES } from '../data/business';
-import { MAIN_PAGES } from '../data/mainPages';
-import { SERVICE_PAGES } from '../data/servicePages';
-import { LOCATION_PAGES } from '../data/locationPages';
+import ProtectedEmailLink from './ProtectedEmailLink';
 
 interface SiteFooterProps {
   onNavigate: (url: string) => void;
 }
+
+const FOOTER_SERVICES = [
+  { label: 'Cockroach Pest Control', url: '/cockroach-pest-control/' },
+  { label: 'Termite Control', url: '/termite-control/' },
+  { label: 'Bed Bug Treatment', url: '/bed-bug-pest-control/' },
+  { label: 'Rat & Rodent Control', url: '/rat-rodent-control/' },
+  { label: 'Mosquito Control', url: '/mosquito-control/' },
+  { label: 'Residential Pest Control', url: '/residential-pest-control/' },
+  { label: 'Commercial Pest Control', url: '/commercial-pest-control/' },
+  { label: 'Annual Maintenance (AMC)', url: '/annual-maintenance-contract/' },
+];
+
+const FOOTER_AREAS = [
+  { label: 'Nalasopara', url: '/pest-control-nalasopara/' },
+  { label: 'Vasai', url: '/pest-control-vasai/' },
+  { label: 'Virar', url: '/pest-control-virar/' },
+  { label: 'Naigaon', url: '/pest-control-naigaon/' },
+  { label: 'Mira Road', url: '/pest-control-mira-road/' },
+  { label: 'Borivali', url: '/pest-control-borivali/' },
+  { label: 'Andheri', url: '/pest-control-andheri/' },
+  { label: 'Thane', url: '/pest-control-thane/' },
+  { label: 'Navi Mumbai', url: '/pest-control-navi-mumbai/' },
+  { label: 'Mumbai', url: '/pest-control-mumbai/' },
+];
+
+const FOOTER_COMPANY_LINKS = [
+  { label: 'Home', url: '/' },
+  { label: 'About Us', url: '/about-us/' },
+  { label: 'Owner: Vivek Kumar Jha', url: '/owner-vivek-kumar-jha/' },
+  { label: 'Our 4 Branches', url: '/branches/' },
+  { label: 'Work Gallery', url: '/gallery/' },
+  { label: 'Hygiene Blog', url: '/blog/' },
+  { label: 'FAQs & Safety Guides', url: '/faqs/' },
+  { label: 'Customer Reviews', url: '/reviews/' },
+  { label: 'Privacy Policy', url: '/privacy-policy/' },
+  { label: 'Terms & Conditions', url: '/terms-and-conditions/' },
+  { label: 'Contact Us', url: '/contact-us/' },
+];
+
+const FOOTER_PROFILES = SOCIAL_PROFILES.filter((s) =>
+  ['google_maps', 'google_reviews', 'justdial', 'indiamart', 'facebook', 'instagram', 'youtube', 'linkedin'].includes(
+    s.id
+  )
+);
 
 export default function SiteFooter({ onNavigate }: SiteFooterProps) {
   const handleNav = (e: React.MouseEvent<HTMLAnchorElement>, url: string) => {
@@ -13,32 +55,15 @@ export default function SiteFooter({ onNavigate }: SiteFooterProps) {
     onNavigate(url);
   };
 
-  const quickAreaLinks = LOCATION_PAGES.filter((loc) =>
-    [
-      '/pest-control-nalasopara/',
-      '/pest-control-vasai/',
-      '/pest-control-virar/',
-      '/pest-control-naigaon/',
-      '/pest-control-mira-road/',
-      '/pest-control-borivali/',
-      '/pest-control-andheri/',
-      '/pest-control-thane/',
-      '/pest-control-navi-mumbai/',
-      '/pest-control-pune/',
-      '/pest-control-mumbai/',
-      '/pest-control-maharashtra/',
-    ].includes(loc.url)
-  );
-
   return (
     <footer className="border-t border-slate-200 bg-slate-900 text-slate-300">
-      <div className="mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8">
+      <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 gap-10 md:grid-cols-2 lg:grid-cols-4">
-          {/* Brand, About Us, Owner & Verified Social/Google Links */}
+          {/* Brand, Owner, Protected Email & Key Profiles */}
           <div className="space-y-4">
             <p className="font-display text-lg font-bold text-white">{BUSINESS.brandName}</p>
             <p className="text-xs leading-relaxed text-slate-400">
-              Established {BUSINESS.establishedYear} · {BUSINESS.ownershipNote}. Careful home, housing society, and shop pest control across Vasai-Virar, Nalasopara, Naigaon, Palghar, Thane, Mumbai &amp; Maharashtra.
+              Established {BUSINESS.establishedYear} · {BUSINESS.ownershipNote}. Careful home, housing society, and commercial pest control across Vasai-Virar, Palghar, Thane &amp; Mumbai.
             </p>
             <div className="space-y-1 text-xs text-slate-400">
               <p>
@@ -49,20 +74,15 @@ export default function SiteFooter({ onNavigate }: SiteFooterProps) {
                 <span className="font-mono text-slate-200">{BUSINESS.udyamRegistration}</span>
               </p>
               <p>
-                Email:{' '}
-                <a href={`mailto:${BUSINESS.email}`} className="text-slate-200 hover:text-teal-400">
-                  {BUSINESS.email}
-                </a>
+                Email: <ProtectedEmailLink className="text-slate-200 hover:text-teal-400" />
               </p>
               <p>Hours: {BUSINESS.serviceHours}</p>
             </div>
 
             <div className="pt-2 space-y-2">
-              <p className="text-xs font-semibold text-white">
-                Google Business Profile &amp; Social Links
-              </p>
+              <p className="text-xs font-semibold text-white">Verified Business Profiles</p>
               <div className="flex flex-wrap gap-x-3 gap-y-1.5 text-xs">
-                {SOCIAL_PROFILES.map((profile) => (
+                {FOOTER_PROFILES.map((profile) => (
                   <a
                     key={profile.id}
                     href={profile.url}
@@ -89,48 +109,56 @@ export default function SiteFooter({ onNavigate }: SiteFooterProps) {
                     className="font-medium text-slate-200 hover:text-teal-400"
                   >
                     {b.name}
+                  </a>{' '}
+                  ·{' '}
+                  <a href={`tel:${b.phoneDigits}`} className="tabular-nums text-teal-300 hover:text-white">
+                    {b.phone}
                   </a>
-                  <p className="mt-0.5 tabular-nums">
-                    <a href={`tel:${b.phoneDigits}`} className="text-teal-300 hover:text-white">
-                      {b.phone}
-                    </a>
-                  </p>
                   <p className="mt-0.5 text-slate-500">{b.address}</p>
                 </li>
               ))}
             </ul>
           </div>
 
-          {/* Services & Key Service Areas */}
-          <div className="space-y-6">
-            <div className="space-y-3">
+          {/* Core Services & Key Service Areas */}
+          <div className="space-y-5">
+            <div className="space-y-2.5">
               <h2 className="text-sm font-semibold text-white">Main Services</h2>
-              <ul className="grid grid-cols-1 gap-1.5 text-xs">
-                {SERVICE_PAGES.map((svc) => (
+              <ul className="space-y-1.5 text-xs">
+                {FOOTER_SERVICES.map((svc) => (
                   <li key={svc.url}>
                     <a
                       href={svc.url}
                       onClick={(e) => handleNav(e, svc.url)}
                       className="text-slate-400 transition-colors hover:text-teal-400"
                     >
-                      {svc.title}
+                      {svc.label}
                     </a>
                   </li>
                 ))}
+                <li>
+                  <a
+                    href="/pest-control-services/"
+                    onClick={(e) => handleNav(e, '/pest-control-services/')}
+                    className="font-medium text-teal-400 hover:underline"
+                  >
+                    All 18 Services →
+                  </a>
+                </li>
               </ul>
             </div>
 
-            <div className="space-y-2.5 border-t border-slate-800 pt-4">
+            <div className="space-y-2 border-t border-slate-800 pt-4">
               <h2 className="text-sm font-semibold text-white">Service Areas</h2>
               <div className="flex flex-wrap gap-x-3 gap-y-1 text-xs">
-                {quickAreaLinks.map((loc) => (
+                {FOOTER_AREAS.map((loc) => (
                   <a
                     key={loc.url}
                     href={loc.url}
                     onClick={(e) => handleNav(e, loc.url)}
                     className="text-slate-400 hover:text-teal-400"
                   >
-                    {loc.locationMeta?.cityOrArea}
+                    {loc.label}
                   </a>
                 ))}
                 <a
@@ -138,24 +166,24 @@ export default function SiteFooter({ onNavigate }: SiteFooterProps) {
                   onClick={(e) => handleNav(e, '/service-areas/')}
                   className="font-medium text-teal-400 hover:underline"
                 >
-                  All {LOCATION_PAGES.length} Areas
+                  All 32 Areas →
                 </a>
               </div>
             </div>
           </div>
 
-          {/* Complete Company Pages, Policies & Sitemap */}
-          <div className="space-y-3">
+          {/* Company, Guides & Legal */}
+          <div className="space-y-2.5">
             <h2 className="text-sm font-semibold text-white">Company, Guides &amp; Legal</h2>
-            <ul className="grid grid-cols-1 gap-1.5 text-xs">
-              {MAIN_PAGES.map((p) => (
+            <ul className="space-y-1.5 text-xs">
+              {FOOTER_COMPANY_LINKS.map((p) => (
                 <li key={p.url}>
                   <a
                     href={p.url}
                     onClick={(e) => handleNav(e, p.url)}
                     className="text-slate-400 transition-colors hover:text-teal-400"
                   >
-                    {p.title}
+                    {p.label}
                   </a>
                 </li>
               ))}
@@ -163,7 +191,7 @@ export default function SiteFooter({ onNavigate }: SiteFooterProps) {
           </div>
         </div>
 
-        <div className="mt-12 flex flex-col items-start justify-between gap-4 border-t border-slate-800 pt-8 text-xs text-slate-500 sm:flex-row sm:items-center">
+        <div className="mt-10 flex flex-col items-start justify-between gap-4 border-t border-slate-800 pt-6 text-xs text-slate-500 sm:flex-row sm:items-center">
           <p>&copy; {new Date().getFullYear()} {BUSINESS.brandName}. All Rights Reserved.</p>
           <p className="text-slate-400">Developed &amp; Managed by All In One – Digital Marketing</p>
         </div>

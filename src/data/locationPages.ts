@@ -1635,7 +1635,7 @@ export const LOCATION_PAGES: PageRecord[] = LOCATION_SEEDS.map((loc, idx) => {
       `Verified dispatch phone: ${branch.phone} (${branch.name}).`,
     ],
     technicalSeoNotes: [
-      `Canonical URL: https://ais-pre-ys5oolt7b7fyetcajd7nf2-683958082575.asia-northeast1.run.app${loc.url}`,
+      `Canonical URL: https://all-in-one-pest-control.ai.studio${loc.url}`,
       `Schema: BreadcrumbList + Service + LocalBusiness & HomeAndConstructionBusiness areaServed (${loc.cityOrArea}) + ImageObject + SpeakableSpecification + FAQPage`,
     ],
     images: [primaryImage, ...extraImages],

@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { ShieldCheck } from 'lucide-react';
+import { getResponsiveImageMeta } from '../data/business';
 import { ImageSeoSpec } from '../types/seo';
 
 interface ResilientImageProps {
@@ -10,18 +11,23 @@ interface ResilientImageProps {
   priority?: boolean;
   width?: number;
   height?: number;
+  sizes?: string;
 }
 
 export default function ResilientImage({
   image,
-  className = 'h-64 w-full object-cover',
+  className = 'aspect-[4/3] w-full object-cover',
   showCaption = true,
   borderless = false,
   priority = false,
-  width = 1200,
-  height = 900,
+  width,
+  height,
+  sizes = '(max-width: 640px) 92vw, (max-width: 1024px) 46vw, 400px',
 }: ResilientImageProps) {
   const [failed, setFailed] = useState(false);
+  const meta = getResponsiveImageMeta(image.src);
+  const resolvedWidth = width ?? meta.width;
+  const resolvedHeight = height ?? meta.height;
 
   return (
     <figure
@@ -34,10 +40,12 @@ export default function ResilientImage({
       {!failed ? (
         <img
           src={image.src}
+          srcSet={meta.srcSet}
+          sizes={meta.srcSet ? sizes : undefined}
           alt={image.alt}
           title={image.caption}
-          width={width}
-          height={height}
+          width={resolvedWidth}
+          height={resolvedHeight}
           loading={priority ? 'eager' : 'lazy'}
           fetchPriority={priority ? 'high' : 'auto'}
           decoding={priority ? 'sync' : 'async'}

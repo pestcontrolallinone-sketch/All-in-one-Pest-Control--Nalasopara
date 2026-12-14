@@ -1311,7 +1311,7 @@ export const SERVICE_PAGES: PageRecord[] = SERVICE_INPUTS.map((item) => ({
     'Zero false lifetime elimination claims or unverified chemical certifications.',
   ],
   technicalSeoNotes: [
-    `Canonical URL: https://ais-pre-ys5oolt7b7fyetcajd7nf2-683958082575.asia-northeast1.run.app${item.url}`,
+    `Canonical URL: https://all-in-one-pest-control.ai.studio${item.url}`,
     'Schema: Service + FAQPage + BreadcrumbList',
   ],
   images: [makeImageSpec(item.imageKey, item.imageFilename, item.imageAlt, item.imageCaption)],

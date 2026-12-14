@@ -1,5 +1,14 @@
 import { BranchContact, ExternalRef, ImageSeoSpec, SocialProfile } from '../types/seo';
 
+const ENV_SITE_URL =
+  (typeof import.meta !== 'undefined' &&
+    (import.meta as { env?: Record<string, string | undefined> }).env?.VITE_SITE_URL) ||
+  (typeof process !== 'undefined' ? process.env?.SITE_URL || process.env?.VITE_SITE_URL : undefined);
+
+export const CANONICAL_DOMAIN = (
+  ENV_SITE_URL || 'https://all-in-one-pest-control.ai.studio'
+).replace(/\/+$/, '');
+
 export const BUSINESS = {
   brandName: 'All In One Pest Control',
   shortBrand: 'All In One Pest Control',
@@ -9,10 +18,71 @@ export const BUSINESS = {
   udyamRegistration: 'UDYAM-MH-17-0196761',
   email: 'Pestcontrolallinone@gmail.com',
   supportEmail: 'Pestcontrolallinone@gmail.com',
-  domain: 'https://ais-pre-ys5oolt7b7fyetcajd7nf2-683958082575.asia-northeast1.run.app',
+  domain: CANONICAL_DOMAIN,
   serviceHours: 'Open 24/7 (Monday – Sunday, 24 Hours)',
   regionSummary: 'Vasai-Virar, Nalasopara, Naigaon, Palghar, Thane & Mumbai Metropolitan Region',
 };
+
+export interface ResponsiveImageMeta {
+  width: number;
+  height: number;
+  srcSet?: string;
+}
+
+export function getResponsiveImageMeta(src: string): ResponsiveImageMeta {
+  if (!src.startsWith('/src/assets/images/') || !src.endsWith('.webp')) {
+    return { width: 1200, height: 900 };
+  }
+  const file = src.slice('/src/assets/images/'.length);
+  const base = src.slice(0, -5);
+  if (file.startsWith('hero_villa_') || file.startsWith('hero_branded_')) {
+    return {
+      width: 1600,
+      height: 900,
+      srcSet: `${base}-480w.webp 480w, ${base}-800w.webp 800w, ${base}-1280w.webp 1280w, ${src} 1600w`,
+    };
+  }
+  if (file === 'owner_vivek_photo.webp') {
+    return {
+      width: 720,
+      height: 960,
+      srcSet: `${base}-400w.webp 400w, ${src} 720w`,
+    };
+  }
+  if (file === 'branch_vasai_virar_service_1796373127624.webp') {
+    return {
+      width: 800,
+      height: 447,
+      srcSet: `${base}-480w.webp 480w, ${src} 800w`,
+    };
+  }
+  if (file === 'nalasopara_office_signboard.webp') {
+    return {
+      width: 800,
+      height: 438,
+      srcSet: `${base}-480w.webp 480w, ${src} 800w`,
+    };
+  }
+  if (file === 'vasai_office_photo.webp') {
+    return {
+      width: 800,
+      height: 600,
+      srcSet: `${base}-480w.webp 480w, ${src} 800w`,
+    };
+  }
+  if (file === 'nalasopara_interior_photo.webp') {
+    return {
+      width: 800,
+      height: 589,
+      srcSet: `${base}-480w.webp 480w, ${src} 800w`,
+    };
+  }
+  return {
+    width: 800,
+    height: 597,
+    srcSet: `${base}-480w.webp 480w, ${src} 800w`,
+  };
+}
 
 export const FOUNDER = {
   name: 'Vivek Kumar Jha',
@@ -21,7 +91,7 @@ export const FOUNDER = {
   hometown: 'Madhepur, Madhubani, Bihar – 847408',
   education: 'Patliputra University, Patna, Bihar',
   company: 'All In One Pest Control',
-  website: 'https://ais-pre-ys5oolt7b7fyetcajd7nf2-683958082575.asia-northeast1.run.app/',
+  website: `${CANONICAL_DOMAIN}/`,
   photo: '/src/assets/images/owner_vivek_photo.webp',
   bioParagraphs: [
     'Vivek Kumar Jha started All In One Pest Control in 2019 and personally looks after daily operations across all four local branches. Living and working in Nalasopara, Mumbai, he built the company around simple promises: inspect the home properly first, give a clear quote upfront, and answer customers directly.',

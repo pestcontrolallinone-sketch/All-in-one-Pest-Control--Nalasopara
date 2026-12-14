@@ -1,23 +1,21 @@
-import { Suspense, lazy, useEffect, useRef, useState } from 'react';
+import { type ComponentType, useEffect, useRef, useState } from 'react';
 import {
   ArrowRight,
   CheckCircle2,
   ExternalLink,
-  Globe,
-  GraduationCap,
   Mail,
   MapPin,
   MessageCircle,
   Phone,
   ShieldCheck,
-  User,
 } from 'lucide-react';
-import { BRANCHES, BUSINESS, FOUNDER, makeImageSpec } from '../data/business';
+import { BRANCHES, BUSINESS, FOUNDER, getResponsiveImageMeta, makeImageSpec } from '../data/business';
 import { LOCATION_PAGES } from '../data/locationPages';
 import { REGION_GROUP_TABS, RegionGroupId, SERVICE_REGIONS } from '../data/serviceRegions';
 import { BLOG_POSTS } from '../data/blogPosts';
 import { PageRecord } from '../types/seo';
 import ResilientImage from './ResilientImage';
+import ProtectedEmailLink from './ProtectedEmailLink';
 import InspectionForm from './InspectionForm';
 import FaqAccordion from './FaqAccordion';
 import ServicesDirectorySection from './ServicesDirectorySection';
@@ -26,7 +24,9 @@ import GallerySection from './GallerySection';
 import NalasoparaReviewsCarousel from './NalasoparaReviewsCarousel';
 import BeforeAfterShowcase from './BeforeAfterShowcase';
 
-const BranchMapSection = lazy(() => import('./BranchMapSection'));
+interface BranchMapProps {
+  onNavigate?: (url: string) => void;
+}
 
 interface HomeViewProps {
   page: PageRecord;
@@ -126,15 +126,27 @@ const HERO_SLIDES = [
 
 export default function HomeView({ page, onNavigate }: HomeViewProps) {
   const [regionGroup, setRegionGroup] = useState<'all' | RegionGroupId>('all');
+  const [showAllAreas, setShowAllAreas] = useState(false);
   const [heroIndex, setHeroIndex] = useState(0);
+  const [slidesReady, setSlidesReady] = useState(false);
   const [failedSlides, setFailedSlides] = useState<Record<string, boolean>>({});
+  const [BranchMapComp, setBranchMapComp] = useState<ComponentType<BranchMapProps> | null>(null);
   const touchStartX = useRef<number | null>(null);
 
   useEffect(() => {
-    const timer = window.setInterval(() => {
+    const readyTimer = window.setTimeout(() => setSlidesReady(true), 250);
+    const interval = window.setInterval(() => {
       setHeroIndex((prev) => (prev + 1) % HERO_SLIDES.length);
     }, 3000);
-    return () => window.clearInterval(timer);
+    let cancelled = false;
+    import('./BranchMapSection').then((mod) => {
+      if (!cancelled) setBranchMapComp(() => mod.default);
+    });
+    return () => {
+      cancelled = true;
+      window.clearTimeout(readyTimer);
+      window.clearInterval(interval);
+    };
   }, []);
 
   const handleHeroNext = () => setHeroIndex((prev) => (prev + 1) % HERO_SLIDES.length);
@@ -163,6 +175,10 @@ export default function HomeView({ page, onNavigate }: HomeViewProps) {
   const filteredRegions = SERVICE_REGIONS.filter((reg) =>
     regionGroup === 'all' ? true : reg.group === regionGroup
   );
+  const displayedRegions =
+    regionGroup === 'all' && !showAllAreas ? filteredRegions.slice(0, 3) : filteredRegions;
+  const visibleSlides = slidesReady ? HERO_SLIDES : [HERO_SLIDES[0]];
+  const founderMeta = getResponsiveImageMeta(FOUNDER.photo);
 
   return (
     <div className="space-y-16 pb-20 lg:space-y-20">
@@ -171,7 +187,7 @@ export default function HomeView({ page, onNavigate }: HomeViewProps) {
         aria-label="Featured Pest Control Showcase"
         className="border-b border-slate-200 bg-slate-950 text-white"
       >
-        <div className="relative overflow-hidden md:min-h-[560px] lg:min-h-[610px] md:flex md:items-center">
+        <div className="relative overflow-hidden md:min-h-[640px] lg:min-h-[680px] md:flex md:items-center">
           {/* Smooth Horizontal Auto-Scrolling Photography Track */}
           <div
             onTouchStart={handleHeroTouchStart}
@@ -182,8 +198,9 @@ export default function HomeView({ page, onNavigate }: HomeViewProps) {
               className="flex h-full w-full transition-transform duration-700 ease-out will-change-transform"
               style={{ transform: `translate3d(-${heroIndex * 100}%, 0, 0)` }}
             >
-              {HERO_SLIDES.map((slide, idx) => {
+              {visibleSlides.map((slide, idx) => {
                 const isFailed = Boolean(failedSlides[slide.key]);
+                const slideMeta = getResponsiveImageMeta(slide.spec.src);
                 return (
                   <div
                     key={slide.key}
@@ -193,10 +210,12 @@ export default function HomeView({ page, onNavigate }: HomeViewProps) {
                     {!isFailed ? (
                       <img
                         src={slide.spec.src}
+                        srcSet={slideMeta.srcSet}
+                        sizes="100vw"
                         alt={slide.spec.alt}
                         title={slide.spec.caption}
-                        width={1600}
-                        height={900}
+                        width={slideMeta.width}
+                        height={slideMeta.height}
                         loading="eager"
                         fetchPriority={idx === 0 ? 'high' : 'low'}
                         decoding={idx === 0 ? 'sync' : 'async'}
@@ -334,7 +353,7 @@ export default function HomeView({ page, onNavigate }: HomeViewProps) {
       <section className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 space-y-12">
         <div className="rounded-xl border border-slate-200 bg-white p-6 sm:p-10 space-y-10">
           <div className="grid grid-cols-1 items-stretch gap-10 lg:grid-cols-12">
-            <div className="lg:col-span-5">
+            <div className="flex flex-col justify-center lg:col-span-5">
               <ResilientImage
                 image={makeImageSpec(
                   'vasaiVirarArea',
@@ -342,7 +361,8 @@ export default function HomeView({ page, onNavigate }: HomeViewProps) {
                   'Residential apartment buildings in Vasai-Virar Maharashtra served by All In One Pest Control',
                   'Local residential societies across Vasai, Virar, Nalasopara, and Naigaon.'
                 )}
-                className="h-64 w-full object-cover lg:h-80"
+                className="aspect-[16/9] w-full object-cover"
+                sizes="(max-width: 1024px) 92vw, 480px"
                 showCaption={true}
               />
             </div>
@@ -392,10 +412,12 @@ export default function HomeView({ page, onNavigate }: HomeViewProps) {
                 <div className="overflow-hidden rounded-xl border border-slate-200 bg-white">
                   <img
                     src={FOUNDER.photo}
+                    srcSet={founderMeta.srcSet}
+                    sizes="(max-width: 1024px) 92vw, 340px"
                     alt={`${FOUNDER.name} – ${FOUNDER.designation}`}
                     title={`${FOUNDER.name} – ${FOUNDER.designation}`}
-                    width={900}
-                    height={1200}
+                    width={founderMeta.width}
+                    height={founderMeta.height}
                     loading="lazy"
                     decoding="async"
                     referrerPolicy="no-referrer"
@@ -423,56 +445,38 @@ export default function HomeView({ page, onNavigate }: HomeViewProps) {
                 </div>
 
                 <dl className="grid grid-cols-1 gap-3 rounded-lg border border-slate-200 bg-white p-4 text-xs sm:grid-cols-2">
-                  <div className="flex items-start gap-2">
-                    <User className="mt-0.5 h-3.5 w-3.5 shrink-0 text-teal-700" />
-                    <div>
-                      <dt className="text-slate-500">Name</dt>
-                      <dd className="font-semibold text-slate-900">{FOUNDER.name}</dd>
-                    </div>
+                  <div>
+                    <dt className="text-slate-500">Name</dt>
+                    <dd className="font-semibold text-slate-900">{FOUNDER.name}</dd>
                   </div>
-                  <div className="flex items-start gap-2">
-                    <User className="mt-0.5 h-3.5 w-3.5 shrink-0 text-teal-700" />
-                    <div>
-                      <dt className="text-slate-500">Designation</dt>
-                      <dd className="font-semibold text-slate-900">{FOUNDER.designation}</dd>
-                    </div>
+                  <div>
+                    <dt className="text-slate-500">Designation</dt>
+                    <dd className="font-semibold text-slate-900">{FOUNDER.designation}</dd>
                   </div>
-                  <div className="flex items-start gap-2">
-                    <MapPin className="mt-0.5 h-3.5 w-3.5 shrink-0 text-teal-700" />
-                    <div>
-                      <dt className="text-slate-500">Current Residence</dt>
-                      <dd className="font-medium text-slate-800">{FOUNDER.currentResidence}</dd>
-                    </div>
+                  <div>
+                    <dt className="text-slate-500">Current Residence</dt>
+                    <dd className="font-medium text-slate-800">{FOUNDER.currentResidence}</dd>
                   </div>
-                  <div className="flex items-start gap-2">
-                    <MapPin className="mt-0.5 h-3.5 w-3.5 shrink-0 text-teal-700" />
-                    <div>
-                      <dt className="text-slate-500">Hometown</dt>
-                      <dd className="font-medium text-slate-800">{FOUNDER.hometown}</dd>
-                    </div>
+                  <div>
+                    <dt className="text-slate-500">Hometown</dt>
+                    <dd className="font-medium text-slate-800">{FOUNDER.hometown}</dd>
                   </div>
-                  <div className="flex items-start gap-2">
-                    <GraduationCap className="mt-0.5 h-3.5 w-3.5 shrink-0 text-teal-700" />
-                    <div>
-                      <dt className="text-slate-500">Education</dt>
-                      <dd className="font-medium text-slate-800">{FOUNDER.education}</dd>
-                    </div>
+                  <div>
+                    <dt className="text-slate-500">Education</dt>
+                    <dd className="font-medium text-slate-800">{FOUNDER.education}</dd>
                   </div>
-                  <div className="flex items-start gap-2">
-                    <Globe className="mt-0.5 h-3.5 w-3.5 shrink-0 text-teal-700" />
-                    <div>
-                      <dt className="text-slate-500">Company &amp; Hours</dt>
-                      <dd className="font-medium text-slate-800">
-                        {FOUNDER.company} · Open 24/7 (Mon–Sun) ·{' '}
-                        <a
-                          href="/owner-vivek-kumar-jha/"
-                          onClick={(e) => handleNav(e, '/owner-vivek-kumar-jha/')}
-                          className="text-teal-700 underline underline-offset-2 hover:text-teal-800"
-                        >
-                          Full Founder Profile
-                        </a>
-                      </dd>
-                    </div>
+                  <div>
+                    <dt className="text-slate-500">Company &amp; Hours</dt>
+                    <dd className="font-medium text-slate-800">
+                      {FOUNDER.company} · Open 24/7 (Mon–Sun) ·{' '}
+                      <a
+                        href="/owner-vivek-kumar-jha/"
+                        onClick={(e) => handleNav(e, '/owner-vivek-kumar-jha/')}
+                        className="text-teal-700 underline underline-offset-2 hover:text-teal-800"
+                      >
+                        Full Founder Profile
+                      </a>
+                    </dd>
                   </div>
                 </dl>
               </div>
@@ -551,7 +555,7 @@ export default function HomeView({ page, onNavigate }: HomeViewProps) {
         </div>
 
         <div className="mt-8">
-          <ServicesDirectorySection onNavigate={onNavigate} />
+          <ServicesDirectorySection onNavigate={onNavigate} variant="preview" />
         </div>
       </section>
 
@@ -577,7 +581,8 @@ export default function HomeView({ page, onNavigate }: HomeViewProps) {
                   'Occupied home treatments focus on clean kitchens, wardrobes, and family comfort.'
                 )}
                 borderless={true}
-                className="h-56 w-full object-cover"
+                className="aspect-[4/3] w-full object-cover"
+                sizes="(max-width: 768px) 92vw, 560px"
                 showCaption={false}
               />
               <div className="flex flex-1 flex-col justify-between p-6 space-y-4">
@@ -625,7 +630,8 @@ export default function HomeView({ page, onNavigate }: HomeViewProps) {
                   'Scheduled off-hour IPM logs for restaurants, offices, clinics, and godowns.'
                 )}
                 borderless={true}
-                className="h-56 w-full object-cover"
+                className="aspect-[4/3] w-full object-cover"
+                sizes="(max-width: 768px) 92vw, 560px"
                 showCaption={false}
               />
               <div className="flex flex-1 flex-col justify-between p-6 space-y-4">
@@ -716,9 +722,9 @@ export default function HomeView({ page, onNavigate }: HomeViewProps) {
           </div>
 
           <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
-            {filteredRegions.map((reg) => {
+            {displayedRegions.map((reg) => {
               const branch = BRANCHES[reg.branchId];
-              const visibleLocalities = reg.localities.slice(0, 6);
+              const visibleLocalities = reg.localities.slice(0, 4);
               const extraCount = reg.localities.length - visibleLocalities.length;
 
               return (
@@ -736,7 +742,8 @@ export default function HomeView({ page, onNavigate }: HomeViewProps) {
                         image={reg.image}
                         borderless={true}
                         showCaption={false}
-                        className="h-full w-full object-cover object-top transition-transform duration-300 group-hover:scale-[1.02]"
+                        sizes="(max-width: 640px) 92vw, (max-width: 1024px) 46vw, 390px"
+                        className="aspect-[4/3] w-full object-cover object-top transition-transform duration-300 group-hover:scale-[1.02]"
                       />
                     </a>
                     <div className="p-6 pb-3">
@@ -808,6 +815,28 @@ export default function HomeView({ page, onNavigate }: HomeViewProps) {
               );
             })}
           </div>
+
+          {regionGroup === 'all' && filteredRegions.length > 6 && (
+            <div className="flex flex-wrap items-center justify-center gap-3 pt-2">
+              <button
+                type="button"
+                onClick={() => setShowAllAreas((prev) => !prev)}
+                className="inline-flex min-h-11 items-center gap-2 rounded-lg border border-slate-600 bg-slate-800 px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:border-teal-400 hover:bg-slate-700 cursor-pointer"
+              >
+                {showAllAreas
+                  ? 'Show Top 6 Hubs'
+                  : `Show All ${filteredRegions.length} City Landing Pages`}
+              </button>
+              <a
+                href="/service-areas/"
+                onClick={(e) => handleNav(e, '/service-areas/')}
+                className="inline-flex min-h-11 items-center gap-1.5 rounded-lg bg-teal-600 px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-teal-500"
+              >
+                Search 200+ Localities
+                <ArrowRight className="h-4 w-4" />
+              </a>
+            </div>
+          )}
         </div>
       </section>
 
@@ -871,11 +900,20 @@ export default function HomeView({ page, onNavigate }: HomeViewProps) {
                 >
                   <div>
                     {officePhoto && (
-                      <div className="border-b border-slate-200 bg-slate-100">
+                      <div
+                        className={`border-b border-slate-200 bg-slate-100 ${
+                          b.id === 'nalasopara' ? 'flex aspect-[4/3] items-center justify-center' : ''
+                        }`}
+                      >
                         <ResilientImage
                           image={officePhoto}
                           borderless={true}
-                          className="aspect-[4/3] w-full object-cover"
+                          sizes="(max-width: 1024px) 92vw, 580px"
+                          className={
+                            b.id === 'nalasopara'
+                              ? 'aspect-[16/9] w-full object-cover'
+                              : 'aspect-[4/3] w-full object-cover'
+                          }
                           showCaption={false}
                         />
                       </div>
@@ -930,15 +968,13 @@ export default function HomeView({ page, onNavigate }: HomeViewProps) {
             })}
           </div>
 
-          <Suspense
-            fallback={
-              <div className="flex h-[420px] items-center justify-center rounded-xl border border-slate-200 bg-slate-100 text-xs font-medium text-slate-600">
-                Loading branch locations map...
-              </div>
-            }
-          >
-            <BranchMapSection onNavigate={onNavigate} />
-          </Suspense>
+          {BranchMapComp ? (
+            <BranchMapComp onNavigate={onNavigate} />
+          ) : (
+            <div className="flex h-[420px] items-center justify-center rounded-xl border border-slate-200 bg-slate-100 text-xs font-medium text-slate-600">
+              Loading branch locations map...
+            </div>
+          )}
         </div>
       </section>
 
@@ -1172,13 +1208,14 @@ export default function HomeView({ page, onNavigate }: HomeViewProps) {
                   Follow-Up Accountability
                 </p>
                 <p className="text-xs leading-relaxed text-slate-600">
-                  Every feedback submission is reviewed personally via {BUSINESS.email} and branch helplines.
+                  Every feedback submission is reviewed personally via{' '}
+                  <ProtectedEmailLink className="font-medium text-slate-800 hover:text-teal-700" /> and branch helplines.
                 </p>
               </div>
             </div>
           </div>
 
-          <NalasoparaReviewsCarousel />
+          <NalasoparaReviewsCarousel variant="preview" />
         </div>
       </section>
 
@@ -1301,9 +1338,7 @@ export default function HomeView({ page, onNavigate }: HomeViewProps) {
             <div className="border-t border-slate-200 pt-4 text-xs text-slate-600 space-y-1.5">
               <p className="flex items-center gap-2">
                 <Mail className="h-3.5 w-3.5 text-teal-700" />
-                <a href={`mailto:${BUSINESS.email}`} className="font-medium text-slate-800 hover:text-teal-700">
-                  {BUSINESS.email}
-                </a>
+                <ProtectedEmailLink className="font-medium text-slate-800 hover:text-teal-700" />
               </p>
               <p>
                 Opening Hours: <strong className="font-semibold text-slate-800">{BUSINESS.serviceHours}</strong>

@@ -1,3 +1,4 @@
+import { useState } from 'react';
 import { ExternalLink, Globe, MapPin, Star } from 'lucide-react';
 import { SOCIAL_PROFILES } from '../data/business';
 import { SocialProfile } from '../types/seo';
@@ -102,8 +103,11 @@ function PlatformIcon({ id }: { id: SocialProfile['id'] }) {
 }
 
 export default function SocialProfilesSection({ compact = false }: SocialProfilesSectionProps) {
-  const directories = SOCIAL_PROFILES.filter((p) => p.category === 'directory');
-  const socials = SOCIAL_PROFILES.filter((p) => p.category === 'social');
+  const [expanded, setExpanded] = useState(!compact);
+  const allDirectories = SOCIAL_PROFILES.filter((p) => p.category === 'directory');
+  const allSocials = SOCIAL_PROFILES.filter((p) => p.category === 'social');
+  const directories = expanded ? allDirectories : allDirectories.slice(0, 4);
+  const socials = expanded ? allSocials : allSocials.slice(0, 4);
 
   return (
     <div
@@ -147,6 +151,20 @@ export default function SocialProfilesSection({ compact = false }: SocialProfile
             <ProfileLinkCard key={profile.id} profile={profile} />
           ))}
         </div>
+
+        {compact && (
+          <div className="pt-1">
+            <button
+              type="button"
+              onClick={() => setExpanded((prev) => !prev)}
+              className="text-xs font-semibold text-teal-700 underline underline-offset-4 hover:text-teal-800 cursor-pointer"
+            >
+              {expanded
+                ? 'Show Key Profiles Only'
+                : `Show All ${SOCIAL_PROFILES.length} Verified Directories & Social Profiles`}
+            </button>
+          </div>
+        )}
       </div>
     </div>
   );

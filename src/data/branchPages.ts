@@ -44,7 +44,7 @@ export const BRANCH_PAGES: PageRecord[] = [
     ],
     eeatNotes: ['Exact street-level address and dedicated branch phone (+91 7250384494).'],
     technicalSeoNotes: [
-      'Canonical URL: https://ais-pre-ys5oolt7b7fyetcajd7nf2-683958082575.asia-northeast1.run.app/branches/nalasopara/',
+      'Canonical URL: https://all-in-one-pest-control.ai.studio/branches/nalasopara/',
       'LocalBusiness JSON-LD with PostalAddress 401209.',
     ],
     images: [
@@ -92,7 +92,7 @@ export const BRANCH_PAGES: PageRecord[] = [
     ],
     h1: 'Vasai Branch – Shree Sai Plaza Service Office',
     leadSummary: `Established in 2019 under sole owner Mr. Vivek Kumar Jha and operating at ${BRANCHES.vasai.address}, serving Vasai West, Vasai East, Navghar-Manikpur, Evershine City, and Sativali.`,
-    aeoDirectAnswer: `All In One Pest Control Vasai Branch is located at Office No. 12, Shree Sai Plaza, Near Vartak College Road, Navghar-Manikpur, Vasai West, Vasai-Virar, Palghar, Maharashtra 401202. Phone: +91 85418 12412. Email: Pestcontrolallinone@gmail.com.`,
+    aeoDirectAnswer: `All In One Pest Control Vasai Branch is located at Office No. 12, Shree Sai Plaza, Near Vartak College Road, Navghar-Manikpur, Vasai West, Vasai-Virar, Palghar, Maharashtra 401202. Phone: +91 85418 12412. Email: Pestcontrolallinone [at] gmail [dot] com.`,
     sections: [
       {
         h2: 'Serving Vasai West & Vasai East From Our Navghar-Manikpur Office',
@@ -107,7 +107,7 @@ export const BRANCH_PAGES: PageRecord[] = [
             bullets: [
               'Sole Owner: Mr. Vivek Kumar Jha (All four branches under Vivek Kumar Jha)',
               'Phone / WhatsApp: +91 85418 12412',
-              'Email: Pestcontrolallinone@gmail.com',
+              'Email: Pestcontrolallinone [at] gmail [dot] com',
               'Business Established: 2019 · Hours: Open 24/7 (Monday – Sunday, 24 Hours)',
             ],
           },
@@ -119,7 +119,7 @@ export const BRANCH_PAGES: PageRecord[] = [
       'Sole proprietorship under Mr. Vivek Kumar Jha; Business Established 2019; Udyam MSME: UDYAM-MH-17-0196761.',
     ],
     technicalSeoNotes: [
-      'Canonical URL: https://ais-pre-ys5oolt7b7fyetcajd7nf2-683958082575.asia-northeast1.run.app/branches/vasai/',
+      'Canonical URL: https://all-in-one-pest-control.ai.studio/branches/vasai/',
       'LocalBusiness JSON-LD with PostalAddress 401202.',
     ],
     images: [
@@ -195,7 +195,7 @@ export const BRANCH_PAGES: PageRecord[] = [
     ],
     eeatNotes: ['Verified Vrindavan Complex, Sahakar Nagar address and direct line +91 9031384494.'],
     technicalSeoNotes: [
-      'Canonical URL: https://ais-pre-ys5oolt7b7fyetcajd7nf2-683958082575.asia-northeast1.run.app/branches/virar/',
+      'Canonical URL: https://all-in-one-pest-control.ai.studio/branches/virar/',
       'LocalBusiness JSON-LD with PostalAddress 401305.',
     ],
     images: [
@@ -266,7 +266,7 @@ export const BRANCH_PAGES: PageRecord[] = [
     ],
     eeatNotes: ['Verified Shop No. 12 storefront address and direct phone +91 9650816145.'],
     technicalSeoNotes: [
-      'Canonical URL: https://ais-pre-ys5oolt7b7fyetcajd7nf2-683958082575.asia-northeast1.run.app/branches/naigaon/',
+      'Canonical URL: https://all-in-one-pest-control.ai.studio/branches/naigaon/',
       'LocalBusiness JSON-LD with PostalAddress 401208.',
     ],
     images: [

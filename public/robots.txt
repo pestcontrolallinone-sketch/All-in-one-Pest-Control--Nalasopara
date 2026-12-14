@@ -22,4 +22,4 @@ Allow: /
 User-agent: ClaudeBot
 Allow: /
 
-Sitemap: https://ais-pre-ys5oolt7b7fyetcajd7nf2-683958082575.asia-northeast1.run.app/sitemap.xml
+Sitemap: https://all-in-one-pest-control.ai.studio/sitemap.xml

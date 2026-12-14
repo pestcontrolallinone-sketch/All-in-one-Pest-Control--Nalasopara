@@ -83,7 +83,10 @@ export default function SeoHeadManager({
       schemaEl.type = 'application/ld+json';
       document.head.appendChild(schemaEl);
     }
-    schemaEl.textContent = JSON.stringify(jsonLd);
+    schemaEl.textContent = JSON.stringify(jsonLd).replace(
+      /Pestcontrolallinone@gmail\.com/gi,
+      'Pestcontrolallinone\\u0040gmail.com'
+    );
   }, [
     seoTitle,
     metaDescription,
