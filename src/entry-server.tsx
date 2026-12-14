@@ -10,7 +10,11 @@ import { BLOG_POSTS } from './data/blogPosts';
 import { BUSINESS } from './data/business';
 
 export const ALL_PRERENDER_ROUTES: string[] = Array.from(
-  new Set([...ALL_66_PAGES.map((p) => p.url), ...BLOG_POSTS.map((b) => b.url)])
+  new Set([
+    ...ALL_66_PAGES.map((p) => p.url),
+    ...BLOG_POSTS.map((b) => b.url),
+    '/sitemap/',
+  ])
 );
 
 export function renderRoute(routeUrl: string) {
@@ -24,6 +28,10 @@ const PRIORITY_09_ROUTES = new Set([
   '/residential-pest-control/',
   '/commercial-pest-control/',
   '/cockroach-pest-control/',
+  '/termite-control/',
+  '/bed-bug-pest-control/',
+  '/rat-rodent-control/',
+  '/mosquito-control/',
   '/pest-control-mumbai/',
   '/pest-control-nalasopara/',
   '/pest-control-vasai/',
@@ -32,10 +40,9 @@ const PRIORITY_09_ROUTES = new Set([
   '/pest-control-mira-road/',
   '/pest-control-borivali/',
   '/pest-control-andheri/',
-  '/pest-control-vile-parle/',
-  '/pest-control-bandra/',
-  '/pest-control-kurla/',
   '/pest-control-thane/',
+  '/pest-control-navi-mumbai/',
+  '/pest-control-pune/',
 ]);
 
 function escapeXml(value: string): string {
@@ -57,7 +64,9 @@ export function generateSitemapXml(): string {
           ? '0.9'
           : url.startsWith('/branches/') || url.startsWith('/pest-control-')
             ? '0.8'
-            : '0.7';
+            : url === '/sitemap/'
+              ? '0.5'
+              : '0.7';
 
     const matchedPage = findPageByPath(url);
     const matchedBlog = findBlogByPath(url);

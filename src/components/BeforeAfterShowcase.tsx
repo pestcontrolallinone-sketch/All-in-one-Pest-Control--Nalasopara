@@ -418,6 +418,11 @@ export default function BeforeAfterShowcase({
             <img
               src={activeCase.afterImage.src}
               alt={activeCase.afterImage.alt}
+              title={activeCase.afterImage.caption}
+              width={1200}
+              height={900}
+              loading="lazy"
+              decoding="async"
               referrerPolicy="no-referrer"
               className="h-full w-full object-cover"
             />
@@ -428,6 +433,11 @@ export default function BeforeAfterShowcase({
               <img
                 src={activeCase.beforeImage.src}
                 alt={activeCase.beforeImage.alt}
+                title={activeCase.beforeImage.caption}
+                width={1200}
+                height={900}
+                loading="lazy"
+                decoding="async"
                 referrerPolicy="no-referrer"
                 className="h-full w-full object-cover"
               />

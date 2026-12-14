@@ -1,3 +1,5 @@
+export type BranchId = 'nalasopara' | 'vasai' | 'virar' | 'naigaon';
+
 export type PagePhase =
   | 'Phase 1 – Main Pages'
   | 'Phase 2 – Branch Pages'
@@ -5,41 +7,8 @@ export type PagePhase =
   | 'Phase 4 – City SEO Pages'
   | 'Phase 5 – Locality SEO Pages';
 
-export interface HeadingBlock {
-  h2: string;
-  paragraphs: string[];
-  h3Sections?: {
-    h3: string;
-    body: string;
-    bullets?: string[];
-  }[];
-}
-
-export interface FaqItem {
-  question: string;
-  answer: string;
-}
-
-export interface ImageSeoSpec {
-  filename: string;
-  src: string;
-  alt: string;
-  caption: string;
-}
-
-export interface InternalLinkRef {
-  label: string;
-  url: string;
-}
-
-export interface ExternalRef {
-  label: string;
-  url: string;
-  note: string;
-}
-
 export interface BranchContact {
-  id: 'nalasopara' | 'vasai' | 'virar' | 'naigaon';
+  id: BranchId;
   name: string;
   shortName: string;
   phone: string;
@@ -51,6 +20,55 @@ export interface BranchContact {
   coverageSummary: string;
   googleMapsUrl?: string;
   googleReviewUrl?: string;
+}
+
+export interface SocialProfile {
+  id: string;
+  category: 'directory' | 'social';
+  name: string;
+  handle: string;
+  url: string;
+}
+
+export interface ExternalRef {
+  label: string;
+  url: string;
+  note: string;
+}
+
+export interface ImageSeoSpec {
+  filename: string;
+  src: string;
+  alt: string;
+  caption: string;
+}
+
+export interface FaqItem {
+  question: string;
+  answer: string;
+}
+
+export interface PageH3Section {
+  h3: string;
+  body: string;
+  bullets?: string[];
+}
+
+export interface PageSection {
+  h2: string;
+  paragraphs: string[];
+  h3Sections?: PageH3Section[];
+}
+
+export interface ComparisonTableData {
+  caption: string;
+  headers: string[];
+  rows: string[][];
+}
+
+export interface HowToStepItem {
+  name: string;
+  text: string;
 }
 
 export interface PageRecord {
@@ -66,22 +84,38 @@ export interface PageRecord {
   h1: string;
   leadSummary: string;
   aeoDirectAnswer: string;
-  sections: HeadingBlock[];
+  sections: PageSection[];
   eeatNotes: string[];
   technicalSeoNotes: string[];
   images: ImageSeoSpec[];
-  internalLinks: InternalLinkRef[];
+  internalLinks: { label: string; url: string }[];
   externalReferences: ExternalRef[];
   faqs: FaqItem[];
-  primaryBranchId: 'nalasopara' | 'vasai' | 'virar' | 'naigaon';
+  primaryBranchId: BranchId;
   availabilityNote: string;
-  schemaType: 'LocalBusiness' | 'Service' | 'AboutPage' | 'Person' | 'FAQPage' | 'ContactPage' | 'Blog' | 'WebPage';
+  schemaType:
+    | 'LocalBusiness'
+    | 'Service'
+    | 'WebPage'
+    | 'AboutPage'
+    | 'ContactPage'
+    | 'FAQPage'
+    | 'Blog'
+    | 'ProfilePage'
+    | 'Person'
+    | 'CollectionPage';
+  comparisonTable?: ComparisonTableData;
+  howToSteps?: HowToStepItem[];
   locationMeta?: {
     cityOrArea: string;
-    regionZone: 'Vasai-Virar Core' | 'Palghar Belt' | 'Mira-Bhayandar Belt' | 'Mumbai Western Suburbs' | 'Mumbai Central & Eastern Suburbs' | 'Thane & Metro';
-    subLocalityGroup?: 'Nalasopara East' | 'Nalasopara West' | 'Vasai-Nalasopara Industrial Belt';
-    parentCityName?: string;
-    parentCityUrl?: string;
+    regionZone:
+      | 'Vasai-Virar Core'
+      | 'Palghar Belt'
+      | 'Mira-Bhayandar Belt'
+      | 'Mumbai Western Suburbs'
+      | 'Mumbai Central & Eastern Suburbs'
+      | 'Thane & Metro'
+      | 'Maharashtra Regional';
     dispatchType: 'Same-Day Local Branch Dispatch' | 'Priority Scheduled Dispatch';
     nearestBranchLabel: string;
     localFactors: string[];
@@ -113,35 +147,10 @@ export interface BlogPostRecord {
   primaryKeyword: string;
   secondaryKeywords: string[];
   aeoSummary: string;
-  sections: HeadingBlock[];
+  sections: PageSection[];
+  comparisonTable?: ComparisonTableData;
   image: ImageSeoSpec;
   faqs: FaqItem[];
-  internalLinks: InternalLinkRef[];
-  primaryBranchId: 'nalasopara' | 'vasai' | 'virar' | 'naigaon';
+  internalLinks: { label: string; url: string }[];
+  primaryBranchId: BranchId;
 }
-
-export interface SocialProfile {
-  id:
-    | 'facebook'
-    | 'instagram'
-    | 'threads'
-    | 'youtube'
-    | 'linkedin'
-    | 'x'
-    | 'whatsapp'
-    | 'google_maps'
-    | 'google_maps_virar'
-    | 'google_maps_naigaon'
-    | 'google_reviews'
-    | 'justdial'
-    | 'indiamart'
-    | 'tradeindia'
-    | 'indianyellowpages'
-    | 'localo';
-  category: 'social' | 'directory';
-  name: string;
-  handle: string;
-  url: string;
-}
-
-

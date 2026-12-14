@@ -58,8 +58,8 @@ const GALLERY_ITEMS: GalleryItem[] = [
     category: 'Treatments & Inspection',
     title: 'Wardrobe Hinges & Bedroom Termite Check',
     locality: 'Virar West & Global City',
-    targetUrl: '/pest-control-virar-west/',
-    targetLabel: 'Open Virar West Page',
+    targetUrl: '/pest-control-virar/',
+    targetLabel: 'Open Virar Page',
     featured: true,
     image: {
       src: SITE_IMAGES.locVirarWest,
@@ -449,6 +449,10 @@ export default function GallerySection({ onNavigate, variant = 'full' }: Gallery
               <img
                 src={activeLightboxItem.image.src}
                 alt={activeLightboxItem.image.alt}
+                title={activeLightboxItem.image.caption}
+                width={1200}
+                height={900}
+                decoding="async"
                 referrerPolicy="no-referrer"
                 className="mx-auto max-h-[68vh] w-full object-contain"
               />

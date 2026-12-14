@@ -23,8 +23,10 @@ export default function SiteFooter({ onNavigate }: SiteFooterProps) {
       '/pest-control-borivali/',
       '/pest-control-andheri/',
       '/pest-control-thane/',
-      '/pest-control-palghar/',
+      '/pest-control-navi-mumbai/',
+      '/pest-control-pune/',
       '/pest-control-mumbai/',
+      '/pest-control-maharashtra/',
     ].includes(loc.url)
   );
 
@@ -36,7 +38,7 @@ export default function SiteFooter({ onNavigate }: SiteFooterProps) {
           <div className="space-y-4">
             <p className="font-display text-lg font-bold text-white">{BUSINESS.brandName}</p>
             <p className="text-xs leading-relaxed text-slate-400">
-              Established {BUSINESS.establishedYear} · {BUSINESS.ownershipNote}. Careful home, housing society, and shop pest control across Vasai-Virar, Nalasopara, Naigaon, Palghar, Thane &amp; Mumbai.
+              Established {BUSINESS.establishedYear} · {BUSINESS.ownershipNote}. Careful home, housing society, and shop pest control across Vasai-Virar, Nalasopara, Naigaon, Palghar, Thane, Mumbai &amp; Maharashtra.
             </p>
             <div className="space-y-1 text-xs text-slate-400">
               <p>
@@ -162,7 +164,7 @@ export default function SiteFooter({ onNavigate }: SiteFooterProps) {
         </div>
 
         <div className="mt-12 flex flex-col items-start justify-between gap-4 border-t border-slate-800 pt-8 text-xs text-slate-500 sm:flex-row sm:items-center">
-          <p>&copy; {new Date().getFullYear()} {BUSINESS.brandName}.</p>
+          <p>&copy; {new Date().getFullYear()} {BUSINESS.brandName}. All Rights Reserved.</p>
           <p className="text-slate-400">Developed &amp; Managed by All In One – Digital Marketing</p>
         </div>
       </div>

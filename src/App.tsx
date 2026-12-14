@@ -1,6 +1,5 @@
 import { Suspense, lazy, useCallback, useEffect, useMemo, useState } from 'react';
 import {
-  ALL_66_PAGES,
   findBlogByPath,
   findPageByPath,
   normalizeRoutePath,
@@ -12,9 +11,10 @@ import SeoHeadManager from './components/SeoHeadManager';
 import HomeView from './components/HomeView';
 import SubPageView from './components/SubPageView';
 import BlogArticleView from './components/BlogArticleView';
-import WhatsAppChatbot from './components/WhatsAppChatbot';
+import HtmlSitemapView from './components/HtmlSitemapView';
+import NotFoundView from './components/NotFoundView';
 
-const MasterSeoKit = lazy(() => import('./components/MasterSeoKit'));
+const LazyWhatsAppChatbot = lazy(() => import('./components/WhatsAppChatbot'));
 
 interface AppProps {
   initialPath?: string;
@@ -26,6 +26,7 @@ export default function App({ initialPath }: AppProps = {}) {
     if (typeof window === 'undefined') return '/';
     return normalizeRoutePath(window.location.pathname);
   });
+  const [showChatbot, setShowChatbot] = useState(false);
 
   useEffect(() => {
     const handlePopState = () => {
@@ -33,6 +34,28 @@ export default function App({ initialPath }: AppProps = {}) {
     };
     window.addEventListener('popstate', handlePopState);
     return () => window.removeEventListener('popstate', handlePopState);
+  }, []);
+
+  useEffect(() => {
+    let timeoutId: number | undefined;
+    let idleId: number | undefined;
+    const w = window as Window & {
+      requestIdleCallback?: (cb: () => void, opts?: { timeout: number }) => number;
+      cancelIdleCallback?: (id: number) => void;
+    };
+    if (typeof w.requestIdleCallback === 'function') {
+      idleId = w.requestIdleCallback(() => setShowChatbot(true), { timeout: 1200 });
+    } else {
+      timeoutId = window.setTimeout(() => setShowChatbot(true), 450);
+    }
+    return () => {
+      if (idleId !== undefined && typeof w.cancelIdleCallback === 'function') {
+        w.cancelIdleCallback(idleId);
+      }
+      if (timeoutId !== undefined) {
+        window.clearTimeout(timeoutId);
+      }
+    };
   }, []);
 
   const navigate = useCallback((rawUrl: string) => {
@@ -46,12 +69,9 @@ export default function App({ initialPath }: AppProps = {}) {
     }
   }, []);
 
-  const isMasterKit = currentPath === '/seo-master-index/' || currentPath === '/sitemap/';
+  const isHtmlSitemap = currentPath === '/sitemap/';
   const matchedBlog = useMemo(() => findBlogByPath(currentPath), [currentPath]);
-  const matchedPage = useMemo(
-    () => findPageByPath(currentPath) ?? ALL_66_PAGES[0],
-    [currentPath]
-  );
+  const matchedPage = useMemo(() => findPageByPath(currentPath), [currentPath]);
 
   const seoPayload = useMemo(() => resolveSeoForPath(currentPath), [currentPath]);
 
@@ -66,28 +86,35 @@ export default function App({ initialPath }: AppProps = {}) {
         ogImageAlt={seoPayload.ogImageAlt}
         geoPlacename={seoPayload.geoPlacename}
         geoPosition={seoPayload.geoPosition}
+        robotsContent={seoPayload.robots}
         jsonLd={seoPayload.jsonLd}
       />
 
       <SiteHeader currentPath={currentPath} onNavigate={navigate} />
 
       <main className="flex-1">
-        {isMasterKit ? (
-          <Suspense fallback={<div className="mx-auto max-w-7xl px-4 py-16 text-sm text-slate-600">Loading directory...</div>}>
-            <MasterSeoKit onNavigate={navigate} />
-          </Suspense>
+        {isHtmlSitemap ? (
+          <HtmlSitemapView onNavigate={navigate} />
         ) : matchedBlog ? (
           <BlogArticleView post={matchedBlog} onNavigate={navigate} />
-        ) : matchedPage.url === '/' ? (
-          <HomeView page={matchedPage} onNavigate={navigate} />
+        ) : matchedPage ? (
+          matchedPage.url === '/' ? (
+            <HomeView page={matchedPage} onNavigate={navigate} />
+          ) : (
+            <SubPageView page={matchedPage} onNavigate={navigate} />
+          )
         ) : (
-          <SubPageView page={matchedPage} onNavigate={navigate} />
+          <NotFoundView requestedPath={currentPath} onNavigate={navigate} />
         )}
       </main>
 
       <SiteFooter onNavigate={navigate} />
 
-      <WhatsAppChatbot currentPath={currentPath} />
+      {showChatbot && (
+        <Suspense fallback={null}>
+          <LazyWhatsAppChatbot currentPath={currentPath} />
+        </Suspense>
+      )}
     </div>
   );
 }

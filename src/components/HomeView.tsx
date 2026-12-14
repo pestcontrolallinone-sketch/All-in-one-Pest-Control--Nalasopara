@@ -1,14 +1,18 @@
-import { Suspense, lazy, useState } from 'react';
+import { Suspense, lazy, useEffect, useRef, useState } from 'react';
 import {
   ArrowRight,
   CheckCircle2,
+  ChevronLeft,
+  ChevronRight,
   ExternalLink,
   Globe,
   GraduationCap,
   Mail,
   MapPin,
   MessageCircle,
+  Pause,
   Phone,
+  Play,
   ShieldCheck,
   User,
 } from 'lucide-react';
@@ -33,8 +37,89 @@ interface HomeViewProps {
   onNavigate: (url: string) => void;
 }
 
+const HERO_SLIDES = [
+  {
+    key: 'heroScrollMosquito' as const,
+    tag: 'Mosquito & Exterior Barrier',
+    caption: 'Protect balconies, lawns & living spaces from mosquitoes and monsoon insects',
+    spec: makeImageSpec(
+      'heroScrollMosquito',
+      'all-in-one-pest-control-mosquito-villa-protection.jpg',
+      'Dramatic twilight view of a modern residential villa garden with macro mosquitoes hovering outside before treatment',
+      'Outdoor Mosquito & Perimeter Pest Control'
+    ),
+  },
+  {
+    key: 'heroScrollTermite' as const,
+    tag: 'Termite Woodwork Defense',
+    caption: 'Stop silent skirting & furniture termites before wooden interiors turn hollow',
+    spec: makeImageSpec(
+      'heroScrollTermite',
+      'all-in-one-pest-control-termite-skirting-damage-prevention.jpg',
+      'Macro architectural view of worker termites along wooden floor skirting inside a contemporary living room',
+      'Residential Woodwork & Soil Termite Control'
+    ),
+  },
+  {
+    key: 'heroSliderCockroach' as const,
+    tag: 'Odorless Kitchen Gel',
+    caption: 'Targeted cabinet-hinge & sink gel baiting — zero cupboard emptying required',
+    spec: makeImageSpec(
+      'heroSliderCockroach',
+      'all-in-one-pest-control-odorless-kitchen-cockroach-gel-service.jpg',
+      'All In One Pest Control technician applying precision odorless cockroach gel drops inside a modular kitchen cabinet',
+      'Odorless Kitchen Cockroach Gel Treatment'
+    ),
+  },
+  {
+    key: 'heroScrollProtected' as const,
+    tag: 'Pest-Free Sanctuary',
+    caption: 'Spotless long-term protection for homes, villas & societies across Mumbai & Vasai-Virar',
+    spec: makeImageSpec(
+      'heroScrollProtected',
+      'all-in-one-pest-control-pest-free-protected-residence.jpg',
+      'Spotless modern stone and teak residence at twilight protected by All In One Pest Control',
+      'Complete Pest-Free Home & Society Care'
+    ),
+  },
+];
+
 export default function HomeView({ page, onNavigate }: HomeViewProps) {
   const [regionGroup, setRegionGroup] = useState<'all' | RegionGroupId>('all');
+  const [heroIndex, setHeroIndex] = useState(0);
+  const [heroPaused, setHeroPaused] = useState(false);
+  const [failedSlides, setFailedSlides] = useState<Record<string, boolean>>({});
+  const touchStartX = useRef<number | null>(null);
+
+  useEffect(() => {
+    if (typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      setHeroPaused(true);
+      return;
+    }
+    if (heroPaused) return;
+    const timer = window.setInterval(() => {
+      setHeroIndex((prev) => (prev + 1) % HERO_SLIDES.length);
+    }, 3500);
+    return () => window.clearInterval(timer);
+  }, [heroPaused]);
+
+  const handleHeroNext = () => setHeroIndex((prev) => (prev + 1) % HERO_SLIDES.length);
+  const handleHeroPrev = () =>
+    setHeroIndex((prev) => (prev - 1 + HERO_SLIDES.length) % HERO_SLIDES.length);
+
+  const handleHeroTouchStart = (e: React.TouchEvent) => {
+    touchStartX.current = e.touches[0]?.clientX ?? null;
+  };
+  const handleHeroTouchEnd = (e: React.TouchEvent) => {
+    if (touchStartX.current === null) return;
+    const endX = e.changedTouches[0]?.clientX ?? touchStartX.current;
+    const delta = endX - touchStartX.current;
+    if (Math.abs(delta) > 40) {
+      if (delta < 0) handleHeroNext();
+      else handleHeroPrev();
+    }
+    touchStartX.current = null;
+  };
 
   const handleNav = (e: React.MouseEvent<HTMLAnchorElement>, url: string) => {
     e.preventDefault();
@@ -45,79 +130,239 @@ export default function HomeView({ page, onNavigate }: HomeViewProps) {
     regionGroup === 'all' ? true : reg.group === regionGroup
   );
 
+  const activeSlide = HERO_SLIDES[heroIndex];
+
   return (
-    <div className="space-y-20 pb-20">
-      {/* 1. Hero Section – Professional Pest Control Services */}
-      <section className="border-b border-slate-200 bg-white pt-10 pb-14 lg:pt-14 lg:pb-16">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-1 items-stretch gap-10 lg:grid-cols-12">
-            <div className="flex flex-col justify-between space-y-6 lg:col-span-7">
-              <div className="space-y-5">
-                <p className="text-xs font-medium tracking-wide text-teal-800">
-                  Vasai-Virar · Nalasopara · Naigaon · Palghar · Mumbai
+    <div className="space-y-16 pb-20 lg:space-y-20">
+      {/* 1. Hero Auto-Scroll Slider Showcase – Mobile-Top Image + Full-Width Desktop Slider */}
+      <section
+        aria-label="Featured Pest Control Showcase"
+        onMouseEnter={() => setHeroPaused(true)}
+        onMouseLeave={() => setHeroPaused(false)}
+        className="border-b border-slate-200 bg-slate-950 text-white"
+      >
+        <div className="relative overflow-hidden md:min-h-[560px] lg:min-h-[610px] md:flex md:items-center">
+          {/* Smooth Horizontal Auto-Scrolling Photography Track */}
+          <div
+            onTouchStart={handleHeroTouchStart}
+            onTouchEnd={handleHeroTouchEnd}
+            className="relative aspect-[16/9] w-full overflow-hidden bg-slate-900 md:absolute md:inset-0 md:aspect-auto md:h-full"
+          >
+            <div
+              className="flex h-full w-full transition-transform duration-700 ease-out will-change-transform"
+              style={{ transform: `translate3d(-${heroIndex * 100}%, 0, 0)` }}
+            >
+              {HERO_SLIDES.map((slide, idx) => {
+                const isFailed = Boolean(failedSlides[slide.key]);
+                return (
+                  <div
+                    key={slide.key}
+                    aria-hidden={idx !== heroIndex}
+                    className="relative h-full w-full shrink-0"
+                  >
+                    {!isFailed ? (
+                      <img
+                        src={slide.spec.src}
+                        alt={slide.spec.alt}
+                        title={slide.spec.caption}
+                        width={1600}
+                        height={900}
+                        loading={idx === 0 ? 'eager' : 'lazy'}
+                        fetchPriority={idx === 0 ? 'high' : 'auto'}
+                        decoding={idx === 0 ? 'sync' : 'async'}
+                        referrerPolicy="no-referrer"
+                        onError={() =>
+                          setFailedSlides((prev) => ({ ...prev, [slide.key]: true }))
+                        }
+                        className="h-full w-full object-cover object-center"
+                      />
+                    ) : (
+                      <div className="flex h-full w-full flex-col items-center justify-center gap-2 bg-gradient-to-br from-slate-900 to-teal-950 p-6 text-center">
+                        <ShieldCheck className="h-10 w-10 text-teal-400" />
+                        <p className="text-sm font-medium text-slate-200">{slide.tag}</p>
+                      </div>
+                    )}
+                  </div>
+                );
+              })}
+            </div>
+
+            {/* Measured Contrast Scrims */}
+            <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-slate-950/90 via-slate-950/20 to-slate-950/25 md:bg-gradient-to-r md:from-slate-950/95 md:via-slate-950/80 md:to-slate-950/30" />
+
+            {/* Mobile-only Compact Slide Bar & Controls right on the top image */}
+            <div className="absolute inset-x-0 bottom-0 z-10 flex items-end justify-between gap-3 px-4 pb-3 md:hidden">
+              <div className="min-w-0">
+                <p className="font-mono text-[11px] font-semibold text-teal-300 tabular-nums">
+                  {String(heroIndex + 1).padStart(2, '0')} / {String(HERO_SLIDES.length).padStart(2, '0')} ·{' '}
+                  <span className="font-sans text-white">{activeSlide.tag}</span>
                 </p>
-                <h1 className="font-display text-4xl font-extrabold tracking-tight text-slate-900 sm:text-5xl lg:text-[3.5rem] lg:leading-[1.08]">
+                <p className="truncate text-xs text-slate-200">{activeSlide.caption}</p>
+              </div>
+              <div className="flex items-center gap-1.5 shrink-0">
+                <button
+                  type="button"
+                  onClick={handleHeroPrev}
+                  aria-label="Previous hero slide"
+                  className="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-white/25 bg-slate-950/75 text-white hover:bg-slate-900 cursor-pointer"
+                >
+                  <ChevronLeft className="h-4 w-4" />
+                </button>
+                <button
+                  type="button"
+                  onClick={handleHeroNext}
+                  aria-label="Next hero slide"
+                  className="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-white/25 bg-slate-950/75 text-white hover:bg-slate-900 cursor-pointer"
+                >
+                  <ChevronRight className="h-4 w-4" />
+                </button>
+              </div>
+            </div>
+
+            {/* Mobile progress indicators at bottom edge of photo */}
+            <div className="absolute inset-x-0 bottom-0 z-10 flex h-1 bg-white/15 md:hidden">
+              {HERO_SLIDES.map((s, idx) => (
+                <button
+                  key={s.key}
+                  type="button"
+                  aria-label={`View slide ${idx + 1}: ${s.tag}`}
+                  onClick={() => setHeroIndex(idx)}
+                  className={`flex-1 transition-colors cursor-pointer ${
+                    idx === heroIndex ? 'bg-teal-400' : 'bg-transparent'
+                  }`}
+                />
+              ))}
+            </div>
+          </div>
+
+          {/* Foreground Content Container */}
+          <div className="relative z-10 mx-auto w-full max-w-7xl px-4 py-8 sm:px-6 md:py-14 lg:px-8 lg:py-16">
+            <div className="flex flex-col justify-between gap-8 lg:flex-row lg:items-end">
+              <div className="max-w-2xl space-y-5">
+                <p className="text-xs font-medium tracking-wide text-teal-300">
+                  Vasai-Virar · Nalasopara · Naigaon · Palghar · Thane · Mumbai
+                </p>
+                <h1 className="font-display text-3xl font-extrabold tracking-tight text-white [text-wrap:balance] sm:text-5xl lg:text-[3.5rem] lg:leading-[1.08]">
                   {page.h1}
                 </h1>
-                <p className="font-display text-lg font-semibold text-teal-800 sm:text-xl">
+                <p className="font-display text-base font-semibold text-teal-200 sm:text-xl">
                   Professional Pest Control Services Near Me — Residential &amp; Commercial
                 </p>
-                <p className="max-w-2xl text-base leading-relaxed text-slate-600 sm:text-lg">
+                <p className="max-w-xl text-sm leading-relaxed text-slate-200 sm:text-base">
                   {page.leadSummary}
                 </p>
-              </div>
 
-              <div className="space-y-5 pt-2">
-                <div className="flex flex-wrap items-center gap-3">
+                {/* Clean 2x3 service focus grid (no static pill capsules) */}
+                <div className="grid grid-cols-2 gap-2 pt-1 text-xs text-slate-200 sm:grid-cols-3">
+                  {[
+                    'Cockroach Gel Control',
+                    'Termite Wood Barrier',
+                    'Bed Bug Steam Care',
+                    'Rodent & Rat Proofing',
+                    'Mosquito & Ant Control',
+                    'Free Inspection Visit',
+                  ].map((item) => (
+                    <div
+                      key={item}
+                      className="rounded-lg border border-white/15 bg-slate-900/65 px-3 py-2 font-medium text-slate-100 backdrop-blur-xs"
+                    >
+                      {item}
+                    </div>
+                  ))}
+                </div>
+
+                <div className="flex flex-wrap items-center gap-3 pt-2">
                   <a
                     href="#free-enquiry"
-                    className="inline-flex min-h-11 items-center gap-2 rounded-lg bg-teal-700 px-5 py-2.5 text-sm font-medium text-white transition-colors duration-150 hover:bg-teal-800 whitespace-nowrap shrink-0"
+                    className="inline-flex min-h-11 items-center gap-2 rounded-lg bg-teal-600 px-5 py-2.5 text-sm font-semibold text-white transition-colors duration-150 hover:bg-teal-500 whitespace-nowrap shrink-0"
                   >
                     Schedule Home Inspection
                     <ArrowRight className="h-4 w-4" />
                   </a>
                   <a
                     href={`tel:${BRANCHES.nalasopara.phoneDigits}`}
-                    className="inline-flex min-h-11 items-center gap-2 rounded-lg border border-slate-300 bg-white px-4 py-2.5 text-sm font-medium text-slate-800 transition-colors duration-150 hover:bg-slate-50 whitespace-nowrap shrink-0 tabular-nums"
+                    className="inline-flex min-h-11 items-center gap-2 rounded-lg border border-white/25 bg-slate-900/80 px-4 py-2.5 text-sm font-medium text-white transition-colors duration-150 hover:bg-slate-800 whitespace-nowrap shrink-0 tabular-nums"
                   >
-                    <Phone className="h-4 w-4 text-teal-700" />
+                    <Phone className="h-4 w-4 text-teal-300" />
                     Call +91 7250384494
                   </a>
                   <a
                     href={BRANCHES.nalasopara.whatsappUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex min-h-11 items-center gap-2 rounded-lg border border-slate-300 bg-white px-4 py-2.5 text-sm font-medium text-slate-800 transition-colors duration-150 hover:bg-slate-50 whitespace-nowrap shrink-0"
+                    className="inline-flex min-h-11 items-center gap-2 rounded-lg border border-white/25 bg-slate-900/80 px-4 py-2.5 text-sm font-medium text-white transition-colors duration-150 hover:bg-slate-800 whitespace-nowrap shrink-0"
                   >
-                    <MessageCircle className="h-4 w-4 text-teal-700" />
+                    <MessageCircle className="h-4 w-4 text-teal-300" />
                     WhatsApp
                   </a>
                 </div>
 
-                <p className="text-xs text-slate-500">
-                  Est. {BUSINESS.establishedYear} · Sole Owner: {BUSINESS.ownerName} · Udyam (MSME):{' '}
-                  <span className="font-mono text-slate-700">{BUSINESS.udyamRegistration}</span> ·{' '}
-                  <strong className="font-semibold text-slate-700">Open 24/7 (Monday – Sunday)</strong> ·{' '}
-                  <time dateTime="2026-12-11">Updated Dec 2026</time>
+                <p className="text-xs text-slate-300">
+                  Sole Owner: {BUSINESS.ownerName} ·{' '}
+                  <strong className="font-semibold text-white">Open 24/7 (Monday – Sunday)</strong> ·{' '}
+                  <time dateTime="2026-12-14">Updated Dec 2026</time>
                 </p>
               </div>
-            </div>
 
-            <div className="flex items-center lg:col-span-5">
-              <div className="w-full overflow-hidden rounded-xl border border-slate-200 bg-slate-100">
-                <ResilientImage
-                  image={page.images[0]}
-                  priority={true}
-                  borderless={true}
-                  className="h-auto w-full object-cover"
-                  showCaption={false}
-                />
+              {/* Desktop / Tablet Auto-Scroll Slider Caption & Controls */}
+              <div className="hidden md:flex md:flex-col md:items-end md:gap-3 lg:pb-1">
+                <div className="max-w-xs rounded-xl border border-white/15 bg-slate-950/75 p-4 text-right backdrop-blur-sm">
+                  <p className="font-mono text-xs font-semibold text-teal-300 tabular-nums">
+                    Slide {String(heroIndex + 1).padStart(2, '0')} / {String(HERO_SLIDES.length).padStart(2, '0')} ·{' '}
+                    <span className="font-sans text-white">{activeSlide.tag}</span>
+                  </p>
+                  <p className="mt-1 text-xs leading-relaxed text-slate-300">{activeSlide.caption}</p>
+
+                  <div className="mt-3 flex items-center justify-end gap-2">
+                    <button
+                      type="button"
+                      onClick={() => setHeroPaused((p) => !p)}
+                      aria-label={heroPaused ? 'Resume auto slide' : 'Pause auto slide'}
+                      className="inline-flex h-8 w-8 items-center justify-center rounded-md border border-white/20 bg-slate-900 text-slate-200 hover:bg-slate-800 cursor-pointer"
+                    >
+                      {heroPaused ? <Play className="h-3.5 w-3.5" /> : <Pause className="h-3.5 w-3.5" />}
+                    </button>
+                    <button
+                      type="button"
+                      onClick={handleHeroPrev}
+                      aria-label="Previous hero slide"
+                      className="inline-flex h-8 w-8 items-center justify-center rounded-md border border-white/20 bg-slate-900 text-slate-200 hover:bg-slate-800 cursor-pointer"
+                    >
+                      <ChevronLeft className="h-4 w-4" />
+                    </button>
+                    <button
+                      type="button"
+                      onClick={handleHeroNext}
+                      aria-label="Next hero slide"
+                      className="inline-flex h-8 w-8 items-center justify-center rounded-md border border-white/20 bg-slate-900 text-slate-200 hover:bg-slate-800 cursor-pointer"
+                    >
+                      <ChevronRight className="h-4 w-4" />
+                    </button>
+                  </div>
+
+                  <div className="mt-3 flex items-center justify-end gap-1.5">
+                    {HERO_SLIDES.map((s, idx) => (
+                      <button
+                        key={s.key}
+                        type="button"
+                        aria-label={`Go to slide ${idx + 1}: ${s.tag}`}
+                        onClick={() => setHeroIndex(idx)}
+                        className={`h-1.5 rounded-sm transition-all cursor-pointer ${
+                          idx === heroIndex ? 'w-7 bg-teal-400' : 'w-3 bg-white/30 hover:bg-white/50'
+                        }`}
+                      />
+                    ))}
+                  </div>
+                </div>
               </div>
             </div>
           </div>
+        </div>
 
-          {/* Direct Factual Summary for Visitors & AI Overviews */}
-          <div data-aio-summary="true" className="mt-8 rounded-xl border border-slate-200 bg-slate-50 px-5 py-4">
+        {/* Light surface container below full-bleed hero for Summary & 4 Branch Quick Strip */}
+        <div className="bg-white text-slate-900">
+          <div className="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8">
+          <div data-aio-summary="true" className="rounded-xl border border-slate-200 bg-slate-50 px-5 py-4">
             <p className="text-xs font-semibold tracking-wide text-teal-800 uppercase">
               Quick Summary · 4 Local Branches · Open 24/7 · Updated Dec 2026
             </p>
@@ -125,7 +370,7 @@ export default function HomeView({ page, onNavigate }: HomeViewProps) {
           </div>
 
           {/* 4-Column Verified Branches Quick Strip below Hero */}
-          <div className="mt-10 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          <div className="mt-8 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
             {Object.values(BRANCHES).map((b) => (
               <a
                 key={b.id}
@@ -147,6 +392,7 @@ export default function HomeView({ page, onNavigate }: HomeViewProps) {
             ))}
           </div>
         </div>
+        </div>
       </section>
 
       {/* 2. About All In One Pest Control & 3. Why Choose Us? */}
@@ -155,7 +401,12 @@ export default function HomeView({ page, onNavigate }: HomeViewProps) {
           <div className="grid grid-cols-1 items-stretch gap-10 lg:grid-cols-12">
             <div className="lg:col-span-5">
               <ResilientImage
-                image={page.images[1]}
+                image={makeImageSpec(
+                  'vasaiVirarArea',
+                  'vasai-virar-residential-society-pest-control-coverage.jpg',
+                  'Residential apartment buildings in Vasai-Virar Maharashtra served by All In One Pest Control',
+                  'Local residential societies across Vasai, Virar, Nalasopara, and Naigaon.'
+                )}
                 className="h-64 w-full object-cover lg:h-80"
                 showCaption={true}
               />
@@ -346,7 +597,7 @@ export default function HomeView({ page, onNavigate }: HomeViewProps) {
       </section>
 
       {/* 4. Our Pest Control Services (All 18 Services) */}
-      <section className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <section className="cv-auto mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
           <div className="max-w-2xl space-y-2">
             <p className="text-xs font-medium text-teal-800">Our Pest Control Services</p>
@@ -370,7 +621,7 @@ export default function HomeView({ page, onNavigate }: HomeViewProps) {
       </section>
 
       {/* 5. Residential Pest Control & 6. Commercial Pest Control */}
-      <section className="border-y border-slate-200 bg-white py-16">
+      <section className="cv-auto border-y border-slate-200 bg-white py-16">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 space-y-8">
           <div className="max-w-2xl space-y-2">
             <p className="text-xs font-medium text-teal-800">
@@ -486,19 +737,19 @@ export default function HomeView({ page, onNavigate }: HomeViewProps) {
         <BeforeAfterShowcase onNavigate={onNavigate} />
       </div>
 
-      {/* 7. Our Service Areas (24 Separate City Hubs · 65 Locality Pages) */}
-      <section className="border-y border-slate-800 bg-slate-900 py-16 text-white">
+      {/* 7. Our Service Areas (25 Consolidated Main City Landing Pages) */}
+      <section className="cv-auto border-y border-slate-800 bg-slate-900 py-16 text-white">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 space-y-8">
           <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
             <div className="space-y-2.5">
               <p className="text-xs font-semibold tracking-wider text-teal-300 uppercase">
-                Our Service Areas · Dedicated Page For Every City
+                Our Service Areas · Dedicated City Landing Pages
               </p>
               <h2 className="font-display text-2xl font-bold tracking-tight text-white sm:text-4xl">
-                {SERVICE_REGIONS.length} Separate City Pages &amp; {LOCATION_PAGES.length} Total Area Guides
+                {LOCATION_PAGES.length} Main City Landing Pages Covering 200+ Neighborhoods
               </h2>
               <p className="max-w-2xl text-sm leading-relaxed text-slate-300 sm:text-base">
-                Each city—including Dahisar, Borivali, Kandivali, Malad, Goregaon, Jogeshwari, Mira Road, Bhayandar, Nalasopara, Vasai, Virar, Naigaon, Thane, and Palghar—has its own standalone page, unique city photos, and tailored FAQs.
+                Every major city—Nalasopara, Vasai, Virar, Naigaon, Mira Road, Bhayandar, Dahisar, Borivali, Kandivali, Malad, Goregaon, Andheri, Thane, Palghar, and Mumbai—has one focused, fast-booking City Landing Page covering all local East/West sectors and societies.
               </p>
             </div>
 
@@ -507,7 +758,7 @@ export default function HomeView({ page, onNavigate }: HomeViewProps) {
               onClick={(e) => handleNav(e, '/service-areas/')}
               className="inline-flex items-center gap-1.5 text-sm font-semibold text-teal-300 hover:text-white whitespace-nowrap shrink-0"
             >
-              Search All {LOCATION_PAGES.length} Service Area Pages
+              Explore All {LOCATION_PAGES.length} City Landing Pages
               <ArrowRight className="h-4 w-4" />
             </a>
           </div>
@@ -581,7 +832,7 @@ export default function HomeView({ page, onNavigate }: HomeViewProps) {
                       <div className="mt-4 flex flex-wrap gap-x-3 gap-y-1.5 border-t border-slate-700/80 pt-3 text-xs">
                         {visibleLocalities.map((loc) => (
                           <a
-                            key={loc.url}
+                            key={`${reg.id}-${loc.label}`}
                             href={loc.url}
                             onClick={(e) => handleNav(e, loc.url)}
                             className="text-slate-300 hover:text-teal-300 hover:underline underline-offset-4"
@@ -626,7 +877,7 @@ export default function HomeView({ page, onNavigate }: HomeViewProps) {
       </section>
 
       {/* 8. Our Branches – Complete 4-Branch Network */}
-      <section className="border-y border-slate-200 bg-white py-16">
+      <section className="cv-auto border-y border-slate-200 bg-white py-16">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 space-y-8">
           <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
             <div className="max-w-2xl space-y-2">
@@ -757,7 +1008,7 @@ export default function HomeView({ page, onNavigate }: HomeViewProps) {
       </section>
 
       {/* 9. Why Professional Pest Control? */}
-      <section className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <section className="cv-auto mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="rounded-xl border border-slate-200 bg-white p-6 sm:p-10 grid grid-cols-1 gap-8 lg:grid-cols-12 items-center">
           <div className="space-y-4 lg:col-span-7">
             <p className="text-xs font-medium text-teal-800">Why Professional Pest Control?</p>
@@ -812,7 +1063,7 @@ export default function HomeView({ page, onNavigate }: HomeViewProps) {
       </section>
 
       {/* 10. Our Work Gallery */}
-      <section className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <section className="cv-auto mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
           <div className="max-w-2xl space-y-2">
             <p className="text-xs font-medium text-teal-800">Our Work Gallery</p>
@@ -936,7 +1187,7 @@ export default function HomeView({ page, onNavigate }: HomeViewProps) {
       </section>
 
       {/* 13. Customer Reviews */}
-      <section className="border-y border-slate-200 bg-white py-16">
+      <section className="cv-auto border-y border-slate-200 bg-white py-16">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 space-y-10">
           <div className="grid grid-cols-1 gap-8 lg:grid-cols-12 items-center">
             <div className="space-y-4 lg:col-span-7">
@@ -997,7 +1248,7 @@ export default function HomeView({ page, onNavigate }: HomeViewProps) {
       </section>
 
       {/* 14. Frequently Asked Questions */}
-      <section className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 space-y-6">
+      <section className="cv-auto mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 space-y-6">
         <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
           <div className="space-y-2">
             <p className="text-xs font-medium text-teal-800">Frequently Asked Questions</p>
@@ -1019,7 +1270,7 @@ export default function HomeView({ page, onNavigate }: HomeViewProps) {
       </section>
 
       {/* 15. Latest Blogs */}
-      <section className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <section className="cv-auto mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
           <div className="space-y-2">
             <p className="text-xs font-medium text-teal-800">Latest Blogs · Home Hygiene Guides</p>
@@ -1063,7 +1314,7 @@ export default function HomeView({ page, onNavigate }: HomeViewProps) {
       </section>
 
       {/* 16. Contact / Get Free Enquiry */}
-      <section id="free-enquiry" className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <section id="free-enquiry" className="cv-auto mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 gap-10 lg:grid-cols-12">
           <div className="lg:col-span-7">
             <InspectionForm />

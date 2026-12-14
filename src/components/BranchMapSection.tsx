@@ -1,20 +1,7 @@
-import { useEffect, useMemo, useRef, useState } from 'react';
+import { Suspense, lazy, useEffect, useMemo, useRef, useState } from 'react';
 import type LType from 'leaflet';
-import 'leaflet/dist/leaflet.css';
-import {
-  APILoadingStatus,
-  APIProvider,
-  AdvancedMarker,
-  InfoWindow,
-  Map as GoogleMap,
-  Pin,
-  useAdvancedMarkerRef,
-  useApiLoadingStatus,
-  useMap,
-  useMapsLibrary,
-} from '@vis.gl/react-google-maps';
 import { ExternalLink, Layers, Mail, MapPin, MessageCircle, Navigation, Phone } from 'lucide-react';
-import { BRANCHES, BUSINESS } from '../data/business';
+import { BRANCHES, BRANCH_GEO, BUSINESS } from '../data/business';
 
 type BranchId = 'nalasopara' | 'vasai' | 'virar' | 'naigaon';
 type MapViewMode = 'all' | BranchId;
@@ -25,93 +12,16 @@ interface BranchMapSectionProps {
   onNavigate?: (url: string) => void;
 }
 
-interface ResolvedPlaceLocation {
-  lat: number;
-  lng: number;
-  formattedAddress?: string;
-  googleMapsURI?: string;
-}
+const LazyGoogleMapsBranchView = lazy(() => import('./GoogleMapsBranchView'));
 
 const BRANCH_ORDER: BranchId[] = ['nalasopara', 'vasai', 'virar', 'naigaon'];
 
-interface GeoQuerySpec {
-  q: string;
-  bbox: string;
-}
-
-const BRANCH_GEOCODE_QUERIES: Record<BranchId, GeoQuerySpec[]> = {
-  nalasopara: [
-    { q: 'Alkapuri Nalasopara', bbox: '72.80,19.40,72.85,19.43' },
-    { q: 'Yashwant Nalasopara East', bbox: '72.80,19.40,72.85,19.43' },
-  ],
-  vasai: [
-    { q: 'Vartak College Vasai', bbox: '72.81,19.37,72.85,19.40' },
-    { q: 'Navghar Manikpur Vasai', bbox: '72.81,19.37,72.85,19.40' },
-  ],
-  virar: [
-    { q: 'Jivdani Road Virar East', bbox: '72.81,19.45,72.85,19.48' },
-    { q: 'Virar East Station', bbox: '72.80,19.45,72.84,19.47' },
-  ],
-  naigaon: [
-    { q: 'Naigaon Station East', bbox: '72.83,19.34,72.87,19.36' },
-    { q: 'Umela Naigaon', bbox: '72.83,19.34,72.87,19.36' },
-  ],
-};
-
-const sessionGeocodeCache: Partial<Record<BranchId, ResolvedPlaceLocation>> = {};
-
-function buildMapDirectionsHref(branchId: BranchId, resolvedUri?: string): string {
+function buildMapDirectionsHref(branchId: BranchId): string {
   const b = BRANCHES[branchId];
   return (
-    resolvedUri ||
     b.googleMapsUrl ||
     `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${BUSINESS.brandName} ${b.address}`)}`
   );
-}
-
-function buildKeylessEmbedUrl(branchId: BranchId): string {
-  const b = BRANCHES[branchId];
-  const query = `${BUSINESS.brandName}, ${b.address}`;
-  return `https://maps.google.com/maps?q=${encodeURIComponent(query)}&t=m&z=15&ie=UTF8&iwloc=&output=embed`;
-}
-
-async function geocodeBranchViaPhoton(branchId: BranchId): Promise<ResolvedPlaceLocation | null> {
-  if (sessionGeocodeCache[branchId]) {
-    return sessionGeocodeCache[branchId] ?? null;
-  }
-
-  const queries = BRANCH_GEOCODE_QUERIES[branchId];
-  for (const spec of queries) {
-    try {
-      const response = await fetch(
-        `https://photon.komoot.io/api/?q=${encodeURIComponent(spec.q)}&bbox=${spec.bbox}&limit=1`
-      );
-      if (!response.ok) continue;
-      const data = (await response.json()) as {
-        features?: Array<{
-          geometry?: { coordinates?: [number, number] };
-          properties?: { name?: string; city?: string };
-        }>;
-      };
-      const coords = data.features?.[0]?.geometry?.coordinates;
-      if (coords && coords.length === 2) {
-        const [lng, lat] = coords;
-        if (Number.isFinite(lat) && Number.isFinite(lng)) {
-          const resolved: ResolvedPlaceLocation = {
-            lat,
-            lng,
-            formattedAddress: BRANCHES[branchId].address,
-          };
-          sessionGeocodeCache[branchId] = resolved;
-          return resolved;
-        }
-      }
-    } catch {
-      // Try next query
-    }
-  }
-
-  return null;
 }
 
 function createPopupDomElement(branchId: BranchId): HTMLElement {
@@ -168,6 +78,15 @@ export default function BranchMapSection({
       setViewMode(bId);
     }
   };
+
+  const leafletFallback = (
+    <InstantMultiBranchLeafletMap
+      selectedBranchId={selectedBranchId}
+      viewMode={viewMode}
+      singleBranchOnly={singleBranchOnly}
+      onSelectBranch={(bId) => handleSelectBranch(bId, false)}
+    />
+  );
 
   return (
     <div className="overflow-hidden rounded-xl border border-slate-200 bg-white">
@@ -228,20 +147,18 @@ export default function BranchMapSection({
         {/* Map Canvas */}
         <div className="flex flex-col border-b border-slate-200 bg-slate-100 lg:col-span-8 lg:border-r lg:border-b-0">
           {apiKey ? (
-            <GoogleMapsApiContainer
-              apiKey={apiKey}
-              selectedBranchId={selectedBranchId}
-              viewMode={viewMode}
-              singleBranchOnly={singleBranchOnly}
-              onSelectBranch={(bId) => handleSelectBranch(bId, true)}
-            />
+            <Suspense fallback={leafletFallback}>
+              <LazyGoogleMapsBranchView
+                apiKey={apiKey}
+                selectedBranchId={selectedBranchId}
+                viewMode={viewMode}
+                singleBranchOnly={singleBranchOnly}
+                onSelectBranch={(bId) => handleSelectBranch(bId, true)}
+                fallback={leafletFallback}
+              />
+            </Suspense>
           ) : (
-            <KeylessMultiBranchLeafletMap
-              selectedBranchId={selectedBranchId}
-              viewMode={viewMode}
-              singleBranchOnly={singleBranchOnly}
-              onSelectBranch={(bId) => handleSelectBranch(bId, false)}
-            />
+            leafletFallback
           )}
 
           {!singleBranchOnly && (
@@ -380,24 +297,7 @@ export default function BranchMapSection({
   );
 }
 
-function KeylessBranchMapFrame({ branchId }: { branchId: BranchId }) {
-  const b = BRANCHES[branchId];
-  return (
-    <div className="relative h-[360px] w-full sm:h-[420px]">
-      <iframe
-        key={branchId}
-        title={`${b.name} Location on Google Maps`}
-        src={buildKeylessEmbedUrl(branchId)}
-        loading="lazy"
-        referrerPolicy="no-referrer-when-downgrade"
-        className="h-full w-full border-0"
-        allowFullScreen
-      />
-    </div>
-  );
-}
-
-function KeylessMultiBranchLeafletMap({
+function InstantMultiBranchLeafletMap({
   selectedBranchId,
   viewMode,
   singleBranchOnly,
@@ -408,6 +308,7 @@ function KeylessMultiBranchLeafletMap({
   singleBranchOnly: boolean;
   onSelectBranch: (id: BranchId) => void;
 }) {
+  const wrapperRef = useRef<HTMLDivElement | null>(null);
   const mapContainerRef = useRef<HTMLDivElement | null>(null);
   const leafletRef = useRef<typeof LType | null>(null);
   const mapInstanceRef = useRef<LType.Map | null>(null);
@@ -415,105 +316,92 @@ function KeylessMultiBranchLeafletMap({
   const onSelectBranchRef = useRef(onSelectBranch);
   onSelectBranchRef.current = onSelectBranch;
 
-  const [resolvedMap, setResolvedMap] = useState<Partial<Record<BranchId, ResolvedPlaceLocation>>>(
-    () => ({ ...sessionGeocodeCache })
-  );
-  const [loading, setLoading] = useState<boolean>(true);
-  const [fallbackMode, setFallbackMode] = useState<boolean>(false);
+  const [inView, setInView] = useState<boolean>(false);
+  const [mapReady, setMapReady] = useState<boolean>(false);
 
   const visibleBranchIds = useMemo(
     () => (singleBranchOnly ? [selectedBranchId] : BRANCH_ORDER),
     [singleBranchOnly, selectedBranchId]
   );
 
+  // Trigger Leaflet load automatically when near viewport (zero wasted download above the fold)
   useEffect(() => {
-    let cancelled = false;
-    const missing = visibleBranchIds.filter((id) => !sessionGeocodeCache[id]);
-
-    if (missing.length === 0) {
-      setResolvedMap({ ...sessionGeocodeCache });
-      setLoading(false);
+    const el = wrapperRef.current;
+    if (!el) return;
+    if (typeof IntersectionObserver === 'undefined') {
+      setInView(true);
       return;
     }
-
-    setLoading(true);
-    Promise.all(
-      visibleBranchIds.map(async (id) => {
-        const result = await geocodeBranchViaPhoton(id);
-        return { id, result };
-      })
-    )
-      .then((entries) => {
-        if (cancelled) return;
-        const next: Partial<Record<BranchId, ResolvedPlaceLocation>> = { ...sessionGeocodeCache };
-        let count = 0;
-        entries.forEach(({ id, result }) => {
-          if (result) {
-            next[id] = result;
-            count += 1;
-          }
-        });
-        setResolvedMap(next);
-        setLoading(false);
-        if (count === 0) {
-          setFallbackMode(true);
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (entries.some((e) => e.isIntersecting)) {
+          setInView(true);
+          observer.disconnect();
         }
-      })
-      .catch(() => {
-        if (cancelled) return;
-        setLoading(false);
-        setFallbackMode(true);
-      });
-
-    return () => {
-      cancelled = true;
-    };
-  }, [visibleBranchIds]);
-
-  const resolvedEntries = useMemo(
-    () =>
-      visibleBranchIds
-        .map((id) => ({ id, coords: resolvedMap[id] }))
-        .filter((item): item is { id: BranchId; coords: ResolvedPlaceLocation } => Boolean(item.coords)),
-    [visibleBranchIds, resolvedMap]
-  );
+      },
+      { rootMargin: '400px 0px' }
+    );
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, []);
 
   useEffect(() => {
+    if (!inView) return;
     const container = mapContainerRef.current;
-    if (!container || resolvedEntries.length === 0) return;
+    if (!container) return;
 
     let cancelled = false;
 
     const renderMap = async () => {
       if (!leafletRef.current) {
-        const mod = await import('leaflet');
+        const [mod] = await Promise.all([
+          import('leaflet'),
+          import('leaflet/dist/leaflet.css'),
+        ]);
         leafletRef.current = mod.default;
       }
       if (cancelled) return;
       const L = leafletRef.current;
 
       if (!mapInstanceRef.current) {
-        const first = resolvedEntries[0].coords;
+        const firstGeo = BRANCH_GEO[visibleBranchIds[0]];
         const map = L.map(container, {
-          center: [first.lat, first.lng],
+          center: [firstGeo.latitude, firstGeo.longitude],
           zoom: 12,
           scrollWheelZoom: false,
+          preferCanvas: true,
         });
 
-        L.tileLayer(
-          'https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/{z}/{y}/{x}',
+        const primaryTiles = L.tileLayer(
+          'https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png',
           {
-            attribution: 'Tiles &copy; Esri &mdash; Esri, DeLorme, NAVTEQ',
-            maxZoom: 18,
+            subdomains: 'abcd',
+            attribution: '&copy; OpenStreetMap &copy; CARTO',
+            maxZoom: 19,
+            updateWhenIdle: true,
+            keepBuffer: 1,
           }
-        ).addTo(map);
+        );
 
+        let fallbackAdded = false;
+        primaryTiles.on('tileerror', () => {
+          if (!fallbackAdded && mapInstanceRef.current) {
+            fallbackAdded = true;
+            L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+              attribution: '&copy; OpenStreetMap contributors',
+              maxZoom: 19,
+            }).addTo(mapInstanceRef.current);
+          }
+        });
+
+        primaryTiles.addTo(map);
         mapInstanceRef.current = map;
       }
 
       const map = mapInstanceRef.current;
 
-      resolvedEntries.forEach(({ id, coords }) => {
+      visibleBranchIds.forEach((id) => {
+        const geo = BRANCH_GEO[id];
         const idx = BRANCH_ORDER.indexOf(id) + 1;
         const branch = BRANCHES[id];
         const isSelected = selectedBranchId === id;
@@ -536,10 +424,10 @@ function KeylessMultiBranchLeafletMap({
 
         const existingMarker = markersRef.current[id];
         if (existingMarker) {
-          existingMarker.setLatLng([coords.lat, coords.lng]);
+          existingMarker.setLatLng([geo.latitude, geo.longitude]);
           existingMarker.setIcon(icon);
         } else {
-          const marker = L.marker([coords.lat, coords.lng], { icon })
+          const marker = L.marker([geo.latitude, geo.longitude], { icon })
             .addTo(map)
             .bindPopup(() => createPopupDomElement(id), { maxWidth: 240 });
 
@@ -552,25 +440,29 @@ function KeylessMultiBranchLeafletMap({
       });
 
       (Object.keys(markersRef.current) as BranchId[]).forEach((existingId) => {
-        if (!resolvedEntries.some((e) => e.id === existingId)) {
+        if (!visibleBranchIds.includes(existingId)) {
           markersRef.current[existingId]?.remove();
           delete markersRef.current[existingId];
         }
       });
 
-      if (viewMode === 'all' && resolvedEntries.length > 1) {
+      if (viewMode === 'all' && visibleBranchIds.length > 1) {
         map.closePopup();
-        const bounds = L.latLngBounds(resolvedEntries.map((entry) => [entry.coords.lat, entry.coords.lng]));
+        const bounds = L.latLngBounds(
+          visibleBranchIds.map((id) => [BRANCH_GEO[id].latitude, BRANCH_GEO[id].longitude])
+        );
         map.fitBounds(bounds, { padding: [52, 52], maxZoom: 13 });
       } else {
         const targetId = viewMode === 'all' ? selectedBranchId : viewMode;
-        const targetCoords = resolvedMap[targetId] ?? resolvedEntries[0].coords;
-        map.setView([targetCoords.lat, targetCoords.lng], 14);
+        const targetGeo = BRANCH_GEO[targetId];
+        map.setView([targetGeo.latitude, targetGeo.longitude], 14);
         const targetMarker = markersRef.current[targetId];
         if (targetMarker && viewMode !== 'all') {
           targetMarker.openPopup();
         }
       }
+
+      setMapReady(true);
     };
 
     renderMap();
@@ -578,7 +470,7 @@ function KeylessMultiBranchLeafletMap({
     return () => {
       cancelled = true;
     };
-  }, [resolvedEntries, selectedBranchId, viewMode, resolvedMap]);
+  }, [inView, visibleBranchIds, selectedBranchId, viewMode]);
 
   useEffect(() => {
     return () => {
@@ -590,247 +482,20 @@ function KeylessMultiBranchLeafletMap({
     };
   }, []);
 
-  if (fallbackMode) {
-    return <KeylessBranchMapFrame branchId={selectedBranchId} />;
-  }
-
   return (
-    <div className="relative h-[400px] w-full sm:h-[460px]">
-      {loading && resolvedEntries.length === 0 && (
-        <div className="absolute inset-0 z-10 flex items-center justify-center bg-slate-100 text-xs font-medium text-slate-600">
-          Loading branch locations on map...
+    <div ref={wrapperRef} className="relative h-[400px] w-full bg-slate-100 sm:h-[460px]">
+      {!mapReady && (
+        <div className="absolute inset-0 z-10 flex flex-col items-center justify-center gap-2 bg-slate-100 px-4 text-center">
+          <MapPin className="h-6 w-6 text-teal-700" />
+          <p className="text-xs font-semibold text-slate-800">
+            Interactive Vasai-Virar Branch Map (Nalasopara · Vasai · Virar · Naigaon)
+          </p>
+          <p className="text-[11px] text-slate-500">
+            Initializing fast CDN map tiles...
+          </p>
         </div>
       )}
       <div ref={mapContainerRef} className="z-0 h-full w-full" />
     </div>
-  );
-}
-
-function GoogleMapsApiContainer({
-  apiKey,
-  selectedBranchId,
-  viewMode,
-  singleBranchOnly,
-  onSelectBranch,
-}: {
-  apiKey: string;
-  selectedBranchId: BranchId;
-  viewMode: MapViewMode;
-  singleBranchOnly: boolean;
-  onSelectBranch: (id: BranchId) => void;
-}) {
-  return (
-    <APIProvider
-      apiKey={apiKey}
-      libraries={['places', 'marker', 'core']}
-      language="en"
-      region="IN"
-    >
-      <GoogleMapsApiInner
-        selectedBranchId={selectedBranchId}
-        viewMode={viewMode}
-        singleBranchOnly={singleBranchOnly}
-        onSelectBranch={onSelectBranch}
-      />
-    </APIProvider>
-  );
-}
-
-function GoogleMapsApiInner({
-  selectedBranchId,
-  viewMode,
-  singleBranchOnly,
-  onSelectBranch,
-}: {
-  selectedBranchId: BranchId;
-  viewMode: MapViewMode;
-  singleBranchOnly: boolean;
-  onSelectBranch: (id: BranchId) => void;
-}) {
-  const status = useApiLoadingStatus();
-  const placesLib = useMapsLibrary('places');
-  const coreLib = useMapsLibrary('core');
-  const map = useMap();
-  const [resolvedMap, setResolvedMap] = useState<Record<string, ResolvedPlaceLocation>>({});
-  const fetchedKeyRef = useRef<string>('');
-  const [lookupError, setLookupError] = useState(false);
-
-  const scopeKey = singleBranchOnly ? selectedBranchId : 'all';
-
-  useEffect(() => {
-    if (status !== APILoadingStatus.LOADED || !placesLib) return;
-    if (fetchedKeyRef.current === scopeKey) return;
-
-    let cancelled = false;
-    const idsToResolve = singleBranchOnly ? [selectedBranchId] : BRANCH_ORDER;
-
-    Promise.all(
-      idsToResolve.map(async (bId) => {
-        const b = BRANCHES[bId];
-        const response = await placesLib.Place.searchByText({
-          textQuery: b.address,
-          fields: ['displayName', 'formattedAddress', 'location', 'googleMapsURI'],
-          maxResultCount: 1,
-        });
-        const place = response.places?.[0];
-        if (!place?.location) return null;
-        return {
-          id: bId,
-          data: {
-            lat: place.location.lat(),
-            lng: place.location.lng(),
-            formattedAddress: place.formattedAddress ?? b.address,
-            googleMapsURI: place.googleMapsURI ?? undefined,
-          },
-        };
-      })
-    )
-      .then((results) => {
-        if (cancelled) return;
-        fetchedKeyRef.current = scopeKey;
-        const next: Record<string, ResolvedPlaceLocation> = {};
-        results.forEach((entry) => {
-          if (entry) {
-            next[entry.id] = entry.data;
-          }
-        });
-        setResolvedMap((prev) => ({ ...prev, ...next }));
-      })
-      .catch(() => {
-        if (cancelled) return;
-        fetchedKeyRef.current = scopeKey;
-        setLookupError(true);
-      });
-
-    return () => {
-      cancelled = true;
-    };
-  }, [status, placesLib, scopeKey, singleBranchOnly, selectedBranchId]);
-
-  const activeCoords = resolvedMap[selectedBranchId];
-
-  useEffect(() => {
-    if (!map) return;
-    if (viewMode === 'all' && !singleBranchOnly && coreLib) {
-      const coordsList = BRANCH_ORDER.map((id) => resolvedMap[id]).filter(Boolean);
-      if (coordsList.length > 1) {
-        const bounds = new coreLib.LatLngBounds();
-        coordsList.forEach((c) => bounds.extend({ lat: c.lat, lng: c.lng }));
-        map.fitBounds(bounds, 56);
-        return;
-      }
-    }
-    if (activeCoords) {
-      map.panTo({ lat: activeCoords.lat, lng: activeCoords.lng });
-      map.setZoom(14);
-    }
-  }, [map, coreLib, activeCoords, resolvedMap, viewMode, singleBranchOnly]);
-
-  if (status === APILoadingStatus.FAILED || status === APILoadingStatus.AUTH_FAILURE || lookupError) {
-    return (
-      <KeylessMultiBranchLeafletMap
-        selectedBranchId={selectedBranchId}
-        viewMode={viewMode}
-        singleBranchOnly={singleBranchOnly}
-        onSelectBranch={onSelectBranch}
-      />
-    );
-  }
-
-  if (status !== APILoadingStatus.LOADED || !activeCoords) {
-    return (
-      <KeylessMultiBranchLeafletMap
-        selectedBranchId={selectedBranchId}
-        viewMode={viewMode}
-        singleBranchOnly={singleBranchOnly}
-        onSelectBranch={onSelectBranch}
-      />
-    );
-  }
-
-  return (
-    <div className="h-[360px] w-full sm:h-[420px]">
-      <GoogleMap
-        mapId="DEMO_MAP_ID"
-        defaultCenter={{ lat: activeCoords.lat, lng: activeCoords.lng }}
-        defaultZoom={viewMode === 'all' ? 12 : 14}
-        gestureHandling="cooperative"
-        internalUsageAttributionIds={['gmp_mcp_codeassist_v1_aistudio']}
-      >
-        {(singleBranchOnly ? [selectedBranchId] : BRANCH_ORDER).map((bId, idx) => {
-          const coords = resolvedMap[bId];
-          if (!coords) return null;
-          return (
-            <BranchAdvancedMarker
-              key={bId}
-              branchId={bId}
-              indexNumber={idx + 1}
-              position={{ lat: coords.lat, lng: coords.lng }}
-              isSelected={selectedBranchId === bId}
-              showInfo={viewMode !== 'all' && selectedBranchId === bId}
-              googleMapsUri={coords.googleMapsURI}
-              onSelect={() => onSelectBranch(bId)}
-            />
-          );
-        })}
-      </GoogleMap>
-    </div>
-  );
-}
-
-function BranchAdvancedMarker({
-  branchId,
-  indexNumber,
-  position,
-  isSelected,
-  showInfo,
-  googleMapsUri,
-  onSelect,
-}: {
-  branchId: BranchId;
-  indexNumber: number;
-  position: { lat: number; lng: number };
-  isSelected: boolean;
-  showInfo: boolean;
-  googleMapsUri?: string;
-  onSelect: () => void;
-}) {
-  const [markerRef, marker] = useAdvancedMarkerRef();
-  const branch = BRANCHES[branchId];
-
-  return (
-    <>
-      <AdvancedMarker
-        ref={markerRef}
-        position={position}
-        title={`${indexNumber}. ${branch.name}`}
-        onClick={onSelect}
-      >
-        <Pin
-          background={isSelected ? '#0f766e' : '#0f172a'}
-          borderColor="#ffffff"
-          glyphColor="#ffffff"
-          glyphText={String(indexNumber)}
-          scale={isSelected ? 1.2 : 1}
-        />
-      </AdvancedMarker>
-      {showInfo && marker && (
-        <InfoWindow anchor={marker} maxWidth={260}>
-          <div className="space-y-1 p-1 text-xs text-slate-700">
-            <p className="font-bold text-slate-900">{branch.name}</p>
-            <p className="leading-snug">{branch.address}</p>
-            <p className="font-semibold text-teal-800">{branch.phone}</p>
-            <a
-              href={buildMapDirectionsHref(branchId, googleMapsUri)}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-block font-semibold text-teal-700 underline"
-            >
-              Open in Google Maps
-            </a>
-          </div>
-        </InfoWindow>
-      )}
-    </>
   );
 }

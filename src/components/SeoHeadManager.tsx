@@ -10,6 +10,7 @@ interface SeoHeadManagerProps {
   ogImageAlt?: string;
   geoPlacename?: string;
   geoPosition?: string;
+  robotsContent?: string;
   jsonLd: Record<string, unknown>;
 }
 
@@ -32,6 +33,7 @@ export default function SeoHeadManager({
   ogImageAlt,
   geoPlacename = 'Nalasopara, Vasai-Virar, Maharashtra',
   geoPosition = '19.4182;72.8256',
+  robotsContent = 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1',
   jsonLd,
 }: SeoHeadManagerProps) {
   useEffect(() => {
@@ -49,13 +51,14 @@ export default function SeoHeadManager({
     const resolvedAlt = ogImageAlt || `${BUSINESS.brandName} — Verified Pest Control Services`;
 
     upsertMeta('name', 'description', metaDescription);
+    upsertMeta('name', 'robots', robotsContent);
     upsertMeta('name', 'geo.region', 'IN-MH');
     upsertMeta('name', 'geo.placename', geoPlacename);
     upsertMeta('name', 'geo.position', geoPosition);
     upsertMeta('name', 'ICBM', geoPosition.replace(';', ', '));
     upsertMeta('property', 'og:type', ogType);
     upsertMeta('property', 'og:locale', 'en_IN');
-    upsertMeta('property', 'article:modified_time', '2026-12-09T00:00:00+05:30');
+    upsertMeta('property', 'article:modified_time', '2026-12-14T00:00:00+05:30');
     upsertMeta('property', 'og:title', seoTitle);
     upsertMeta('property', 'og:description', metaDescription);
     upsertMeta('property', 'og:url', fullCanonical);
@@ -90,6 +93,7 @@ export default function SeoHeadManager({
     ogImageAlt,
     geoPlacename,
     geoPosition,
+    robotsContent,
     jsonLd,
   ]);
 

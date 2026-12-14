@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<OpenSearchDescription xmlns="http://a9.com/-/spec/opensearch/1.1/">
+  <ShortName>All In One Pest Control</ShortName>
+  <Description>Search pest control services, treatment guides, and Mumbai, Vasai-Virar &amp; Maharashtra service areas.</Description>
+  <InputEncoding>UTF-8</InputEncoding>
+  <Url type="text/html" method="get" template="https://ais-pre-ys5oolt7b7fyetcajd7nf2-683958082575.asia-northeast1.run.app/service-areas/?q={searchTerms}" />
+</OpenSearchDescription>

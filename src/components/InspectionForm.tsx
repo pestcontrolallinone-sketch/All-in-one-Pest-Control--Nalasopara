@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { CheckCircle2, MessageCircle, Phone } from 'lucide-react';
 import { BRANCHES } from '../data/business';
 
@@ -22,6 +22,14 @@ export default function InspectionForm({
   const [notes, setNotes] = useState('');
   const [error, setError] = useState('');
   const [submitted, setSubmitted] = useState(false);
+
+  useEffect(() => {
+    setArea(defaultArea);
+  }, [defaultArea]);
+
+  useEffect(() => {
+    setBranchId(defaultBranchId);
+  }, [defaultBranchId]);
 
   const selectedBranch = BRANCHES[branchId];
 

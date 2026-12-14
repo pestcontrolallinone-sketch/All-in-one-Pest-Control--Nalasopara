@@ -1,6 +1,7 @@
 import { Suspense, lazy, useState } from 'react';
 import {
   ArrowRight,
+  CheckCircle2,
   ChevronRight,
   Globe,
   GraduationCap,
@@ -9,13 +10,14 @@ import {
   MessageCircle,
   Phone,
   Search,
+  ShieldCheck,
   User,
 } from 'lucide-react';
 import { BRANCHES, BUSINESS, FOUNDER, makeImageSpec } from '../data/business';
-import { LOCATION_PAGES } from '../data/locationPages';
+import { getCityFamousAreas } from '../data/locationPages';
+import { SERVICE_PAGES } from '../data/servicePages';
 import { REGION_GROUP_TABS, RegionGroupId, SERVICE_REGIONS } from '../data/serviceRegions';
 import { BLOG_POSTS } from '../data/blogPosts';
-import { ALL_66_PAGES } from '../data/allPages';
 import { PageRecord } from '../types/seo';
 import ResilientImage from './ResilientImage';
 import InspectionForm from './InspectionForm';
@@ -37,21 +39,40 @@ interface SubPageViewProps {
 export default function SubPageView({ page, onNavigate }: SubPageViewProps) {
   const [blogFilter, setBlogFilter] = useState<'All' | 'Service Guide' | 'Local Hygiene Guide'>('All');
   const [regionGroup, setRegionGroup] = useState<'all' | RegionGroupId>('all');
-  const [areaSearch, setAreaSearch] = useState('');
+  const [areaSearch, setAreaSearch] = useState(() => {
+    if (typeof window === 'undefined') return '';
+    return new URLSearchParams(window.location.search).get('q') || '';
+  });
+  const [selectedCityArea, setSelectedCityArea] = useState<string>('');
 
   const branch = BRANCHES[page.primaryBranchId];
+  const cityFamousAreas = page.locationMeta ? getCityFamousAreas(page.url) : [];
 
   const handleNav = (e: React.MouseEvent<HTMLAnchorElement>, url: string) => {
     e.preventDefault();
     onNavigate(url);
   };
 
+  const handleSelectFamousArea = (areaLabel: string) => {
+    setSelectedCityArea(`${areaLabel}, ${page.locationMeta?.cityOrArea || ''}`);
+    const formEl = document.getElementById('city-booking-form');
+    if (formEl) {
+      formEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+  };
+
+  const handleAreaSearchChange = (value: string) => {
+    setAreaSearch(value);
+    if (typeof window !== 'undefined') {
+      const nextUrl = value.trim()
+        ? `${window.location.pathname}?q=${encodeURIComponent(value.trim())}`
+        : window.location.pathname;
+      window.history.replaceState({}, '', nextUrl);
+    }
+  };
+
   const filteredBlogs = BLOG_POSTS.filter((post) =>
     blogFilter === 'All' ? true : post.category === blogFilter
-  );
-
-  const nalasoparaClusterPages = LOCATION_PAGES.filter(
-    (loc) => loc.url === '/pest-control-nalasopara/' || Boolean(loc.locationMeta?.subLocalityGroup)
   );
 
   const searchQ = areaSearch.trim().toLowerCase();
@@ -64,6 +85,24 @@ export default function SubPageView({ page, onNavigate }: SubPageViewProps) {
       reg.localities.some((loc) => loc.label.toLowerCase().includes(searchQ))
     );
   });
+
+  const matchedServicesForSearch = searchQ
+    ? SERVICE_PAGES.filter(
+        (svc) =>
+          svc.title.toLowerCase().includes(searchQ) ||
+          svc.primaryKeyword.toLowerCase().includes(searchQ) ||
+          svc.leadSummary.toLowerCase().includes(searchQ)
+      ).slice(0, 6)
+    : [];
+
+  const matchedBlogsForSearch = searchQ
+    ? BLOG_POSTS.filter(
+        (post) =>
+          post.h1.toLowerCase().includes(searchQ) ||
+          post.primaryKeyword.toLowerCase().includes(searchQ) ||
+          post.aeoSummary.toLowerCase().includes(searchQ)
+      ).slice(0, 4)
+    : [];
 
   return (
     <div className="pb-20">
@@ -89,18 +128,6 @@ export default function SubPageView({ page, onNavigate }: SubPageViewProps) {
                   Service Areas
                 </a>
                 <ChevronRight className="h-3.5 w-3.5" />
-                {page.locationMeta.subLocalityGroup && (
-                  <>
-                    <a
-                      href="/pest-control-nalasopara/"
-                      onClick={(e) => handleNav(e, '/pest-control-nalasopara/')}
-                      className="hover:text-teal-700 hover:underline underline-offset-4"
-                    >
-                      Pest Control Nalasopara
-                    </a>
-                    <ChevronRight className="h-3.5 w-3.5" />
-                  </>
-                )}
               </>
             ) : (
               <>
@@ -114,8 +141,8 @@ export default function SubPageView({ page, onNavigate }: SubPageViewProps) {
           <div className="mt-6 grid grid-cols-1 items-stretch gap-8 lg:grid-cols-12">
             <div className="flex flex-col justify-between space-y-5 lg:col-span-7">
               <div className="space-y-4">
-                <p className="text-xs font-medium text-teal-800 tabular-nums">
-                  Page {page.pageNumber} of {ALL_66_PAGES.length} · {page.availabilityNote}
+                <p className="text-xs font-medium text-teal-800">
+                  {page.availabilityNote}
                 </p>
                 <h1 className="font-display text-3xl font-extrabold tracking-tight text-slate-900 sm:text-4xl">
                   {page.h1}
@@ -127,14 +154,28 @@ export default function SubPageView({ page, onNavigate }: SubPageViewProps) {
               <div data-aio-summary="true" className="rounded-xl border border-slate-200 bg-slate-50 p-4">
                 <div className="flex flex-wrap items-center justify-between gap-2 text-xs font-semibold text-slate-700">
                   <span>Quick Answer · Open 24/7 (Mon–Sun)</span>
-                  <time dateTime="2026-12-11" className="text-teal-800">
-                    Updated Dec 2026
-                  </time>
+                  <div className="flex flex-wrap items-center gap-2">
+                    {(Boolean(page.serviceMeta) || Boolean(page.locationMeta) || page.url === '/our-process/' || page.url === '/safety-guidelines/') && (
+                      <>
+                        <a
+                          href="/owner-vivek-kumar-jha/"
+                          onClick={(e) => handleNav(e, '/owner-vivek-kumar-jha/')}
+                          className="text-slate-600 hover:text-teal-800 hover:underline underline-offset-2"
+                        >
+                          Reviewed by Vivek Kumar Jha (Founder)
+                        </a>
+                        <span aria-hidden="true" className="text-slate-300">·</span>
+                      </>
+                    )}
+                    <time dateTime="2026-12-14" className="text-teal-800">
+                      Updated Dec 2026
+                    </time>
+                  </div>
                 </div>
                 <p className="mt-1 text-sm leading-relaxed text-slate-700">{page.aeoDirectAnswer}</p>
               </div>
 
-              {/* Direct Call & WhatsApp CTA */}
+              {/* Direct Call, WhatsApp & City Booking Jump CTA */}
               <div className="flex flex-wrap items-center gap-3 pt-1">
                 <a
                   href={`tel:${branch.phoneDigits}`}
@@ -152,18 +193,49 @@ export default function SubPageView({ page, onNavigate }: SubPageViewProps) {
                   <MessageCircle className="h-4 w-4 text-teal-700" />
                   WhatsApp Branch
                 </a>
-                {branch.googleMapsUrl && (
+                {page.locationMeta ? (
                   <a
-                    href={branch.googleMapsUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex min-h-11 items-center gap-2 rounded-lg border border-slate-300 bg-white px-4 py-2.5 text-sm font-medium text-slate-800 hover:bg-slate-50 whitespace-nowrap shrink-0"
+                    href="#city-booking-form"
+                    className="inline-flex min-h-11 items-center gap-2 rounded-lg border border-teal-700/30 bg-teal-50/70 px-4 py-2.5 text-sm font-semibold text-teal-900 hover:bg-teal-100 whitespace-nowrap shrink-0"
                   >
-                    <MapPin className="h-4 w-4 text-[#EA4335]" />
-                    Google Profile ({branch.shortName})
+                    Book {page.locationMeta.cityOrArea} Inspection
+                    <ArrowRight className="h-4 w-4" />
                   </a>
+                ) : (
+                  branch.googleMapsUrl && (
+                    <a
+                      href={branch.googleMapsUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex min-h-11 items-center gap-2 rounded-lg border border-slate-300 bg-white px-4 py-2.5 text-sm font-medium text-slate-800 hover:bg-slate-50 whitespace-nowrap shrink-0"
+                    >
+                      <MapPin className="h-4 w-4 text-[#EA4335]" />
+                      Google Profile ({branch.shortName})
+                    </a>
+                  )
                 )}
               </div>
+
+              {page.locationMeta && (
+                <div className="grid grid-cols-2 gap-2.5 border-t border-slate-200 pt-4 text-xs text-slate-700 sm:grid-cols-4">
+                  <div className="flex items-center gap-1.5 font-medium">
+                    <ShieldCheck className="h-4 w-4 shrink-0 text-teal-700" />
+                    <span>Est. 2019 · 24/7 Desk</span>
+                  </div>
+                  <div className="flex items-center gap-1.5 font-medium">
+                    <CheckCircle2 className="h-4 w-4 shrink-0 text-teal-700" />
+                    <span>Odorless Gel Options</span>
+                  </div>
+                  <div className="flex items-center gap-1.5 font-medium">
+                    <CheckCircle2 className="h-4 w-4 shrink-0 text-teal-700" />
+                    <span>Upfront Inspection Quote</span>
+                  </div>
+                  <div className="flex items-center gap-1.5 font-medium">
+                    <CheckCircle2 className="h-4 w-4 shrink-0 text-teal-700" />
+                    <span>Direct Branch Crew</span>
+                  </div>
+                </div>
+              )}
             </div>
 
             {page.images[0] && (
@@ -413,9 +485,9 @@ export default function SubPageView({ page, onNavigate }: SubPageViewProps) {
                 <input
                   type="search"
                   value={areaSearch}
-                  onChange={(e) => setAreaSearch(e.target.value)}
-                  aria-label="Search any Nalasopara, Vasai, Virar, Naigaon, Mira Road, Mumbai, Thane, or Palghar locality"
-                  placeholder="Search any area (e.g., Shanti Nagar, IC Colony, Thakur Village, Hiranandani, Lokhandwala)..."
+                  onChange={(e) => handleAreaSearchChange(e.target.value)}
+                  aria-label="Search any Nalasopara, Vasai, Virar, Naigaon, Mira Road, Mumbai, Thane, or service keyword"
+                  placeholder="Search city, area or pest service (e.g., Shanti Nagar, Termite, Cockroach, Bed Bug)..."
                   className="w-full rounded-lg border border-slate-300 bg-white py-2.5 pr-4 pl-10 text-sm text-slate-900 focus:border-teal-700 focus:ring-2 focus:ring-teal-700/20 focus:outline-none"
                 />
               </div>
@@ -438,6 +510,40 @@ export default function SubPageView({ page, onNavigate }: SubPageViewProps) {
               </div>
             </div>
 
+            {searchQ && (matchedServicesForSearch.length > 0 || matchedBlogsForSearch.length > 0) && (
+              <div className="rounded-xl border border-teal-200 bg-teal-50/50 p-5 space-y-4">
+                <p className="text-xs font-semibold uppercase tracking-wide text-teal-800">
+                  Matching Pest Services &amp; Guides for “{areaSearch.trim()}”
+                </p>
+                <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
+                  {matchedServicesForSearch.map((svc) => (
+                    <a
+                      key={svc.url}
+                      href={svc.url}
+                      onClick={(e) => handleNav(e, svc.url)}
+                      className="rounded-lg border border-slate-200 bg-white p-3.5 transition-colors hover:border-teal-600"
+                    >
+                      <p className="text-xs font-semibold text-teal-800">Service Guide</p>
+                      <p className="mt-0.5 text-sm font-bold text-slate-900">{svc.title}</p>
+                      <p className="mt-1 line-clamp-2 text-xs text-slate-600">{svc.leadSummary}</p>
+                    </a>
+                  ))}
+                  {matchedBlogsForSearch.map((post) => (
+                    <a
+                      key={post.url}
+                      href={post.url}
+                      onClick={(e) => handleNav(e, post.url)}
+                      className="rounded-lg border border-slate-200 bg-white p-3.5 transition-colors hover:border-teal-600"
+                    >
+                      <p className="text-xs font-semibold text-slate-500">{post.category}</p>
+                      <p className="mt-0.5 text-sm font-bold text-slate-900">{post.h1}</p>
+                      <p className="mt-1 line-clamp-2 text-xs text-slate-600">{post.aeoSummary}</p>
+                    </a>
+                  ))}
+                </div>
+              </div>
+            )}
+
             {filteredRegions.length === 0 ? (
               <div className="rounded-xl border border-slate-200 bg-white p-8 text-center space-y-3">
                 <p className="text-base font-semibold text-slate-900">
@@ -453,7 +559,7 @@ export default function SubPageView({ page, onNavigate }: SubPageViewProps) {
                 <button
                   type="button"
                   onClick={() => {
-                    setAreaSearch('');
+                    handleAreaSearchChange('');
                     setRegionGroup('all');
                   }}
                   className="rounded-lg bg-slate-100 px-4 py-2 text-xs font-medium text-slate-800 hover:bg-slate-200 cursor-pointer"
@@ -531,12 +637,12 @@ export default function SubPageView({ page, onNavigate }: SubPageViewProps) {
 
                             <div className="mt-5 border-t border-slate-200 pt-4">
                               <p className="mb-3 text-xs font-semibold text-slate-700">
-                                Dedicated Pages in {reg.regionName} ({matchedLocalities.length})
+                                Famous {reg.regionName} Areas Covered ({matchedLocalities.length})
                               </p>
                               <div className="grid grid-cols-2 gap-2 sm:grid-cols-3">
                                 {matchedLocalities.map((loc) => (
                                   <a
-                                    key={loc.url}
+                                    key={`${reg.id}-${loc.label}`}
                                     href={loc.url}
                                     onClick={(e) => handleNav(e, loc.url)}
                                     className="inline-flex items-center gap-1.5 rounded-lg border border-slate-200 bg-slate-50/70 px-3 py-2 text-xs font-medium text-slate-800 transition-colors hover:border-teal-600 hover:bg-white hover:text-teal-700"
@@ -653,7 +759,11 @@ export default function SubPageView({ page, onNavigate }: SubPageViewProps) {
                   <img
                     src={FOUNDER.photo}
                     alt={`${FOUNDER.name} – ${FOUNDER.designation}`}
+                    title={`${FOUNDER.name} – ${FOUNDER.designation}`}
+                    width={900}
+                    height={1200}
                     loading="lazy"
+                    decoding="async"
                     className="aspect-[3/4] w-full object-cover object-top"
                   />
                   <div className="border-t border-slate-200 bg-slate-50 px-4 py-3">
@@ -743,42 +853,163 @@ export default function SubPageView({ page, onNavigate }: SubPageViewProps) {
         {/* Core Prose Sections (H2 / H3) */}
         <section className="grid grid-cols-1 gap-10 lg:grid-cols-12">
           <div className="space-y-10 lg:col-span-8">
-            {page.sections
-              .filter(
+            {(() => {
+              const visibleSections = page.sections.filter(
                 (sec) =>
                   !(
                     (page.url === '/about-us/' && sec.h2 === 'About the Founder – Vivek Kumar Jha') ||
                     (page.url === '/owner-vivek-kumar-jha/' &&
                       sec.h2 === 'Vision, Background & Leadership Across All Branches')
                   )
-              )
-              .map((sec) => (
-              <article key={sec.h2} className="space-y-4">
-                <h2 className="font-display text-2xl font-bold tracking-tight text-slate-900">{sec.h2}</h2>
-                {sec.paragraphs.map((p, i) => (
-                  <p key={i} className="text-base leading-relaxed text-slate-700">
-                    {p}
-                  </p>
-                ))}
-                {sec.h3Sections && (
-                  <div className="mt-4 space-y-5 pt-2">
-                    {sec.h3Sections.map((sub) => (
-                      <div key={sub.h3} className="rounded-xl border border-slate-200 bg-white p-5 space-y-2.5">
-                        <h3 className="font-display text-base font-bold text-slate-900">{sub.h3}</h3>
-                        <p className="text-sm leading-relaxed text-slate-600">{sub.body}</p>
-                        {sub.bullets && (
-                          <ul className="mt-2 space-y-1.5 pl-5 text-sm text-slate-700 list-disc">
-                            {sub.bullets.map((b) => (
-                              <li key={b}>{b}</li>
-                            ))}
-                          </ul>
-                        )}
+              );
+              const tocItems: { id: string; label: string }[] = [
+                ...visibleSections.map((s, idx) => ({ id: `sec-${idx}`, label: s.h2 })),
+                ...(page.howToSteps && page.howToSteps.length > 0
+                  ? [{ id: 'step-by-step', label: 'Step-by-Step Protocol' }]
+                  : []),
+                ...(page.comparisonTable ? [{ id: 'comparison', label: 'Comparison Guide' }] : []),
+                ...(cityFamousAreas.length > 0
+                  ? [{ id: 'covered-areas', label: `Covered ${page.locationMeta?.cityOrArea} Areas` }]
+                  : []),
+                ...(page.faqs.length > 0 ? [{ id: 'faqs', label: 'FAQs' }] : []),
+              ];
+              return (
+                <>
+                  {tocItems.length >= 3 && (
+                    <nav
+                      aria-label="On This Page"
+                      className="rounded-xl border border-slate-200 bg-slate-50/80 p-4"
+                    >
+                      <p className="text-xs font-bold uppercase tracking-wider text-slate-700">
+                        On This Page
+                      </p>
+                      <ul className="mt-2.5 flex flex-wrap gap-x-5 gap-y-1.5 text-xs font-medium text-teal-800">
+                        {tocItems.map((item) => (
+                          <li key={item.id}>
+                            <a
+                              href={`#${item.id}`}
+                              className="hover:text-teal-950 hover:underline underline-offset-2"
+                            >
+                              {item.label}
+                            </a>
+                          </li>
+                        ))}
+                      </ul>
+                    </nav>
+                  )}
+
+                  {visibleSections.map((sec, idx) => (
+                    <article key={sec.h2} id={`sec-${idx}`} className="space-y-4 scroll-mt-24">
+                      <h2 className="font-display text-2xl font-bold tracking-tight text-slate-900">
+                        {sec.h2}
+                      </h2>
+                      {sec.paragraphs.map((p, i) => (
+                        <p key={i} className="text-base leading-relaxed text-slate-700">
+                          {p}
+                        </p>
+                      ))}
+                      {sec.h3Sections && (
+                        <div className="mt-4 space-y-5 pt-2">
+                          {sec.h3Sections.map((sub) => (
+                            <div
+                              key={sub.h3}
+                              className="rounded-xl border border-slate-200 bg-white p-5 space-y-2.5"
+                            >
+                              <h3 className="font-display text-base font-bold text-slate-900">
+                                {sub.h3}
+                              </h3>
+                              <p className="text-sm leading-relaxed text-slate-600">{sub.body}</p>
+                              {sub.bullets && (
+                                <ul className="mt-2 space-y-1.5 pl-5 text-sm text-slate-700 list-disc">
+                                  {sub.bullets.map((b) => (
+                                    <li key={b}>{b}</li>
+                                  ))}
+                                </ul>
+                              )}
+                            </div>
+                          ))}
+                        </div>
+                      )}
+                    </article>
+                  ))}
+
+                  {page.howToSteps && page.howToSteps.length > 0 && (
+                    <div
+                      id="step-by-step"
+                      className="rounded-xl border border-slate-200 bg-white p-6 space-y-4 scroll-mt-24"
+                    >
+                      <div className="space-y-1">
+                        <p className="text-xs font-semibold uppercase tracking-wider text-teal-800">
+                          Field Execution Steps
+                        </p>
+                        <h2 className="font-display text-xl font-bold text-slate-900">
+                          Step-by-Step {page.title} Guide
+                        </h2>
                       </div>
-                    ))}
-                  </div>
-                )}
-              </article>
-            ))}
+                      <ol className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+                        {page.howToSteps.map((step, idx) => (
+                          <li
+                            key={step.name}
+                            className="rounded-lg border border-slate-200 bg-slate-50/70 p-4 space-y-1.5"
+                          >
+                            <span className="text-xs font-mono font-bold text-teal-800 tabular-nums">
+                              Step 0{idx + 1}
+                            </span>
+                            <h3 className="font-display text-sm font-bold text-slate-900">
+                              {step.name}
+                            </h3>
+                            <p className="text-xs leading-relaxed text-slate-600">{step.text}</p>
+                          </li>
+                        ))}
+                      </ol>
+                    </div>
+                  )}
+
+                  {page.comparisonTable && (
+                    <div
+                      id="comparison"
+                      className="rounded-xl border border-slate-200 bg-white overflow-hidden scroll-mt-24"
+                    >
+                      <div className="border-b border-slate-200 bg-slate-50/80 px-6 py-4">
+                        <h2 className="font-display text-lg font-bold text-slate-900">
+                          {page.comparisonTable.caption}
+                        </h2>
+                      </div>
+                      <div className="overflow-x-auto">
+                        <table className="w-full text-left text-sm">
+                          <caption className="sr-only">{page.comparisonTable.caption}</caption>
+                          <thead>
+                            <tr className="border-b border-slate-200 bg-slate-50 text-xs font-semibold uppercase tracking-wider text-slate-700">
+                              {page.comparisonTable.headers.map((head) => (
+                                <th key={head} scope="col" className="px-5 py-3">
+                                  {head}
+                                </th>
+                              ))}
+                            </tr>
+                          </thead>
+                          <tbody className="divide-y divide-slate-200">
+                            {page.comparisonTable.rows.map((row, rIdx) => (
+                              <tr key={rIdx} className="hover:bg-slate-50/60">
+                                {row.map((cell, cIdx) => (
+                                  <td
+                                    key={cIdx}
+                                    className={`px-5 py-3.5 align-top ${
+                                      cIdx === 0 ? 'font-semibold text-slate-900' : 'text-slate-600'
+                                    }`}
+                                  >
+                                    {cell}
+                                  </td>
+                                ))}
+                              </tr>
+                            ))}
+                          </tbody>
+                        </table>
+                      </div>
+                    </div>
+                  )}
+                </>
+              );
+            })()}
 
             {page.url === '/owner-vivek-kumar-jha/' &&
               page.sections[0]?.h3Sections
@@ -819,76 +1050,91 @@ export default function SubPageView({ page, onNavigate }: SubPageViewProps) {
               </div>
             )}
 
-            {(page.url === '/pest-control-nalasopara/' ||
-              page.url === '/pest-control-nalasopara-east/' ||
-              page.url === '/pest-control-nalasopara-west/') && (
-              <div className="rounded-xl border border-slate-200 bg-white p-6 space-y-4">
-                <div className="space-y-1">
-                  <p className="text-xs font-medium text-teal-800">Nalasopara Local Coverage Directory</p>
-                  <h2 className="font-display text-xl font-bold text-slate-900">
-                    Nalasopara East &amp; West Localities Covered
-                  </h2>
-                </div>
-                <div className="grid grid-cols-2 gap-2.5 text-sm sm:grid-cols-3">
-                  {nalasoparaClusterPages
-                    .filter((loc) => loc.url !== page.url)
-                    .map((loc) => (
+            {/* City Landing Page: Interactive Treatments + Famous Neighborhoods Booking Grid */}
+            {page.locationMeta && (
+              <div className="space-y-8">
+                <div className="rounded-xl border border-slate-200 bg-white p-6 space-y-4">
+                  <div className="space-y-1">
+                    <p className="text-xs font-medium text-teal-800">
+                      Available in {page.locationMeta.cityOrArea} · Residential &amp; Commercial
+                    </p>
+                    <h2 className="font-display text-xl font-bold text-slate-900">
+                      Pest Control Treatments Available in {page.locationMeta.cityOrArea}
+                    </h2>
+                  </div>
+                  <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
+                    {[
+                      { label: 'Cockroach Gel Control', url: '/cockroach-pest-control/' },
+                      { label: 'Anti-Termite Drilling', url: '/termite-control/' },
+                      { label: 'Bed Bug 2-Visit Care', url: '/bed-bug-pest-control/' },
+                      { label: 'Rat & Rodent Proofing', url: '/rat-rodent-control/' },
+                      { label: 'Mosquito Fogging', url: '/mosquito-control/' },
+                      { label: 'Ant Colony Baiting', url: '/ant-control/' },
+                      { label: 'Lizard Deterrence', url: '/lizard-control/' },
+                      { label: 'Commercial & Society AMC', url: '/annual-maintenance-contract/' },
+                    ].map((svc) => (
                       <a
-                        key={loc.url}
-                        href={loc.url}
-                        onClick={(e) => handleNav(e, loc.url)}
-                        className="inline-flex items-center gap-1.5 rounded-lg border border-slate-200 px-3 py-2 text-xs font-medium text-slate-800 transition-colors hover:border-teal-600 hover:text-teal-700"
+                        key={svc.url}
+                        href={svc.url}
+                        onClick={(e) => handleNav(e, svc.url)}
+                        className="group flex items-center justify-between rounded-lg border border-slate-200 bg-slate-50/70 px-3 py-2.5 text-xs font-semibold text-slate-800 transition-colors hover:border-teal-600 hover:bg-white hover:text-teal-800"
                       >
-                        <MapPin className="h-3.5 w-3.5 shrink-0 text-teal-700" />
-                        <span className="truncate">{loc.title.replace('Pest Control ', '')}</span>
+                        <span className="truncate">{svc.label}</span>
+                        <ArrowRight className="h-3.5 w-3.5 shrink-0 text-teal-700 transition-transform group-hover:translate-x-0.5" />
                       </a>
                     ))}
+                  </div>
                 </div>
-              </div>
-            )}
 
-            {page.locationMeta &&
-              page.url !== '/pest-control-nalasopara/' &&
-              page.url !== '/pest-control-nalasopara-east/' &&
-              page.url !== '/pest-control-nalasopara-west/' &&
-              (() => {
-                const matchedRegion = SERVICE_REGIONS.find(
-                  (r) =>
-                    r.hubUrl === page.url ||
-                    (page.locationMeta?.parentCityUrl && r.hubUrl === page.locationMeta.parentCityUrl) ||
-                    r.localities.some((l) => l.url === page.url)
-                );
-                if (!matchedRegion) return null;
-                const subLinks = matchedRegion.localities.filter(
-                  (l) => l.url !== page.url && !l.url.startsWith('/branches/')
-                );
-                if (subLinks.length === 0) return null;
-                return (
-                  <div className="rounded-xl border border-slate-200 bg-white p-6 space-y-4">
-                    <div className="space-y-1">
-                      <p className="text-xs font-medium text-teal-800">
-                        {matchedRegion.regionName} Local Coverage Directory
-                      </p>
-                      <h2 className="font-display text-xl font-bold text-slate-900">
-                        Famous {matchedRegion.regionName} Areas With Dedicated Pages ({subLinks.length})
-                      </h2>
+                {cityFamousAreas.length > 0 && (
+                  <div id="covered-areas" className="rounded-xl border border-slate-200 bg-white p-6 space-y-4">
+                    <div className="flex flex-wrap items-end justify-between gap-2">
+                      <div className="space-y-1">
+                        <p className="text-xs font-medium text-teal-800">
+                          Click Any Neighborhood Below to Pre-Fill Your Booking Form
+                        </p>
+                        <h2 className="font-display text-xl font-bold text-slate-900">
+                          Famous {page.locationMeta.cityOrArea} Areas &amp; Societies We Cover ({cityFamousAreas.length})
+                        </h2>
+                      </div>
+                      <span className="text-xs text-slate-500">
+                        {page.locationMeta.dispatchType}
+                      </span>
                     </div>
-                    <div className="grid grid-cols-2 gap-2.5 text-sm sm:grid-cols-3">
-                      {subLinks.map((loc) => (
-                        <a
-                          key={loc.url}
-                          href={loc.url}
-                          onClick={(e) => handleNav(e, loc.url)}
-                          className="inline-flex items-center gap-1.5 rounded-lg border border-slate-200 px-3 py-2 text-xs font-medium text-slate-800 transition-colors hover:border-teal-600 hover:text-teal-700"
-                        >
-                          <MapPin className="h-3.5 w-3.5 shrink-0 text-teal-700" />
-                          <span className="truncate">{loc.label}</span>
-                        </a>
-                      ))}
+
+                    <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+                      {cityFamousAreas.map((loc) => {
+                        const isPicked = selectedCityArea.startsWith(loc.label);
+                        return (
+                          <button
+                            key={loc.label}
+                            type="button"
+                            onClick={() => handleSelectFamousArea(loc.label)}
+                            className={`text-left rounded-lg border p-3.5 transition-colors cursor-pointer ${
+                              isPicked
+                                ? 'border-teal-700 bg-teal-50/70'
+                                : 'border-slate-200 bg-slate-50/50 hover:border-teal-600 hover:bg-white'
+                            }`}
+                          >
+                            <div className="flex items-center justify-between gap-2">
+                              <span className="inline-flex items-center gap-1.5 text-sm font-bold text-slate-900">
+                                <MapPin className="h-3.5 w-3.5 shrink-0 text-teal-700" />
+                                {loc.label}
+                              </span>
+                              <span className="text-[11px] font-semibold text-teal-800">
+                                Book Here →
+                              </span>
+                            </div>
+                            <p className="mt-1 text-xs text-slate-500">{loc.landmarks}</p>
+                            <p className="mt-1.5 text-xs leading-relaxed text-slate-700">{loc.tip}</p>
+                          </button>
+                        );
+                      })}
                     </div>
                   </div>
-                );
-              })()}
+                )}
+              </div>
+            )}
 
             {page.locationMeta && (
               <div className="rounded-xl border border-slate-200 bg-white p-6 space-y-4">
@@ -974,13 +1220,15 @@ export default function SubPageView({ page, onNavigate }: SubPageViewProps) {
               page.url === '/contact-us/') && <SocialProfilesSection />}
 
             {/* FAQs */}
-            <FaqAccordion faqs={page.faqs} />
+            <div id="faqs" className="scroll-mt-24">
+              <FaqAccordion faqs={page.faqs} />
+            </div>
           </div>
 
           {/* Right Sidebar: Inspection Form, Trust Signals, Internal & External Links */}
-          <aside className="space-y-6 lg:col-span-4">
+          <aside id="city-booking-form" className="space-y-6 lg:col-span-4 scroll-mt-24">
             <InspectionForm
-              defaultArea={page.locationMeta?.cityOrArea || ''}
+              defaultArea={selectedCityArea || page.locationMeta?.cityOrArea || ''}
               defaultService={page.serviceMeta?.serviceName || 'Cockroach Pest Control'}
               defaultBranchId={page.primaryBranchId}
             />

@@ -7,7 +7,7 @@ export const MAIN_PAGES: PageRecord[] = [
     phase: 'Phase 1 – Main Pages',
     title: 'Home',
     url: '/',
-    seoTitle: 'All In One Pest Control | Pest Control Near Me – Mumbai & Vasai-Virar',
+    seoTitle: 'All In One Pest Control | Mumbai & Vasai-Virar',
     metaDescription:
       'Looking for the best pest control near me? Professional residential & commercial pest control services in Nalasopara, Vasai, Virar, Naigaon, Thane & Mumbai.',
     primaryKeyword: 'Pest Control Near Me',
@@ -108,16 +108,28 @@ export const MAIN_PAGES: PageRecord[] = [
     ],
     images: [
       makeImageSpec(
-        'nalasoparaOfficeInterior',
-        'all-in-one-pest-control-nalasopara-office-interior-and-storefront.jpg',
-        'All In One Pest Control Nalasopara office storefront, interior consultation desk, and street signboard displaying +91 7250384494',
-        'Verified All In One Pest Control Nalasopara office storefront and customer consultation desk.'
+        'heroScrollMosquito',
+        'all-in-one-pest-control-mosquito-villa-protection.jpg',
+        'Dramatic twilight view of a modern residential villa garden with macro mosquitoes hovering outside before perimeter treatment',
+        'Outdoor mosquito barrier & perimeter protection for bungalows and housing societies.'
       ),
       makeImageSpec(
-        'vasaiVirarArea',
-        'vasai-virar-residential-society-pest-control-coverage.jpg',
-        'Residential apartment buildings in Vasai-Virar Maharashtra served by All In One Pest Control',
-        'Local residential societies across Vasai, Virar, Nalasopara, and Naigaon.'
+        'heroScrollTermite',
+        'all-in-one-pest-control-termite-skirting-damage-prevention.jpg',
+        'Close-up architectural view of worker termites emerging along modern walnut floor skirting before wood barrier drilling',
+        'Precision subterranean termite control protecting modern wooden interiors.'
+      ),
+      makeImageSpec(
+        'heroSliderCockroach',
+        'all-in-one-pest-control-odorless-kitchen-cockroach-gel-service.jpg',
+        'All In One Pest Control technician applying precision odorless cockroach gel droplets inside a modular apartment kitchen cabinet',
+        'Odorless kitchen cockroach gel baiting without emptying cabinets.'
+      ),
+      makeImageSpec(
+        'heroScrollProtected',
+        'all-in-one-pest-control-pest-free-protected-residence.jpg',
+        'Spotless modern stone and teak residence at twilight protected by All In One Pest Control',
+        'Complete pest-free peace of mind for homes, villas, and societies across Mumbai & Vasai-Virar.'
       ),
     ],
     internalLinks: [
@@ -165,7 +177,7 @@ export const MAIN_PAGES: PageRecord[] = [
     url: '/about-us/',
     seoTitle: 'About Us | All In One Pest Control – Vasai-Virar & Mumbai',
     metaDescription:
-      'Learn about All In One Pest Control and Founder Vivek Kumar Jha. Local branches in Nalasopara, Vasai, Virar & Naigaon focused on customer-oriented, practical pest management.',
+      'About All In One Pest Control & Founder Vivek Kumar Jha. Branches in Nalasopara, Vasai, Virar & Naigaon offering safe, practical pest management.',
     primaryKeyword: 'about All In One Pest Control',
     secondaryKeywords: [
       'Vivek Kumar Jha pest control',
@@ -280,7 +292,7 @@ export const MAIN_PAGES: PageRecord[] = [
     url: '/owner-vivek-kumar-jha/',
     seoTitle: 'Vivek Kumar Jha – Founder | All In One Pest Control',
     metaDescription:
-      'Meet Vivek Kumar Jha, Founder of All In One Pest Control (All Branches). Based in Nalasopara, Mumbai, educated at Patliputra University, Patna, originally from Madhepur, Madhubani, Bihar.',
+      'Meet Vivek Kumar Jha, Founder of All In One Pest Control across all 4 branches (Nalasopara, Vasai, Virar & Naigaon). Educated at Patliputra University.',
     primaryKeyword: 'Vivek Kumar Jha All In One Pest Control',
     secondaryKeywords: [
       'founder All In One Pest Control',
@@ -359,7 +371,7 @@ export const MAIN_PAGES: PageRecord[] = [
     ],
     primaryBranchId: 'nalasopara',
     availabilityNote: 'Direct customer support available via branch phone lines and email.',
-    schemaType: 'Person',
+    schemaType: 'ProfilePage',
   },
   {
     pageNumber: 4,
@@ -442,6 +454,16 @@ export const MAIN_PAGES: PageRecord[] = [
     primaryBranchId: 'nalasopara',
     availabilityNote: 'All four branches operate Open 24/7 (Monday – Sunday).',
     schemaType: 'LocalBusiness',
+    comparisonTable: {
+      caption: 'All 4 Verified Physical Branch Offices Under Sole Owner Mr. Vivek Kumar Jha',
+      headers: ['Branch Office', 'Street Address', 'Direct Phone (24/7)', 'Primary Coverage Belt'],
+      rows: [
+        ['Nalasopara Branch (HQ)', 'Flat No. 404, B Wing, Laxmi Niwas, Alkapuri Rd, Yashvant Viva Township, 401209', '+91 7250384494', 'Nalasopara East/West, Vasai, Mira-Bhayandar, Thane & Mumbai'],
+        ['Vasai Branch', 'Office No. 12, Shree Sai Plaza, Near Vartak College Rd, Vasai West, 401202', '+91 85418 12412', 'Vasai West/East, Navghar-Manikpur, Evershine City & Sativali MIDC'],
+        ['Virar Branch', 'Flat No. 110, Vrindavan Complex, Jivdani Cross Rd, Sahakar Nagar, Virar East, 401305', '+91 9031384494', 'Virar East/West, Global City, Arnala, Bolinj & Palghar Belt'],
+        ['Naigaon Branch', 'Shop No. 12, Rashmi Star City Commercial Wing, Near Station East, 401208', '+91 9650816145', 'Naigaon East/West, Rashmi Star City, Sunteck WestWorld & Juchandra'],
+      ],
+    },
   },
   {
     pageNumber: 5,
@@ -517,14 +539,14 @@ export const MAIN_PAGES: PageRecord[] = [
     ],
     primaryBranchId: 'nalasopara',
     availabilityNote: 'All 18 residential & commercial services available 24/7 for inspection and booking.',
-    schemaType: 'Service',
+    schemaType: 'CollectionPage',
   },
   {
     pageNumber: 6,
     phase: 'Phase 1 – Main Pages',
     title: 'Service Areas',
     url: '/service-areas/',
-    seoTitle: 'Service Areas | Vasai-Virar, Nalasopara, Naigaon, Palghar, Thane & Mumbai',
+    seoTitle: 'Service Areas | Mumbai, Vasai-Virar, Thane & Maharashtra',
     metaDescription:
       'Check live pest control service coverage across Nalasopara, Vasai, Virar, Naigaon, Palghar, Mira-Bhayandar, Thane & Mumbai suburbs with honest dispatch times.',
     primaryKeyword: 'pest control service areas Vasai Virar Mumbai',
@@ -554,7 +576,7 @@ export const MAIN_PAGES: PageRecord[] = [
     ],
     technicalSeoNotes: [
       'Canonical URL: https://ais-pre-ys5oolt7b7fyetcajd7nf2-683958082575.asia-northeast1.run.app/service-areas/',
-      'Hub page linking cleanly to all 24 City Hubs and 280+ City & Neighborhood SEO pages.',
+      'Hub page linking cleanly to all 32 dedicated City & Maharashtra Regional Landing Pages across Vasai-Virar, Palghar, Mira-Bhayandar, Thane, Mumbai & Maharashtra.',
     ],
     images: [
       makeImageSpec(
@@ -579,7 +601,7 @@ export const MAIN_PAGES: PageRecord[] = [
       },
     ],
     primaryBranchId: 'nalasopara',
-    availabilityNote: '280 dedicated city & famous neighborhood guides across 24 cities.',
+    availabilityNote: '32 dedicated City & Regional Landing Pages covering 250+ neighborhoods across MMR & Maharashtra.',
     schemaType: 'WebPage',
   },
   {
@@ -725,7 +747,7 @@ export const MAIN_PAGES: PageRecord[] = [
     url: '/contact-us/',
     seoTitle: 'Contact Us | Book Inspection – All In One Pest Control',
     metaDescription:
-      'Call All In One Pest Control in Nalasopara (+91 7250384494), Vasai (+91 85418 12412), Virar (+91 9031384494), or Naigaon (+91 9650816145). Email Pestcontrolallinone@gmail.com.',
+      'Call All In One Pest Control 24/7: Nalasopara (+91 7250384494), Vasai (+91 85418 12412), Virar (+91 9031384494) & Naigaon (+91 9650816145).',
     primaryKeyword: 'contact All In One Pest Control',
     secondaryKeywords: [
       'book pest inspection Vasai Virar',
@@ -893,9 +915,9 @@ export const MAIN_PAGES: PageRecord[] = [
     phase: 'Phase 1 – Main Pages',
     title: 'Gallery',
     url: '/gallery/',
-    seoTitle: 'Photo Gallery | Inspection, Branches & Service Areas – All In One Pest Control',
+    seoTitle: 'Photo Gallery | Branches, Field Work & Service Areas',
     metaDescription:
-      'Explore All In One Pest Control photo gallery featuring our Nalasopara and Vasai Branch storefronts, kitchen gel inspection, termite wood checks, commercial AMC, and local service areas.',
+      'Explore All In One Pest Control photos: Nalasopara & Vasai branches, kitchen gel care, termite wood checks, commercial AMC & Mumbai service areas.',
     primaryKeyword: 'pest control inspection gallery',
     secondaryKeywords: [
       'All In One Pest Control gallery photos',
@@ -1019,7 +1041,7 @@ export const MAIN_PAGES: PageRecord[] = [
     ],
     primaryBranchId: 'nalasopara',
     availabilityNote: 'Visual standards maintained across every branch dispatch.',
-    schemaType: 'WebPage',
+    schemaType: 'CollectionPage',
   },
   {
     pageNumber: 12,
@@ -1274,13 +1296,31 @@ export const MAIN_PAGES: PageRecord[] = [
     primaryBranchId: 'nalasopara',
     availabilityNote: 'Standard workflow across all four branches Open 24/7 (Monday – Sunday).',
     schemaType: 'WebPage',
+    howToSteps: [
+      {
+        name: 'Locality & Pest Triage',
+        text: 'Share your flat size, locality, and pest sightings by phone or WhatsApp (+91 7250384494) to receive an upfront scope estimate and confirmed arrival window.',
+      },
+      {
+        name: 'Moisture, Drain & Woodwork Inspection',
+        text: 'Technicians inspect modular kitchen hinges, sink traps, refrigerator compressors, wooden door frames, and mattress seams with inspection flashlights.',
+      },
+      {
+        name: 'Precision Low-Odor Application',
+        text: 'Match the right protocol—odorless cockroach gel dots, drill-fill-seal termite barriers, thermal/residual bed bug treatment, or tamper-resistant rodent stations.',
+      },
+      {
+        name: 'Prevention Checklist & Follow-Up',
+        text: 'Receive specific gap-sealing pointers (drain mesh, plumbing leaks, door sweeps) and confirm any scheduled Stage-2 follow-up or AMC visit.',
+      },
+    ],
   },
   {
     pageNumber: 68,
     phase: 'Phase 1 – Main Pages',
     title: 'Safety Guidelines',
     url: '/safety-guidelines/',
-    seoTitle: 'Before & After Treatment Safety Guidelines | All In One Pest Control',
+    seoTitle: 'Before & After Pest Control Safety Guidelines',
     metaDescription:
       'Essential before-and-after pest control safety checklist for homes with children, elders, and pets: kitchen prep, ventilation timing, and cleaning rules.',
     primaryKeyword: 'pest control safety guidelines before after treatment',
@@ -1364,13 +1404,31 @@ export const MAIN_PAGES: PageRecord[] = [
     primaryBranchId: 'nalasopara',
     availabilityNote: 'Technicians explain exact re-entry timing before leaving every premises.',
     schemaType: 'WebPage',
+    howToSteps: [
+      {
+        name: 'Store Open Food & Clear Sink Corners',
+        text: 'Cover cooked food, spice jars, drinking water, and utensils, and clear clutter beneath kitchen sinks before arrival.',
+      },
+      {
+        name: 'Keep Children, Elders & Pets Safe During Spraying',
+        text: 'For odorless kitchen gel baiting families remain indoors, whereas for liquid bed bug or termite sprays step out of treated rooms for 2–4 hours.',
+      },
+      {
+        name: 'Ventilate Treated Rooms Completely',
+        text: 'Open windows and run exhaust fans until all sprayed surfaces are 100% dry before resuming normal room use.',
+      },
+      {
+        name: 'Protect Gel Bait Droplets After Visit',
+        text: 'Do not wipe inside cabinet hinges with wet soap or spray household aerosols over placed gel dots so bait transfer works over 7–14 days.',
+      },
+    ],
   },
   {
     pageNumber: 69,
     phase: 'Phase 1 – Main Pages',
     title: 'Offers',
     url: '/offers/',
-    seoTitle: 'Genuine Home & Society Pest Control Offers | All In One Pest Control',
+    seoTitle: 'Home & Society Pest Control Packages & Offers',
     metaDescription:
       'Transparent seasonal pest control packages, complimentary on-site assessment with booked treatments, combo flat care, and housing society AMC quotes.',
     primaryKeyword: 'pest control offers Vasai Virar Nalasopara',
@@ -1441,6 +1499,140 @@ export const MAIN_PAGES: PageRecord[] = [
     ],
     primaryBranchId: 'nalasopara',
     availabilityNote: 'Ask for current combo or society scheduling quotes via Call or WhatsApp.',
+    schemaType: 'WebPage',
+    comparisonTable: {
+      caption: 'Residential Single-Visit Care vs. Combined Package vs. Annual Maintenance Contract (AMC)',
+      headers: ['Service Option', 'Best Suited For', 'Visits Included', 'Key Advantage'],
+      rows: [
+        ['Single Targeted Visit', 'Minor kitchen cockroaches or ant trails', '1 Visit (Targeted)', 'Zero odor, fast 30–45 min setup'],
+        ['2-Visit Deep Control', 'Bed bugs or heavy German cockroach nests', 'Stage 1 + 14-Day Follow-Up', 'Breaks egg-hatching & nymph cycles'],
+        ['Combo Flat Care', 'Multi-pest apartment move-in / monsoon prep', 'Full Home + Drains + Wood Check', 'Saves separate dispatch charges'],
+        ['Annual Maintenance (AMC)', 'Housing societies, eateries, offices & godowns', '3 to 12 Scheduled Visits/Year', 'Locked pricing & audit hygiene logs'],
+      ],
+    },
+  },
+  {
+    pageNumber: 70,
+    phase: 'Phase 1 – Main Pages',
+    title: 'Cookie Policy',
+    url: '/cookie-policy/',
+    seoTitle: 'Cookie Policy | All In One Pest Control',
+    metaDescription:
+      'Learn how All In One Pest Control uses essential browser storage cleanly with zero intrusive third-party ad tracking.',
+    primaryKeyword: 'All In One Pest Control cookie policy',
+    secondaryKeywords: ['website cookie disclosure Maharashtra'],
+    longTailKeywords: ['does All In One Pest Control use tracking cookies'],
+    h1: 'Cookie & Browser Storage Policy',
+    leadSummary:
+      'Transparent disclosure of how our website uses minimal local browser storage for form convenience without selling browsing behavior.',
+    aeoDirectAnswer:
+      'All In One Pest Control does not run intrusive third-party ad-retargeting networks; minimal browser storage may keep inspection form preferences or feedback submissions responsive in your browser session.',
+    sections: [
+      {
+        h2: 'How We Handle Cookies & Local Browser Storage',
+        paragraphs: [
+          'Our website is designed as a fast, privacy-respecting informational and inspection-booking site. We do not sell behavioral profiles or run pop-up ad trackers.',
+        ],
+        h3Sections: [
+          {
+            h3: 'Essential Session & Functional Storage',
+            body: 'Standard browser storage helps preserve your chosen city area or preferred branch when jumping between service pages and the inspection request form.',
+          },
+          {
+            h3: 'Managing Browser Settings',
+            body: 'You can clear or block cookies/local storage anytime from Chrome, Safari, Firefox, or Edge privacy settings and still call (+91 7250384494) or WhatsApp any branch normally.',
+          },
+        ],
+      },
+    ],
+    eeatNotes: ['Clear, plain-English disclosure matching minimal storage usage.'],
+    technicalSeoNotes: [
+      'Canonical URL: https://ais-pre-ys5oolt7b7fyetcajd7nf2-683958082575.asia-northeast1.run.app/cookie-policy/',
+    ],
+    images: [
+      makeImageSpec(
+        'commercialFacility',
+        'cookie-policy-privacy-transparency.jpg',
+        'All In One Pest Control digital privacy and transparent communication desk',
+        'Respectful browser privacy without third-party data resale.'
+      ),
+    ],
+    internalLinks: [
+      { label: 'Privacy Policy', url: '/privacy-policy/' },
+      { label: 'Refund & Cancellation Policy', url: '/refund-cancellation-policy/' },
+      { label: 'Terms & Conditions', url: '/terms-and-conditions/' },
+    ],
+    externalReferences: [],
+    faqs: [
+      {
+        question: 'Can I book pest control by phone without enabling browser cookies?',
+        answer: 'Yes. Call +91 7250384494 (or +91 85418 12412, +91 9031384494, +91 9650816145) directly 24/7.',
+      },
+    ],
+    primaryBranchId: 'nalasopara',
+    availabilityNote: 'Applies across website browsing and online inquiry forms.',
+    schemaType: 'WebPage',
+  },
+  {
+    pageNumber: 71,
+    phase: 'Phase 1 – Main Pages',
+    title: 'Refund & Cancellation Policy',
+    url: '/refund-cancellation-policy/',
+    seoTitle: 'Refund & Cancellation Policy | All In One Pest Control',
+    metaDescription:
+      'Clear rescheduling, appointment cancellation, advance payment refund, and follow-up re-service policy for All In One Pest Control.',
+    primaryKeyword: 'All In One Pest Control refund and cancellation policy',
+    secondaryKeywords: ['pest control booking reschedule policy'],
+    longTailKeywords: ['pest control appointment cancellation and follow-up support terms'],
+    h1: 'Refund, Cancellation & Rescheduling Policy',
+    leadSummary:
+      'Fair, transparent guidelines on rescheduling slots, cancelling bookings prior to technician dispatch, and addressing post-treatment concerns.',
+    aeoDirectAnswer:
+      'Appointments can be rescheduled or cancelled free of charge before technician dispatch by calling or WhatsApping your assigned branch; any pre-paid advance for an unstarted visit is refunded within 5–7 business days.',
+    sections: [
+      {
+        h2: 'Cancelling or Rescheduling an Appointment',
+        paragraphs: [
+          'Plans change—simply inform your assigned branch by phone or WhatsApp (+91 7250384494 for Nalasopara HQ, +91 85418 12412 for Vasai, +91 9031384494 for Virar, +91 9650816145 for Naigaon) at least 3 hours prior to your scheduled visit slot to move or cancel without penalty.',
+        ],
+        h3Sections: [
+          {
+            h3: 'Refunds on Advance Bookings',
+            body: 'Because most residential single-visit jobs are paid transparently after work is completed on-site, no advance payment is held for standard visits. If an advance deposit was made for a commercial/AMC schedule and cancelled before technician dispatch, the full deposit is refunded within 5–7 working days via original payment mode.',
+          },
+          {
+            h3: 'Post-Treatment Follow-Up Support',
+            body: 'If pest activity persists beyond the normal bait/barrier settling period covered by a written warranty/AMC invoice, we prioritize an inspection and targeted touch-up visit rather than leaving customers unsupported. Write to Pestcontrolallinone@gmail.com for direct resolution.',
+          },
+        ],
+      },
+    ],
+    eeatNotes: ['Direct accountability under Founder Vivek Kumar Jha with email escalation.'],
+    technicalSeoNotes: [
+      'Canonical URL: https://ais-pre-ys5oolt7b7fyetcajd7nf2-683958082575.asia-northeast1.run.app/refund-cancellation-policy/',
+    ],
+    images: [
+      makeImageSpec(
+        'kitchenHygiene',
+        'refund-cancellation-customer-support.jpg',
+        'Clean residential apartment supported by clear booking and follow-up policies',
+        'Clear rescheduling and follow-up commitments before and after service.'
+      ),
+    ],
+    internalLinks: [
+      { label: 'Terms & Conditions', url: '/terms-and-conditions/' },
+      { label: 'Privacy Policy', url: '/privacy-policy/' },
+      { label: 'Contact Support', url: '/contact-us/' },
+    ],
+    externalReferences: [],
+    faqs: [
+      {
+        question: 'Is there a cancellation fee if I inform the branch before the technician starts out?',
+        answer: 'No. Rescheduling or cancelling prior to technician dispatch carries zero penalty.',
+      },
+    ],
+    primaryBranchId: 'nalasopara',
+    availabilityNote: 'Active support 24/7 across all four local branch numbers.',
     schemaType: 'WebPage',
   },
 ];

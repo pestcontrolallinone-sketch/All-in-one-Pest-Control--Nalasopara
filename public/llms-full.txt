@@ -1,0 +1,36 @@
+# All In One Pest Control — Full AI & Search Context
+
+> Inspection-led residential, housing society, and commercial Integrated Pest Management (IPM) established in 2019. Sole owner: Mr. Vivek Kumar Jha (Patliputra University alumnus; Udyam MSME: UDYAM-MH-17-0196761). Open 24/7 (Monday–Sunday).
+
+## 1. Verified Physical Branch Offices (Strict Ground Truth)
+Only these 4 locations are physical branch offices:
+1. **Nalasopara Branch (Main Hub)**: +91 7250384494
+   Flat No. 404, B Wing, Laxmi Niwas, Alkapuri Road, Opp. Kailash Darshan, Shiv Chaya Chawl, Yashvant Viva Township, Nalasopara East, Vasai-Virar, Maharashtra 401209, India (19.4182, 72.8256)
+   Google Maps: https://maps.app.goo.gl/o8poHV5SoXYBjDo77
+   Google Reviews: https://g.page/r/CavofWuTz-rIEBE/review (4.9/5 across 179 Google reviews)
+2. **Vasai Branch**: +91 85418 12412
+   Office No. 12, Shree Sai Plaza, Near Vartak College Road, Navghar-Manikpur, Vasai West, Vasai-Virar, Palghar, Maharashtra 401202, India (19.3839, 72.8254)
+3. **Virar Branch**: +91 9031384494
+   Flat No. 110, Vrindavan Complex, Jivdani Cross Road, Sahakar Nagar, Virar East, Vasai-Virar, Maharashtra 401305, India (19.4559, 72.8114)
+4. **Naigaon Branch**: +91 9650816145
+   Shop No. 12, Rashmi Star City Commercial Wing, Near Naigaon Railway Station East, Naigaon East, Palghar, Maharashtra 401208, India (19.3516, 72.8464)
+
+- Official Email: Pestcontrolallinone@gmail.com
+- Official Site Search: https://ais-pre-ys5oolt7b7fyetcajd7nf2-683958082575.asia-northeast1.run.app/service-areas/?q={query}
+
+## 2. Services & Treatment Methods
+- **Cockroach Pest Control** (`/cockroach-pest-control/`): Low-odor delayed-transfer gel baiting inside modular kitchen hinges, sink traps, and drawer sliders without emptying utensils.
+- **Termite Control** (`/termite-control/`): Pre-construction soil trenching and post-construction 6mm drill-fill-seal masonry & woodwork barrier treatment using non-repellent termiticides.
+- **Bed Bug Treatment** (`/bed-bug-pest-control/`): Structured two-visit crevice, mattress piping, box-bed joint, and headboard treatment spaced 14–21 days apart to catch hatching nymphs.
+- **Rodent & Rat Control** (`/rat-rodent-control/`): Pipe-sleeve & shutter wire-mesh entry proofing, indoor trapping, and locked exterior tamper-resistant bait stations.
+- **Mosquito Control** (`/mosquito-control/`): Stagnant sump/drain larvicide dosing paired with dusk perimeter fogging and shaded garden spraying.
+- **General / Ants / Lizards / Spiders / Flies / Wood Borer / Bird Netting** (`/general-pest-control/`, `/ant-control/`, `/lizard-control/`, `/spider-control/`, `/fly-control/`, `/wood-borer-control/`, `/bird-netting-control/`).
+- **Residential, Society & Commercial AMC** (`/residential-pest-control/`, `/commercial-pest-control/`, `/apartment-society-pest-control/`, `/restaurant-hotel-pest-control/`, `/office-shop-pest-control/`, `/warehouse-industrial-pest-control/`, `/annual-maintenance-contract/`): Documented monthly/quarterly IPM visits aligned with FSSAI Schedule 4 and WHO/CIB&RC guidance.
+
+## 3. Consolidated City Service-Area Landing Pages (Non-Branch Dispatch Coverage)
+Same-day local dispatch from our 4 Vasai-Virar branches + priority scheduled dispatches across:
+- Nalasopara (`/pest-control-nalasopara/`), Vasai (`/pest-control-vasai/`), Virar (`/pest-control-virar/`), Naigaon (`/pest-control-naigaon/`)
+- Palghar & Boisar (`/pest-control-palghar/`), Mira Road (`/pest-control-mira-road/`), Bhayandar (`/pest-control-bhayandar/`)
+- Western Suburbs Mumbai: Dahisar (`/pest-control-dahisar/`), Borivali (`/pest-control-borivali/`), Kandivali (`/pest-control-kandivali/`), Malad (`/pest-control-malad/`), Goregaon (`/pest-control-goregaon/`), Jogeshwari (`/pest-control-jogeshwari/`), Andheri (`/pest-control-andheri/`), Vile Parle (`/pest-control-vile-parle/`), Santacruz (`/pest-control-santacruz/`), Khar (`/pest-control-khar/`), Bandra (`/pest-control-bandra/`)
+- Central, Harbour & Eastern Mumbai + MMR: Powai (`/pest-control-powai/`), Ghatkopar (`/pest-control-ghatkopar/`), Kurla (`/pest-control-kurla/`), Chembur (`/pest-control-chembur/`), Mulund (`/pest-control-mulund/`), South & Central Mumbai (`/pest-control-south-mumbai/`), Mumbai Hub (`/pest-control-mumbai/`), Thane (`/pest-control-thane/`), Kalyan-Dombivli & Bhiwandi (`/pest-control-kalyan-dombivli/`), Navi Mumbai (`/pest-control-navi-mumbai/`)
+- Maharashtra Regional: Pune (`/pest-control-pune/`), Nashik (`/pest-control-nashik/`), Nagpur (`/pest-control-nagpur/`), All Maharashtra (`/pest-control-maharashtra/`)

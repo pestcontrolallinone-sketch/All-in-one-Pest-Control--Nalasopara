@@ -38,13 +38,19 @@ export default function BlogArticleView({ post, onNavigate }: BlogArticleViewPro
             <span aria-hidden="true">·</span>
             <span>{post.publishedDate}</span>
             <span aria-hidden="true">·</span>
-            <time dateTime="2026-12-09" className="font-medium text-teal-800">
+            <time dateTime="2026-12-14" className="font-medium text-teal-800">
               Updated Dec 2026
             </time>
             <span aria-hidden="true">·</span>
             <span>{post.readTime}</span>
             <span aria-hidden="true">·</span>
-            <span>By {post.authorName}</span>
+            <a
+              href="/owner-vivek-kumar-jha/"
+              onClick={(e) => handleNav(e, '/owner-vivek-kumar-jha/')}
+              className="font-medium text-slate-700 hover:text-teal-800 hover:underline underline-offset-2"
+            >
+              By {post.authorName} ({post.authorRole})
+            </a>
           </div>
 
           <h1 className="font-display text-3xl font-extrabold tracking-tight text-slate-900 sm:text-4xl">
@@ -66,11 +72,40 @@ export default function BlogArticleView({ post, onNavigate }: BlogArticleViewPro
           showCaption={true}
         />
 
-        {post.sections.map((sec) => (
-          <section key={sec.h2} className="space-y-4">
+        {(post.sections.length > 0 || post.comparisonTable || post.faqs.length > 0) && (
+          <nav aria-label="On This Page" className="rounded-xl border border-slate-200 bg-slate-50/80 p-4">
+            <p className="text-xs font-bold uppercase tracking-wider text-slate-700">On This Page</p>
+            <ul className="mt-2.5 flex flex-wrap gap-x-5 gap-y-1.5 text-xs font-medium text-teal-800">
+              {post.sections.map((sec, idx) => (
+                <li key={sec.h2}>
+                  <a href={`#sec-${idx}`} className="hover:text-teal-950 hover:underline underline-offset-2">
+                    {sec.h2}
+                  </a>
+                </li>
+              ))}
+              {post.comparisonTable && (
+                <li>
+                  <a href="#comparison" className="hover:text-teal-950 hover:underline underline-offset-2">
+                    Comparison Table
+                  </a>
+                </li>
+              )}
+              {post.faqs.length > 0 && (
+                <li>
+                  <a href="#faqs" className="hover:text-teal-950 hover:underline underline-offset-2">
+                    FAQs
+                  </a>
+                </li>
+              )}
+            </ul>
+          </nav>
+        )}
+
+        {post.sections.map((sec, idx) => (
+          <section key={sec.h2} id={`sec-${idx}`} className="space-y-4 scroll-mt-24">
             <h2 className="font-display text-2xl font-bold text-slate-900">{sec.h2}</h2>
-            {sec.paragraphs.map((p, idx) => (
-              <p key={idx} className="text-base leading-relaxed text-slate-700">
+            {sec.paragraphs.map((p, idxP) => (
+              <p key={idxP} className="text-base leading-relaxed text-slate-700">
                 {p}
               </p>
             ))}
@@ -90,7 +125,52 @@ export default function BlogArticleView({ post, onNavigate }: BlogArticleViewPro
           </section>
         ))}
 
-        <FaqAccordion faqs={post.faqs} />
+        {post.comparisonTable && (
+          <section
+            id="comparison"
+            className="rounded-xl border border-slate-200 bg-white overflow-hidden scroll-mt-24"
+          >
+            <div className="border-b border-slate-200 bg-slate-50/80 px-6 py-4">
+              <h2 className="font-display text-lg font-bold text-slate-900">
+                {post.comparisonTable.caption}
+              </h2>
+            </div>
+            <div className="overflow-x-auto">
+              <table className="w-full text-left text-sm">
+                <caption className="sr-only">{post.comparisonTable.caption}</caption>
+                <thead>
+                  <tr className="border-b border-slate-200 bg-slate-50 text-xs font-semibold uppercase tracking-wider text-slate-700">
+                    {post.comparisonTable.headers.map((head) => (
+                      <th key={head} scope="col" className="px-5 py-3">
+                        {head}
+                      </th>
+                    ))}
+                  </tr>
+                </thead>
+                <tbody className="divide-y divide-slate-200">
+                  {post.comparisonTable.rows.map((row, rIdx) => (
+                    <tr key={rIdx} className="hover:bg-slate-50/60">
+                      {row.map((cell, cIdx) => (
+                        <td
+                          key={cIdx}
+                          className={`px-5 py-3.5 align-top ${
+                            cIdx === 0 ? 'font-semibold text-slate-900' : 'text-slate-600'
+                          }`}
+                        >
+                          {cell}
+                        </td>
+                      ))}
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </section>
+        )}
+
+        <div id="faqs" className="scroll-mt-24">
+          <FaqAccordion faqs={post.faqs} />
+        </div>
 
         <div className="rounded-xl border border-slate-200 bg-white p-6 space-y-4">
           <h2 className="font-display text-xl font-bold text-slate-900">Need an On-Site Inspection?</h2>

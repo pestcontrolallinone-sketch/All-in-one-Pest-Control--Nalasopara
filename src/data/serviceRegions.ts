@@ -1,11 +1,12 @@
 import { ImageSeoSpec } from '../types/seo';
 import { makeImageSpec } from './business';
-import { MICRO_LOCALITIES, MICRO_LOCALITIES_BY_CITY } from './cityMicroLocalities';
+import { MICRO_LOCALITIES_BY_CITY } from './cityMicroLocalities';
 
 export type RegionGroupId =
   | 'vasai-virar-core'
   | 'mira-western'
-  | 'east-thane-palghar';
+  | 'east-thane-palghar'
+  | 'maharashtra-metro';
 
 export interface ServiceRegionDef {
   id: string;
@@ -20,13 +21,12 @@ export interface ServiceRegionDef {
   localities: { label: string; url: string }[];
 }
 
-const TOTAL_LOCATION_GUIDE_COUNT = 65 + MICRO_LOCALITIES.length;
-
 export const REGION_GROUP_TABS: { id: 'all' | RegionGroupId; label: string }[] = [
-  { id: 'all', label: `All 24 Cities (${TOTAL_LOCATION_GUIDE_COUNT} Pages)` },
+  { id: 'all', label: 'All 31 Regions (City Landing Pages)' },
   { id: 'vasai-virar-core', label: 'Nalasopara · Vasai · Virar · Naigaon' },
   { id: 'mira-western', label: 'Mira-Bhayandar & Western Suburbs' },
   { id: 'east-thane-palghar', label: 'Eastern Suburbs · Thane · Palghar' },
+  { id: 'maharashtra-metro', label: 'Navi Mumbai · Pune · Nashik · Nagpur' },
 ];
 
 export const SERVICE_REGIONS: ServiceRegionDef[] = [
@@ -47,25 +47,25 @@ export const SERVICE_REGIONS: ServiceRegionDef[] = [
       'Same-day technician arrival across Nalasopara East & West apartments and shops.'
     ),
     localities: [
-      { label: 'Nalasopara East', url: '/pest-control-nalasopara-east/' },
-      { label: 'Nalasopara West', url: '/pest-control-nalasopara-west/' },
-      { label: 'Achole Road', url: '/pest-control-achole-road/' },
-      { label: 'Tulinj Road', url: '/pest-control-tulinj-road/' },
-      { label: 'Yashvant Viva Township', url: '/pest-control-yashvant-viva/' },
-      { label: 'Central Park', url: '/pest-control-central-park-nalasopara/' },
-      { label: 'Moregaon', url: '/pest-control-moregaon/' },
-      { label: 'Oswal Nagari', url: '/pest-control-oswal-nagari/' },
-      { label: 'Santosh Bhuvan', url: '/pest-control-santosh-bhuvan/' },
-      { label: 'Pelhar', url: '/pest-control-pelhar/' },
-      { label: 'Bilalpada', url: '/pest-control-bilalpada/' },
-      { label: 'Dhaniv', url: '/pest-control-dhaniv/' },
-      { label: 'Waliv Belt', url: '/pest-control-waliv/' },
-      { label: 'Nilemore', url: '/pest-control-nilemore/' },
-      { label: 'Sopara Gaon', url: '/pest-control-sopara-gaon/' },
-      { label: 'Samel Pada', url: '/pest-control-samel-pada/' },
-      { label: 'Patankar Park', url: '/pest-control-patankar-park/' },
-      { label: 'Panchal Nagar', url: '/pest-control-panchal-nagar/' },
-      { label: 'Sri Prastha', url: '/pest-control-sri-prastha/' },
+      { label: 'Nalasopara East', url: '/pest-control-nalasopara/' },
+      { label: 'Nalasopara West', url: '/pest-control-nalasopara/' },
+      { label: 'Achole Road', url: '/pest-control-nalasopara/' },
+      { label: 'Tulinj Road', url: '/pest-control-nalasopara/' },
+      { label: 'Yashvant Viva Township', url: '/pest-control-nalasopara/' },
+      { label: 'Central Park', url: '/pest-control-nalasopara/' },
+      { label: 'Moregaon', url: '/pest-control-nalasopara/' },
+      { label: 'Oswal Nagari', url: '/pest-control-nalasopara/' },
+      { label: 'Santosh Bhuvan', url: '/pest-control-nalasopara/' },
+      { label: 'Pelhar', url: '/pest-control-nalasopara/' },
+      { label: 'Bilalpada', url: '/pest-control-nalasopara/' },
+      { label: 'Dhaniv', url: '/pest-control-nalasopara/' },
+      { label: 'Waliv Belt', url: '/pest-control-nalasopara/' },
+      { label: 'Nilemore', url: '/pest-control-nalasopara/' },
+      { label: 'Sopara Gaon', url: '/pest-control-nalasopara/' },
+      { label: 'Samel Pada', url: '/pest-control-nalasopara/' },
+      { label: 'Patankar Park', url: '/pest-control-nalasopara/' },
+      { label: 'Panchal Nagar', url: '/pest-control-nalasopara/' },
+      { label: 'Sri Prastha', url: '/pest-control-nalasopara/' },
     ],
   },
   {
@@ -85,15 +85,14 @@ export const SERVICE_REGIONS: ServiceRegionDef[] = [
       'Direct commercial, industrial, and residential support from our Vasai Branch.'
     ),
     localities: [
-      { label: 'Vasai (Main Hub)', url: '/pest-control-vasai/' },
-      { label: 'Vasai East', url: '/pest-control-vasai-east/' },
-      { label: 'Vasai West', url: '/pest-control-vasai-west/' },
-      { label: 'Evershine City', url: '/pest-control-evershine-city/' },
-      { label: 'Vasant Nagari & Madhuban', url: '/pest-control-vasant-nagari/' },
-      { label: 'Navghar-Manikpur', url: '/pest-control-navghar-manikpur/' },
-      { label: 'Sativali Industrial Belt', url: '/pest-control-sativali/' },
-      { label: 'Waliv Industrial Belt', url: '/pest-control-waliv/' },
-      ...(MICRO_LOCALITIES_BY_CITY.vasai || []),
+      { label: 'Vasai East', url: '/pest-control-vasai/' },
+      { label: 'Vasai West', url: '/pest-control-vasai/' },
+      { label: 'Evershine City', url: '/pest-control-vasai/' },
+      { label: 'Vasant Nagari & Madhuban', url: '/pest-control-vasai/' },
+      { label: 'Navghar-Manikpur', url: '/pest-control-vasai/' },
+      { label: 'Sativali Industrial Belt', url: '/pest-control-vasai/' },
+      { label: 'Waliv Industrial Belt', url: '/pest-control-vasai/' },
+      ...(MICRO_LOCALITIES_BY_CITY.vasai || []).map((m) => ({ label: m.label, url: '/pest-control-vasai/' })),
       { label: 'Vasai Branch Details', url: '/branches/vasai/' },
     ],
   },
@@ -114,14 +113,13 @@ export const SERVICE_REGIONS: ServiceRegionDef[] = [
       'Dedicated Virar branch covering Global City, Sahakar Nagar, Bolinj, and Arnala.'
     ),
     localities: [
-      { label: 'Virar (Main Hub)', url: '/pest-control-virar/' },
-      { label: 'Virar East', url: '/pest-control-virar-east/' },
-      { label: 'Virar West', url: '/pest-control-virar-west/' },
-      { label: 'Global City Virar', url: '/pest-control-global-city-virar/' },
-      { label: 'Bolinj & Agashi', url: '/pest-control-bolinj-virar/' },
-      { label: 'Sahakar Nagar & Jivdani', url: '/pest-control-sahakar-nagar-virar/' },
-      { label: 'Arnala & Coastal Virar', url: '/pest-control-arnala-virar/' },
-      ...(MICRO_LOCALITIES_BY_CITY.virar || []),
+      { label: 'Virar East', url: '/pest-control-virar/' },
+      { label: 'Virar West', url: '/pest-control-virar/' },
+      { label: 'Global City Virar', url: '/pest-control-virar/' },
+      { label: 'Bolinj & Agashi', url: '/pest-control-virar/' },
+      { label: 'Sahakar Nagar & Jivdani', url: '/pest-control-virar/' },
+      { label: 'Arnala & Coastal Virar', url: '/pest-control-virar/' },
+      ...(MICRO_LOCALITIES_BY_CITY.virar || []).map((m) => ({ label: m.label, url: '/pest-control-virar/' })),
       { label: 'Virar Branch Details', url: '/branches/virar/' },
     ],
   },
@@ -142,12 +140,11 @@ export const SERVICE_REGIONS: ServiceRegionDef[] = [
       'On-ground service from our Rashmi Star City office near Naigaon Station East.'
     ),
     localities: [
-      { label: 'Naigaon (Main Hub)', url: '/pest-control-naigaon/' },
-      { label: 'Naigaon East', url: '/pest-control-naigaon-east/' },
-      { label: 'Naigaon West', url: '/pest-control-naigaon-west/' },
-      { label: 'Rashmi Star City', url: '/pest-control-rashmi-star-city/' },
-      { label: 'Sunteck WestWorld', url: '/pest-control-sunteck-westworld/' },
-      ...(MICRO_LOCALITIES_BY_CITY.naigaon || []),
+      { label: 'Naigaon East', url: '/pest-control-naigaon/' },
+      { label: 'Naigaon West', url: '/pest-control-naigaon/' },
+      { label: 'Rashmi Star City', url: '/pest-control-naigaon/' },
+      { label: 'Sunteck WestWorld', url: '/pest-control-naigaon/' },
+      ...(MICRO_LOCALITIES_BY_CITY.naigaon || []).map((m) => ({ label: m.label, url: '/pest-control-naigaon/' })),
       { label: 'Naigaon Branch Details', url: '/branches/naigaon/' },
     ],
   },
@@ -168,9 +165,9 @@ export const SERVICE_REGIONS: ServiceRegionDef[] = [
       'Confirmed-slot home and shop pest control across Mira Road.'
     ),
     localities: [
-      { label: 'Mira Road (Main Hub)', url: '/pest-control-mira-road/' },
-      { label: 'Mira Bhayandar Hub', url: '/pest-control-mira-bhayandar/' },
-      ...(MICRO_LOCALITIES_BY_CITY['mira-road'] || []),
+      { label: 'Mira Road Landing Page', url: '/pest-control-mira-road/' },
+      { label: 'Mira Bhayandar Belt', url: '/pest-control-mira-road/' },
+      ...(MICRO_LOCALITIES_BY_CITY['mira-road'] || []).map((m) => ({ label: m.label, url: '/pest-control-mira-road/' })),
     ],
   },
   {
@@ -190,9 +187,9 @@ export const SERVICE_REGIONS: ServiceRegionDef[] = [
       'Scheduled home, society, and eatery pest control in Bhayandar.'
     ),
     localities: [
-      { label: 'Bhayandar (Main Hub)', url: '/pest-control-bhayandar/' },
-      { label: 'Mira Bhayandar Corridor', url: '/pest-control-mira-bhayandar/' },
-      ...(MICRO_LOCALITIES_BY_CITY.bhayandar || []),
+      { label: 'Bhayandar Landing Page', url: '/pest-control-bhayandar/' },
+      { label: 'Mira Road Corridor', url: '/pest-control-mira-road/' },
+      ...(MICRO_LOCALITIES_BY_CITY.bhayandar || []).map((m) => ({ label: m.label, url: '/pest-control-bhayandar/' })),
     ],
   },
   {
@@ -212,8 +209,8 @@ export const SERVICE_REGIONS: ServiceRegionDef[] = [
       'Confirmed-window apartment and clinic pest control in Dahisar.'
     ),
     localities: [
-      { label: 'Dahisar (Main Hub)', url: '/pest-control-dahisar/' },
-      ...(MICRO_LOCALITIES_BY_CITY.dahisar || []),
+      { label: 'Dahisar Landing Page', url: '/pest-control-dahisar/' },
+      ...(MICRO_LOCALITIES_BY_CITY.dahisar || []).map((m) => ({ label: m.label, url: '/pest-control-dahisar/' })),
     ],
   },
   {
@@ -233,8 +230,8 @@ export const SERVICE_REGIONS: ServiceRegionDef[] = [
       'Dedicated morning and weekend residential slots across Borivali.'
     ),
     localities: [
-      { label: 'Borivali (Main Hub)', url: '/pest-control-borivali/' },
-      ...(MICRO_LOCALITIES_BY_CITY.borivali || []),
+      { label: 'Borivali Landing Page', url: '/pest-control-borivali/' },
+      ...(MICRO_LOCALITIES_BY_CITY.borivali || []).map((m) => ({ label: m.label, url: '/pest-control-borivali/' })),
     ],
   },
   {
@@ -254,8 +251,8 @@ export const SERVICE_REGIONS: ServiceRegionDef[] = [
       'Flat, clinic, and eatery pest control in Thakur Village, Mahavir Nagar & Charkop.'
     ),
     localities: [
-      { label: 'Kandivali (Main Hub)', url: '/pest-control-kandivali/' },
-      ...(MICRO_LOCALITIES_BY_CITY.kandivali || []),
+      { label: 'Kandivali Landing Page', url: '/pest-control-kandivali/' },
+      ...(MICRO_LOCALITIES_BY_CITY.kandivali || []).map((m) => ({ label: m.label, url: '/pest-control-kandivali/' })),
     ],
   },
   {
@@ -275,8 +272,8 @@ export const SERVICE_REGIONS: ServiceRegionDef[] = [
       'Confirmed-slot home and IT office pest treatments across Malad.'
     ),
     localities: [
-      { label: 'Malad (Main Hub)', url: '/pest-control-malad/' },
-      ...(MICRO_LOCALITIES_BY_CITY.malad || []),
+      { label: 'Malad Landing Page', url: '/pest-control-malad/' },
+      ...(MICRO_LOCALITIES_BY_CITY.malad || []).map((m) => ({ label: m.label, url: '/pest-control-malad/' })),
     ],
   },
   {
@@ -296,8 +293,8 @@ export const SERVICE_REGIONS: ServiceRegionDef[] = [
       'Pre-booked residential and commercial pest care in Goregaon.'
     ),
     localities: [
-      { label: 'Goregaon (Main Hub)', url: '/pest-control-goregaon/' },
-      ...(MICRO_LOCALITIES_BY_CITY.goregaon || []),
+      { label: 'Goregaon Landing Page', url: '/pest-control-goregaon/' },
+      ...(MICRO_LOCALITIES_BY_CITY.goregaon || []).map((m) => ({ label: m.label, url: '/pest-control-goregaon/' })),
     ],
   },
   {
@@ -317,8 +314,8 @@ export const SERVICE_REGIONS: ServiceRegionDef[] = [
       'Furniture termite, bed bug, and kitchen cockroach care in Jogeshwari.'
     ),
     localities: [
-      { label: 'Jogeshwari (Main Hub)', url: '/pest-control-jogeshwari/' },
-      ...(MICRO_LOCALITIES_BY_CITY.jogeshwari || []),
+      { label: 'Jogeshwari Landing Page', url: '/pest-control-jogeshwari/' },
+      ...(MICRO_LOCALITIES_BY_CITY.jogeshwari || []).map((m) => ({ label: m.label, url: '/pest-control-jogeshwari/' })),
     ],
   },
   {
@@ -338,10 +335,9 @@ export const SERVICE_REGIONS: ServiceRegionDef[] = [
       'After-hours office pantry and home cockroach/rodent solutions in Andheri.'
     ),
     localities: [
-      { label: 'Andheri (Main Hub)', url: '/pest-control-andheri/' },
-      { label: 'Andheri East', url: '/pest-control-andheri-east/' },
-      { label: 'Andheri West', url: '/pest-control-andheri-west/' },
-      ...(MICRO_LOCALITIES_BY_CITY.andheri || []),
+      { label: 'Andheri East', url: '/pest-control-andheri/' },
+      { label: 'Andheri West', url: '/pest-control-andheri/' },
+      ...(MICRO_LOCALITIES_BY_CITY.andheri || []).map((m) => ({ label: m.label, url: '/pest-control-andheri/' })),
     ],
   },
   {
@@ -361,8 +357,8 @@ export const SERVICE_REGIONS: ServiceRegionDef[] = [
       'Quiet residential and clinic pest visits across Vile Parle East & West.'
     ),
     localities: [
-      { label: 'Vile Parle (Main Hub)', url: '/pest-control-vile-parle/' },
-      ...(MICRO_LOCALITIES_BY_CITY['vile-parle'] || []),
+      { label: 'Vile Parle Landing Page', url: '/pest-control-vile-parle/' },
+      ...(MICRO_LOCALITIES_BY_CITY['vile-parle'] || []).map((m) => ({ label: m.label, url: '/pest-control-vile-parle/' })),
     ],
   },
   {
@@ -382,8 +378,8 @@ export const SERVICE_REGIONS: ServiceRegionDef[] = [
       'Scheduled home, university-area flat, and office visits in Santacruz.'
     ),
     localities: [
-      { label: 'Santacruz (Main Hub)', url: '/pest-control-santacruz/' },
-      ...(MICRO_LOCALITIES_BY_CITY.santacruz || []),
+      { label: 'Santacruz Landing Page', url: '/pest-control-santacruz/' },
+      ...(MICRO_LOCALITIES_BY_CITY.santacruz || []).map((m) => ({ label: m.label, url: '/pest-control-santacruz/' })),
     ],
   },
   {
@@ -403,8 +399,8 @@ export const SERVICE_REGIONS: ServiceRegionDef[] = [
       'Discreet interior woodwork and low-odor kitchen care across Khar.'
     ),
     localities: [
-      { label: 'Khar (Main Hub)', url: '/pest-control-khar/' },
-      ...(MICRO_LOCALITIES_BY_CITY.khar || []),
+      { label: 'Khar Landing Page', url: '/pest-control-khar/' },
+      ...(MICRO_LOCALITIES_BY_CITY.khar || []).map((m) => ({ label: m.label, url: '/pest-control-khar/' })),
     ],
   },
   {
@@ -424,8 +420,8 @@ export const SERVICE_REGIONS: ServiceRegionDef[] = [
       'Low-odor apartment, bungalow, and restaurant care across Bandra.'
     ),
     localities: [
-      { label: 'Bandra (Main Hub)', url: '/pest-control-bandra/' },
-      ...(MICRO_LOCALITIES_BY_CITY.bandra || []),
+      { label: 'Bandra Landing Page', url: '/pest-control-bandra/' },
+      ...(MICRO_LOCALITIES_BY_CITY.bandra || []).map((m) => ({ label: m.label, url: '/pest-control-bandra/' })),
     ],
   },
   {
@@ -445,8 +441,8 @@ export const SERVICE_REGIONS: ServiceRegionDef[] = [
       'Confirmed route slots for Hiranandani, Chandivali, and Nahar complexes.'
     ),
     localities: [
-      { label: 'Powai (Main Hub)', url: '/pest-control-powai/' },
-      ...(MICRO_LOCALITIES_BY_CITY.powai || []),
+      { label: 'Powai Landing Page', url: '/pest-control-powai/' },
+      ...(MICRO_LOCALITIES_BY_CITY.powai || []).map((m) => ({ label: m.label, url: '/pest-control-powai/' })),
     ],
   },
   {
@@ -466,8 +462,8 @@ export const SERVICE_REGIONS: ServiceRegionDef[] = [
       'Scheduled home and sweet-shop pest control in Ghatkopar East & West.'
     ),
     localities: [
-      { label: 'Ghatkopar (Main Hub)', url: '/pest-control-ghatkopar/' },
-      ...(MICRO_LOCALITIES_BY_CITY.ghatkopar || []),
+      { label: 'Ghatkopar Landing Page', url: '/pest-control-ghatkopar/' },
+      ...(MICRO_LOCALITIES_BY_CITY.ghatkopar || []).map((m) => ({ label: m.label, url: '/pest-control-ghatkopar/' })),
     ],
   },
   {
@@ -487,8 +483,8 @@ export const SERVICE_REGIONS: ServiceRegionDef[] = [
       'Rodent exclusion and kitchen pest care across Kurla and LBS Marg.'
     ),
     localities: [
-      { label: 'Kurla (Main Hub)', url: '/pest-control-kurla/' },
-      ...(MICRO_LOCALITIES_BY_CITY.kurla || []),
+      { label: 'Kurla Landing Page', url: '/pest-control-kurla/' },
+      ...(MICRO_LOCALITIES_BY_CITY.kurla || []).map((m) => ({ label: m.label, url: '/pest-control-kurla/' })),
     ],
   },
   {
@@ -508,8 +504,8 @@ export const SERVICE_REGIONS: ServiceRegionDef[] = [
       'Preventive termite drilling and society mosquito care across Chembur.'
     ),
     localities: [
-      { label: 'Chembur (Main Hub)', url: '/pest-control-chembur/' },
-      ...(MICRO_LOCALITIES_BY_CITY.chembur || []),
+      { label: 'Chembur Landing Page', url: '/pest-control-chembur/' },
+      ...(MICRO_LOCALITIES_BY_CITY.chembur || []).map((m) => ({ label: m.label, url: '/pest-control-chembur/' })),
     ],
   },
   {
@@ -529,8 +525,8 @@ export const SERVICE_REGIONS: ServiceRegionDef[] = [
       'Scheduled home and society visits across Mulund East & West.'
     ),
     localities: [
-      { label: 'Mulund (Main Hub)', url: '/pest-control-mulund/' },
-      ...(MICRO_LOCALITIES_BY_CITY.mulund || []),
+      { label: 'Mulund Landing Page', url: '/pest-control-mulund/' },
+      ...(MICRO_LOCALITIES_BY_CITY.mulund || []).map((m) => ({ label: m.label, url: '/pest-control-mulund/' })),
     ],
   },
   {
@@ -550,9 +546,9 @@ export const SERVICE_REGIONS: ServiceRegionDef[] = [
       'Pre-booked termite, cockroach, and garden mosquito control across Thane.'
     ),
     localities: [
-      { label: 'Thane (Main Hub)', url: '/pest-control-thane/' },
-      { label: 'Ghodbunder Road', url: '/pest-control-ghodbunder-road/' },
-      ...(MICRO_LOCALITIES_BY_CITY.thane || []),
+      { label: 'Thane Landing Page', url: '/pest-control-thane/' },
+      { label: 'Ghodbunder Road', url: '/pest-control-thane/' },
+      ...(MICRO_LOCALITIES_BY_CITY.thane || []).map((m) => ({ label: m.label, url: '/pest-control-thane/' })),
     ],
   },
   {
@@ -572,9 +568,167 @@ export const SERVICE_REGIONS: ServiceRegionDef[] = [
       'Planned residential and storage-unit pest inspections across Palghar & Boisar.'
     ),
     localities: [
-      { label: 'Palghar (Main Hub)', url: '/pest-control-palghar/' },
-      { label: 'Boisar & MIDC Belt', url: '/pest-control-boisar/' },
-      ...(MICRO_LOCALITIES_BY_CITY.palghar || []),
+      { label: 'Palghar Landing Page', url: '/pest-control-palghar/' },
+      { label: 'Boisar & Tarapur MIDC', url: '/pest-control-palghar/' },
+      { label: 'Dahanu, Kelva & Wada', url: '/pest-control-palghar/' },
+      ...(MICRO_LOCALITIES_BY_CITY.palghar || []).map((m) => ({ label: m.label, url: '/pest-control-palghar/' })),
+    ],
+  },
+  {
+    id: 'south-mumbai',
+    number: '25',
+    regionName: 'South & Central Mumbai',
+    hubUrl: '/pest-control-south-mumbai/',
+    group: 'mira-western',
+    branchId: 'nalasopara',
+    isSameDayLocal: false,
+    summary:
+      'Priority scheduled coverage for Colaba, Marine Lines, Grant Road, Worli, Lower Parel, Dadar, Prabhadevi, Mahim, Sion & Matunga apartments, heritage buildings, and hospitality spaces.',
+    image: makeImageSpec(
+      'locMumbai',
+      'all-in-one-pest-control-south-mumbai-service.jpg',
+      'All In One Pest Control specialist servicing South and Central Mumbai buildings',
+      'Scheduled home and commercial service from Colaba to Dadar & Sion.'
+    ),
+    localities: [
+      { label: 'Colaba, Marine Lines & Grant Road', url: '/pest-control-south-mumbai/' },
+      { label: 'Worli, Lower Parel & Prabhadevi', url: '/pest-control-south-mumbai/' },
+      { label: 'Dadar, Mahim, Sion & Matunga', url: '/pest-control-south-mumbai/' },
+    ],
+  },
+  {
+    id: 'kalyan-dombivli',
+    number: '26',
+    regionName: 'Kalyan-Dombivli & Bhiwandi',
+    hubUrl: '/pest-control-kalyan-dombivli/',
+    group: 'east-thane-palghar',
+    branchId: 'nalasopara',
+    isSameDayLocal: false,
+    summary:
+      'Scheduled visits across Kalyan East/West, Dombivli, Kalwa, Mumbra, Ulhasnagar, Ambernath, Badlapur, and Bhiwandi logistics godowns for homes and warehouses.',
+    image: makeImageSpec(
+      'areaThaneCorridor',
+      'all-in-one-pest-control-kalyan-dombivli-service.jpg',
+      'Pest inspection and society protection in Kalyan-Dombivli residential complexes',
+      'Scheduled flat gel, termite, and Bhiwandi godown rodent protection.'
+    ),
+    localities: [
+      { label: 'Kalyan East & West', url: '/pest-control-kalyan-dombivli/' },
+      { label: 'Dombivli East & West', url: '/pest-control-kalyan-dombivli/' },
+      { label: 'Ulhasnagar, Ambernath & Badlapur', url: '/pest-control-kalyan-dombivli/' },
+      { label: 'Bhiwandi Godowns & Kalwa', url: '/pest-control-kalyan-dombivli/' },
+    ],
+  },
+  {
+    id: 'navi-mumbai',
+    number: '27',
+    regionName: 'Navi Mumbai',
+    hubUrl: '/pest-control-navi-mumbai/',
+    group: 'maharashtra-metro',
+    branchId: 'nalasopara',
+    isSameDayLocal: false,
+    summary:
+      'Covering Vashi, Sanpada, Nerul, Seawoods, CBD Belapur, Kharghar, Kamothe, Panvel, Airoli, Ghansoli, Koparkhairane, Taloja & Ulwe nodes on scheduled routes.',
+    image: makeImageSpec(
+      'areaPowaiEastern',
+      'all-in-one-pest-control-navi-mumbai-service.jpg',
+      'Modern housing tower perimeter inspection in Navi Mumbai',
+      'Scheduled flat, kitchen & society pest protection across Navi Mumbai.'
+    ),
+    localities: [
+      { label: 'Vashi, Sanpada & Turbhe', url: '/pest-control-navi-mumbai/' },
+      { label: 'Nerul, Seawoods & CBD Belapur', url: '/pest-control-navi-mumbai/' },
+      { label: 'Kharghar, Kamothe, Panvel & Ulwe', url: '/pest-control-navi-mumbai/' },
+      { label: 'Airoli, Ghansoli, Koparkhairane & Taloja', url: '/pest-control-navi-mumbai/' },
+    ],
+  },
+  {
+    id: 'pune',
+    number: '28',
+    regionName: 'Pune & Pimpri-Chinchwad',
+    hubUrl: '/pest-control-pune/',
+    group: 'maharashtra-metro',
+    branchId: 'nalasopara',
+    isSameDayLocal: false,
+    summary:
+      'Scheduled Maharashtra society, IT-corridor apartment, PG bed-bug, and Chakan/Talegaon industrial projects across Pune, Pimpri-Chinchwad, Wakad, Hinjewadi, Baner, Kothrud, Hadapsar & Kharadi.',
+    image: makeImageSpec(
+      'areaAndheriOffice',
+      'all-in-one-pest-control-pune-society-service.jpg',
+      'Commercial office and residential project pest control scheduling in Pune',
+      'Pre-booked residential, IT pantry & Chakan industrial pest projects.'
+    ),
+    localities: [
+      { label: 'Hinjewadi, Wakad, Baner & Balewadi', url: '/pest-control-pune/' },
+      { label: 'Kothrud, Hadapsar, Kharadi & Viman Nagar', url: '/pest-control-pune/' },
+      { label: 'Pimpri-Chinchwad, Chakan, Talegaon & Lonavala', url: '/pest-control-pune/' },
+    ],
+  },
+  {
+    id: 'nashik',
+    number: '29',
+    regionName: 'Nashik',
+    hubUrl: '/pest-control-nashik/',
+    group: 'maharashtra-metro',
+    branchId: 'nalasopara',
+    isSameDayLocal: false,
+    summary:
+      'Pre-booked residential bungalow termite treatment, villa protection, and Satpur & Ambad MIDC industrial/godown rodent management across Nashik.',
+    image: makeImageSpec(
+      'areaPalgharHomes',
+      'all-in-one-pest-control-nashik-service.jpg',
+      'Independent home and industrial perimeter pest management in Nashik',
+      'Scheduled bungalow termite & Satpur-Ambad MIDC warehouse care.'
+    ),
+    localities: [
+      { label: 'Nashik Road, Panchavati & Gangapur Road', url: '/pest-control-nashik/' },
+      { label: 'College Road, Indira Nagar & Sinnar', url: '/pest-control-nashik/' },
+      { label: 'Satpur & Ambad MIDC, Igatpuri & Malegaon', url: '/pest-control-nashik/' },
+    ],
+  },
+  {
+    id: 'nagpur',
+    number: '30',
+    regionName: 'Nagpur',
+    hubUrl: '/pest-control-nagpur/',
+    group: 'maharashtra-metro',
+    branchId: 'nalasopara',
+    isSameDayLocal: false,
+    summary:
+      'Scheduled residential and commercial pest projects across Dharampeth, Manish Nagar, Wardha Road, Sadar, Civil Lines, Sitabuldi, Hingna & MIHAN.',
+    image: makeImageSpec(
+      'areaVasaiCommercial',
+      'all-in-one-pest-control-nagpur-service.jpg',
+      'Commercial facility perimeter pest inspection for Nagpur & MIHAN projects',
+      'Scheduled bungalow termite and MIHAN / Hingna commercial service.'
+    ),
+    localities: [
+      { label: 'Dharampeth, Civil Lines, Sadar & Sitabuldi', url: '/pest-control-nagpur/' },
+      { label: 'Manish Nagar, Wardha Road & Kamptee', url: '/pest-control-nagpur/' },
+      { label: 'Hingna MIDC & MIHAN SEZ', url: '/pest-control-nagpur/' },
+    ],
+  },
+  {
+    id: 'maharashtra',
+    number: '31',
+    regionName: 'All Maharashtra Commercial & Regional',
+    hubUrl: '/pest-control-maharashtra/',
+    group: 'maharashtra-metro',
+    branchId: 'nalasopara',
+    isSameDayLocal: false,
+    summary:
+      'Multi-city Maharashtra commercial, pre-construction termite, and godown projects across Chhatrapati Sambhajinagar, Kolhapur, Solapur, Sangli, Satara, Ahilyanagar, Jalgaon, Amravati, Ratnagiri & Alibaug.',
+    image: makeImageSpec(
+      'commercialFacility',
+      'all-in-one-pest-control-maharashtra-regional.jpg',
+      'Statewide Maharashtra commercial and institutional pest management',
+      'Scheduled Maharashtra multi-city commercial & anti-termite project hub.'
+    ),
+    localities: [
+      { label: 'Chhatrapati Sambhajinagar, Jalgaon, Dhule & Nanded', url: '/pest-control-maharashtra/' },
+      { label: 'Kolhapur, Sangli, Satara & Solapur', url: '/pest-control-maharashtra/' },
+      { label: 'Ahilyanagar, Amravati, Akola & Chandrapur', url: '/pest-control-maharashtra/' },
+      { label: 'Ratnagiri, Sindhudurg, Chiplun, Alibaug & Pen', url: '/pest-control-maharashtra/' },
     ],
   },
 ];

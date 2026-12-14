@@ -57,8 +57,8 @@ export const BRANCH_PAGES: PageRecord[] = [
     ],
     internalLinks: [
       { label: 'Pest Control Nalasopara', url: '/pest-control-nalasopara/' },
-      { label: 'Pest Control Nalasopara East', url: '/pest-control-nalasopara-east/' },
-      { label: 'Pest Control Nalasopara West', url: '/pest-control-nalasopara-west/' },
+      { label: 'Pest Control Vasai', url: '/pest-control-vasai/' },
+      { label: 'Pest Control Virar', url: '/pest-control-virar/' },
       { label: 'All Branches', url: '/branches/' },
     ],
     externalReferences: [AUTHORITATIVE_EXTERNAL_REFS.vvcmc],
@@ -132,8 +132,8 @@ export const BRANCH_PAGES: PageRecord[] = [
     ],
     internalLinks: [
       { label: 'Pest Control Vasai', url: '/pest-control-vasai/' },
-      { label: 'Pest Control Vasai East', url: '/pest-control-vasai-east/' },
-      { label: 'Pest Control Vasai West', url: '/pest-control-vasai-west/' },
+      { label: 'Pest Control Nalasopara', url: '/pest-control-nalasopara/' },
+      { label: 'Pest Control Naigaon', url: '/pest-control-naigaon/' },
       { label: 'All 4 Branches', url: '/branches/' },
     ],
     externalReferences: [AUTHORITATIVE_EXTERNAL_REFS.vvcmc],
@@ -208,9 +208,9 @@ export const BRANCH_PAGES: PageRecord[] = [
     ],
     internalLinks: [
       { label: 'Pest Control Virar', url: '/pest-control-virar/' },
-      { label: 'Pest Control Virar East', url: '/pest-control-virar-east/' },
-      { label: 'Pest Control Virar West', url: '/pest-control-virar-west/' },
       { label: 'Pest Control Palghar', url: '/pest-control-palghar/' },
+      { label: 'Pest Control Nalasopara', url: '/pest-control-nalasopara/' },
+      { label: 'All 4 Branches', url: '/branches/' },
     ],
     externalReferences: [AUTHORITATIVE_EXTERNAL_REFS.vvcmc],
     faqs: [
@@ -279,8 +279,8 @@ export const BRANCH_PAGES: PageRecord[] = [
     ],
     internalLinks: [
       { label: 'Pest Control Naigaon', url: '/pest-control-naigaon/' },
-      { label: 'Pest Control Naigaon East', url: '/pest-control-naigaon-east/' },
       { label: 'Pest Control Mira Road', url: '/pest-control-mira-road/' },
+      { label: 'Pest Control Vasai', url: '/pest-control-vasai/' },
       { label: 'Pest Control Mumbai', url: '/pest-control-mumbai/' },
     ],
     externalReferences: [AUTHORITATIVE_EXTERNAL_REFS.fssai],

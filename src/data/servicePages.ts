@@ -26,6 +26,15 @@ interface ServiceTemplateInput {
   imageCaption: string;
   faqs: { question: string; answer: string }[];
   externalRefKey: keyof typeof AUTHORITATIVE_EXTERNAL_REFS;
+  comparisonTable?: {
+    caption: string;
+    headers: string[];
+    rows: string[][];
+  };
+  howToSteps?: {
+    name: string;
+    text: string;
+  }[];
 }
 
 const SERVICE_INPUTS: ServiceTemplateInput[] = [
@@ -94,6 +103,33 @@ const SERVICE_INPUTS: ServiceTemplateInput[] = [
       },
     ],
     externalRefKey: 'fssai',
+    comparisonTable: {
+      caption: 'Cockroach Gel Baiting vs. Household Aerosol Spray vs. Commercial Drain Treatment',
+      headers: ['Method', 'Best For', 'Kitchen Vacating Needed?', 'Colony Impact'],
+      rows: [
+        ['Odorless Gel Baiting', 'Modular kitchens, hinges & German cockroaches', 'No — stay inside normally', 'Transfers bait back to hidden nymphs over 7–14 days'],
+        ['Residual Drain & Crack Care', 'American cockroaches in bathroom & sink traps', 'Stay clear of wet drains 1–2 hrs', 'Blocks migration from shared building shafts'],
+        ['Supermarket Aerosol Spray', 'Instant knockdown of 1–2 visible bugs', 'Strong chemical odor', 'Scatters hidden colonies deeper into wall gaps'],
+      ],
+    },
+    howToSteps: [
+      {
+        name: 'Inspect Kitchen Harbourages & Drains',
+        text: 'Check modular cabinet hinges, microwave vents, refrigerator compressor trays, and under-sink traps to distinguish German vs. American cockroaches.',
+      },
+      {
+        name: 'Place Micro-Dot Gel Baits Concealed Inside Hinges',
+        text: 'Apply low-odor gel droplets strictly inside dark hinge plates, drawer sliders, and appliance gaps away from food plates.',
+      },
+      {
+        name: 'Treat Bathroom & Utility Floor Traps',
+        text: 'Apply targeted residual spot treatment along floor drains and plumbing collars so drainage migrants cannot enter.',
+      },
+      {
+        name: 'Follow 14-Day Bait Transfer & Moisture Hygiene',
+        text: 'Leave gel dots undisturbed, wipe cooking oil residue cleanly, and fix slow sink leaks so colony transfer completes over 7–14 days.',
+      },
+    ],
   },
   {
     pageNumber: 20,
@@ -155,6 +191,33 @@ const SERVICE_INPUTS: ServiceTemplateInput[] = [
       },
     ],
     externalRefKey: 'whoIpm',
+    comparisonTable: {
+      caption: 'Single Home Spray vs. Professional 2-Visit Bed Bug Treatment',
+      headers: ['Factor', 'Single DIY Spray', 'Professional 2-Visit Inspection & Care'],
+      rows: [
+        ['Target Zones', 'Visible mattress surface only', 'Mattress seams, wooden cot joints, wall cracks & switchboards'],
+        ['Egg Hatching Cycle', 'Misses eggs hatching 7–14 days later', 'Scheduled Stage 2 visit covers newly hatched nymphs'],
+        ['Linen Protocol', 'Often skipped or uncoordinated', 'Coordinated hot-wash (60°C) & drying sequence'],
+      ],
+    },
+    howToSteps: [
+      {
+        name: 'Strip Bedding & Hot-Wash Linens',
+        text: 'Remove bedsheets, pillow covers, and bedroom curtains for hot-water washing or high-heat drying before the technician arrives.',
+      },
+      {
+        name: 'Inspect Mattress Seams, Wooden Joints & Switchboards',
+        text: 'Examine mattress piping, wooden bed box corners, sofa undersides, and wall outlets for live bugs and spotting.',
+      },
+      {
+        name: 'Apply Deep Crack-and-Crevice Treatment',
+        text: 'Treat frame joints, skirting boards, and upholstery seams thoroughly while keeping bedrooms clear for 3–4 hours of cross-ventilation.',
+      },
+      {
+        name: 'Complete 14–21 Day Follow-Up Verification',
+        text: 'Carry out the scheduled second inspection to intercept any nymphs hatched from dormant eggs.',
+      },
+    ],
   },
   {
     pageNumber: 21,
@@ -216,6 +279,33 @@ const SERVICE_INPUTS: ServiceTemplateInput[] = [
       },
     ],
     externalRefKey: 'cibrc',
+    comparisonTable: {
+      caption: 'Pre-Construction Soil Barrier vs. Post-Construction Drill-Fill-Seal Termite Control',
+      headers: ['Feature', 'Pre-Construction Treatment', 'Post-Construction Drill-Fill-Seal'],
+      rows: [
+        ['Timing', 'During foundation, plinth & floor-bed stages', 'Occupied flats, shops, offices & renovations'],
+        ['Barrier Placement', 'Soil perimeter, pits & slab under-bed', 'Discrete tile-grout holes along wall-floor skirting & wood frames'],
+        ['Visible Finish', 'Covered completely beneath final flooring', 'Sealed cleanly flush with matching white/colored cement grout'],
+      ],
+    },
+    howToSteps: [
+      {
+        name: 'Conduct Moisture & Timber Sounding Survey',
+        text: 'Check bathroom door frames, kitchen sink cabinetry, built-in wardrobes, and floor skirting for mud tubes or hollow-sounding timber.',
+      },
+      {
+        name: 'Drill Discrete Perimeter Grout Holes',
+        text: 'Drill fine masonry holes cleanly along wall-floor tile grout lines and wooden frame bases after verifying concealed pipes.',
+      },
+      {
+        name: 'Inject Anti-Termite Barrier & Treat Woodwork',
+        text: 'Inject approved termiticide emulsion into skirting holes and apply targeted wood preservation on vulnerable frames.',
+      },
+      {
+        name: 'Seal Holes Flush & Address Dampness',
+        text: 'Seal drilled points cleanly with matching filler and fix bathroom wall seepage to deny subterranean termites moisture.',
+      },
+    ],
   },
   {
     pageNumber: 22,
@@ -277,6 +367,29 @@ const SERVICE_INPUTS: ServiceTemplateInput[] = [
       },
     ],
     externalRefKey: 'fssai',
+    comparisonTable: {
+      caption: 'Indoor Non-Toxic Trapping vs. Outdoor Perimeter Rodent Baiting',
+      headers: ['Zone', 'Recommended Method', 'Primary Reason'],
+      rows: [
+        ['Inside Flats, False Ceilings & Offices', 'Mechanical traps / capture boards + mesh proofing', 'Prevents rodents dying inside concealed ceilings or AC ducts'],
+        ['Society Compounds & Warehouse Perimeters', 'Lockable tamper-resistant bait stations', 'Protects pets & children while reducing exterior burrows'],
+        ['Pipe Sleeves & Shutter Bottoms', 'Steel wire-mesh & mortar exclusion', 'Blocks repeat climb-in entry from shared risers and drains'],
+      ],
+    },
+    howToSteps: [
+      {
+        name: 'Trace Runways, Droppings & Entry Sleeves',
+        text: 'Identify gnaw points along false ceilings, AC copper-pipe sleeves, balcony floor drains, and shop shutters.',
+      },
+      {
+        name: 'Deploy Indoor Non-Toxic Traps & Exterior Lockable Stations',
+        text: 'Place mechanical monitoring indoors and tamper-resistant perimeter stations outdoors along compound burrows.',
+      },
+      {
+        name: 'Seal Structural Entry Gaps',
+        text: 'Close uncovered exhaust gaps, drain covers, and AC pipe sleeves with wire mesh or cement mortar for lasting exclusion.',
+      },
+    ],
   },
   {
     pageNumber: 23,
@@ -338,6 +451,15 @@ const SERVICE_INPUTS: ServiceTemplateInput[] = [
       },
     ],
     externalRefKey: 'whoIpm',
+    comparisonTable: {
+      caption: 'Source Larvicide vs. Outdoor Fogging vs. Indoor Resting-Surface Spray',
+      headers: ['Measure', 'Targets', 'Best Applied In'],
+      rows: [
+        ['Drain & Sump Larvicide', 'Mosquito eggs & larvae in standing water', 'Society drains, basement pits & clogged terrace gutters'],
+        ['Outdoor Thermal / Cold Fogging', 'Flying adult mosquitoes at dusk', 'Society gardens, stilt parking & perimeter shrubs'],
+        ['Indoor Resting-Wall Treatment', 'Daytime resting adults inside flats', 'Behind curtains, under beds & balcony walls'],
+      ],
+    },
   },
   {
     pageNumber: 24,
@@ -613,6 +735,15 @@ const SERVICE_INPUTS: ServiceTemplateInput[] = [
       },
     ],
     externalRefKey: 'whoIpm',
+    comparisonTable: {
+      caption: 'General Pest Control vs. Specialized Pest Treatments',
+      headers: ['Treatment Type', 'Pests Covered', 'Ideal Frequency'],
+      rows: [
+        ['General Pest Control (GPC)', 'Cockroaches, ants, spiders & silverfish', 'Every 4–6 months or before move-in'],
+        ['Dedicated Termite Control', 'Subterranean termites (deemak) in wood & walls', 'Immediate at first sign or renovation'],
+        ['Dedicated Bed Bug Control', 'Adult bed bugs & eggs in beds/sofas', '2-visit cycle (14–21 days apart)'],
+      ],
+    },
   },
   {
     pageNumber: 29,
@@ -673,6 +804,15 @@ const SERVICE_INPUTS: ServiceTemplateInput[] = [
       },
     ],
     externalRefKey: 'fssai',
+    comparisonTable: {
+      caption: 'Commercial IPM Standards Across Property Categories',
+      headers: ['Facility Type', 'Primary Risk Pests', 'Typical Visit Schedule'],
+      rows: [
+        ['Restaurants, Cloud Kitchens & Bakeries', 'German cockroaches, drain flies, rodents', 'Fortnightly or Monthly (after-hours)'],
+        ['Corporate Offices, Shops & Clinics', 'Pantry cockroaches, ants, shutter-entry mice', 'Monthly or Quarterly'],
+        ['Warehouses, Galas & MIDC Units', 'Rodents, stored-product insects, spiders', 'Monthly audit with numbered bait stations'],
+      ],
+    },
   },
   {
     pageNumber: 30,
@@ -727,6 +867,15 @@ const SERVICE_INPUTS: ServiceTemplateInput[] = [
       },
     ],
     externalRefKey: 'vvcmc',
+    comparisonTable: {
+      caption: 'Annual Maintenance Contract (AMC) Plan Comparison',
+      headers: ['AMC Tier', 'Typical Premises', 'Recommended Frequency', 'Key Inclusion'],
+      rows: [
+        ['Quarterly Home AMC', '1 BHK / 2 BHK / 3 BHK flats & bungalows', '4 Scheduled Visits / Year', 'Gel rotation before summer & monsoon peaks'],
+        ['Housing Society (CHS) AMC', 'Multi-wing buildings & compound grounds', 'Monthly Common Area + Seasonal Fogging', 'Drainage chambers, meter rooms & rodent perimeter'],
+        ['Food & Hospitality AMC', 'Restaurants, cafes, hotels & bakeries', 'Fortnightly / Monthly Off-Hour Visits', 'Written hygiene visit records & drain fly audit'],
+      ],
+    },
   },
   {
     pageNumber: 70,
@@ -793,6 +942,16 @@ const SERVICE_INPUTS: ServiceTemplateInput[] = [
       },
     ],
     externalRefKey: 'whoIpm',
+    comparisonTable: {
+      caption: 'Matching Home Size & Situation to the Right Residential Service',
+      headers: ['Situation', 'Recommended Treatment', 'Typical Visit Time'],
+      rows: [
+        ['New or Empty Flat Before Shifting', 'General Pest Control + Woodwork Termite Check', '45–75 minutes'],
+        ['Kitchen Small Brown Cockroaches', 'Odorless Cockroach Gel + Drain Line Care', '30–45 minutes (no vacating)'],
+        ['Bites on Beds or Sofa Seams', '2-Visit Bed Bug Inspection & Residual Care', '60–90 minutes + 3–4 hr ventilation'],
+        ['Hollow Wood / Mud Trails Near Bathroom', 'Drill-Fill-Seal Anti-Termite Barrier', '2–4 hours depending on flat size'],
+      ],
+    },
   },
   {
     pageNumber: 71,
@@ -924,7 +1083,7 @@ const SERVICE_INPUTS: ServiceTemplateInput[] = [
     pageNumber: 73,
     title: 'Apartment & Society Pest Control',
     url: '/apartment-society-pest-control/',
-    seoTitle: 'Apartment & Housing Society Pest Control | Vasai-Virar & Mumbai',
+    seoTitle: 'Housing Society Pest Control | Vasai-Virar & Mumbai',
     metaDescription:
       'Coordinated pest control for co-operative housing societies and residential complexes: staircases, meter rooms, drain chambers, gardens, parking & member flats.',
     primaryKeyword: 'housing society pest control Vasai Virar',
@@ -1175,4 +1334,6 @@ export const SERVICE_PAGES: PageRecord[] = SERVICE_INPUTS.map((item) => ({
     aftercareSteps: item.aftercareSteps,
     recommendedFor: item.recommendedFor,
   },
+  ...(item.comparisonTable ? { comparisonTable: item.comparisonTable } : {}),
+  ...(item.howToSteps ? { howToSteps: item.howToSteps } : {}),
 }));
