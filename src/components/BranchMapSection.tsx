@@ -324,7 +324,7 @@ function InstantMultiBranchLeafletMap({
     [singleBranchOnly, selectedBranchId]
   );
 
-  // Trigger Leaflet load automatically when near viewport (zero wasted download above the fold)
+  // Trigger Leaflet load ahead of scroll so street tiles are already ready in view
   useEffect(() => {
     const el = wrapperRef.current;
     if (!el) return;
@@ -339,7 +339,7 @@ function InstantMultiBranchLeafletMap({
           observer.disconnect();
         }
       },
-      { rootMargin: '400px 0px' }
+      { rootMargin: '900px 0px' }
     );
     observer.observe(el);
     return () => observer.disconnect();
@@ -373,13 +373,11 @@ function InstantMultiBranchLeafletMap({
         });
 
         const primaryTiles = L.tileLayer(
-          'https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png',
+          'https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/{z}/{y}/{x}',
           {
-            subdomains: 'abcd',
-            attribution: '&copy; OpenStreetMap &copy; CARTO',
-            maxZoom: 19,
-            updateWhenIdle: true,
-            keepBuffer: 1,
+            attribution: 'Map &copy; Esri, DeLorme, NAVTEQ',
+            maxZoom: 18,
+            keepBuffer: 2,
           }
         );
 
@@ -387,10 +385,13 @@ function InstantMultiBranchLeafletMap({
         primaryTiles.on('tileerror', () => {
           if (!fallbackAdded && mapInstanceRef.current) {
             fallbackAdded = true;
-            L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
-              attribution: '&copy; OpenStreetMap contributors',
-              maxZoom: 19,
-            }).addTo(mapInstanceRef.current);
+            L.tileLayer(
+              'https://services.arcgisonline.com/ArcGIS/rest/services/World_Topo_Map/MapServer/tile/{z}/{y}/{x}',
+              {
+                attribution: 'Map &copy; Esri',
+                maxZoom: 18,
+              }
+            ).addTo(mapInstanceRef.current);
           }
         });
 
@@ -463,12 +464,25 @@ function InstantMultiBranchLeafletMap({
       }
 
       setMapReady(true);
+      requestAnimationFrame(() => {
+        if (!cancelled) map.invalidateSize();
+      });
     };
 
     renderMap();
 
+    const containerEl = mapContainerRef.current;
+    let ro: ResizeObserver | null = null;
+    if (containerEl && typeof ResizeObserver !== 'undefined') {
+      ro = new ResizeObserver(() => {
+        mapInstanceRef.current?.invalidateSize();
+      });
+      ro.observe(containerEl);
+    }
+
     return () => {
       cancelled = true;
+      ro?.disconnect();
     };
   }, [inView, visibleBranchIds, selectedBranchId, viewMode]);
 
