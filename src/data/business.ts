@@ -124,10 +124,14 @@ export const BRANCHES: Record<'nalasopara' | 'vasai' | 'virar' | 'naigaon', Bran
 };
 
 export const SITE_IMAGES = {
-  heroScrollMosquito: '/src/assets/images/hero_scroll_mosquito_villa_1797172312263.webp',
-  heroScrollTermite: '/src/assets/images/hero_scroll_termite_living_1797172314172.webp',
-  heroSliderCockroach: '/src/assets/images/hero_slider_cockroach_kitchen_1797171993866.webp',
-  heroScrollProtected: '/src/assets/images/hero_scroll_protected_home_1797172315246.webp',
+  heroScrollMosquito: '/src/assets/images/hero_villa_mosquito_branded_1797249150387.webp',
+  heroScrollTermite: '/src/assets/images/hero_branded_termite_woodwork_1797249133888.webp',
+  heroSliderCockroach: '/src/assets/images/hero_branded_kitchen_cockroach_1797249134469.webp',
+  heroScrollProtected: '/src/assets/images/hero_villa_sanctuary_branded_1797249152248.webp',
+  heroBrandedBedbug: '/src/assets/images/hero_branded_bedbug_bedroom_1797249398369.webp',
+  heroBrandedCommercial: '/src/assets/images/hero_branded_commercial_office_1797249400275.webp',
+  heroBrandedSociety: '/src/assets/images/hero_branded_society_perimeter_1797249401606.webp',
+  heroBrandedRestaurant: '/src/assets/images/hero_branded_restaurant_kitchen_1797249401526.webp',
   termiteWood: '/src/assets/images/service_termite_wood_1796373127385.webp',
   kitchenHygiene: '/src/assets/images/service_kitchen_hygiene_1796373126835.webp',
   commercialFacility: '/src/assets/images/service_commercial_facility_1796373126579.webp',

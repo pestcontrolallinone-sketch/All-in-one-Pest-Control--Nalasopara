@@ -109,26 +109,26 @@ export const MAIN_PAGES: PageRecord[] = [
     images: [
       makeImageSpec(
         'heroScrollMosquito',
-        'all-in-one-pest-control-mosquito-villa-protection.jpg',
-        'Dramatic twilight view of a modern residential villa garden with macro mosquitoes hovering outside before perimeter treatment',
-        'Outdoor mosquito barrier & perimeter protection for bungalows and housing societies.'
+        'all-in-one-pest-control-mosquito-villa-protection.webp',
+        'All In One Pest Control uniformed technician applying outdoor mosquito barrier misting around a modern residential villa garden at twilight',
+        'Outdoor mosquito barrier & perimeter protection for bungalows and housing societies by All In One Pest Control.'
       ),
       makeImageSpec(
         'heroScrollTermite',
-        'all-in-one-pest-control-termite-skirting-damage-prevention.jpg',
-        'Close-up architectural view of worker termites emerging along modern walnut floor skirting before wood barrier drilling',
+        'all-in-one-pest-control-termite-skirting-damage-prevention.webp',
+        'All In One Pest Control technician in branded uniform performing precision anti-termite skirting barrier drilling inside a modern teak living room',
         'Precision subterranean termite control protecting modern wooden interiors.'
       ),
       makeImageSpec(
         'heroSliderCockroach',
-        'all-in-one-pest-control-odorless-kitchen-cockroach-gel-service.jpg',
-        'All In One Pest Control technician applying precision odorless cockroach gel droplets inside a modular apartment kitchen cabinet',
+        'all-in-one-pest-control-odorless-kitchen-cockroach-gel-service.webp',
+        'All In One Pest Control technician with branded kit applying precision odorless cockroach gel dots inside a modular apartment kitchen cabinet',
         'Odorless kitchen cockroach gel baiting without emptying cabinets.'
       ),
       makeImageSpec(
         'heroScrollProtected',
-        'all-in-one-pest-control-pest-free-protected-residence.jpg',
-        'Spotless modern stone and teak residence at twilight protected by All In One Pest Control',
+        'all-in-one-pest-control-pest-free-protected-residence.webp',
+        'All In One Pest Control inspection specialist beside branded service vehicle outside a spotless twilight residence in Mumbai',
         'Complete pest-free peace of mind for homes, villas, and societies across Mumbai & Vasai-Virar.'
       ),
     ],

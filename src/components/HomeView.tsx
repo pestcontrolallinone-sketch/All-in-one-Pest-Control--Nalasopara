@@ -2,17 +2,13 @@ import { Suspense, lazy, useEffect, useRef, useState } from 'react';
 import {
   ArrowRight,
   CheckCircle2,
-  ChevronLeft,
-  ChevronRight,
   ExternalLink,
   Globe,
   GraduationCap,
   Mail,
   MapPin,
   MessageCircle,
-  Pause,
   Phone,
-  Play,
   ShieldCheck,
   User,
 } from 'lucide-react';
@@ -44,9 +40,9 @@ const HERO_SLIDES = [
     caption: 'Protect balconies, lawns & living spaces from mosquitoes and monsoon insects',
     spec: makeImageSpec(
       'heroScrollMosquito',
-      'all-in-one-pest-control-mosquito-villa-protection.jpg',
-      'Dramatic twilight view of a modern residential villa garden with macro mosquitoes hovering outside before treatment',
-      'Outdoor Mosquito & Perimeter Pest Control'
+      'all-in-one-pest-control-mosquito-villa-protection.webp',
+      'All In One Pest Control technician performing outdoor mosquito barrier misting around a modern residential villa garden at twilight',
+      'Outdoor Mosquito & Perimeter Pest Control by All In One Pest Control'
     ),
   },
   {
@@ -55,9 +51,9 @@ const HERO_SLIDES = [
     caption: 'Stop silent skirting & furniture termites before wooden interiors turn hollow',
     spec: makeImageSpec(
       'heroScrollTermite',
-      'all-in-one-pest-control-termite-skirting-damage-prevention.jpg',
-      'Macro architectural view of worker termites along wooden floor skirting inside a contemporary living room',
-      'Residential Woodwork & Soil Termite Control'
+      'all-in-one-pest-control-termite-skirting-damage-prevention.webp',
+      'All In One Pest Control uniformed technician performing precision anti-termite wood skirting treatment in a modern Mumbai apartment',
+      'Residential Woodwork & Soil Termite Control by All In One Pest Control'
     ),
   },
   {
@@ -66,9 +62,9 @@ const HERO_SLIDES = [
     caption: 'Targeted cabinet-hinge & sink gel baiting — zero cupboard emptying required',
     spec: makeImageSpec(
       'heroSliderCockroach',
-      'all-in-one-pest-control-odorless-kitchen-cockroach-gel-service.jpg',
-      'All In One Pest Control technician applying precision odorless cockroach gel drops inside a modular kitchen cabinet',
-      'Odorless Kitchen Cockroach Gel Treatment'
+      'all-in-one-pest-control-odorless-kitchen-cockroach-gel-service.webp',
+      'All In One Pest Control technician with branded kit applying odorless cockroach gel drops inside a modular kitchen cabinet',
+      'Odorless Kitchen Cockroach Gel Treatment by All In One Pest Control'
     ),
   },
   {
@@ -77,9 +73,53 @@ const HERO_SLIDES = [
     caption: 'Spotless long-term protection for homes, villas & societies across Mumbai & Vasai-Virar',
     spec: makeImageSpec(
       'heroScrollProtected',
-      'all-in-one-pest-control-pest-free-protected-residence.jpg',
-      'Spotless modern stone and teak residence at twilight protected by All In One Pest Control',
-      'Complete Pest-Free Home & Society Care'
+      'all-in-one-pest-control-pest-free-protected-residence.webp',
+      'All In One Pest Control supervisor beside branded service SUV outside a modern twilight home in Mumbai',
+      'Complete Pest-Free Home & Society Care by All In One Pest Control'
+    ),
+  },
+  {
+    key: 'heroBrandedBedbug' as const,
+    tag: 'Bed Bug Steam & Seam Care',
+    caption: 'Deep steam and crevice bed bug treatment for peaceful family bedrooms',
+    spec: makeImageSpec(
+      'heroBrandedBedbug',
+      'all-in-one-pest-control-bedbug-bedroom-steam-treatment.webp',
+      'All In One Pest Control technician in branded dark teal polo treating a teak bedroom frame with stainless steel sprayer',
+      'Bedroom Bed Bug Steam & Crevice Treatment by All In One Pest Control'
+    ),
+  },
+  {
+    key: 'heroBrandedCommercial' as const,
+    tag: 'Corporate Office & Pantry IPM',
+    caption: 'Discreet, odorless pest maintenance for corporate offices and pantries across Mumbai',
+    spec: makeImageSpec(
+      'heroBrandedCommercial',
+      'all-in-one-pest-control-commercial-office-pantry-ipm.webp',
+      'All In One Pest Control uniformed technician applying discreet pantry perimeter spray inside a modern Mumbai office',
+      'Corporate Office & Pantry Pest Care by All In One Pest Control'
+    ),
+  },
+  {
+    key: 'heroBrandedSociety' as const,
+    tag: 'Housing Society Perimeter Barrier',
+    caption: 'Twilight mosquito misting and common-area AMC protection for residential towers',
+    spec: makeImageSpec(
+      'heroBrandedSociety',
+      'all-in-one-pest-control-housing-society-perimeter-care.webp',
+      'All In One Pest Control technician and branded service van treating a landscaped residential apartment society courtyard at twilight',
+      'Residential Society Garden & Perimeter Pest Control by All In One Pest Control'
+    ),
+  },
+  {
+    key: 'heroBrandedRestaurant' as const,
+    tag: 'Restaurant & Bakery Food Hygiene',
+    caption: 'FSSAI-aligned inspection logs and tamper-resistant baiting for commercial kitchens',
+    spec: makeImageSpec(
+      'heroBrandedRestaurant',
+      'all-in-one-pest-control-restaurant-commercial-kitchen-audit.webp',
+      'All In One Pest Control supervisor in branded uniform inspecting wall bait stations in a stainless steel commercial restaurant kitchen',
+      'Restaurant & Commercial Kitchen Pest Audit by All In One Pest Control'
     ),
   },
 ];
@@ -87,21 +127,15 @@ const HERO_SLIDES = [
 export default function HomeView({ page, onNavigate }: HomeViewProps) {
   const [regionGroup, setRegionGroup] = useState<'all' | RegionGroupId>('all');
   const [heroIndex, setHeroIndex] = useState(0);
-  const [heroPaused, setHeroPaused] = useState(false);
   const [failedSlides, setFailedSlides] = useState<Record<string, boolean>>({});
   const touchStartX = useRef<number | null>(null);
 
   useEffect(() => {
-    if (typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-      setHeroPaused(true);
-      return;
-    }
-    if (heroPaused) return;
     const timer = window.setInterval(() => {
       setHeroIndex((prev) => (prev + 1) % HERO_SLIDES.length);
-    }, 3500);
+    }, 3000);
     return () => window.clearInterval(timer);
-  }, [heroPaused]);
+  }, []);
 
   const handleHeroNext = () => setHeroIndex((prev) => (prev + 1) % HERO_SLIDES.length);
   const handleHeroPrev = () =>
@@ -130,15 +164,11 @@ export default function HomeView({ page, onNavigate }: HomeViewProps) {
     regionGroup === 'all' ? true : reg.group === regionGroup
   );
 
-  const activeSlide = HERO_SLIDES[heroIndex];
-
   return (
     <div className="space-y-16 pb-20 lg:space-y-20">
-      {/* 1. Hero Auto-Scroll Slider Showcase – Mobile-Top Image + Full-Width Desktop Slider */}
+      {/* 1. Hero Auto-Scroll Slider Showcase – Mobile-Top Image + Full-Width Desktop Auto Slider */}
       <section
         aria-label="Featured Pest Control Showcase"
-        onMouseEnter={() => setHeroPaused(true)}
-        onMouseLeave={() => setHeroPaused(false)}
         className="border-b border-slate-200 bg-slate-950 text-white"
       >
         <div className="relative overflow-hidden md:min-h-[560px] lg:min-h-[610px] md:flex md:items-center">
@@ -167,8 +197,8 @@ export default function HomeView({ page, onNavigate }: HomeViewProps) {
                         title={slide.spec.caption}
                         width={1600}
                         height={900}
-                        loading={idx === 0 ? 'eager' : 'lazy'}
-                        fetchPriority={idx === 0 ? 'high' : 'auto'}
+                        loading="eager"
+                        fetchPriority={idx === 0 ? 'high' : 'low'}
                         decoding={idx === 0 ? 'sync' : 'async'}
                         referrerPolicy="no-referrer"
                         onError={() =>
@@ -187,52 +217,8 @@ export default function HomeView({ page, onNavigate }: HomeViewProps) {
               })}
             </div>
 
-            {/* Measured Contrast Scrims */}
-            <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-slate-950/90 via-slate-950/20 to-slate-950/25 md:bg-gradient-to-r md:from-slate-950/95 md:via-slate-950/80 md:to-slate-950/30" />
-
-            {/* Mobile-only Compact Slide Bar & Controls right on the top image */}
-            <div className="absolute inset-x-0 bottom-0 z-10 flex items-end justify-between gap-3 px-4 pb-3 md:hidden">
-              <div className="min-w-0">
-                <p className="font-mono text-[11px] font-semibold text-teal-300 tabular-nums">
-                  {String(heroIndex + 1).padStart(2, '0')} / {String(HERO_SLIDES.length).padStart(2, '0')} ·{' '}
-                  <span className="font-sans text-white">{activeSlide.tag}</span>
-                </p>
-                <p className="truncate text-xs text-slate-200">{activeSlide.caption}</p>
-              </div>
-              <div className="flex items-center gap-1.5 shrink-0">
-                <button
-                  type="button"
-                  onClick={handleHeroPrev}
-                  aria-label="Previous hero slide"
-                  className="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-white/25 bg-slate-950/75 text-white hover:bg-slate-900 cursor-pointer"
-                >
-                  <ChevronLeft className="h-4 w-4" />
-                </button>
-                <button
-                  type="button"
-                  onClick={handleHeroNext}
-                  aria-label="Next hero slide"
-                  className="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-white/25 bg-slate-950/75 text-white hover:bg-slate-900 cursor-pointer"
-                >
-                  <ChevronRight className="h-4 w-4" />
-                </button>
-              </div>
-            </div>
-
-            {/* Mobile progress indicators at bottom edge of photo */}
-            <div className="absolute inset-x-0 bottom-0 z-10 flex h-1 bg-white/15 md:hidden">
-              {HERO_SLIDES.map((s, idx) => (
-                <button
-                  key={s.key}
-                  type="button"
-                  aria-label={`View slide ${idx + 1}: ${s.tag}`}
-                  onClick={() => setHeroIndex(idx)}
-                  className={`flex-1 transition-colors cursor-pointer ${
-                    idx === heroIndex ? 'bg-teal-400' : 'bg-transparent'
-                  }`}
-                />
-              ))}
-            </div>
+            {/* Measured Contrast Scrims (lighter on right so branded technician/equipment stays crisp) */}
+            <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-slate-950/60 via-transparent to-slate-950/20 md:bg-gradient-to-r md:from-slate-950/92 md:via-slate-950/60 md:to-slate-950/10" />
           </div>
 
           {/* Foreground Content Container */}
@@ -304,57 +290,6 @@ export default function HomeView({ page, onNavigate }: HomeViewProps) {
                 </p>
               </div>
 
-              {/* Desktop / Tablet Auto-Scroll Slider Caption & Controls */}
-              <div className="hidden md:flex md:flex-col md:items-end md:gap-3 lg:pb-1">
-                <div className="max-w-xs rounded-xl border border-white/15 bg-slate-950/75 p-4 text-right backdrop-blur-sm">
-                  <p className="font-mono text-xs font-semibold text-teal-300 tabular-nums">
-                    Slide {String(heroIndex + 1).padStart(2, '0')} / {String(HERO_SLIDES.length).padStart(2, '0')} ·{' '}
-                    <span className="font-sans text-white">{activeSlide.tag}</span>
-                  </p>
-                  <p className="mt-1 text-xs leading-relaxed text-slate-300">{activeSlide.caption}</p>
-
-                  <div className="mt-3 flex items-center justify-end gap-2">
-                    <button
-                      type="button"
-                      onClick={() => setHeroPaused((p) => !p)}
-                      aria-label={heroPaused ? 'Resume auto slide' : 'Pause auto slide'}
-                      className="inline-flex h-8 w-8 items-center justify-center rounded-md border border-white/20 bg-slate-900 text-slate-200 hover:bg-slate-800 cursor-pointer"
-                    >
-                      {heroPaused ? <Play className="h-3.5 w-3.5" /> : <Pause className="h-3.5 w-3.5" />}
-                    </button>
-                    <button
-                      type="button"
-                      onClick={handleHeroPrev}
-                      aria-label="Previous hero slide"
-                      className="inline-flex h-8 w-8 items-center justify-center rounded-md border border-white/20 bg-slate-900 text-slate-200 hover:bg-slate-800 cursor-pointer"
-                    >
-                      <ChevronLeft className="h-4 w-4" />
-                    </button>
-                    <button
-                      type="button"
-                      onClick={handleHeroNext}
-                      aria-label="Next hero slide"
-                      className="inline-flex h-8 w-8 items-center justify-center rounded-md border border-white/20 bg-slate-900 text-slate-200 hover:bg-slate-800 cursor-pointer"
-                    >
-                      <ChevronRight className="h-4 w-4" />
-                    </button>
-                  </div>
-
-                  <div className="mt-3 flex items-center justify-end gap-1.5">
-                    {HERO_SLIDES.map((s, idx) => (
-                      <button
-                        key={s.key}
-                        type="button"
-                        aria-label={`Go to slide ${idx + 1}: ${s.tag}`}
-                        onClick={() => setHeroIndex(idx)}
-                        className={`h-1.5 rounded-sm transition-all cursor-pointer ${
-                          idx === heroIndex ? 'w-7 bg-teal-400' : 'w-3 bg-white/30 hover:bg-white/50'
-                        }`}
-                      />
-                    ))}
-                  </div>
-                </div>
-              </div>
             </div>
           </div>
         </div>
