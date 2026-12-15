@@ -61,7 +61,7 @@ const CSP_POLICY = [
   "object-src 'none'",
   "base-uri 'self'",
   "form-action 'self'",
-  "frame-ancestors 'self' https://aistudio.google.com https://*.google.com",
+  "frame-ancestors 'self' https://aistudio.google.com https://*.ai.studio https://*.google.com https://*.googleusercontent.com https://*.run.app https://*.usercontent.goog",
 ].join('; ');
 
 function getCacheControlForUrl(urlPath: string): string {

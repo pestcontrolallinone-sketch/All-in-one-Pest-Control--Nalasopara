@@ -13,6 +13,7 @@ import SubPageView from './components/SubPageView';
 import BlogArticleView from './components/BlogArticleView';
 import HtmlSitemapView from './components/HtmlSitemapView';
 import NotFoundView from './components/NotFoundView';
+import ErrorBoundary from './components/ErrorBoundary';
 
 const LazyWhatsAppChatbot = lazy(() => import('./components/WhatsAppChatbot'));
 
@@ -93,27 +94,31 @@ export default function App({ initialPath }: AppProps = {}) {
       <SiteHeader currentPath={currentPath} onNavigate={navigate} />
 
       <main className="flex-1">
-        {isHtmlSitemap ? (
-          <HtmlSitemapView onNavigate={navigate} />
-        ) : matchedBlog ? (
-          <BlogArticleView post={matchedBlog} onNavigate={navigate} />
-        ) : matchedPage ? (
-          matchedPage.url === '/' ? (
-            <HomeView page={matchedPage} onNavigate={navigate} />
+        <ErrorBoundary resetKey={currentPath}>
+          {isHtmlSitemap ? (
+            <HtmlSitemapView onNavigate={navigate} />
+          ) : matchedBlog ? (
+            <BlogArticleView post={matchedBlog} onNavigate={navigate} />
+          ) : matchedPage ? (
+            matchedPage.url === '/' ? (
+              <HomeView page={matchedPage} onNavigate={navigate} />
+            ) : (
+              <SubPageView page={matchedPage} onNavigate={navigate} />
+            )
           ) : (
-            <SubPageView page={matchedPage} onNavigate={navigate} />
-          )
-        ) : (
-          <NotFoundView requestedPath={currentPath} onNavigate={navigate} />
-        )}
+            <NotFoundView requestedPath={currentPath} onNavigate={navigate} />
+          )}
+        </ErrorBoundary>
       </main>
 
       <SiteFooter onNavigate={navigate} />
 
       {showChatbot && (
-        <Suspense fallback={null}>
-          <LazyWhatsAppChatbot currentPath={currentPath} />
-        </Suspense>
+        <ErrorBoundary fallback={null}>
+          <Suspense fallback={null}>
+            <LazyWhatsAppChatbot currentPath={currentPath} />
+          </Suspense>
+        </ErrorBoundary>
       )}
     </div>
   );

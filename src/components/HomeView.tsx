@@ -140,9 +140,13 @@ export default function HomeView({ page, onNavigate }: HomeViewProps) {
       setHeroIndex((prev) => (prev + 1) % HERO_SLIDES.length);
     }, 3000);
     let cancelled = false;
-    import('./BranchMapSection').then((mod) => {
-      if (!cancelled) setBranchMapComp(() => mod.default);
-    });
+    import('./BranchMapSection')
+      .then((mod) => {
+        if (!cancelled) setBranchMapComp(() => mod.default);
+      })
+      .catch(() => {
+        // Fallback branch cards remain fully usable if dynamic map chunk fails
+      });
     return () => {
       cancelled = true;
       window.clearTimeout(readyTimer);
@@ -306,7 +310,7 @@ export default function HomeView({ page, onNavigate }: HomeViewProps) {
                 <p className="text-xs text-slate-300">
                   Sole Owner: {BUSINESS.ownerName} ·{' '}
                   <strong className="font-semibold text-white">Open 24/7 (Monday – Sunday)</strong> ·{' '}
-                  <time dateTime="2026-12-14">Updated Dec 2026</time>
+                  <time dateTime="2026-12-15">Updated Dec 15, 2026</time>
                 </p>
               </div>
 
@@ -319,7 +323,7 @@ export default function HomeView({ page, onNavigate }: HomeViewProps) {
           <div className="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8">
           <div data-aio-summary="true" className="rounded-xl border border-slate-200 bg-slate-50 px-5 py-4">
             <p className="text-xs font-semibold tracking-wide text-teal-800 uppercase">
-              Quick Summary · 4 Local Branches · Open 24/7 · Updated Dec 2026
+              Quick Summary · 4 Local Branches · Open 24/7 · Updated Dec 15, 2026
             </p>
             <p className="mt-1 text-sm leading-relaxed text-slate-700">{page.aeoDirectAnswer}</p>
           </div>

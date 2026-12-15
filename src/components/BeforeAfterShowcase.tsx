@@ -318,7 +318,7 @@ export default function BeforeAfterShowcase({
       <div className="flex flex-col justify-between gap-4 lg:flex-row lg:items-end">
         <div className="space-y-1.5">
           <p className="text-xs font-medium text-teal-800">
-            Real Field Comparison · Updated Dec 2026
+            Real Field Comparison · Updated Dec 15, 2026
             {areaLabel ? ` · Available in ${areaLabel}` : ''}
           </p>
           <h2 className="font-display text-2xl font-bold tracking-tight text-slate-900 sm:text-3xl">

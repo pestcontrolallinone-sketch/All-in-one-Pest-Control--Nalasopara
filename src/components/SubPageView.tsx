@@ -44,12 +44,16 @@ interface SubPageViewProps {
 export default function SubPageView({ page, onNavigate }: SubPageViewProps) {
   const [blogFilter, setBlogFilter] = useState<'All' | 'Service Guide' | 'Local Hygiene Guide'>('All');
   const [regionGroup, setRegionGroup] = useState<'all' | RegionGroupId>('all');
-  const [areaSearch, setAreaSearch] = useState(() => {
-    if (typeof window === 'undefined') return '';
-    return new URLSearchParams(window.location.search).get('q') || '';
-  });
+  const [areaSearch, setAreaSearch] = useState('');
   const [selectedCityArea, setSelectedCityArea] = useState<string>('');
   const [BranchMapComp, setBranchMapComp] = useState<ComponentType<BranchMapProps> | null>(null);
+
+  useEffect(() => {
+    if (typeof window !== 'undefined') {
+      const q = new URLSearchParams(window.location.search).get('q') || '';
+      if (q) setAreaSearch(q);
+    }
+  }, []);
 
   useEffect(() => {
     const needsMap =
@@ -58,9 +62,13 @@ export default function SubPageView({ page, onNavigate }: SubPageViewProps) {
       page.phase === 'Phase 2 – Branch Pages';
     if (!needsMap || BranchMapComp) return;
     let cancelled = false;
-    import('./BranchMapSection').then((mod) => {
-      if (!cancelled) setBranchMapComp(() => mod.default);
-    });
+    import('./BranchMapSection')
+      .then((mod) => {
+        if (!cancelled) setBranchMapComp(() => mod.default);
+      })
+      .catch(() => {
+        // Keep static branch details visible if map chunk fails on flaky network
+      });
     return () => {
       cancelled = true;
     };
@@ -188,8 +196,8 @@ export default function SubPageView({ page, onNavigate }: SubPageViewProps) {
                         <span aria-hidden="true" className="text-slate-300">·</span>
                       </>
                     )}
-                    <time dateTime="2026-12-14" className="text-teal-800">
-                      Updated Dec 2026
+                    <time dateTime="2026-12-15" className="text-teal-800">
+                      Updated Dec 15, 2026
                     </time>
                   </div>
                 </div>

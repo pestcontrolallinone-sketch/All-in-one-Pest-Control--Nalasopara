@@ -29,7 +29,7 @@ export default function HtmlSitemapView({ onNavigate }: HtmlSitemapViewProps) {
             All In One Pest Control — HTML Sitemap &amp; Site Directory
           </h1>
           <p className="max-w-3xl text-base leading-relaxed text-slate-600">
-            Browse every verified branch, pest control service page, city &amp; Maharashtra service area landing page, prevention guide, and trust policy on {BUSINESS.brandName}.
+            Browse every verified branch, pest control treatment guide, Mumbai &amp; Maharashtra service area, home prevention article, and customer policy on {BUSINESS.brandName}.
           </p>
           <div className="flex flex-wrap gap-3 pt-2 text-xs">
             <a

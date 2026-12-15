@@ -3,6 +3,7 @@ import type LType from 'leaflet';
 import { ExternalLink, Layers, Mail, MapPin, MessageCircle, Navigation, Phone } from 'lucide-react';
 import { BRANCHES, BRANCH_GEO, BUSINESS } from '../data/business';
 import ProtectedEmailLink from './ProtectedEmailLink';
+import ErrorBoundary from './ErrorBoundary';
 
 type BranchId = 'nalasopara' | 'vasai' | 'virar' | 'naigaon';
 type MapViewMode = 'all' | BranchId;
@@ -16,6 +17,11 @@ interface BranchMapSectionProps {
 const LazyGoogleMapsBranchView = lazy(() => import('./GoogleMapsBranchView'));
 
 const BRANCH_ORDER: BranchId[] = ['nalasopara', 'vasai', 'virar', 'naigaon'];
+let googleMapsSessionFailed = false;
+
+function isPlausibleMapsBrowserKey(key: string): boolean {
+  return /^AIza[0-9A-Za-z_-]{30,}$/.test(key);
+}
 
 function buildMapDirectionsHref(branchId: BranchId): string {
   const b = BRANCHES[branchId];
@@ -64,12 +70,28 @@ export default function BranchMapSection({
 }: BranchMapSectionProps) {
   const [selectedBranchId, setSelectedBranchId] = useState<BranchId>(initialBranchId);
   const [viewMode, setViewMode] = useState<MapViewMode>(singleBranchOnly ? initialBranchId : 'all');
-  const apiKey = (import.meta.env.VITE_GOOGLE_MAPS_API_KEY as string | undefined)?.trim() || '';
+  const [mapsFailed, setMapsFailed] = useState<boolean>(googleMapsSessionFailed);
+  const rawApiKey = (import.meta.env.VITE_GOOGLE_MAPS_API_KEY as string | undefined)?.trim() || '';
+  const canUseGoogleMaps = !mapsFailed && isPlausibleMapsBrowserKey(rawApiKey);
 
   useEffect(() => {
     setSelectedBranchId(initialBranchId);
     setViewMode(singleBranchOnly ? initialBranchId : 'all');
   }, [initialBranchId, singleBranchOnly]);
+
+  useEffect(() => {
+    if (typeof window === 'undefined' || !canUseGoogleMaps) return;
+    const w = window as Window & { gm_authFailure?: () => void };
+    const prevHandler = w.gm_authFailure;
+    w.gm_authFailure = () => {
+      googleMapsSessionFailed = true;
+      setMapsFailed(true);
+      if (typeof prevHandler === 'function') prevHandler();
+    };
+    return () => {
+      w.gm_authFailure = prevHandler;
+    };
+  }, [canUseGoogleMaps]);
 
   const activeBranch = BRANCHES[selectedBranchId];
 
@@ -147,17 +169,23 @@ export default function BranchMapSection({
       <div className="grid grid-cols-1 lg:grid-cols-12">
         {/* Map Canvas */}
         <div className="flex flex-col border-b border-slate-200 bg-slate-100 lg:col-span-8 lg:border-r lg:border-b-0">
-          {apiKey ? (
-            <Suspense fallback={leafletFallback}>
-              <LazyGoogleMapsBranchView
-                apiKey={apiKey}
-                selectedBranchId={selectedBranchId}
-                viewMode={viewMode}
-                singleBranchOnly={singleBranchOnly}
-                onSelectBranch={(bId) => handleSelectBranch(bId, true)}
-                fallback={leafletFallback}
-              />
-            </Suspense>
+          {canUseGoogleMaps ? (
+            <ErrorBoundary fallback={leafletFallback}>
+              <Suspense fallback={leafletFallback}>
+                <LazyGoogleMapsBranchView
+                  apiKey={rawApiKey}
+                  selectedBranchId={selectedBranchId}
+                  viewMode={viewMode}
+                  singleBranchOnly={singleBranchOnly}
+                  onSelectBranch={(bId) => handleSelectBranch(bId, true)}
+                  onAuthError={() => {
+                    googleMapsSessionFailed = true;
+                    setMapsFailed(true);
+                  }}
+                  fallback={leafletFallback}
+                />
+              </Suspense>
+            </ErrorBoundary>
           ) : (
             leafletFallback
           )}
@@ -349,15 +377,20 @@ function InstantMultiBranchLeafletMap({
     let cancelled = false;
 
     const renderMap = async () => {
-      if (!leafletRef.current) {
-        const [mod] = await Promise.all([
-          import('leaflet'),
-          import('leaflet/dist/leaflet.css'),
-        ]);
-        leafletRef.current = mod.default;
+      try {
+        if (!leafletRef.current) {
+          const [mod] = await Promise.all([
+            import('leaflet'),
+            import('leaflet/dist/leaflet.css'),
+          ]);
+          leafletRef.current = mod.default;
+        }
+      } catch {
+        return;
       }
       if (cancelled) return;
       const L = leafletRef.current;
+      if (!L) return;
 
       if (!mapInstanceRef.current) {
         const firstGeo = BRANCH_GEO[visibleBranchIds[0]];
@@ -448,11 +481,11 @@ function InstantMultiBranchLeafletMap({
         const bounds = L.latLngBounds(
           visibleBranchIds.map((id) => [BRANCH_GEO[id].latitude, BRANCH_GEO[id].longitude])
         );
-        map.fitBounds(bounds, { padding: [52, 52], maxZoom: 13 });
+        map.fitBounds(bounds, { padding: [52, 52], maxZoom: 13, animate: false });
       } else {
         const targetId = viewMode === 'all' ? selectedBranchId : viewMode;
         const targetGeo = BRANCH_GEO[targetId];
-        map.setView([targetGeo.latitude, targetGeo.longitude], 14);
+        map.setView([targetGeo.latitude, targetGeo.longitude], 14, { animate: false });
         const targetMarker = markersRef.current[targetId];
         if (targetMarker && viewMode !== 'all') {
           targetMarker.openPopup();
@@ -461,7 +494,13 @@ function InstantMultiBranchLeafletMap({
 
       setMapReady(true);
       requestAnimationFrame(() => {
-        if (!cancelled) map.invalidateSize();
+        if (!cancelled && mapInstanceRef.current === map) {
+          try {
+            map.invalidateSize({ animate: false });
+          } catch {
+            // ignore detached container race
+          }
+        }
       });
     };
 
@@ -471,7 +510,11 @@ function InstantMultiBranchLeafletMap({
     let ro: ResizeObserver | null = null;
     if (containerEl && typeof ResizeObserver !== 'undefined') {
       ro = new ResizeObserver(() => {
-        mapInstanceRef.current?.invalidateSize();
+        try {
+          mapInstanceRef.current?.invalidateSize({ animate: false });
+        } catch {
+          // ignore resize during teardown
+        }
       });
       ro.observe(containerEl);
     }
@@ -484,11 +527,17 @@ function InstantMultiBranchLeafletMap({
 
   useEffect(() => {
     return () => {
-      if (mapInstanceRef.current) {
-        mapInstanceRef.current.remove();
-        mapInstanceRef.current = null;
-      }
+      const instance = mapInstanceRef.current;
+      mapInstanceRef.current = null;
       markersRef.current = {};
+      if (instance) {
+        try {
+          instance.stop();
+          instance.remove();
+        } catch {
+          // ignore cleanup race
+        }
+      }
     };
   }, []);
 

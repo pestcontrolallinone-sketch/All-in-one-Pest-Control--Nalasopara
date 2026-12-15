@@ -32,6 +32,7 @@ interface GoogleMapsBranchViewProps {
   viewMode: MapViewMode;
   singleBranchOnly: boolean;
   onSelectBranch: (id: BranchId) => void;
+  onAuthError?: () => void;
   fallback: React.ReactNode;
 }
 
@@ -41,6 +42,7 @@ export default function GoogleMapsBranchView({
   viewMode,
   singleBranchOnly,
   onSelectBranch,
+  onAuthError,
   fallback,
 }: GoogleMapsBranchViewProps) {
   return (
@@ -55,6 +57,7 @@ export default function GoogleMapsBranchView({
         viewMode={viewMode}
         singleBranchOnly={singleBranchOnly}
         onSelectBranch={onSelectBranch}
+        onAuthError={onAuthError}
         fallback={fallback}
       />
     </APIProvider>
@@ -66,6 +69,7 @@ function GoogleMapsApiInner({
   viewMode,
   singleBranchOnly,
   onSelectBranch,
+  onAuthError,
   fallback,
 }: Omit<GoogleMapsBranchViewProps, 'apiKey'>) {
   const status = useApiLoadingStatus();
@@ -74,20 +78,30 @@ function GoogleMapsApiInner({
   const activeGeo = BRANCH_GEO[selectedBranchId];
 
   useEffect(() => {
-    if (!map) return;
-    if (viewMode === 'all' && !singleBranchOnly && coreLib) {
-      const bounds = new coreLib.LatLngBounds();
-      BRANCH_ORDER.forEach((id) => {
-        const g = BRANCH_GEO[id];
-        bounds.extend({ lat: g.latitude, lng: g.longitude });
-      });
-      map.fitBounds(bounds, 56);
-      return;
+    if (status === APILoadingStatus.FAILED || status === APILoadingStatus.AUTH_FAILURE) {
+      onAuthError?.();
     }
-    const target = BRANCH_GEO[viewMode === 'all' ? selectedBranchId : viewMode];
-    map.panTo({ lat: target.latitude, lng: target.longitude });
-    map.setZoom(14);
-  }, [map, coreLib, viewMode, singleBranchOnly, selectedBranchId]);
+  }, [status, onAuthError]);
+
+  useEffect(() => {
+    if (!map || status !== APILoadingStatus.LOADED) return;
+    try {
+      if (viewMode === 'all' && !singleBranchOnly && coreLib) {
+        const bounds = new coreLib.LatLngBounds();
+        BRANCH_ORDER.forEach((id) => {
+          const g = BRANCH_GEO[id];
+          bounds.extend({ lat: g.latitude, lng: g.longitude });
+        });
+        map.fitBounds(bounds, 56);
+        return;
+      }
+      const target = BRANCH_GEO[viewMode === 'all' ? selectedBranchId : viewMode];
+      map.panTo({ lat: target.latitude, lng: target.longitude });
+      map.setZoom(14);
+    } catch {
+      onAuthError?.();
+    }
+  }, [map, coreLib, status, viewMode, singleBranchOnly, selectedBranchId, onAuthError]);
 
   if (status === APILoadingStatus.FAILED || status === APILoadingStatus.AUTH_FAILURE || status !== APILoadingStatus.LOADED) {
     return <>{fallback}</>;

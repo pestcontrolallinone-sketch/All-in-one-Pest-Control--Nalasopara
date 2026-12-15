@@ -1630,7 +1630,7 @@ export const LOCATION_PAGES: PageRecord[] = LOCATION_SEEDS.map((loc, idx) => {
       `All In One Pest Control serves all areas of ${loc.cityOrArea} (${loc.landmarks}) 24/7 via ${loc.dispatchType.toLowerCase()} from our ${branch.name} (${branch.phone}), specializing in ${loc.commonPests.join(', ').toLowerCase()}.`,
     sections,
     eeatNotes: [
-      `Updated Dec 2026: complete ${loc.cityOrArea} city landing page covering all local societies and markets.`,
+      `Dedicated local crew serving residential societies, bungalows, shops, and offices across ${loc.cityOrArea}.`,
       `Direct supervision under sole owner Mr. Vivek Kumar Jha (Est. 2019 · Open 24/7).`,
       `Verified dispatch phone: ${branch.phone} (${branch.name}).`,
     ],
