@@ -390,7 +390,7 @@ export default function SubPageView({ page, onNavigate }: SubPageViewProps) {
           (BranchMapComp ? (
             <BranchMapComp onNavigate={onNavigate} />
           ) : (
-            <div className="flex h-[400px] items-center justify-center rounded-xl border border-slate-200 bg-slate-100 text-xs font-medium text-slate-600">
+            <div className="flex h-[540px] items-center justify-center rounded-xl border border-slate-200 bg-slate-100 text-xs font-medium text-slate-600">
               Loading branch locations map...
             </div>
           ))}
@@ -404,7 +404,7 @@ export default function SubPageView({ page, onNavigate }: SubPageViewProps) {
               onNavigate={onNavigate}
             />
           ) : (
-            <div className="flex h-[400px] items-center justify-center rounded-xl border border-slate-200 bg-slate-100 text-xs font-medium text-slate-600">
+            <div className="flex h-[540px] items-center justify-center rounded-xl border border-slate-200 bg-slate-100 text-xs font-medium text-slate-600">
               Loading branch location map...
             </div>
           ))}
@@ -508,7 +508,7 @@ export default function SubPageView({ page, onNavigate }: SubPageViewProps) {
             {BranchMapComp ? (
               <BranchMapComp onNavigate={onNavigate} />
             ) : (
-              <div className="flex h-[400px] items-center justify-center rounded-xl border border-slate-200 bg-slate-100 text-xs font-medium text-slate-600">
+              <div className="flex h-[540px] items-center justify-center rounded-xl border border-slate-200 bg-slate-100 text-xs font-medium text-slate-600">
                 Loading branch locations map...
               </div>
             )}

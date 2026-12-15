@@ -13,7 +13,6 @@ interface CachedAsset {
   contentType: string;
   etag: string;
   cacheControl: string;
-  isHtml: boolean;
 }
 
 const BRANCH_PHONES: Record<string, string> = {
@@ -89,52 +88,91 @@ function getCacheControlForUrl(urlPath: string): string {
   return 'public, max-age=0, must-revalidate';
 }
 
-function buildStaticCache(distDir: string): Map<string, CachedAsset> {
-  const cache = new Map<string, CachedAsset>();
-  if (!fs.existsSync(distDir)) return cache;
+function loadAssetFromDisk(
+  distDir: string,
+  relUrl: string,
+  cache: Map<string, CachedAsset>
+): CachedAsset | null {
+  const cached = cache.get(relUrl);
+  if (cached) return cached;
 
-  function walk(dir: string) {
-    const entries = fs.readdirSync(dir, { withFileTypes: true });
-    for (const entry of entries) {
-      const fullPath = path.join(dir, entry.name);
-      if (entry.isDirectory()) {
-        walk(fullPath);
-        continue;
-      }
-      if (!entry.isFile()) continue;
+  const trimmed = relUrl.replace(/^\/+/, '');
+  const resolved = path.resolve(distDir, trimmed);
+  if (!resolved.startsWith(distDir + path.sep)) return null;
+  if (!fs.existsSync(resolved)) return null;
 
-      const relPath = '/' + path.relative(distDir, fullPath).split(path.sep).join('/');
-      const ext = path.extname(entry.name).toLowerCase();
-      const contentType = MIME_TYPES[ext] || 'application/octet-stream';
-      const raw = fs.readFileSync(fullPath);
-      const hash = crypto.createHash('sha1').update(raw).digest('hex').slice(0, 16);
-      const etag = `"${hash}"`;
+  const stat = fs.statSync(resolved);
+  if (!stat.isFile()) return null;
 
-      let br: Buffer | undefined;
-      let gzip: Buffer | undefined;
-      if (COMPRESSIBLE_EXTS.has(ext) && raw.length >= 256) {
-        br = zlib.brotliCompressSync(raw, {
-          params: {
-            [zlib.constants.BROTLI_PARAM_QUALITY]: 6,
-          },
-        });
-        gzip = zlib.gzipSync(raw, { level: 7 });
-      }
+  const ext = path.extname(resolved).toLowerCase();
+  if (ext === '.br' || ext === '.gz') return null;
 
-      cache.set(relPath, {
-        raw,
-        br,
-        gzip,
-        contentType,
-        etag,
-        cacheControl: getCacheControlForUrl(relPath),
-        isHtml: ext === '.html',
+  const raw = fs.readFileSync(resolved);
+  const contentType = MIME_TYPES[ext] || 'application/octet-stream';
+  const hash = crypto.createHash('sha1').update(raw).digest('hex').slice(0, 16);
+  const etag = `"${hash}"`;
+
+  let br: Buffer | undefined;
+  let gzip: Buffer | undefined;
+
+  if (COMPRESSIBLE_EXTS.has(ext) && raw.length >= 256) {
+    const brFile = `${resolved}.br`;
+    const gzFile = `${resolved}.gz`;
+    if (fs.existsSync(brFile)) {
+      br = fs.readFileSync(brFile);
+    } else {
+      br = zlib.brotliCompressSync(raw, {
+        params: { [zlib.constants.BROTLI_PARAM_QUALITY]: 6 },
       });
+    }
+    if (fs.existsSync(gzFile)) {
+      gzip = fs.readFileSync(gzFile);
+    } else {
+      gzip = zlib.gzipSync(raw, { level: 7 });
     }
   }
 
-  walk(distDir);
-  return cache;
+  const asset: CachedAsset = {
+    raw,
+    br,
+    gzip,
+    contentType,
+    etag,
+    cacheControl: getCacheControlForUrl(relUrl),
+  };
+
+  if (cache.size > 400) {
+    cache.clear();
+  }
+  cache.set(relUrl, asset);
+  return asset;
+}
+
+function warmHotAssets(distDir: string, cache: Map<string, CachedAsset>) {
+  const hotUrls = [
+    '/index.html',
+    '/404.html',
+    '/sitemap.xml',
+    '/robots.txt',
+    '/css-activate.js',
+    '/src/assets/images/hero_villa_mosquito_branded_1797249150387-1280w.webp',
+    '/src/assets/images/hero_villa_mosquito_branded_1797249150387-800w.webp',
+    '/src/assets/images/hero_villa_mosquito_branded_1797249150387-480w.webp',
+    '/src/assets/images/hero_villa_mosquito_branded_1797249150387.webp',
+  ];
+
+  const assetsDir = path.join(distDir, 'assets');
+  if (fs.existsSync(assetsDir)) {
+    for (const entry of fs.readdirSync(assetsDir, { withFileTypes: true })) {
+      if (entry.isFile() && !entry.name.endsWith('.br') && !entry.name.endsWith('.gz')) {
+        hotUrls.push(`/assets/${entry.name}`);
+      }
+    }
+  }
+
+  for (const url of hotUrls) {
+    loadAssetFromDisk(distDir, url, cache);
+  }
 }
 
 function sendCachedAsset(
@@ -211,7 +249,6 @@ async function startServer() {
   app.set('trust proxy', true);
   app.disable('x-powered-by');
 
-  // Security headers and reverse-proxy HTTPS enforcement
   app.use((req, res, next) => {
     const forwardedProto = String(req.headers['x-forwarded-proto'] || '').split(',')[0].trim();
     const rawHost = String(req.headers.host || '');
@@ -284,8 +321,8 @@ async function startServer() {
   });
 
   if (isProd) {
-    const cache = buildStaticCache(distDir);
-    const notFoundAsset = cache.get('/404.html') || cache.get('/index.html');
+    const cache = new Map<string, CachedAsset>();
+    warmHotAssets(distDir, cache);
 
     app.use((req, res, next) => {
       if (req.method !== 'GET' && req.method !== 'HEAD') {
@@ -293,32 +330,36 @@ async function startServer() {
         return;
       }
 
-      const cleanPath = decodeURIComponent(req.path || '/');
+      let cleanPath: string;
+      try {
+        cleanPath = decodeURIComponent(req.path || '/');
+      } catch {
+        res.status(400).end('Bad Request');
+        return;
+      }
       if (cleanPath.includes('..') || cleanPath.includes('\0')) {
         res.status(400).end('Bad Request');
         return;
       }
 
-      // Direct exact asset match (e.g. /assets/*, /sitemap.xml, /robots.txt, /src/assets/images/*)
-      const directAsset = cache.get(cleanPath);
-      if (directAsset) {
-        sendCachedAsset(req, res, directAsset, 200);
-        return;
-      }
-
-      // Pre-rendered HTML route lookup (/ -> /index.html, /about-us/ -> /about-us/index.html)
       if (cleanPath === '/') {
-        const homeAsset = cache.get('/index.html');
+        const homeAsset = loadAssetFromDisk(distDir, '/index.html', cache);
         if (homeAsset) {
           sendCachedAsset(req, res, homeAsset, 200);
           return;
         }
       }
 
+      const directAsset = loadAssetFromDisk(distDir, cleanPath, cache);
+      if (directAsset) {
+        sendCachedAsset(req, res, directAsset, 200);
+        return;
+      }
+
       const hasFileExt = path.posix.basename(cleanPath).includes('.');
       if (!hasFileExt) {
         const withSlash = cleanPath.endsWith('/') ? cleanPath : `${cleanPath}/`;
-        const routeHtml = cache.get(`${withSlash}index.html`);
+        const routeHtml = loadAssetFromDisk(distDir, `${withSlash}index.html`, cache);
         if (routeHtml) {
           if (!cleanPath.endsWith('/')) {
             const qs = req.originalUrl.includes('?')
@@ -332,6 +373,9 @@ async function startServer() {
         }
       }
 
+      const notFoundAsset =
+        loadAssetFromDisk(distDir, '/404.html', cache) ||
+        loadAssetFromDisk(distDir, '/index.html', cache);
       if (notFoundAsset) {
         sendCachedAsset(req, res, notFoundAsset, 404);
         return;

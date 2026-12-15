@@ -2,6 +2,7 @@ import 'dotenv/config';
 import fs from 'fs';
 import path from 'path';
 import { pathToFileURL } from 'url';
+import zlib from 'zlib';
 
 const rootDir = process.cwd();
 const distDir = path.resolve(rootDir, 'dist');
@@ -10,6 +11,17 @@ const ssrBundlePath = path.resolve(rootDir, '.ssr-temp/entry-server.js');
 
 const HERO_LCP_PRELOAD_TAG =
   '<link rel="preload" as="image" href="/src/assets/images/hero_villa_mosquito_branded_1797249150387-1280w.webp" imagesrcset="/src/assets/images/hero_villa_mosquito_branded_1797249150387-480w.webp 480w, /src/assets/images/hero_villa_mosquito_branded_1797249150387-800w.webp 800w, /src/assets/images/hero_villa_mosquito_branded_1797249150387-1280w.webp 1280w, /src/assets/images/hero_villa_mosquito_branded_1797249150387.webp 1600w" imagesizes="100vw" fetchpriority="high" />';
+
+const COMPRESSIBLE_EXTS = new Set([
+  '.html',
+  '.js',
+  '.mjs',
+  '.css',
+  '.json',
+  '.xml',
+  '.txt',
+  '.svg',
+]);
 
 function escapeHtml(value: string): string {
   return value
@@ -33,14 +45,25 @@ function replaceOrInsertHeadTag(
   return html.replace('</head>', () => `  ${replacement}\n  </head>`);
 }
 
-function makeStylesheetsNonBlocking(html: string): string {
-  return html.replace(
-    /<link\s+rel="stylesheet"(?=[^>]*href="(\/assets\/[^"]+\.css)")[^>]*>/gi,
-    (match, href) => {
-      if (match.includes('data-async-css="1"')) return match;
-      return `<link rel="stylesheet" crossorigin href="${href}" media="print" data-async-css="1" /><noscript><link rel="stylesheet" crossorigin href="${href}" /></noscript>`;
-    }
-  );
+function inlineAppStylesheet(html: string): string {
+  const linkMatch = html.match(/<link\s+rel="stylesheet"[^>]*href="(\/assets\/index-[^"]+\.css)"[^>]*>/i);
+  if (!linkMatch) return html;
+
+  const cssRel = linkMatch[1].replace(/^\//, '');
+  const cssFile = path.join(distDir, cssRel);
+  if (!fs.existsSync(cssFile)) return html;
+
+  const cssContent = fs.readFileSync(cssFile, 'utf-8').replace(/<\/style>/gi, '<\\/style>');
+  let updated = html.replace(linkMatch[0], '');
+  if (/<style\s+id="app-critical-css">[\s\S]*?<\/style>/i.test(updated)) {
+    updated = updated.replace(
+      /<style\s+id="app-critical-css">[\s\S]*?<\/style>/i,
+      () => `<style id="app-critical-css">${cssContent}</style>`
+    );
+  } else {
+    updated = updated.replace('</head>', () => `  <style id="app-critical-css">${cssContent}</style>\n  </head>`);
+  }
+  return updated;
 }
 
 function buildOptionalTrackingHeadTags(): string {
@@ -60,7 +83,7 @@ function buildOptionalTrackingHeadTags(): string {
 }
 
 function buildRenderedHtml(
-  templateHtml: string,
+  preparedTemplateHtml: string,
   domain: string,
   routeUrl: string,
   renderRoute: (url: string) => { html: string; seo: any },
@@ -73,7 +96,18 @@ function buildRenderedHtml(
     .replace(/Pestcontrolallinone@gmail\.com/gi, 'Pestcontrolallinone\\u0040gmail.com');
   const icbmValue = seo.geoPosition.replace(';', ', ');
 
-  let pageHtml = makeStylesheetsNonBlocking(templateHtml);
+  let pageHtml = preparedTemplateHtml;
+
+  const preloadMatch = appHtml.match(/^((?:<link\s+rel="preload"[^>]*\/>)+)/i);
+  const cleanAppHtml = preloadMatch ? appHtml.slice(preloadMatch[1].length) : appHtml;
+  const heroPreloadTag = routeUrl === '/' ? HERO_LCP_PRELOAD_TAG : preloadMatch ? preloadMatch[1] : '';
+
+  if (heroPreloadTag) {
+    pageHtml = pageHtml.replace(
+      /(<meta\s+name="viewport"[^>]*\/>)/i,
+      (_, vp) => `${vp}\n    ${heroPreloadTag}`
+    );
+  }
 
   pageHtml = replaceOrInsertHeadTag(
     pageHtml,
@@ -173,24 +207,52 @@ function buildRenderedHtml(
     `<meta name="twitter:image" content="${escapeAttr(seo.ogImageUrl)}" />`
   );
 
-  const preloadMatch = appHtml.match(/^((?:<link\s+rel="preload"[^>]*\/>)+)/i);
-  const cleanAppHtml = preloadMatch ? appHtml.slice(preloadMatch[1].length) : appHtml;
-  const heroPreloadTag = routeUrl === '/' ? HERO_LCP_PRELOAD_TAG : preloadMatch ? preloadMatch[1] : '';
-
   const jsonLdScript = `<script id="dynamic-page-jsonld" type="application/ld+json">${safeJsonLd}</script>`;
   pageHtml = pageHtml.replace(
     '</head>',
-    () => `  ${heroPreloadTag}${optionalTrackingTags}${jsonLdScript}\n  </head>`
+    () => `  ${optionalTrackingTags}${jsonLdScript}\n  </head>`
   );
   pageHtml = pageHtml.replace('<div id="root"></div>', () => `<div id="root">${cleanAppHtml}</div>`);
   return pageHtml;
+}
+
+function writePrecompressedSidecars(dir: string): number {
+  let compressedCount = 0;
+  function walk(current: string) {
+    for (const entry of fs.readdirSync(current, { withFileTypes: true })) {
+      const fullPath = path.join(current, entry.name);
+      if (entry.isDirectory()) {
+        walk(fullPath);
+        continue;
+      }
+      if (!entry.isFile()) continue;
+      const ext = path.extname(entry.name).toLowerCase();
+      if (!COMPRESSIBLE_EXTS.has(ext)) continue;
+
+      const raw = fs.readFileSync(fullPath);
+      if (raw.length < 256) continue;
+
+      const br = zlib.brotliCompressSync(raw, {
+        params: {
+          [zlib.constants.BROTLI_PARAM_QUALITY]: 11,
+        },
+      });
+      const gz = zlib.gzipSync(raw, { level: 9 });
+      fs.writeFileSync(`${fullPath}.br`, br);
+      fs.writeFileSync(`${fullPath}.gz`, gz);
+      compressedCount += 1;
+    }
+  }
+  walk(dir);
+  return compressedCount;
 }
 
 async function run() {
   const ssrModule = await import(pathToFileURL(ssrBundlePath).href);
   const { ALL_PRERENDER_ROUTES, renderRoute, generateSitemapXml } = ssrModule;
 
-  const templateHtml = fs.readFileSync(path.join(distDir, 'index.html'), 'utf-8');
+  const rawTemplateHtml = fs.readFileSync(path.join(distDir, 'index.html'), 'utf-8');
+  const preparedTemplateHtml = inlineAppStylesheet(rawTemplateHtml);
   const domain = (
     process.env.SITE_URL ||
     process.env.VITE_SITE_URL ||
@@ -201,7 +263,7 @@ async function run() {
   let count = 0;
   for (const routeUrl of ALL_PRERENDER_ROUTES as string[]) {
     const pageHtml = buildRenderedHtml(
-      templateHtml,
+      preparedTemplateHtml,
       domain,
       routeUrl,
       renderRoute,
@@ -221,7 +283,7 @@ async function run() {
 
   // Generate real pre-rendered 404.html with noindex meta tag
   const notFoundHtml = buildRenderedHtml(
-    templateHtml,
+    preparedTemplateHtml,
     domain,
     '/404/',
     renderRoute,
@@ -233,7 +295,10 @@ async function run() {
   fs.writeFileSync(path.join(distDir, 'sitemap.xml'), sitemapXml, 'utf-8');
   fs.writeFileSync(path.join(publicDir, 'sitemap.xml'), sitemapXml, 'utf-8');
 
-  console.log(`Pre-rendered ${count} static HTML pages + 404.html and synced sitemap.xml.`);
+  const compressedCount = writePrecompressedSidecars(distDir);
+  console.log(
+    `Pre-rendered ${count} static HTML pages + 404.html, pre-compressed ${compressedCount} assets (.br/.gz), and synced sitemap.xml.`
+  );
 }
 
 run().catch((err) => {

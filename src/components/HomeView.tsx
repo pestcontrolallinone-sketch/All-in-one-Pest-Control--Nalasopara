@@ -218,7 +218,7 @@ export default function HomeView({ page, onNavigate }: HomeViewProps) {
                         height={slideMeta.height}
                         loading="eager"
                         fetchPriority={idx === 0 ? 'high' : 'low'}
-                        decoding={idx === 0 ? 'sync' : 'async'}
+                        decoding="async"
                         referrerPolicy="no-referrer"
                         onError={() =>
                           setFailedSlides((prev) => ({ ...prev, [slide.key]: true }))
@@ -971,7 +971,7 @@ export default function HomeView({ page, onNavigate }: HomeViewProps) {
           {BranchMapComp ? (
             <BranchMapComp onNavigate={onNavigate} />
           ) : (
-            <div className="flex h-[420px] items-center justify-center rounded-xl border border-slate-200 bg-slate-100 text-xs font-medium text-slate-600">
+            <div className="flex h-[540px] items-center justify-center rounded-xl border border-slate-200 bg-slate-100 text-xs font-medium text-slate-600">
               Loading branch locations map...
             </div>
           )}
