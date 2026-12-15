@@ -48,7 +48,7 @@ export default function ResilientImage({
           height={resolvedHeight}
           loading={priority ? 'eager' : 'lazy'}
           fetchPriority={priority ? 'high' : 'auto'}
-          decoding={priority ? 'sync' : 'async'}
+          decoding="async"
           referrerPolicy="no-referrer"
           onError={() => setFailed(true)}
           className={className}

@@ -36,18 +36,7 @@ export default defineConfig(() => {
     build: {
       target: 'es2020',
       cssCodeSplit: true,
-      modulePreload: {
-        polyfill: false,
-        resolveDependencies(_filename, deps) {
-          return deps.filter(
-            (dep) =>
-              !dep.includes('gmaps-vendor') &&
-              !dep.includes('leaflet-vendor') &&
-              !dep.includes('BranchMapSection') &&
-              !dep.includes('WhatsAppChatbot')
-          );
-        },
-      },
+      modulePreload: false,
       rollupOptions: {
         output: {
           manualChunks(id) {

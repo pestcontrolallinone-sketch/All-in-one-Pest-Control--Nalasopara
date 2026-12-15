@@ -45,24 +45,36 @@ function replaceOrInsertHeadTag(
   return html.replace('</head>', () => `  ${replacement}\n  </head>`);
 }
 
-function inlineAppStylesheet(html: string): string {
+function prepareHtmlTemplate(html: string): string {
   const linkMatch = html.match(/<link\s+rel="stylesheet"[^>]*href="(\/assets\/index-[^"]+\.css)"[^>]*>/i);
-  if (!linkMatch) return html;
+  let updated = html;
 
-  const cssRel = linkMatch[1].replace(/^\//, '');
-  const cssFile = path.join(distDir, cssRel);
-  if (!fs.existsSync(cssFile)) return html;
-
-  const cssContent = fs.readFileSync(cssFile, 'utf-8').replace(/<\/style>/gi, '<\\/style>');
-  let updated = html.replace(linkMatch[0], '');
-  if (/<style\s+id="app-critical-css">[\s\S]*?<\/style>/i.test(updated)) {
-    updated = updated.replace(
-      /<style\s+id="app-critical-css">[\s\S]*?<\/style>/i,
-      () => `<style id="app-critical-css">${cssContent}</style>`
-    );
-  } else {
-    updated = updated.replace('</head>', () => `  <style id="app-critical-css">${cssContent}</style>\n  </head>`);
+  if (linkMatch) {
+    const cssRel = linkMatch[1].replace(/^\//, '');
+    const cssFile = path.join(distDir, cssRel);
+    if (fs.existsSync(cssFile)) {
+      const cssContent = fs.readFileSync(cssFile, 'utf-8').replace(/<\/style>/gi, '<\\/style>');
+      updated = updated.replace(linkMatch[0], '');
+      if (/<style\s+id="app-critical-css">[\s\S]*?<\/style>/i.test(updated)) {
+        updated = updated.replace(
+          /<style\s+id="app-critical-css">[\s\S]*?<\/style>/i,
+          () => `<style id="app-critical-css">${cssContent}</style>`
+        );
+      } else {
+        updated = updated.replace('</head>', () => `  <style id="app-critical-css">${cssContent}</style>\n  </head>`);
+      }
+    }
   }
+
+  const moduleScriptMatch = updated.match(
+    /<script\s+type="module"[^>]*src="\/assets\/index-[^"]+\.js"[^>]*><\/script>/i
+  );
+  if (moduleScriptMatch) {
+    updated = updated
+      .replace(moduleScriptMatch[0], '')
+      .replace('</body>', () => `  ${moduleScriptMatch[0]}\n  </body>`);
+  }
+
   return updated;
 }
 
@@ -252,7 +264,7 @@ async function run() {
   const { ALL_PRERENDER_ROUTES, renderRoute, generateSitemapXml } = ssrModule;
 
   const rawTemplateHtml = fs.readFileSync(path.join(distDir, 'index.html'), 'utf-8');
-  const preparedTemplateHtml = inlineAppStylesheet(rawTemplateHtml);
+  const preparedTemplateHtml = prepareHtmlTemplate(rawTemplateHtml);
   const domain = (
     process.env.SITE_URL ||
     process.env.VITE_SITE_URL ||

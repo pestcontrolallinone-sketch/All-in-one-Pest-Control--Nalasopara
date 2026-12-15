@@ -53,22 +53,26 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400..700;1,9..40,400..600&family=Plus+Jakarta+Sans:wght@600;700;800&display=optional"
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400..700;1,9..40,400..600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap"
       rel="stylesheet"
       media="print"
       data-async-css="1"
     />
+    <style id="app-font-fallback">
+      @font-face{font-family:"DM Sans Fallback";src:local("Arial"),local("Helvetica Neue"),local("Liberation Sans"),local("Roboto");size-adjust:99%;ascent-override:98%;descent-override:25%;line-gap-override:0%}
+      @font-face{font-family:"Plus Jakarta Fallback";src:local("Arial"),local("Helvetica Neue"),local("Liberation Sans"),local("Roboto");size-adjust:101%;ascent-override:98%;descent-override:24%;line-gap-override:0%}
+    </style>
     <style id="app-critical-css">
-      html{font-family:"DM Sans",system-ui,-apple-system,sans-serif;scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+      html{font-family:"DM Sans","DM Sans Fallback",system-ui,-apple-system,sans-serif;scroll-behavior:smooth;-webkit-text-size-adjust:100%}
       body{margin:0;background:#f8fafc;color:#0f172a;-webkit-font-smoothing:antialiased}
-      h1,h2,h3,h4{font-family:"Plus Jakarta Sans",system-ui,-apple-system,sans-serif}
+      h1,h2,h3,h4{font-family:"Plus Jakarta Sans","Plus Jakarta Fallback",system-ui,-apple-system,sans-serif}
       .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
       .tabular-nums{font-variant-numeric:tabular-nums}
       #root{min-height:100vh;display:flex;flex-direction:column}
     </style>
     <noscript>
       <link
-        href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400..700;1,9..40,400..600&family=Plus+Jakarta+Sans:wght@600;700;800&display=optional"
+        href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400..700;1,9..40,400..600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap"
         rel="stylesheet"
       />
     </noscript>

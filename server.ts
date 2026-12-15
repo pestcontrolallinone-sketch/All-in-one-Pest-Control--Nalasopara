@@ -241,8 +241,13 @@ function createEnquiryRateLimiter() {
 async function startServer() {
   const rootDir = process.cwd();
   const distDir = path.resolve(rootDir, 'dist');
+  const isDevCommand =
+    process.env.NODE_ENV === 'development' ||
+    process.env.npm_lifecycle_event === 'dev';
   const isProd =
-    process.env.NODE_ENV === 'production' || process.env.npm_lifecycle_event === 'start';
+    process.env.NODE_ENV === 'production' ||
+    process.env.npm_lifecycle_event === 'start' ||
+    (!isDevCommand && fs.existsSync(path.join(distDir, 'index.html')));
   const port = Number(process.env.PORT) || 3000;
 
   const app = express();

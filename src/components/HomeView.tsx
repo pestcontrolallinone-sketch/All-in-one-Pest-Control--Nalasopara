@@ -134,8 +134,9 @@ export default function HomeView({ page, onNavigate }: HomeViewProps) {
   const touchStartX = useRef<number | null>(null);
 
   useEffect(() => {
-    const readyTimer = window.setTimeout(() => setSlidesReady(true), 250);
+    const readyTimer = window.setTimeout(() => setSlidesReady(true), 2200);
     const interval = window.setInterval(() => {
+      setSlidesReady(true);
       setHeroIndex((prev) => (prev + 1) % HERO_SLIDES.length);
     }, 3000);
     let cancelled = false;
@@ -216,7 +217,7 @@ export default function HomeView({ page, onNavigate }: HomeViewProps) {
                         title={slide.spec.caption}
                         width={slideMeta.width}
                         height={slideMeta.height}
-                        loading="eager"
+                        loading={idx === 0 ? 'eager' : 'lazy'}
                         fetchPriority={idx === 0 ? 'high' : 'low'}
                         decoding="async"
                         referrerPolicy="no-referrer"
