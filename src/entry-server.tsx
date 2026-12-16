@@ -1,13 +1,25 @@
 import { renderToString } from 'react-dom/server';
-import App from './App';
+import App, { type AppViewComponents, type ResolvedRouteState } from './App';
 import {
   ALL_66_PAGES,
   findBlogByPath,
   findPageByPath,
+  normalizeRoutePath,
   resolveSeoForPath,
 } from './data/allPages';
 import { BLOG_POSTS } from './data/blogPosts';
 import { BUSINESS } from './data/business';
+import SubPageView from './components/SubPageView';
+import BlogArticleView from './components/BlogArticleView';
+import HtmlSitemapView from './components/HtmlSitemapView';
+import NotFoundView from './components/NotFoundView';
+
+const EAGER_VIEWS: AppViewComponents = {
+  SubPageView,
+  BlogArticleView,
+  HtmlSitemapView,
+  NotFoundView,
+};
 
 export const ALL_PRERENDER_ROUTES: string[] = Array.from(
   new Set([
@@ -18,8 +30,18 @@ export const ALL_PRERENDER_ROUTES: string[] = Array.from(
 );
 
 export function renderRoute(routeUrl: string) {
-  const html = renderToString(<App initialPath={routeUrl} />);
-  const seo = resolveSeoForPath(routeUrl);
+  const normalizedPath = normalizeRoutePath(routeUrl);
+  const seo = resolveSeoForPath(normalizedPath);
+  const initialRoute: ResolvedRouteState = {
+    path: normalizedPath,
+    isHtmlSitemap: normalizedPath === '/sitemap/',
+    matchedBlog: findBlogByPath(normalizedPath),
+    matchedPage: findPageByPath(normalizedPath),
+    seo,
+  };
+  const html = renderToString(
+    <App initialPath={normalizedPath} initialRoute={initialRoute} eagerViews={EAGER_VIEWS} />
+  );
   return { html, seo };
 }
 

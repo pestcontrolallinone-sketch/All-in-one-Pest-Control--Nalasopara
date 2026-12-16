@@ -52,13 +52,14 @@ export default function SeoHeadManager({
 
     upsertMeta('name', 'description', metaDescription);
     upsertMeta('name', 'robots', robotsContent);
+    upsertMeta('name', 'author', 'Mr. Vivek Kumar Jha');
     upsertMeta('name', 'geo.region', 'IN-MH');
     upsertMeta('name', 'geo.placename', geoPlacename);
     upsertMeta('name', 'geo.position', geoPosition);
     upsertMeta('name', 'ICBM', geoPosition.replace(';', ', '));
     upsertMeta('property', 'og:type', ogType);
     upsertMeta('property', 'og:locale', 'en_IN');
-    upsertMeta('property', 'article:modified_time', '2026-12-15T00:00:00+05:30');
+    upsertMeta('property', 'article:modified_time', '2026-12-16T00:00:00+05:30');
     upsertMeta('property', 'og:title', seoTitle);
     upsertMeta('property', 'og:description', metaDescription);
     upsertMeta('property', 'og:url', fullCanonical);

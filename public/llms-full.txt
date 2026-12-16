@@ -1,6 +1,6 @@
 # All In One Pest Control — Full AI & Search Context
 
-> Inspection-led residential, housing society, and commercial Integrated Pest Management (IPM) established in 2019. Sole owner: Mr. Vivek Kumar Jha (Patliputra University alumnus; Udyam MSME: UDYAM-MH-17-0196761). Open 24/7 (Monday–Sunday).
+> Inspection-led residential, housing society, and commercial Integrated Pest Management (IPM) established in 2019 (Updated December 16, 2026). Sole owner: Mr. Vivek Kumar Jha (Patliputra University alumnus; Udyam MSME: UDYAM-MH-17-0196761). Open 24/7 (Monday–Sunday).
 
 ## 1. Verified Physical Branch Offices (Strict Ground Truth)
 Only these 4 locations are physical branch offices:
@@ -16,7 +16,7 @@ Only these 4 locations are physical branch offices:
    Shop No. 12, Rashmi Star City Commercial Wing, Near Naigaon Railway Station East, Naigaon East, Palghar, Maharashtra 401208, India (19.3516, 72.8464)
 
 - Official Email: Pestcontrolallinone@gmail.com
-- Official Site Search: https://all-in-one-pest-control.ai.studio/service-areas/?q={query}
+- Service Area Directory: https://all-in-one-pest-control.ai.studio/service-areas/
 
 ## 2. Services & Treatment Methods
 - **Cockroach Pest Control** (`/cockroach-pest-control/`): Low-odor delayed-transfer gel baiting inside modular kitchen hinges, sink traps, and drawer sliders without emptying utensils.

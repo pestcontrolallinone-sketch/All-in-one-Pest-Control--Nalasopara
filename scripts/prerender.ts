@@ -78,20 +78,21 @@ function prepareHtmlTemplate(html: string): string {
   return updated;
 }
 
-function buildOptionalTrackingHeadTags(): string {
-  const tags: string[] = [];
+function buildOptionalTrackingTags(): { headTags: string; bodyTags: string } {
+  const headTags: string[] = [];
+  const bodyTags: string[] = [];
   const gscCode = process.env.VITE_GSC_VERIFICATION?.trim();
   if (gscCode && /^[A-Za-z0-9_-]{8,128}$/.test(gscCode)) {
-    tags.push(`<meta name="google-site-verification" content="${escapeAttr(gscCode)}" />`);
+    headTags.push(`<meta name="google-site-verification" content="${escapeAttr(gscCode)}" />`);
   }
 
   const gaId = process.env.VITE_GA_MEASUREMENT_ID?.trim();
   if (gaId && /^(G|AW|GT)-[A-Z0-9]+$/i.test(gaId)) {
-    tags.push(`<script async src="https://www.googletagmanager.com/gtag/js?id=${encodeURIComponent(gaId)}"></script>`);
-    tags.push(`<script defer src="/ga-init.js" data-ga-id="${escapeAttr(gaId)}"></script>`);
+    bodyTags.push(`<script async src="https://www.googletagmanager.com/gtag/js?id=${encodeURIComponent(gaId)}"></script>`);
+    bodyTags.push(`<script defer src="/ga-init.js" data-ga-id="${escapeAttr(gaId)}"></script>`);
   }
 
-  return tags.join('');
+  return { headTags: headTags.join(''), bodyTags: bodyTags.join('') };
 }
 
 function buildRenderedHtml(
@@ -99,7 +100,7 @@ function buildRenderedHtml(
   domain: string,
   routeUrl: string,
   renderRoute: (url: string) => { html: string; seo: any },
-  optionalTrackingTags: string
+  trackingTags: { headTags: string; bodyTags: string }
 ): string {
   const { html: appHtml, seo } = renderRoute(routeUrl);
   const canonicalFull = `${domain}${seo.canonical}`;
@@ -222,8 +223,11 @@ function buildRenderedHtml(
   const jsonLdScript = `<script id="dynamic-page-jsonld" type="application/ld+json">${safeJsonLd}</script>`;
   pageHtml = pageHtml.replace(
     '</head>',
-    () => `  ${optionalTrackingTags}${jsonLdScript}\n  </head>`
+    () => `  ${trackingTags.headTags}${jsonLdScript}\n  </head>`
   );
+  if (trackingTags.bodyTags) {
+    pageHtml = pageHtml.replace('</body>', () => `  ${trackingTags.bodyTags}\n  </body>`);
+  }
   pageHtml = pageHtml.replace('<div id="root"></div>', () => `<div id="root">${cleanAppHtml}</div>`);
   return pageHtml;
 }
@@ -270,7 +274,7 @@ async function run() {
     process.env.VITE_SITE_URL ||
     'https://all-in-one-pest-control.ai.studio'
   ).replace(/\/+$/, '');
-  const optionalTrackingTags = buildOptionalTrackingHeadTags();
+  const trackingTags = buildOptionalTrackingTags();
 
   let count = 0;
   for (const routeUrl of ALL_PRERENDER_ROUTES as string[]) {
@@ -279,7 +283,7 @@ async function run() {
       domain,
       routeUrl,
       renderRoute,
-      optionalTrackingTags
+      trackingTags
     );
 
     if (routeUrl === '/') {
@@ -299,13 +303,21 @@ async function run() {
     domain,
     '/404/',
     renderRoute,
-    optionalTrackingTags
+    trackingTags
   );
   fs.writeFileSync(path.join(distDir, '404.html'), notFoundHtml, 'utf-8');
 
   const sitemapXml = generateSitemapXml();
   fs.writeFileSync(path.join(distDir, 'sitemap.xml'), sitemapXml, 'utf-8');
   fs.writeFileSync(path.join(publicDir, 'sitemap.xml'), sitemapXml, 'utf-8');
+
+  const robotsPath = path.join(publicDir, 'robots.txt');
+  if (fs.existsSync(robotsPath)) {
+    const robotsTxt = fs
+      .readFileSync(robotsPath, 'utf-8')
+      .replace(/^Sitemap:\s*.*$/m, `Sitemap: ${domain}/sitemap.xml`);
+    fs.writeFileSync(path.join(distDir, 'robots.txt'), robotsTxt, 'utf-8');
+  }
 
   const compressedCount = writePrecompressedSidecars(distDir);
   console.log(

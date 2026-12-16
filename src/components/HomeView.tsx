@@ -10,9 +10,8 @@ import {
   ShieldCheck,
 } from 'lucide-react';
 import { BRANCHES, BUSINESS, FOUNDER, getResponsiveImageMeta, makeImageSpec } from '../data/business';
-import { LOCATION_PAGES } from '../data/locationPages';
 import { REGION_GROUP_TABS, RegionGroupId, SERVICE_REGIONS } from '../data/serviceRegions';
-import { BLOG_POSTS } from '../data/blogPosts';
+import { HOME_BLOG_PREVIEWS } from '../data/homeBlogPreviews';
 import { PageRecord } from '../types/seo';
 import ResilientImage from './ResilientImage';
 import ProtectedEmailLink from './ProtectedEmailLink';
@@ -124,21 +123,63 @@ const HERO_SLIDES = [
   },
 ];
 
+const TOTAL_LOCATION_PAGES_COUNT = 32;
+
 export default function HomeView({ page, onNavigate }: HomeViewProps) {
   const [regionGroup, setRegionGroup] = useState<'all' | RegionGroupId>('all');
   const [showAllAreas, setShowAllAreas] = useState(false);
   const [heroIndex, setHeroIndex] = useState(0);
-  const [slidesReady, setSlidesReady] = useState(false);
+  const [loadedSlides, setLoadedSlides] = useState<Record<number, boolean>>({ 0: true });
   const [failedSlides, setFailedSlides] = useState<Record<string, boolean>>({});
   const [BranchMapComp, setBranchMapComp] = useState<ComponentType<BranchMapProps> | null>(null);
+  const [shouldLoadMap, setShouldLoadMap] = useState(false);
+  const mapWrapperRef = useRef<HTMLDivElement | null>(null);
   const touchStartX = useRef<number | null>(null);
 
   useEffect(() => {
-    const readyTimer = window.setTimeout(() => setSlidesReady(true), 2200);
+    const preloadSecondTimer = window.setTimeout(() => {
+      setLoadedSlides((prev) => (prev[1] ? prev : { ...prev, 1: true }));
+    }, 2600);
     const interval = window.setInterval(() => {
-      setSlidesReady(true);
-      setHeroIndex((prev) => (prev + 1) % HERO_SLIDES.length);
-    }, 3000);
+      setHeroIndex((prev) => {
+        const nextIdx = (prev + 1) % HERO_SLIDES.length;
+        const afterNextIdx = (nextIdx + 1) % HERO_SLIDES.length;
+        setLoadedSlides((loaded) =>
+          loaded[nextIdx] && loaded[afterNextIdx]
+            ? loaded
+            : { ...loaded, [nextIdx]: true, [afterNextIdx]: true }
+        );
+        return nextIdx;
+      });
+    }, 3200);
+    return () => {
+      window.clearTimeout(preloadSecondTimer);
+      window.clearInterval(interval);
+    };
+  }, []);
+
+  useEffect(() => {
+    const el = mapWrapperRef.current;
+    if (!el || shouldLoadMap) return;
+    if (typeof IntersectionObserver === 'undefined') {
+      setShouldLoadMap(true);
+      return;
+    }
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (entries.some((entry) => entry.isIntersecting)) {
+          setShouldLoadMap(true);
+          observer.disconnect();
+        }
+      },
+      { rootMargin: '600px 0px' }
+    );
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, [shouldLoadMap]);
+
+  useEffect(() => {
+    if (!shouldLoadMap || BranchMapComp) return;
     let cancelled = false;
     import('./BranchMapSection')
       .then((mod) => {
@@ -149,14 +190,27 @@ export default function HomeView({ page, onNavigate }: HomeViewProps) {
       });
     return () => {
       cancelled = true;
-      window.clearTimeout(readyTimer);
-      window.clearInterval(interval);
     };
-  }, []);
+  }, [shouldLoadMap, BranchMapComp]);
 
-  const handleHeroNext = () => setHeroIndex((prev) => (prev + 1) % HERO_SLIDES.length);
-  const handleHeroPrev = () =>
-    setHeroIndex((prev) => (prev - 1 + HERO_SLIDES.length) % HERO_SLIDES.length);
+  const handleHeroNext = () => {
+    setHeroIndex((prev) => {
+      const nextIdx = (prev + 1) % HERO_SLIDES.length;
+      setLoadedSlides((loaded) => ({
+        ...loaded,
+        [nextIdx]: true,
+        [(nextIdx + 1) % HERO_SLIDES.length]: true,
+      }));
+      return nextIdx;
+    });
+  };
+  const handleHeroPrev = () => {
+    setHeroIndex((prev) => {
+      const nextIdx = (prev - 1 + HERO_SLIDES.length) % HERO_SLIDES.length;
+      setLoadedSlides((loaded) => ({ ...loaded, [nextIdx]: true }));
+      return nextIdx;
+    });
+  };
 
   const handleHeroTouchStart = (e: React.TouchEvent) => {
     touchStartX.current = e.touches[0]?.clientX ?? null;
@@ -182,7 +236,6 @@ export default function HomeView({ page, onNavigate }: HomeViewProps) {
   );
   const displayedRegions =
     regionGroup === 'all' && !showAllAreas ? filteredRegions.slice(0, 3) : filteredRegions;
-  const visibleSlides = slidesReady ? HERO_SLIDES : [HERO_SLIDES[0]];
   const founderMeta = getResponsiveImageMeta(FOUNDER.photo);
 
   return (
@@ -192,27 +245,29 @@ export default function HomeView({ page, onNavigate }: HomeViewProps) {
         aria-label="Featured Pest Control Showcase"
         className="border-b border-slate-200 bg-slate-950 text-white"
       >
-        <div className="relative overflow-hidden md:min-h-[640px] lg:min-h-[680px] md:flex md:items-center">
+        <div className="hero-stage relative overflow-hidden md:min-h-[640px] lg:min-h-[680px] md:flex md:items-center">
           {/* Smooth Horizontal Auto-Scrolling Photography Track */}
           <div
             onTouchStart={handleHeroTouchStart}
             onTouchEnd={handleHeroTouchEnd}
-            className="relative aspect-[16/9] w-full overflow-hidden bg-slate-900 md:absolute md:inset-0 md:aspect-auto md:h-full"
+            className="hero-backdrop relative aspect-[16/9] w-full overflow-hidden bg-slate-900 md:absolute md:inset-0 md:aspect-auto md:h-full"
           >
             <div
-              className="flex h-full w-full transition-transform duration-700 ease-out will-change-transform"
-              style={{ transform: `translate3d(-${heroIndex * 100}%, 0, 0)` }}
+              className={`flex h-full w-full transition-transform duration-700 ease-out will-change-transform hero-track-pos-${heroIndex}`}
             >
-              {visibleSlides.map((slide, idx) => {
+              {HERO_SLIDES.map((slide, idx) => {
                 const isFailed = Boolean(failedSlides[slide.key]);
                 const slideMeta = getResponsiveImageMeta(slide.spec.src);
+                const shouldRenderImg = idx === 0 || Boolean(loadedSlides[idx]);
                 return (
                   <div
                     key={slide.key}
                     aria-hidden={idx !== heroIndex}
-                    className="relative h-full w-full shrink-0"
+                    className="relative h-full w-full shrink-0 bg-slate-900"
                   >
-                    {!isFailed ? (
+                    {!shouldRenderImg ? (
+                      <div className="h-full w-full bg-slate-900" aria-hidden="true" />
+                    ) : !isFailed ? (
                       <img
                         src={slide.spec.src}
                         srcSet={slideMeta.srcSet}
@@ -310,7 +365,7 @@ export default function HomeView({ page, onNavigate }: HomeViewProps) {
                 <p className="text-xs text-slate-300">
                   Sole Owner: {BUSINESS.ownerName} ·{' '}
                   <strong className="font-semibold text-white">Open 24/7 (Monday – Sunday)</strong> ·{' '}
-                  <time dateTime="2026-12-15">Updated Dec 15, 2026</time>
+                  <time dateTime="2026-12-16">Updated Dec 16, 2026</time>
                 </p>
               </div>
 
@@ -323,7 +378,7 @@ export default function HomeView({ page, onNavigate }: HomeViewProps) {
           <div className="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8">
           <div data-aio-summary="true" className="rounded-xl border border-slate-200 bg-slate-50 px-5 py-4">
             <p className="text-xs font-semibold tracking-wide text-teal-800 uppercase">
-              Quick Summary · 4 Local Branches · Open 24/7 · Updated Dec 15, 2026
+              Quick Summary · 4 Local Branches · Open 24/7 · Updated Dec 16, 2026
             </p>
             <p className="mt-1 text-sm leading-relaxed text-slate-700">{page.aeoDirectAnswer}</p>
           </div>
@@ -562,6 +617,114 @@ export default function HomeView({ page, onNavigate }: HomeViewProps) {
         <div className="mt-8">
           <ServicesDirectorySection onNavigate={onNavigate} variant="preview" />
         </div>
+
+        {/* AI Overview & Quick Treatment Comparison Table */}
+        <div
+          data-aio-table="true"
+          className="mt-8 overflow-hidden rounded-xl border border-slate-200 bg-white"
+        >
+          <div className="border-b border-slate-200 bg-slate-50 px-5 py-4">
+            <p className="text-xs font-semibold text-teal-800">
+              Treatment Guide · Quick Scope &amp; Prep Overview
+            </p>
+            <h3 className="mt-0.5 font-display text-lg font-bold text-slate-900">
+              Pest Control Methods, Visit Duration &amp; Preparation Summary
+            </h3>
+          </div>
+          <div className="overflow-x-auto">
+            <table
+              aria-label="Pest control treatment method, duration, preparation, and follow-up comparison"
+              className="w-full min-w-[640px] border-collapse text-left text-xs sm:text-sm"
+            >
+              <thead>
+                <tr className="border-b border-slate-200 bg-slate-50/60 text-slate-700">
+                  <th scope="col" className="px-4 py-3 font-semibold">Pest Service</th>
+                  <th scope="col" className="px-4 py-3 font-semibold">Primary Method</th>
+                  <th scope="col" className="px-4 py-3 font-semibold">Visit Time</th>
+                  <th scope="col" className="px-4 py-3 font-semibold">Resident Prep</th>
+                  <th scope="col" className="px-4 py-3 font-semibold">Follow-Up</th>
+                </tr>
+              </thead>
+              <tbody className="divide-y divide-slate-200 text-slate-700">
+                <tr>
+                  <th scope="row" className="px-4 py-3 font-semibold text-slate-900">
+                    <a
+                      href="/cockroach-pest-control/"
+                      onClick={(e) => handleNav(e, '/cockroach-pest-control/')}
+                      className="text-teal-800 hover:underline"
+                    >
+                      Cockroach Control
+                    </a>
+                  </th>
+                  <td className="px-4 py-3">Odorless gel baiting + hinge check</td>
+                  <td className="px-4 py-3 tabular-nums">45–75 mins</td>
+                  <td className="px-4 py-3">Cover open food; utensils stay</td>
+                  <td className="px-4 py-3">Follow-up &amp; quarterly AMC</td>
+                </tr>
+                <tr>
+                  <th scope="row" className="px-4 py-3 font-semibold text-slate-900">
+                    <a
+                      href="/termite-control/"
+                      onClick={(e) => handleNav(e, '/termite-control/')}
+                      className="text-teal-800 hover:underline"
+                    >
+                      Termite Control
+                    </a>
+                  </th>
+                  <td className="px-4 py-3">6mm drill-fill-seal chemical barrier</td>
+                  <td className="px-4 py-3 tabular-nums">2–4 hours</td>
+                  <td className="px-4 py-3">Clear skirting &amp; wood bases</td>
+                  <td className="px-4 py-3">Written service warranty</td>
+                </tr>
+                <tr>
+                  <th scope="row" className="px-4 py-3 font-semibold text-slate-900">
+                    <a
+                      href="/bed-bug-pest-control/"
+                      onClick={(e) => handleNav(e, '/bed-bug-pest-control/')}
+                      className="text-teal-800 hover:underline"
+                    >
+                      Bed Bug Treatment
+                    </a>
+                  </th>
+                  <td className="px-4 py-3">Seam, box-bed &amp; crevice treatment</td>
+                  <td className="px-4 py-3 tabular-nums">60–120 mins</td>
+                  <td className="px-4 py-3">Hot-wash linens; 3–4h air out</td>
+                  <td className="px-4 py-3">14–21 day second stage visit</td>
+                </tr>
+                <tr>
+                  <th scope="row" className="px-4 py-3 font-semibold text-slate-900">
+                    <a
+                      href="/rat-rodent-control/"
+                      onClick={(e) => handleNav(e, '/rat-rodent-control/')}
+                      className="text-teal-800 hover:underline"
+                    >
+                      Rodent &amp; Rat Control
+                    </a>
+                  </th>
+                  <td className="px-4 py-3">Entry proofing + traps / bait box</td>
+                  <td className="px-4 py-3 tabular-nums">45–90 mins</td>
+                  <td className="px-4 py-3">Flag AC sleeves &amp; drain gaps</td>
+                  <td className="px-4 py-3">Outdoor tamper-resistant checks</td>
+                </tr>
+                <tr>
+                  <th scope="row" className="px-4 py-3 font-semibold text-slate-900">
+                    <a
+                      href="/mosquito-control/"
+                      onClick={(e) => handleNav(e, '/mosquito-control/')}
+                      className="text-teal-800 hover:underline"
+                    >
+                      Mosquito &amp; Society Care
+                    </a>
+                  </th>
+                  <td className="px-4 py-3">Sump larvicide + dusk misting</td>
+                  <td className="px-4 py-3 tabular-nums">45–90 mins</td>
+                  <td className="px-4 py-3">Cover aquariums &amp; pet bowls</td>
+                  <td className="px-4 py-3">Monthly society fogging AMC</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
       </section>
 
       {/* 5. Residential Pest Control & 6. Commercial Pest Control */}
@@ -692,7 +855,7 @@ export default function HomeView({ page, onNavigate }: HomeViewProps) {
                 Our Service Areas · Dedicated City Landing Pages
               </p>
               <h2 className="font-display text-2xl font-bold tracking-tight text-white sm:text-4xl">
-                {LOCATION_PAGES.length} Main City Landing Pages Covering 200+ Neighborhoods
+                {TOTAL_LOCATION_PAGES_COUNT} Main City Landing Pages Covering 200+ Neighborhoods
               </h2>
               <p className="max-w-2xl text-sm leading-relaxed text-slate-300 sm:text-base">
                 Every major city—Nalasopara, Vasai, Virar, Naigaon, Mira Road, Bhayandar, Dahisar, Borivali, Kandivali, Malad, Goregaon, Andheri, Thane, Palghar, and Mumbai—has one focused, fast-booking City Landing Page covering all local East/West sectors and societies.
@@ -704,7 +867,7 @@ export default function HomeView({ page, onNavigate }: HomeViewProps) {
               onClick={(e) => handleNav(e, '/service-areas/')}
               className="inline-flex items-center gap-1.5 text-sm font-semibold text-teal-300 hover:text-white whitespace-nowrap shrink-0"
             >
-              Explore All {LOCATION_PAGES.length} City Landing Pages
+              Explore All {TOTAL_LOCATION_PAGES_COUNT} City Landing Pages
               <ArrowRight className="h-4 w-4" />
             </a>
           </div>
@@ -973,13 +1136,15 @@ export default function HomeView({ page, onNavigate }: HomeViewProps) {
             })}
           </div>
 
-          {BranchMapComp ? (
-            <BranchMapComp onNavigate={onNavigate} />
-          ) : (
-            <div className="flex h-[540px] items-center justify-center rounded-xl border border-slate-200 bg-slate-100 text-xs font-medium text-slate-600">
-              Loading branch locations map...
-            </div>
-          )}
+          <div ref={mapWrapperRef} className="min-h-[580px]">
+            {BranchMapComp ? (
+              <BranchMapComp onNavigate={onNavigate} />
+            ) : (
+              <div className="flex h-[580px] items-center justify-center rounded-xl border border-slate-200 bg-slate-100 text-xs font-medium text-slate-600">
+                Loading branch locations map...
+              </div>
+            )}
+          </div>
         </div>
       </section>
 
@@ -1266,7 +1431,7 @@ export default function HomeView({ page, onNavigate }: HomeViewProps) {
         </div>
 
         <div className="mt-7 grid grid-cols-1 gap-5 md:grid-cols-3">
-          {BLOG_POSTS.slice(0, 3).map((post) => (
+          {HOME_BLOG_PREVIEWS.map((post) => (
             <a
               key={post.id}
               href={post.url}

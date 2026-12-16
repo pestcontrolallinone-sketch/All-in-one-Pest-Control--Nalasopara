@@ -196,8 +196,8 @@ export default function SubPageView({ page, onNavigate }: SubPageViewProps) {
                         <span aria-hidden="true" className="text-slate-300">·</span>
                       </>
                     )}
-                    <time dateTime="2026-12-15" className="text-teal-800">
-                      Updated Dec 15, 2026
+                    <time dateTime="2026-12-16" className="text-teal-800">
+                      Updated Dec 16, 2026
                     </time>
                   </div>
                 </div>
@@ -529,7 +529,11 @@ export default function SubPageView({ page, onNavigate }: SubPageViewProps) {
             <h2 className="font-display text-2xl font-bold tracking-tight text-slate-900">
               Complete Directory of {SERVICE_PAGES.length} Pest Control Treatments
             </h2>
-            <ServicesDirectorySection onNavigate={onNavigate} defaultExpandAll={false} />
+            <ServicesDirectorySection
+              onNavigate={onNavigate}
+              defaultExpandAll={false}
+              services={SERVICE_PAGES}
+            />
           </section>
         )}
 

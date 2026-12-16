@@ -4,8 +4,11 @@ import { SERVICE_PAGES } from './servicePages';
 import { LOCATION_PAGES, CONSOLIDATED_CITY_ALIASES } from './locationPages';
 import { BLOG_POSTS } from './blogPosts';
 import { BRANCHES, BRANCH_GEO, BUSINESS, SOCIAL_PROFILES } from './business';
+import { buildHomeSeoPayload, normalizeRoutePath, type ResolvedSeoPayload } from './homeSeo';
 import { NALASOPARA_TOP_20_REVIEWS } from './nalasoparaReviews';
 import { BlogPostRecord, ImageSeoSpec, PageRecord } from '../types/seo';
+
+export { normalizeRoutePath, type ResolvedSeoPayload };
 
 export const ALL_66_PAGES: PageRecord[] = [
   ...MAIN_PAGES,
@@ -13,14 +16,6 @@ export const ALL_66_PAGES: PageRecord[] = [
   ...SERVICE_PAGES,
   ...LOCATION_PAGES,
 ].sort((a, b) => a.pageNumber - b.pageNumber);
-
-export function normalizeRoutePath(rawPath: string): string {
-  if (!rawPath || rawPath === '/') return '/';
-  let clean = rawPath.trim();
-  if (!clean.startsWith('/')) clean = '/' + clean;
-  if (!clean.endsWith('/')) clean = clean + '/';
-  return clean.toLowerCase();
-}
 
 const ROUTE_ALIASES: Record<string, string> = {
   '/amc-plans/': '/annual-maintenance-contract/',
@@ -291,7 +286,7 @@ export function buildPageJsonLd(page: PageRecord): Record<string, unknown> {
       : undefined;
 
   const baseBusiness = {
-    '@type': ['Organization', 'LocalBusiness', 'HomeAndConstructionBusiness'],
+    '@type': ['Organization', 'LocalBusiness', 'HomeAndConstructionBusiness', 'ProfessionalService'],
     '@id': `${BUSINESS.domain}/#organization`,
     name: BUSINESS.brandName,
     legalName: BUSINESS.brandName,
@@ -304,6 +299,14 @@ export function buildPageJsonLd(page: PageRecord): Record<string, unknown> {
     email: BUSINESS.email,
     priceRange: '₹₹',
     foundingDate: String(BUSINESS.establishedYear),
+    knowsAbout: [
+      'Cockroach Gel Baiting',
+      'Anti-Termite Drilling and Wood Barrier Treatment',
+      'Bed Bug Heat, Steam and Two-Stage Control',
+      'Rodent Proofing and Exclusion',
+      'Mosquito Larvicide and Perimeter Fogging',
+      'Integrated Pest Management (IPM)',
+    ],
     identifier: {
       '@type': 'PropertyValue',
       name: 'Udyam Registration Number (MSME)',
@@ -401,7 +404,7 @@ export function buildPageJsonLd(page: PageRecord): Record<string, unknown> {
 
   const speakable = {
     '@type': 'SpeakableSpecification',
-    cssSelector: ['h1', '[data-aio-summary="true"]', '[data-aio-faq="true"]'],
+    cssSelector: ['h1', '[data-aio-summary="true"]', '[data-aio-table="true"]', '[data-aio-faq="true"]'],
   };
 
   const graph: Record<string, unknown>[] =
@@ -473,7 +476,7 @@ export function buildPageJsonLd(page: PageRecord): Record<string, unknown> {
       url: canonicalUrl,
       inLanguage: 'en-IN',
       datePublished: '2026-01-15',
-      dateModified: '2026-12-15',
+      dateModified: '2026-12-16',
       isPartOf: { '@id': `${BUSINESS.domain}/#website` },
       about: { '@id': `${BUSINESS.domain}/#organization` },
       primaryImageOfPage: primaryImageObject,
@@ -495,7 +498,7 @@ export function buildPageJsonLd(page: PageRecord): Record<string, unknown> {
       name: page.seoTitle,
       url: canonicalUrl,
       datePublished: '2026-01-15',
-      dateModified: '2026-12-15',
+      dateModified: '2026-12-16',
       inLanguage: 'en-IN',
       mainEntity: founderNode,
       primaryImageOfPage: primaryImageObject,
@@ -509,7 +512,7 @@ export function buildPageJsonLd(page: PageRecord): Record<string, unknown> {
       url: canonicalUrl,
       inLanguage: 'en-IN',
       datePublished: '2026-01-15',
-      dateModified: '2026-12-15',
+      dateModified: '2026-12-16',
       isPartOf: { '@id': `${BUSINESS.domain}/#website` },
       ...(collectionList ? { mainEntity: collectionList } : {}),
       ...(page.url === '/pest-control-services/' ? { about: offerCatalog } : {}),
@@ -527,7 +530,7 @@ export function buildPageJsonLd(page: PageRecord): Record<string, unknown> {
       url: canonicalUrl,
       inLanguage: 'en-IN',
       datePublished: '2026-01-15',
-      dateModified: '2026-12-15',
+      dateModified: '2026-12-16',
       isPartOf: { '@id': `${BUSINESS.domain}/#website` },
       mainEntity: { '@id': branchEntityId },
       primaryImageOfPage: primaryImageObject,
@@ -543,7 +546,7 @@ export function buildPageJsonLd(page: PageRecord): Record<string, unknown> {
       url: canonicalUrl,
       inLanguage: 'en-IN',
       datePublished: '2026-01-15',
-      dateModified: '2026-12-15',
+      dateModified: '2026-12-16',
       isPartOf: { '@id': `${BUSINESS.domain}/#website` },
       mainEntity: { '@id': `${BUSINESS.domain}/#organization` },
       primaryImageOfPage: primaryImageObject,
@@ -659,7 +662,7 @@ export function buildBlogJsonLd(post: BlogPostRecord): Record<string, unknown> {
         description: post.metaDescription,
         image: articleImageObject,
         datePublished: '2026-12-01',
-        dateModified: '2026-12-15',
+        dateModified: '2026-12-16',
         inLanguage: 'en-IN',
         speakable: {
           '@type': 'SpeakableSpecification',
@@ -701,23 +704,13 @@ export function buildBlogJsonLd(post: BlogPostRecord): Record<string, unknown> {
   };
 }
 
-export interface ResolvedSeoPayload {
-  title: string;
-  description: string;
-  canonical: string;
-  ogType: 'website' | 'article';
-  ogImageUrl: string;
-  ogImageAlt: string;
-  geoPlacename: string;
-  geoPosition: string;
-  robots: string;
-  jsonLd: Record<string, unknown>;
-}
-
 const INDEX_ROBOTS = 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1';
 
 export function resolveSeoForPath(rawPath: string): ResolvedSeoPayload {
   const currentPath = normalizeRoutePath(rawPath);
+  if (currentPath === '/') {
+    return buildHomeSeoPayload();
+  }
   const defaultImg = `${BUSINESS.domain}/assets/aistudio/All_in_one_pestv_control__Interial_Images_Nalasopara_4b62307f.jpeg`;
   const defaultGeo = BRANCH_GEO.nalasopara;
 
@@ -742,7 +735,7 @@ export function resolveSeoForPath(rawPath: string): ResolvedSeoPayload {
             description:
               'Complete directory of verified physical branches, 18 pest control treatments, city service areas, hygiene guides, and customer policies.',
             datePublished: '2026-01-15',
-            dateModified: '2026-12-15',
+            dateModified: '2026-12-16',
             inLanguage: 'en-IN',
             isPartOf: { '@id': `${BUSINESS.domain}/#website` },
             url: `${BUSINESS.domain}/sitemap/`,

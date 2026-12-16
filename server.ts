@@ -77,15 +77,78 @@ function getCacheControlForUrl(urlPath: string): string {
     urlPath.endsWith('.png') ||
     urlPath.endsWith('.ico')
   ) {
-    return 'public, max-age=604800, stale-while-revalidate=86400';
+    return 'public, max-age=2592000, stale-while-revalidate=86400';
   }
   if (urlPath === '/css-activate.js' || urlPath === '/ga-init.js') {
     return 'public, max-age=86400, stale-while-revalidate=3600';
   }
-  if (urlPath.endsWith('.xml') || urlPath.endsWith('.txt')) {
-    return 'public, max-age=3600, stale-while-revalidate=3600';
+  if (urlPath === '/ads.txt' || urlPath.endsWith('.xml') || urlPath.endsWith('.txt')) {
+    return 'public, max-age=3600, stale-while-revalidate=86400';
   }
-  return 'public, max-age=0, must-revalidate';
+  return 'public, max-age=60, s-maxage=3600, stale-while-revalidate=86400';
+}
+
+const KNOWN_ORIGIN_REGEX = /https:\/\/(?:www\.)?(?:all-in-one-pest-control\.ai\.studio|allinonepestcontrolnallasopara\.in)/g;
+const PUBLIC_HOST_MAP: Record<string, string> = {
+  'all-in-one-pest-control.ai.studio': 'https://all-in-one-pest-control.ai.studio',
+  'allinonepestcontrolnallasopara.in': 'https://allinonepestcontrolnallasopara.in',
+  'www.allinonepestcontrolnallasopara.in': 'https://allinonepestcontrolnallasopara.in',
+};
+
+function resolvePublicOriginFromRequest(req: Request): string | null {
+  const forwardedHost = String(req.headers['x-forwarded-host'] || '').split(',')[0].trim();
+  const rawHost = (forwardedHost || String(req.headers.host || '')).split(':')[0].toLowerCase();
+  return PUBLIC_HOST_MAP[rawHost] || null;
+}
+
+function getHostAwareAsset(
+  req: Request,
+  relUrl: string,
+  baseAsset: CachedAsset,
+  cache: Map<string, CachedAsset>
+): CachedAsset {
+  const isTextManifest =
+    baseAsset.contentType.startsWith('text/html') ||
+    relUrl === '/sitemap.xml' ||
+    relUrl === '/robots.txt';
+  if (!isTextManifest) return baseAsset;
+
+  const targetOrigin = resolvePublicOriginFromRequest(req);
+  if (!targetOrigin) return baseAsset;
+
+  const variantKey = `${relUrl}@@origin:${targetOrigin}`;
+  const cachedVariant = cache.get(variantKey);
+  if (cachedVariant) return cachedVariant;
+
+  const rawStr = baseAsset.raw.toString('utf-8');
+  if (!KNOWN_ORIGIN_REGEX.test(rawStr)) return baseAsset;
+  KNOWN_ORIGIN_REGEX.lastIndex = 0;
+
+  const rewrittenStr = rawStr.replace(KNOWN_ORIGIN_REGEX, targetOrigin);
+  if (rewrittenStr === rawStr) {
+    cache.set(variantKey, baseAsset);
+    return baseAsset;
+  }
+
+  const raw = Buffer.from(rewrittenStr, 'utf-8');
+  const etag = `"${crypto.createHash('sha1').update(raw).digest('hex').slice(0, 16)}"`;
+  const br = zlib.brotliCompressSync(raw, {
+    params: { [zlib.constants.BROTLI_PARAM_QUALITY]: 6 },
+  });
+  const gzip = zlib.gzipSync(raw, { level: 7 });
+
+  const adapted: CachedAsset = {
+    raw,
+    br,
+    gzip,
+    contentType: baseAsset.contentType,
+    etag,
+    cacheControl: baseAsset.cacheControl,
+  };
+  if (cache.size < 2500) {
+    cache.set(variantKey, adapted);
+  }
+  return adapted;
 }
 
 function loadAssetFromDisk(
@@ -102,7 +165,7 @@ function loadAssetFromDisk(
   if (!fs.existsSync(resolved)) return null;
 
   const stat = fs.statSync(resolved);
-  if (!stat.isFile()) return null;
+  if (!stat.isFile() || stat.size > 4 * 1024 * 1024) return null;
 
   const ext = path.extname(resolved).toLowerCase();
   if (ext === '.br' || ext === '.gz') return null;
@@ -141,37 +204,84 @@ function loadAssetFromDisk(
     cacheControl: getCacheControlForUrl(relUrl),
   };
 
-  if (cache.size > 400) {
-    cache.clear();
+  if (cache.size >= 1500) {
+    const oldestKey = cache.keys().next().value;
+    if (oldestKey) cache.delete(oldestKey);
   }
   cache.set(relUrl, asset);
   return asset;
 }
 
-function warmHotAssets(distDir: string, cache: Map<string, CachedAsset>) {
-  const hotUrls = [
+function warmCriticalBootAssets(distDir: string, cache: Map<string, CachedAsset>) {
+  if (!fs.existsSync(distDir)) return;
+
+  const bootPaths = [
     '/index.html',
-    '/404.html',
-    '/sitemap.xml',
-    '/robots.txt',
     '/css-activate.js',
+    '/ga-init.js',
+    '/robots.txt',
+    '/sitemap.xml',
+    '/ads.txt',
+    '/favicon.ico',
+    '/apple-touch-icon.png',
     '/src/assets/images/hero_villa_mosquito_branded_1797249150387-1280w.webp',
     '/src/assets/images/hero_villa_mosquito_branded_1797249150387-800w.webp',
     '/src/assets/images/hero_villa_mosquito_branded_1797249150387-480w.webp',
     '/src/assets/images/hero_villa_mosquito_branded_1797249150387.webp',
   ];
 
+  for (const relUrl of bootPaths) {
+    loadAssetFromDisk(distDir, relUrl, cache);
+  }
+
   const assetsDir = path.join(distDir, 'assets');
   if (fs.existsSync(assetsDir)) {
     for (const entry of fs.readdirSync(assetsDir, { withFileTypes: true })) {
-      if (entry.isFile() && !entry.name.endsWith('.br') && !entry.name.endsWith('.gz')) {
-        hotUrls.push(`/assets/${entry.name}`);
+      if (
+        entry.isFile() &&
+        entry.name.startsWith('index-') &&
+        (entry.name.endsWith('.css') || entry.name.endsWith('.js'))
+      ) {
+        loadAssetFromDisk(distDir, `/assets/${entry.name}`, cache);
+      }
+    }
+  }
+}
+
+function warmRemainingAssetsAsync(distDir: string, cache: Map<string, CachedAsset>) {
+  if (!fs.existsSync(distDir)) return;
+
+  const queue: string[] = [];
+  function walk(current: string) {
+    for (const entry of fs.readdirSync(current, { withFileTypes: true })) {
+      const fullPath = path.join(current, entry.name);
+      if (entry.isDirectory()) {
+        walk(fullPath);
+        continue;
+      }
+      if (!entry.isFile() || entry.name.endsWith('.br') || entry.name.endsWith('.gz')) {
+        continue;
+      }
+      const relUrl = '/' + path.relative(distDir, fullPath).split(path.sep).join('/');
+      if (!cache.has(relUrl)) {
+        queue.push(relUrl);
       }
     }
   }
 
-  for (const url of hotUrls) {
-    loadAssetFromDisk(distDir, url, cache);
+  walk(distDir);
+  let cursor = 0;
+  function processBatch() {
+    const end = Math.min(cursor + 12, queue.length);
+    for (; cursor < end; cursor += 1) {
+      loadAssetFromDisk(distDir, queue[cursor], cache);
+    }
+    if (cursor < queue.length) {
+      setImmediate(processBatch);
+    }
+  }
+  if (queue.length > 0) {
+    setImmediate(processBatch);
   }
 }
 
@@ -185,6 +295,12 @@ function sendCachedAsset(
   res.setHeader('Content-Type', asset.contentType);
   res.setHeader('Cache-Control', asset.cacheControl);
   res.setHeader('ETag', asset.etag);
+  if (statusCode === 200 && asset.contentType.startsWith('text/html')) {
+    res.setHeader(
+      'Link',
+      '<https://fonts.googleapis.com>; rel=preconnect, <https://fonts.gstatic.com>; rel=preconnect; crossorigin'
+    );
+  }
   if (asset.br || asset.gzip) {
     res.setHeader('Vary', 'Accept-Encoding');
   }
@@ -325,9 +441,11 @@ async function startServer() {
     });
   });
 
+  let prodCache: Map<string, CachedAsset> | null = null;
   if (isProd) {
-    const cache = new Map<string, CachedAsset>();
-    warmHotAssets(distDir, cache);
+    prodCache = new Map<string, CachedAsset>();
+    const cache = prodCache;
+    warmCriticalBootAssets(distDir, cache);
 
     app.use((req, res, next) => {
       if (req.method !== 'GET' && req.method !== 'HEAD') {
@@ -350,21 +468,22 @@ async function startServer() {
       if (cleanPath === '/') {
         const homeAsset = loadAssetFromDisk(distDir, '/index.html', cache);
         if (homeAsset) {
-          sendCachedAsset(req, res, homeAsset, 200);
+          sendCachedAsset(req, res, getHostAwareAsset(req, '/index.html', homeAsset, cache), 200);
           return;
         }
       }
 
       const directAsset = loadAssetFromDisk(distDir, cleanPath, cache);
       if (directAsset) {
-        sendCachedAsset(req, res, directAsset, 200);
+        sendCachedAsset(req, res, getHostAwareAsset(req, cleanPath, directAsset, cache), 200);
         return;
       }
 
       const hasFileExt = path.posix.basename(cleanPath).includes('.');
       if (!hasFileExt) {
         const withSlash = cleanPath.endsWith('/') ? cleanPath : `${cleanPath}/`;
-        const routeHtml = loadAssetFromDisk(distDir, `${withSlash}index.html`, cache);
+        const routeAssetKey = `${withSlash}index.html`;
+        const routeHtml = loadAssetFromDisk(distDir, routeAssetKey, cache);
         if (routeHtml) {
           if (!cleanPath.endsWith('/')) {
             const qs = req.originalUrl.includes('?')
@@ -373,7 +492,7 @@ async function startServer() {
             res.redirect(301, `${withSlash}${qs}`);
             return;
           }
-          sendCachedAsset(req, res, routeHtml, 200);
+          sendCachedAsset(req, res, getHostAwareAsset(req, routeAssetKey, routeHtml, cache), 200);
           return;
         }
       }
@@ -382,7 +501,7 @@ async function startServer() {
         loadAssetFromDisk(distDir, '/404.html', cache) ||
         loadAssetFromDisk(distDir, '/index.html', cache);
       if (notFoundAsset) {
-        sendCachedAsset(req, res, notFoundAsset, 404);
+        sendCachedAsset(req, res, getHostAwareAsset(req, '/404.html', notFoundAsset, cache), 404);
         return;
       }
       res.status(404).end('Not Found');
@@ -395,14 +514,22 @@ async function startServer() {
     });
     app.use(vite.middlewares);
 
+    const devHtmlPath = path.resolve(rootDir, 'index.html');
+    let cachedDevHtml = '';
+    let cachedDevMtime = 0;
+
     app.use(async (req, res, next) => {
       if (req.method !== 'GET' && req.method !== 'HEAD') {
         next();
         return;
       }
       try {
-        const rawHtml = fs.readFileSync(path.resolve(rootDir, 'index.html'), 'utf-8');
-        const transformed = await vite.transformIndexHtml(req.originalUrl, rawHtml);
+        const mtime = fs.statSync(devHtmlPath).mtimeMs;
+        if (!cachedDevHtml || mtime !== cachedDevMtime) {
+          cachedDevHtml = fs.readFileSync(devHtmlPath, 'utf-8');
+          cachedDevMtime = mtime;
+        }
+        const transformed = await vite.transformIndexHtml(req.originalUrl, cachedDevHtml);
         res.status(200).setHeader('Content-Type', 'text/html; charset=utf-8').end(transformed);
       } catch (err) {
         next(err);
@@ -412,6 +539,9 @@ async function startServer() {
 
   app.listen(port, '0.0.0.0', () => {
     console.log(`Server listening on http://0.0.0.0:${port} (${isProd ? 'production' : 'dev'})`);
+    if (isProd && prodCache) {
+      warmRemainingAssetsAsync(distDir, prodCache);
+    }
   });
 }
 

@@ -29,7 +29,7 @@ export default function SiteHeader({ currentPath, onNavigate }: SiteHeaderProps)
   };
 
   return (
-    <header className="sticky top-0 z-40 border-b border-slate-200 bg-white/95 backdrop-blur-sm">
+    <header className="site-header sticky top-0 z-40 border-b border-slate-200 bg-white/95 backdrop-blur-sm">
       <div className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-4 py-3.5 sm:px-6 lg:gap-6 lg:px-8">
         {/* Zone 1: Single-line brand wordmark */}
         <a
@@ -41,7 +41,7 @@ export default function SiteHeader({ currentPath, onNavigate }: SiteHeaderProps)
         </a>
 
         {/* Zone 2: Recommended 9 single-line navigation links */}
-        <nav aria-label="Primary navigation" className="hidden xl:flex items-center gap-4 2xl:gap-5">
+        <nav aria-label="Primary navigation" className="site-desktop-nav hidden xl:flex items-center gap-4 2xl:gap-5">
           {NAV_ITEMS.map((item) => {
             const active = currentPath === item.url;
             return (
@@ -73,7 +73,7 @@ export default function SiteHeader({ currentPath, onNavigate }: SiteHeaderProps)
             onClick={() => setMobileOpen((prev) => !prev)}
             aria-label={mobileOpen ? 'Close navigation menu' : 'Open navigation menu'}
             aria-expanded={mobileOpen}
-            className="inline-flex h-11 w-11 items-center justify-center rounded-lg border border-slate-200 text-slate-700 hover:bg-slate-100 xl:hidden"
+            className="site-mobile-btn inline-flex h-11 w-11 items-center justify-center rounded-lg border border-slate-200 text-slate-700 hover:bg-slate-100 xl:hidden"
           >
             {mobileOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
           </button>

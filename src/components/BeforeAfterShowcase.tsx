@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { ArrowRight, CheckCircle2, Eye, SlidersHorizontal } from 'lucide-react';
 import { getResponsiveImageMeta, makeImageSpec } from '../data/business';
 import { ImageSeoSpec } from '../types/seo';
@@ -301,6 +301,17 @@ export default function BeforeAfterShowcase({
   const [activeTab, setActiveTab] = useState<BeforeAfterServiceId>(defaultTab);
   const [viewMode, setViewMode] = useState<'side-by-side' | 'slider'>('side-by-side');
   const [sliderPos, setSliderPos] = useState<number>(50);
+  const clipRef = useRef<HTMLDivElement | null>(null);
+  const handleRef = useRef<HTMLDivElement | null>(null);
+
+  useEffect(() => {
+    if (clipRef.current) {
+      clipRef.current.style.clipPath = `inset(0 ${100 - sliderPos}% 0 0)`;
+    }
+    if (handleRef.current) {
+      handleRef.current.style.left = `${sliderPos}%`;
+    }
+  }, [sliderPos, viewMode]);
 
   const activeCase =
     BEFORE_AFTER_CASES.find((c) => c.id === activeTab) || BEFORE_AFTER_CASES[0];
@@ -318,7 +329,7 @@ export default function BeforeAfterShowcase({
       <div className="flex flex-col justify-between gap-4 lg:flex-row lg:items-end">
         <div className="space-y-1.5">
           <p className="text-xs font-medium text-teal-800">
-            Real Field Comparison · Updated Dec 15, 2026
+            Real Field Comparison · Updated Dec 16, 2026
             {areaLabel ? ` · Available in ${areaLabel}` : ''}
           </p>
           <h2 className="font-display text-2xl font-bold tracking-tight text-slate-900 sm:text-3xl">
@@ -434,8 +445,8 @@ export default function BeforeAfterShowcase({
                     className="h-full w-full object-cover"
                   />
                   <div
-                    className="absolute inset-0 overflow-hidden"
-                    style={{ clipPath: `inset(0 ${100 - sliderPos}% 0 0)` }}
+                    ref={clipRef}
+                    className="before-after-clip-default absolute inset-0 overflow-hidden"
                   >
                     <img
                       src={activeCase.beforeImage.src}
@@ -456,8 +467,8 @@ export default function BeforeAfterShowcase({
             })()}
 
             <div
-              className="pointer-events-none absolute inset-y-0 w-0.5 bg-white shadow-md"
-              style={{ left: `${sliderPos}%` }}
+              ref={handleRef}
+              className="before-after-handle-default pointer-events-none absolute inset-y-0 w-0.5 bg-white shadow-md"
             >
               <div className="absolute top-1/2 left-1/2 flex h-8 w-8 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full border border-slate-200 bg-white text-slate-800 shadow-md">
                 <SlidersHorizontal className="h-3.5 w-3.5" />

@@ -29,3 +29,20 @@
   content-visibility: auto;
   contain-intrinsic-size: auto 480px;
 }
+
+.hero-track-pos-0 { transform: translate3d(0%, 0, 0); }
+.hero-track-pos-1 { transform: translate3d(-100%, 0, 0); }
+.hero-track-pos-2 { transform: translate3d(-200%, 0, 0); }
+.hero-track-pos-3 { transform: translate3d(-300%, 0, 0); }
+.hero-track-pos-4 { transform: translate3d(-400%, 0, 0); }
+.hero-track-pos-5 { transform: translate3d(-500%, 0, 0); }
+.hero-track-pos-6 { transform: translate3d(-600%, 0, 0); }
+.hero-track-pos-7 { transform: translate3d(-700%, 0, 0); }
+
+.before-after-clip-default {
+  clip-path: inset(0 50% 0 0);
+}
+
+.before-after-handle-default {
+  left: 50%;
+}

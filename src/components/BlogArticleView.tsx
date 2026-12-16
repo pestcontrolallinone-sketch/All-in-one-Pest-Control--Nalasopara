@@ -38,8 +38,8 @@ export default function BlogArticleView({ post, onNavigate }: BlogArticleViewPro
             <span aria-hidden="true">·</span>
             <span>{post.publishedDate}</span>
             <span aria-hidden="true">·</span>
-            <time dateTime="2026-12-15" className="font-medium text-teal-800">
-              Updated Dec 15, 2026
+            <time dateTime="2026-12-16" className="font-medium text-teal-800">
+              Updated Dec 16, 2026
             </time>
             <span aria-hidden="true">·</span>
             <span>{post.readTime}</span>

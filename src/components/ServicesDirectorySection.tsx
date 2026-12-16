@@ -1,7 +1,7 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { ArrowRight, ChevronDown, MessageCircle, Phone } from 'lucide-react';
 import { BRANCHES } from '../data/business';
-import { SERVICE_PAGES } from '../data/servicePages';
+import { FEATURED_SERVICE_PAGES } from '../data/featuredServices';
 import { PageRecord } from '../types/seo';
 import ResilientImage from './ResilientImage';
 
@@ -9,25 +9,25 @@ interface ServicesDirectorySectionProps {
   onNavigate: (url: string) => void;
   defaultExpandAll?: boolean;
   variant?: 'preview' | 'full';
+  services?: PageRecord[];
 }
 
 type CardTab = 'overview' | 'checklist' | 'faqs';
 
-const PREVIEW_SERVICE_URLS = new Set([
-  '/cockroach-pest-control/',
-  '/termite-control/',
-  '/bed-bug-pest-control/',
-]);
+const TOTAL_SERVICE_COUNT = 18;
 
 export default function ServicesDirectorySection({
   onNavigate,
   defaultExpandAll = false,
   variant = 'full',
+  services,
 }: ServicesDirectorySectionProps) {
   const [showAllCards, setShowAllCards] = useState(variant === 'full');
+  const [allServices, setAllServices] = useState<PageRecord[] | null>(services ?? null);
+  const [loadingMore, setLoadingMore] = useState(false);
   const [expandedCards, setExpandedCards] = useState<Record<string, boolean>>(() => {
     const initial: Record<string, boolean> = {};
-    SERVICE_PAGES.forEach((svc) => {
+    (services ?? FEATURED_SERVICE_PAGES).forEach((svc) => {
       initial[svc.url] = defaultExpandAll;
     });
     return initial;
@@ -36,10 +36,42 @@ export default function ServicesDirectorySection({
   const [activeTabs, setActiveTabs] = useState<Record<string, CardTab>>({});
   const [openFaqKey, setOpenFaqKey] = useState<string | null>(null);
 
+  useEffect(() => {
+    if ((variant === 'full' || showAllCards) && !allServices) {
+      let cancelled = false;
+      setLoadingMore(true);
+      import('../data/servicePages')
+        .then((mod) => {
+          if (!cancelled) {
+            setAllServices(mod.SERVICE_PAGES);
+            if (defaultExpandAll) {
+              const nextExpanded: Record<string, boolean> = {};
+              mod.SERVICE_PAGES.forEach((svc) => {
+                nextExpanded[svc.url] = true;
+              });
+              setExpandedCards(nextExpanded);
+            }
+          }
+        })
+        .catch(() => {
+          // Keep featured services visible if dynamic chunk fails
+        })
+        .finally(() => {
+          if (!cancelled) setLoadingMore(false);
+        });
+      return () => {
+        cancelled = true;
+      };
+    }
+  }, [variant, showAllCards, allServices, defaultExpandAll]);
+
+  const servicePool = allServices ?? FEATURED_SERVICE_PAGES;
+  const totalCount = allServices ? allServices.length : TOTAL_SERVICE_COUNT;
+
   const visibleServices =
     variant === 'preview' && !showAllCards
-      ? SERVICE_PAGES.filter((svc) => PREVIEW_SERVICE_URLS.has(svc.url))
-      : SERVICE_PAGES;
+      ? servicePool.slice(0, 3)
+      : servicePool;
 
   const allExpanded = visibleServices.every((svc) => expandedCards[svc.url]);
 
@@ -71,16 +103,21 @@ export default function ServicesDirectorySection({
       <div className="flex flex-wrap items-center justify-between gap-3 border-b border-slate-200 pb-4">
         <p className="text-sm text-slate-600">
           Showing <span className="font-semibold text-slate-900 tabular-nums">{visibleServices.length}</span> of{' '}
-          <span className="font-semibold text-slate-900 tabular-nums">{SERVICE_PAGES.length}</span> specialized pest treatments with inspection steps &amp; safety FAQs.
+          <span className="font-semibold text-slate-900 tabular-nums">{totalCount}</span> specialized pest treatments with inspection steps &amp; safety FAQs.
         </p>
         <div className="flex flex-wrap items-center gap-2">
           {variant === 'preview' && (
             <button
               type="button"
               onClick={() => setShowAllCards((prev) => !prev)}
-              className="inline-flex min-h-10 items-center gap-1.5 rounded-lg bg-teal-700 px-3.5 py-2 text-xs font-semibold text-white transition-colors hover:bg-teal-800 whitespace-nowrap shrink-0 cursor-pointer"
+              disabled={loadingMore}
+              className="inline-flex min-h-10 items-center gap-1.5 rounded-lg bg-teal-700 px-3.5 py-2 text-xs font-semibold text-white transition-colors hover:bg-teal-800 whitespace-nowrap shrink-0 cursor-pointer disabled:opacity-70"
             >
-              {showAllCards ? 'Show Top 3 Services' : `Show All ${SERVICE_PAGES.length} Services`}
+              {loadingMore
+                ? 'Loading Services...'
+                : showAllCards
+                  ? 'Show Top 3 Services'
+                  : `Show All ${totalCount} Services`}
             </button>
           )}
           <button
