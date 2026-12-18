@@ -962,6 +962,197 @@ const REMAINING_SERVICE_INPUTS: ServiceTemplateInput[] = [
     ],
     externalRefKey: 'cibrc',
   },
+  {
+    pageNumber: 76,
+    title: 'Bird Control Service',
+    url: '/bird-control-service/',
+    seoTitle: 'Bird Control Service | Humane Pigeon Netting & Spikes Mumbai',
+    metaDescription:
+      'Humane bird control service & HDPE pigeon netting for balconies, AC ledges, society shafts, and warehouses in Nalasopara, Vasai-Virar, Thane & Mumbai.',
+    primaryKeyword: 'bird control service Vasai Virar Mumbai',
+    secondaryKeywords: [
+      'pigeon net installation Nalasopara Vasai Virar',
+      'balcony bird netting service Mumbai',
+      'humane anti bird spikes ACP ledge control',
+    ],
+    longTailKeywords: [
+      'humane pigeon control netting for residential flat balconies and AC units',
+    ],
+    h1: 'Bird Control Service – Humane Pigeon Netting, Spikes & Balcony Exclusion',
+    leadSummary:
+      'Non-lethal, humane bird exclusion using UV-stabilized HDPE pigeon netting, stainless-steel mounting hooks, and polycarbonate roosting spikes for balconies, duct shafts, AC outdoor units, and godowns.',
+    aeoDirectAnswer:
+      'Our Bird Control Service uses humane exclusion barriers—knotted UV-stabilized HDPE netting across balconies and service ducts plus durable polycarbonate/stainless-steel spikes along narrow window ledges—to stop pigeon nesting and droppings without harming birds.',
+    whyItHappens:
+      'Urban rock pigeons seek sheltered balcony AC compressor boxes, open plumbing ducts, and terrace beams away from rain and wind. Once a nesting pair establishes a ledge, acidic droppings, mites, and feather dust accumulate quickly near living spaces.',
+    inspectionFocus:
+      'Measuring balcony span height and width, parapet wall masonry firmness, AC outdoor compressor cages, utility pipe duct gaps, and parapet beam roosting ledges.',
+    treatmentApproach:
+      'Sanitizing dry droppings prior to work where applicable, anchoring tensioned stainless-steel perimeter cables and UV-stabilized knotted HDPE net panels cleanly, and fixing low-profile polycarbonate bird spikes on open ledges where netting is impractical.',
+    safetyGuidance:
+      'Strictly humane exclusion—zero poisons or lethal traps. Tensioned net perimeters leave zero sagging pockets so birds stay safely outside balconies while residents preserve fresh airflow and daylight.',
+    preparationSteps: [
+      'Clear dry clothes racks, loose flowerpots, and laundry baskets off the balcony parapet before installation.',
+      'Ensure balcony grilles and AC outdoor unit ledges are safely accessible.',
+      'Check society managing committee norms regarding neutral/transparent balcony netting colors where applicable.',
+    ],
+    aftercareSteps: [
+      'Inspect perimeter hooks annually after severe monsoon winds to verify tensioned cable alignment.',
+      'Avoid hanging heavy potted planters directly from the netting mesh itself.',
+    ],
+    recommendedFor: [
+      'Apartment Balconies & Windows',
+      'AC Compressor & Duct Shafts',
+      'Housing Society Stairwells',
+      'Warehouses & Factory Sheds',
+    ],
+    imageKey: 'heroBrandedSociety',
+    imageFilename: 'bird-control-pigeon-netting-balcony-society.jpg',
+    imageAlt:
+      'All In One Pest Control technician assessing residential tower balconies and perimeter bird control zones',
+    imageCaption:
+      'Humane HDPE netting and ledge exclusion protect residential balconies and shafts cleanly.',
+    faqs: [
+      {
+        question: 'Does balcony pigeon netting block fresh air or sunlight inside the flat?',
+        answer:
+          'No. Fine, UV-stabilized neutral HDPE mesh allows natural breeze and daylight to pass freely while forming a physical barrier against pigeons.',
+      },
+      {
+        question: 'What is better for window sills and AC outdoor units: netting or bird spikes?',
+        answer:
+          'Full balconies and open building ducts work best with tensioned netting, whereas narrow exposed window chajjas and ACP signage ledges are suited to low-profile bird spikes.',
+      },
+      {
+        question: 'Is your bird control service humane?',
+        answer:
+          'Yes. We rely solely on physical exclusion (netting and landing deterrents) so pigeons simply fly elsewhere without injury.',
+      },
+    ],
+    externalRefKey: 'vvcmc',
+    comparisonTable: {
+      caption: 'HDPE Bird Netting vs. Polycarbonate Ledge Spikes for Residential Flats',
+      headers: ['Method', 'Best Property Spot', 'Visual Impact', 'Maintenance'],
+      rows: [
+        ['Tensioned HDPE Bird Netting', 'Full balconies, open utility ducts & terrace shafts', 'Barely visible from street level', 'Rinse dust lightly; annual hook check'],
+        ['Anti-Bird Ledge Spikes', 'AC outdoor tops, window chajjas & signboard frames', 'Low-profile neutral base along ledges', 'Zero electrical power or upkeep needed'],
+      ],
+    },
+    howToSteps: [
+      {
+        name: 'Measure Span & Ledge Access',
+        text: 'Inspect balcony perimeter masonry, AC outdoor compressor frames, and open duct angles to select mesh size or spike layout.',
+      },
+      {
+        name: 'Clear Active Roosting Debris',
+        text: 'Safely clear dry feathers and droppings along parapet ledges before sealing the perimeter.',
+      },
+      {
+        name: 'Install Anchor Cables & Exclusion Barrier',
+        text: 'Mount corrosion-resistant fasteners and fit taut HDPE net panels or narrow-ledge bird spikes without sag gaps.',
+      },
+      {
+        name: 'Verify Perimeter Tension & Airflow',
+        text: 'Check corners against windows and pipe cut-outs so pigeons cannot squeeze into enclosed shafts.',
+      },
+    ],
+  },
+  {
+    pageNumber: 77,
+    title: 'Sanitation Service',
+    url: '/sanitation-service/',
+    seoTitle: 'Sanitation Service | Commercial & Home Disinfection Mumbai',
+    metaDescription:
+      'Thorough home, clinic, office & kitchen sanitation service in Nalasopara, Vasai-Virar, Thane & Mumbai using measured ULV fogging and surface disinfection.',
+    primaryKeyword: 'sanitation service Nalasopara Vasai Virar Mumbai',
+    secondaryKeywords: [
+      'home disinfection and sanitization service Vasai Virar',
+      'office clinic sanitization Nalasopara Mumbai',
+      'post pest clean up sanitation care Maharashtra',
+    ],
+    longTailKeywords: [
+      'residential and commercial ULV cold fogging and high-touch surface sanitation service',
+    ],
+    h1: 'Sanitation Service – Surface Disinfection & Hygiene Care',
+    leadSummary:
+      'Structured surface disinfection, ULV cold-mist room sanitation, and odour control for flats, clinics, offices, restaurants, and post-pest cleanups.',
+    aeoDirectAnswer:
+      'Our Sanitation Service combines high-touch surface disinfection (door handles, switchboards, kitchen counters, washroom fixtures) with ultra-low-volume (ULV) non-corrosive cold misting across occupied flats, medical clinics, offices, and food facilities.',
+    whyItHappens:
+      'Damp coastal humidity, heavy visitor footfall in clinics and offices, washroom bio-film build-up, or old pest droppings (cockroach/rodent/pigeon debris) leave microbial contamination and lingering musty odors on everyday surfaces.',
+    inspectionFocus:
+      'Identifying high-touch contact fixtures, damp washroom corners, commercial food-prep stainless steel counters, AC air-return zones, and spaces needing post-infestation hygiene reset.',
+    treatmentApproach:
+      'Two-part hygiene care: targeted wiping of high-contact handles and worktops with measured broad-spectrum disinfectant, paired with fine ULV cold-mist coverage that settles uniformly across hard-to-reach corners without soaking papers or furniture.',
+    safetyGuidance:
+      'Food surfaces and drinking utensils are covered beforehand, electronics are sheltered safely, and rooms are cross-ventilated for the short drying interval advised on-site before re-entry.',
+    preparationSteps: [
+      'Cover cooked food, crockery, open pet bowls, and exposed paper files before ULV cold-mist sanitation starts.',
+      'Pre-sweep loose heavy dust or floor clutter so disinfectant contacts clean hard surfaces directly.',
+      'Keep babies, elders, and pets outside the room during misting and the advised drying window.',
+    ],
+    aftercareSteps: [
+      'Allow misted rooms to remain closed for 20–30 minutes of dwell time, then open windows for 15–20 minutes of fresh ventilation.',
+      'Rinse food-contact stainless counters with clean drinking water before slicing or plating exposed food.',
+    ],
+    recommendedFor: [
+      'Home Move-In & Family Flats',
+      'Medical & Dental Clinics',
+      'Corporate Offices & Salons',
+      'Restaurants & Post-Pest Cleanups',
+    ],
+    imageKey: 'workWallDisinfection',
+    imageFilename: 'sanitation-disinfection-service-home-office-mumbai.jpg',
+    imageAlt:
+      'All In One Pest Control technician performing precision ULV wall and room sanitation service',
+    imageCaption:
+      'Even ULV cold-mist sanitation and high-touch surface care for homes, clinics, and workplaces.',
+    faqs: [
+      {
+        question: 'Does ULV cold-mist sanitation leave wet stains on curtains or office furniture?',
+        answer:
+          'No. Properly calibrated ULV foggers produce fine dry-mist droplets that disperse evenly without drenching walls, upholstery, or sealed monitors.',
+      },
+      {
+        question: 'Can Sanitation Service be combined with Cockroach or Rodent Pest Control?',
+        answer:
+          'Yes—many families and eateries book surface sanitation right after heavy rodent exclusion, bird-dropping cleanup, or apartment move-in pest treatment.',
+      },
+      {
+        question: 'How soon can staff or family enter a sanitized clinic or flat?',
+        answer:
+          'Typically within 45–60 minutes total (covering contact dwell time plus quick window cross-ventilation until surfaces feel completely dry).',
+      },
+    ],
+    externalRefKey: 'fssai',
+    comparisonTable: {
+      caption: 'Routine Domestic Mopping vs. Professional High-Touch & ULV Sanitation Service',
+      headers: ['Aspect', 'Regular Floor Mopping', 'Professional Surface + ULV Sanitation'],
+      rows: [
+        ['Reach Coverage', 'Open floors & lower skirting only', 'Floors, door levers, desks, washrooms & high wall corners'],
+        ['Mist Particle Size', 'Wet cloth / mop solution', 'Calibrated fine ULV mist avoiding electronics soak'],
+        ['Ideal Scheduling', 'Daily housekeeping', 'Move-in prep, post-illness, clinics & post-pest reset'],
+      ],
+    },
+    howToSteps: [
+      {
+        name: 'Protect Food & Sensitive Items',
+        text: 'Cover cooked food, open dishes, aquariums, and exposed paperwork across kitchens or office desks.',
+      },
+      {
+        name: 'Disinfect High-Touch Contact Zones',
+        text: 'Treat door handles, switch plates, washroom taps, railings, and reception counters with measured disinfectant.',
+      },
+      {
+        name: 'Apply Fine ULV Cold-Mist Coverage',
+        text: 'Disperse calibrated non-corrosive sanitizing mist evenly through bedrooms, hallways, or clinic cabins.',
+      },
+      {
+        name: 'Observe Dwell Time & Cross-Ventilate',
+        text: 'Keep rooms shut briefly for full contact time, ventilate cleanly, and rinse open kitchen prep slabs before cooking.',
+      },
+    ],
+  },
 ];
 
 export const SERVICE_PAGES: PageRecord[] = [

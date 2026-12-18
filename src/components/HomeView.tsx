@@ -245,7 +245,7 @@ export default function HomeView({ page, onNavigate }: HomeViewProps) {
         aria-label="Featured Pest Control Showcase"
         className="border-b border-slate-200 bg-slate-950 text-white"
       >
-        <div className="hero-stage relative overflow-hidden md:min-h-[640px] lg:min-h-[680px] md:flex md:items-center">
+        <div className="hero-stage relative overflow-hidden md:min-h-[640px] lg:min-h-[680px] md:flex md:items-start">
           {/* Smooth Horizontal Auto-Scrolling Photography Track */}
           <div
             onTouchStart={handleHeroTouchStart}
@@ -271,7 +271,7 @@ export default function HomeView({ page, onNavigate }: HomeViewProps) {
                       <img
                         src={slide.spec.src}
                         srcSet={slideMeta.srcSet}
-                        sizes="100vw"
+                        sizes="(max-width: 767px) 100vw, (max-width: 1536px) 1280px, 1600px"
                         alt={slide.spec.alt}
                         title={slide.spec.caption}
                         width={slideMeta.width}
@@ -305,14 +305,14 @@ export default function HomeView({ page, onNavigate }: HomeViewProps) {
             <div className="flex flex-col justify-between gap-8 lg:flex-row lg:items-end">
               <div className="max-w-2xl space-y-5">
                 <p className="text-xs font-medium tracking-wide text-teal-300">
-                  Vasai-Virar · Nalasopara · Naigaon · Palghar · Thane · Mumbai
+                  Laxmi Niwas, Yashvant Viva Township, Nalasopara East · Vasai-Virar · Mumbai · All Over Maharashtra
                 </p>
                 <h1 className="font-display text-3xl font-extrabold tracking-tight text-white [text-wrap:balance] sm:text-5xl lg:text-[3.5rem] lg:leading-[1.08]">
                   {page.h1}
                 </h1>
-                <p className="font-display text-base font-semibold text-teal-200 sm:text-xl">
-                  Professional Pest Control Services Near Me — Residential &amp; Commercial
-                </p>
+                <h2 className="font-display text-base font-semibold text-teal-200 sm:text-xl">
+                  Pest Control, Bird Control &amp; Sanitation Service — Nalasopara, Vasai-Virar &amp; All Over Maharashtra
+                </h2>
                 <p className="max-w-xl text-sm leading-relaxed text-slate-200 sm:text-base">
                   {page.leadSummary}
                 </p>
@@ -365,7 +365,7 @@ export default function HomeView({ page, onNavigate }: HomeViewProps) {
                 <p className="text-xs text-slate-300">
                   Sole Owner: {BUSINESS.ownerName} ·{' '}
                   <strong className="font-semibold text-white">Open 24/7 (Monday – Sunday)</strong> ·{' '}
-                  <time dateTime="2026-12-16">Updated Dec 16, 2026</time>
+                  <time dateTime="2026-12-18">Updated Dec 18, 2026</time>
                 </p>
               </div>
 
@@ -378,7 +378,7 @@ export default function HomeView({ page, onNavigate }: HomeViewProps) {
           <div className="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8">
           <div data-aio-summary="true" className="rounded-xl border border-slate-200 bg-slate-50 px-5 py-4">
             <p className="text-xs font-semibold tracking-wide text-teal-800 uppercase">
-              Quick Summary · 4 Local Branches · Open 24/7 · Updated Dec 16, 2026
+              Quick Summary · 4 Local Branches · HQ: Laxmi Niwas, Nalasopara East · Updated Dec 18, 2026
             </p>
             <p className="mt-1 text-sm leading-relaxed text-slate-700">{page.aeoDirectAnswer}</p>
           </div>
@@ -431,7 +431,7 @@ export default function HomeView({ page, onNavigate }: HomeViewProps) {
                 About All In One Pest Control · Sole Owner: {BUSINESS.ownerName} · Est. {BUSINESS.establishedYear}
               </p>
               <h2 className="font-display text-2xl font-bold tracking-tight text-slate-900 sm:text-3xl">
-                Local Technicians You Can Reach Directly Since 2019
+                Local Technicians in Nalasopara (Laxmi Niwas), Vasai-Virar &amp; Maharashtra Since 2019
               </h2>
               <p className="text-sm leading-relaxed text-slate-600 sm:text-base">
                 {page.sections[0].paragraphs[0]}
@@ -479,6 +479,7 @@ export default function HomeView({ page, onNavigate }: HomeViewProps) {
                     width={founderMeta.width}
                     height={founderMeta.height}
                     loading="lazy"
+                    fetchPriority="low"
                     decoding="async"
                     referrerPolicy="no-referrer"
                     className="aspect-[3/4] w-full object-cover object-top"
@@ -595,13 +596,13 @@ export default function HomeView({ page, onNavigate }: HomeViewProps) {
         </div>
       </section>
 
-      {/* 4. Our Pest Control Services (All 18 Services) */}
+      {/* 4. Our Pest Control Services (All 20 Services) */}
       <section className="cv-auto mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
           <div className="max-w-2xl space-y-2">
-            <p className="text-xs font-medium text-teal-800">Our Pest Control Services</p>
+            <p className="text-xs font-medium text-teal-800">Our Pest, Bird Control &amp; Sanitation Services</p>
             <h2 className="font-display text-2xl font-bold tracking-tight text-slate-900 sm:text-3xl">
-              All 18 Specialized Treatments for Homes &amp; Workplaces
+              All 20 Specialized Treatments for Homes &amp; Workplaces
             </h2>
           </div>
           <a
@@ -609,7 +610,7 @@ export default function HomeView({ page, onNavigate }: HomeViewProps) {
             onClick={(e) => handleNav(e, '/pest-control-services/')}
             className="inline-flex items-center gap-1.5 text-sm font-semibold text-teal-700 hover:text-teal-800 whitespace-nowrap shrink-0"
           >
-            View all 18 service guides
+            View all 20 service guides
             <ArrowRight className="h-4 w-4" />
           </a>
         </div>
@@ -720,6 +721,36 @@ export default function HomeView({ page, onNavigate }: HomeViewProps) {
                   <td className="px-4 py-3 tabular-nums">45–90 mins</td>
                   <td className="px-4 py-3">Cover aquariums &amp; pet bowls</td>
                   <td className="px-4 py-3">Monthly society fogging AMC</td>
+                </tr>
+                <tr>
+                  <th scope="row" className="px-4 py-3 font-semibold text-slate-900">
+                    <a
+                      href="/bird-control-service/"
+                      onClick={(e) => handleNav(e, '/bird-control-service/')}
+                      className="text-teal-800 hover:underline"
+                    >
+                      Bird Control Service
+                    </a>
+                  </th>
+                  <td className="px-4 py-3">HDPE netting &amp; polycarbonate spikes</td>
+                  <td className="px-4 py-3 tabular-nums">60–150 mins</td>
+                  <td className="px-4 py-3">Clear balcony parapet &amp; AC edge</td>
+                  <td className="px-4 py-3">Annual tension hook inspection</td>
+                </tr>
+                <tr>
+                  <th scope="row" className="px-4 py-3 font-semibold text-slate-900">
+                    <a
+                      href="/sanitation-service/"
+                      onClick={(e) => handleNav(e, '/sanitation-service/')}
+                      className="text-teal-800 hover:underline"
+                    >
+                      Sanitation Service
+                    </a>
+                  </th>
+                  <td className="px-4 py-3">High-touch wipe + ULV cold-mist</td>
+                  <td className="px-4 py-3 tabular-nums">30–60 mins</td>
+                  <td className="px-4 py-3">Cover open food &amp; papers</td>
+                  <td className="px-4 py-3">20–30 min dwell + ventilate</td>
                 </tr>
               </tbody>
             </table>
@@ -1090,7 +1121,11 @@ export default function HomeView({ page, onNavigate }: HomeViewProps) {
                       <p className="text-xs font-medium text-teal-800">
                         {b.id === 'nalasopara' ? 'Main Dispatch Hub' : 'Verified Branch'} · {BUSINESS.ownerName}
                       </p>
-                      <h3 className="font-display text-lg font-bold text-slate-900">{b.name}</h3>
+                      <h3 className="font-display text-lg font-bold text-slate-900">
+                        {b.id === 'nalasopara'
+                          ? `${b.name} — Laxmi Niwas, Yashvant Viva Township`
+                          : b.name}
+                      </h3>
                       <p className="text-xs leading-relaxed text-slate-600">{b.address}</p>
                       <p className="text-xs text-slate-500">
                         {b.coverageSummary} · {b.hours}

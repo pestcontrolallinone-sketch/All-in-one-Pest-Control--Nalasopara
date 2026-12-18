@@ -6,29 +6,29 @@ export const HOME_PAGE_RECORD: PageRecord = {
   phase: 'Phase 1 – Main Pages',
   title: 'Home',
   url: '/',
-  seoTitle: 'All In One Pest Control | Mumbai & Vasai-Virar',
+  seoTitle: 'All In One Pest Control ! Nalasopara, Vasai-Virar & Mumbai',
   metaDescription:
-    'Looking for the best pest control near me? Professional residential & commercial pest control services in Nalasopara, Vasai, Virar, Naigaon, Thane & Mumbai.',
-  primaryKeyword: 'Pest Control Near Me',
+    'Trusted pest control service near Laxmi Niwas, Nalasopara East, Vasai-Virar & all over Maharashtra. Bird control, sanitation & IPM for homes & offices.',
+  primaryKeyword: 'Pest Control Service Nalasopara Vasai-Virar Maharashtra',
   secondaryKeywords: [
     'Pest Control Services Near Me',
-    'Professional Pest Control Services',
-    'Best Pest Control Near Me',
-    'Pest Control Mumbai',
+    'Bird Control Service Nalasopara Vasai-Virar',
+    'Sanitation Service Nalasopara Mumbai',
+    'Best Pest Control Near Laxmi Niwas Nalasopara East',
+    'Pest Control Mumbai Maharashtra',
     'Residential Pest Control',
     'Commercial Pest Control',
-    'Cockroach Pest Control Near Me',
   ],
   longTailKeywords: [
-    'pest control services near me in Nalasopara Vasai Virar Naigaon Mumbai Thane',
-    'best residential and commercial pest control near me',
+    'pest control service near Laxmi Niwas Yashvant Viva Township Nalasopara East',
+    'best pest control bird control and sanitation service in Vasai-Virar and Maharashtra',
     'odorless cockroach pest control near me for flats and offices',
   ],
   h1: 'All In One Pest Control',
   leadSummary:
-    'Looking for reliable pest control near you? Since 2019, Mr. Vivek Kumar Jha and our local team have helped families, housing societies, shops, and offices across Nalasopara, Vasai, Virar, Naigaon, Mira Road, Borivali, Andheri, Vile Parle, Bandra, Kurla, Thane & Mumbai stay pest-free—24/7.',
+    'Headquartered at Laxmi Niwas, Yashvant Viva Township, Nalasopara East (Vasai-Virar), Mr. Vivek Kumar Jha and our team deliver 24/7 pest control, bird control, and sanitation services across Nalasopara, Vasai, Virar, Naigaon, Mumbai, Thane, Pune & all over Maharashtra since 2019.',
   aeoDirectAnswer:
-    'Started in 2019 by sole owner Mr. Vivek Kumar Jha (Udyam: UDYAM-MH-17-0196761), All In One Pest Control offers home and commercial pest control near you—open 24/7 (Monday to Sunday)—from four local offices: Nalasopara (+91 7250384494), Vasai (+91 85418 12412), Virar (+91 9031384494), and Naigaon (+91 9650816145), plus scheduled visits across Mira Road, Thane, and Mumbai.',
+    'Started in 2019 by sole owner Mr. Vivek Kumar Jha (Udyam: UDYAM-MH-17-0196761) at Laxmi Niwas, Yashvant Viva Township, Nalasopara East, All In One Pest Control provides pest control service, bird control service, and sanitation service 24/7 (Mon–Sun) across Nalasopara (+91 7250384494), Vasai (+91 85418 12412), Virar (+91 9031384494), Naigaon (+91 9650816145), Mumbai, Thane & all over Maharashtra.',
   sections: [
     {
       h2: 'Why Local Families & Housing Societies Prefer Checking Before Treating',

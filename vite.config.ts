@@ -46,12 +46,6 @@ export default defineConfig(() => {
             if (id.includes('node_modules/lucide-react')) {
               return 'icons-vendor';
             }
-            if (id.includes('node_modules/@vis.gl/react-google-maps')) {
-              return 'gmaps-vendor';
-            }
-            if (id.includes('node_modules/leaflet')) {
-              return 'leaflet-vendor';
-            }
           },
         },
       },

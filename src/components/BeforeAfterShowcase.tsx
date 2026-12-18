@@ -329,7 +329,7 @@ export default function BeforeAfterShowcase({
       <div className="flex flex-col justify-between gap-4 lg:flex-row lg:items-end">
         <div className="space-y-1.5">
           <p className="text-xs font-medium text-teal-800">
-            Real Field Comparison · Updated Dec 16, 2026
+            Real Field Comparison · Updated Dec 18, 2026
             {areaLabel ? ` · Available in ${areaLabel}` : ''}
           </p>
           <h2 className="font-display text-2xl font-bold tracking-tight text-slate-900 sm:text-3xl">
@@ -345,7 +345,7 @@ export default function BeforeAfterShowcase({
           onClick={(e) => handleNav(e, '/pest-control-services/')}
           className="inline-flex items-center gap-1.5 text-xs font-semibold text-teal-700 hover:text-teal-800 whitespace-nowrap shrink-0"
         >
-          <span>View All 18 Services</span>
+          <span>View All 20 Services</span>
           <ArrowRight className="h-3.5 w-3.5" />
         </a>
       </div>

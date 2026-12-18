@@ -361,7 +361,7 @@ export function buildServicePageRecord(item: ServiceTemplateInput): PageRecord {
     ],
     images: [makeImageSpec(item.imageKey, item.imageFilename, item.imageAlt, item.imageCaption)],
     internalLinks: [
-      { label: 'View All 18 Services', url: '/pest-control-services/' },
+      { label: 'View All 20 Services', url: '/pest-control-services/' },
       { label: 'How Our Process Works', url: '/our-process/' },
       { label: 'Safety Guidelines', url: '/safety-guidelines/' },
       { label: 'Book This Service', url: '/contact-us/' },

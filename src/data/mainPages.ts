@@ -321,9 +321,9 @@ export const MAIN_PAGES: PageRecord[] = [
     ],
     h1: 'Professional Pest Control Services — Residential & Commercial',
     leadSummary:
-      'Eighteen practical pest control treatments for occupied flats, bungalows, housing societies, restaurants, clinics, offices, retail shops, and godowns across Vasai-Virar, Thane, and Mumbai.',
+      'Twenty practical pest control, bird control, and sanitation treatments for occupied flats, bungalows, housing societies, restaurants, clinics, offices, retail shops, and godowns across Vasai-Virar, Thane, and Mumbai.',
     aeoDirectAnswer:
-      'All In One Pest Control (Est. 2019, Udyam UDYAM-MH-17-0196761) operates 24/7 with 18 dedicated treatments: Residential Pest Control, Commercial Pest Control, Cockroach Gel Control, Bed Bug Treatment, Termite Control, Rodent Control, Mosquito Control, Ant Control, Lizard Control, Spider Control, Fly Control, General Pest Control, Restaurant & Hotel Care, Office & Shop Care, Society Care, Warehouse Care, Pre/Post Construction Termite Barrier, and AMC Plans.',
+      'All In One Pest Control (Est. 2019, Udyam UDYAM-MH-17-0196761) operates 24/7 with 20 dedicated services: Residential Pest Control, Commercial Pest Control, Cockroach Gel Control, Bed Bug Treatment, Termite Control, Rodent Control, Mosquito Control, Ant Control, Lizard Control, Spider Control, Fly Control, General Pest Control, Restaurant & Hotel Care, Office & Shop Care, Society Care, Warehouse Care, Pre/Post Construction Termite Barrier, Bird Control Service, Sanitation Service, and AMC Plans.',
     sections: [
       {
         h2: 'Choosing the Right Pest Control Treatment for Your Space',
@@ -372,7 +372,7 @@ export const MAIN_PAGES: PageRecord[] = [
       },
     ],
     primaryBranchId: 'nalasopara',
-    availabilityNote: 'All 18 residential & commercial services available 24/7 for inspection and booking.',
+    availabilityNote: 'All 20 residential, bird control, sanitation & commercial services available 24/7 for booking.',
     schemaType: 'CollectionPage',
   },
   {
@@ -1116,7 +1116,7 @@ export const MAIN_PAGES: PageRecord[] = [
     ],
     internalLinks: [
       { label: 'Before & After Safety Guidelines', url: '/safety-guidelines/' },
-      { label: 'Explore All 18 Services', url: '/pest-control-services/' },
+      { label: 'Explore All 20 Services', url: '/pest-control-services/' },
       { label: 'Book an Inspection', url: '/contact-us/' },
     ],
     externalReferences: [AUTHORITATIVE_EXTERNAL_REFS.whoIpm],

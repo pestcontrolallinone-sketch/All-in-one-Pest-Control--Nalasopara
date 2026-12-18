@@ -10,7 +10,7 @@ const publicDir = path.resolve(rootDir, 'public');
 const ssrBundlePath = path.resolve(rootDir, '.ssr-temp/entry-server.js');
 
 const HERO_LCP_PRELOAD_TAG =
-  '<link rel="preload" as="image" href="/src/assets/images/hero_villa_mosquito_branded_1797249150387-1280w.webp" imagesrcset="/src/assets/images/hero_villa_mosquito_branded_1797249150387-480w.webp 480w, /src/assets/images/hero_villa_mosquito_branded_1797249150387-800w.webp 800w, /src/assets/images/hero_villa_mosquito_branded_1797249150387-1280w.webp 1280w, /src/assets/images/hero_villa_mosquito_branded_1797249150387.webp 1600w" imagesizes="100vw" fetchpriority="high" />';
+  '<link rel="preload" as="image" href="/src/assets/images/hero_villa_mosquito_branded_1797249150387-1280w.webp" imagesrcset="/src/assets/images/hero_villa_mosquito_branded_1797249150387-480w.webp 480w, /src/assets/images/hero_villa_mosquito_branded_1797249150387-800w.webp 800w, /src/assets/images/hero_villa_mosquito_branded_1797249150387-1280w.webp 1280w, /src/assets/images/hero_villa_mosquito_branded_1797249150387.webp 1600w" imagesizes="(max-width: 767px) 100vw, (max-width: 1536px) 1280px, 1600px" fetchpriority="high" />';
 
 const COMPRESSIBLE_EXTS = new Set([
   '.html',
@@ -88,7 +88,6 @@ function buildOptionalTrackingTags(): { headTags: string; bodyTags: string } {
 
   const gaId = process.env.VITE_GA_MEASUREMENT_ID?.trim();
   if (gaId && /^(G|AW|GT)-[A-Z0-9]+$/i.test(gaId)) {
-    bodyTags.push(`<script async src="https://www.googletagmanager.com/gtag/js?id=${encodeURIComponent(gaId)}"></script>`);
     bodyTags.push(`<script defer src="/ga-init.js" data-ga-id="${escapeAttr(gaId)}"></script>`);
   }
 

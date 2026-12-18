@@ -14,7 +14,7 @@ interface ServicesDirectorySectionProps {
 
 type CardTab = 'overview' | 'checklist' | 'faqs';
 
-const TOTAL_SERVICE_COUNT = 18;
+const TOTAL_SERVICE_COUNT = 20;
 
 export default function ServicesDirectorySection({
   onNavigate,

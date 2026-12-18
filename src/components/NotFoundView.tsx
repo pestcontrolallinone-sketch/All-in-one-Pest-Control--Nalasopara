@@ -100,7 +100,7 @@ export default function NotFoundView({ requestedPath, onNavigate }: NotFoundView
             className="inline-flex items-center gap-1.5 text-sm font-medium text-teal-800 hover:underline"
           >
             <ArrowLeft className="h-4 w-4" />
-            View All 18 Pest Control Services
+            View All 20 Pest Control Services
           </a>
         </div>
       </div>

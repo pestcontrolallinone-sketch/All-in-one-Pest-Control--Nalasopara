@@ -167,8 +167,8 @@ export default function SubPageView({ page, onNavigate }: SubPageViewProps) {
             <span className="font-medium text-slate-800">{page.title}</span>
           </nav>
 
-          <div className="mt-6 grid grid-cols-1 items-stretch gap-8 lg:grid-cols-12">
-            <div className="flex flex-col justify-between space-y-5 lg:col-span-7">
+          <div className="mt-6 grid grid-cols-1 items-start gap-8 lg:grid-cols-12">
+            <div className="flex flex-col space-y-5 lg:col-span-7">
               <div className="space-y-4">
                 <p className="text-xs font-medium text-teal-800">
                   {page.availabilityNote}
@@ -196,8 +196,8 @@ export default function SubPageView({ page, onNavigate }: SubPageViewProps) {
                         <span aria-hidden="true" className="text-slate-300">·</span>
                       </>
                     )}
-                    <time dateTime="2026-12-16" className="text-teal-800">
-                      Updated Dec 16, 2026
+                    <time dateTime="2026-12-18" className="text-teal-800">
+                      Updated Dec 18, 2026
                     </time>
                   </div>
                 </div>
@@ -276,7 +276,7 @@ export default function SubPageView({ page, onNavigate }: SubPageViewProps) {
                     ? 'aspect-[3/4] w-full object-cover object-top'
                     : 'aspect-[4/3] w-full object-cover object-top';
               return (
-                <div className="flex flex-col justify-center lg:col-span-5">
+                <div className="flex flex-col lg:col-span-5">
                   <ResilientImage
                     image={page.images[0]}
                     priority={true}

@@ -1,6 +1,6 @@
 # All In One Pest Control — Full AI & Search Context
 
-> Inspection-led residential, housing society, and commercial Integrated Pest Management (IPM) established in 2019 (Updated December 16, 2026). Sole owner: Mr. Vivek Kumar Jha (Patliputra University alumnus; Udyam MSME: UDYAM-MH-17-0196761). Open 24/7 (Monday–Sunday).
+> Inspection-led residential, housing society, and commercial Integrated Pest Management (IPM) established in 2019 (Updated December 18, 2026). Sole owner: Mr. Vivek Kumar Jha (Patliputra University alumnus; Udyam MSME: UDYAM-MH-17-0196761). Open 24/7 (Monday–Sunday).
 
 ## 1. Verified Physical Branch Offices (Strict Ground Truth)
 Only these 4 locations are physical branch offices:
@@ -24,7 +24,7 @@ Only these 4 locations are physical branch offices:
 - **Bed Bug Treatment** (`/bed-bug-pest-control/`): Structured two-visit crevice, mattress piping, box-bed joint, and headboard treatment spaced 14–21 days apart to catch hatching nymphs.
 - **Rodent & Rat Control** (`/rat-rodent-control/`): Pipe-sleeve & shutter wire-mesh entry proofing, indoor trapping, and locked exterior tamper-resistant bait stations.
 - **Mosquito Control** (`/mosquito-control/`): Stagnant sump/drain larvicide dosing paired with dusk perimeter fogging and shaded garden spraying.
-- **General / Ants / Lizards / Spiders / Flies / Wood Borer / Bird Netting** (`/general-pest-control/`, `/ant-control/`, `/lizard-control/`, `/spider-control/`, `/fly-control/`, `/wood-borer-control/`, `/bird-netting-control/`).
+- **General / Ants / Lizards / Spiders / Flies / Wood Borer / Bird Control & Sanitation** (`/general-pest-control/`, `/ant-control/`, `/lizard-control/`, `/spider-control/`, `/fly-control/`, `/wood-borer-control/`, `/bird-control-service/`, `/sanitation-service/`).
 - **Residential, Society & Commercial AMC** (`/residential-pest-control/`, `/commercial-pest-control/`, `/apartment-society-pest-control/`, `/restaurant-hotel-pest-control/`, `/office-shop-pest-control/`, `/warehouse-industrial-pest-control/`, `/annual-maintenance-contract/`): Documented monthly/quarterly IPM visits aligned with FSSAI Schedule 4 and WHO/CIB&RC guidance.
 
 ## 3. Consolidated City Service-Area Landing Pages (Non-Branch Dispatch Coverage)

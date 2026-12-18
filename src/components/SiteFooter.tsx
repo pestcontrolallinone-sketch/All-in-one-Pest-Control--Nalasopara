@@ -13,6 +13,8 @@ const FOOTER_SERVICES = [
   { label: 'Mosquito Control', url: '/mosquito-control/' },
   { label: 'Residential Pest Control', url: '/residential-pest-control/' },
   { label: 'Commercial Pest Control', url: '/commercial-pest-control/' },
+  { label: 'Bird Control Service', url: '/bird-control-service/' },
+  { label: 'Sanitation Service', url: '/sanitation-service/' },
   { label: 'Annual Maintenance (AMC)', url: '/annual-maintenance-contract/' },
 ];
 
@@ -142,7 +144,7 @@ export default function SiteFooter({ onNavigate }: SiteFooterProps) {
                     onClick={(e) => handleNav(e, '/pest-control-services/')}
                     className="font-medium text-teal-400 hover:underline"
                   >
-                    All 18 Services →
+                    All 20 Services →
                   </a>
                 </li>
               </ul>
