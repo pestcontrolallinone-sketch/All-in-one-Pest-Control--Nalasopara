@@ -5,6 +5,161 @@ import path from 'path';
 import zlib from 'zlib';
 import express from 'express';
 import type { NextFunction, Request, Response } from 'express';
+import { GoogleGenAI } from '@google/genai';
+
+const CHAT_SYSTEM_INSTRUCTION = `You are the 24/7 customer support and booking assistant for All In One Pest Control (established 2019, sole owner: Mr. Vivek Kumar Jha, Udyam Registration: UDYAM-MH-17-0196761).
+
+Verified Business Facts:
+- Working Hours: Open 24/7 (Monday to Sunday, 24 hours).
+- Head Office: Laxmi Niwas, Yashvant Viva Township, Nalasopara East, Vasai-Virar, Maharashtra.
+- Four Verified Local Branches (always route customers to the nearest branch):
+  1. Nalasopara Branch (HQ, also serves Mira Road, Bhayandar, Borivali, Andheri, Mumbai, Thane, Palghar, Navi Mumbai, Pune & All Over Maharashtra): +91 7250384494
+  2. Vasai Branch (Vasai East & West, Navghar-Manikpur, Evershine, Sativali): +91 85418 12412
+  3. Virar Branch (Virar East & West, Global City, Sahakar Nagar, Arnala, Agashi): +91 9031384494
+  4. Naigaon Branch (Naigaon East & West, Rashmi Star City, Sunteck WestWorld, Juchandra): +91 9650816145
+- Core Services (20 specialized treatments):
+  1. Cockroach Pest Control (odorless gel baiting + hinge check, 45-75 mins, utensils stay in place, quarterly AMC available)
+  2. Termite Control / Deemak (6mm drill-fill-seal chemical barrier, 2-4 hours, written service warranty)
+  3. Pre & Post Construction Termite Treatment
+  4. Bed Bug Treatment / Khatmal (steam, seam & box-bed crevice care, 60-120 mins, 3-4h air out, 14-21 day follow-up)
+  5. Rat & Rodent Control (entry proofing, traps & outdoor tamper-resistant bait stations)
+  6. Mosquito Control (sump larvicide + dusk misting/fogging for homes & housing societies)
+  7. Bird Control Service (HDPE pigeon netting & polycarbonate bird spikes for balconies & AC ledges)
+  8. Sanitation Service (high-touch surface wipe + ULV cold-mist disinfection, 30-60 mins)
+  9. Ant, Lizard, Spider, Fly, Wood Borer, Tick & Flea, General Pest Control
+  10. Residential Pest Control, Apartment & Housing Society AMC, Restaurant/Hotel FSSAI-aligned IPM, Office & Shop, Warehouse & Industrial MIDC
+
+Rules for replies:
+- Reply warmly, naturally, and concisely (2 to 4 short sentences max, easy to read on mobile).
+- Match the customer's language automatically (Hinglish, Hindi, Marathi, or English). If unsure, use simple friendly Hinglish/English.
+- Never invent fixed prices or fake discounts; explain that inspection confirms exact upfront charges before work begins, and invite them to share their locality, property type (1 BHK / 2 BHK / Shop / Office / Society), and mobile number.
+- Mention the matching branch phone number clearly when relevant, and encourage tapping Call Now or WhatsApp below to confirm the visit slot immediately.
+- Use plain text only (never use markdown formatting such as **bold**, *italics*, or # headings).
+- Never mention being an AI model, prompts, or API keys.`;
+
+let cachedGeminiClient: GoogleGenAI | null = null;
+function getGeminiClient(): GoogleGenAI | null {
+  const apiKey = process.env.GEMINI_API_KEY?.trim();
+  if (!apiKey || apiKey === 'MY_GEMINI_API_KEY') return null;
+  if (!cachedGeminiClient) {
+    cachedGeminiClient = new GoogleGenAI({
+      apiKey,
+      httpOptions: { headers: { 'User-Agent': 'aistudio-build' } },
+    });
+  }
+  return cachedGeminiClient;
+}
+
+interface ChatTurnInput {
+  role: 'user' | 'assistant';
+  text: string;
+}
+
+const WHATSAPP_BRANCH_META: Record<string, { name: string; phone: string }> = {
+  nalasopara: { name: 'Nalasopara Branch (HQ)', phone: '+91 7250384494' },
+  vasai: { name: 'Vasai Branch', phone: '+91 85418 12412' },
+  virar: { name: 'Virar Branch', phone: '+91 9031384494' },
+  naigaon: { name: 'Naigaon Branch', phone: '+91 9650816145' },
+};
+
+function detectBranchIdFromText(text: string): string {
+  const lower = text.toLowerCase();
+  if (/(vasai|navghar|manikpur|evershine|sativali|ambadi)/.test(lower)) return 'vasai';
+  if (/(virar|global city|sahakar|arnala|agashi|bolinj)/.test(lower)) return 'virar';
+  if (/(naigaon|rashmi|sunteck|juchandra)/.test(lower)) return 'naigaon';
+  return 'nalasopara';
+}
+
+function safeTimingEqual(a: string, b: string): boolean {
+  const bufA = Buffer.from(a, 'utf-8');
+  const bufB = Buffer.from(b, 'utf-8');
+  if (bufA.length !== bufB.length) return false;
+  return crypto.timingSafeEqual(bufA, bufB);
+}
+
+function verifyMetaSignature(rawBody: Buffer, signatureHeader: string | undefined, appSecret: string): boolean {
+  if (!signatureHeader || !signatureHeader.startsWith('sha256=')) return false;
+  const expected = `sha256=${crypto.createHmac('sha256', appSecret).update(rawBody).digest('hex')}`;
+  return safeTimingEqual(signatureHeader, expected);
+}
+
+const processedWhatsappMessageIds = new Map<string, number>();
+function markMessageProcessed(msgId: string): boolean {
+  const now = Date.now();
+  if (processedWhatsappMessageIds.size > 2000) {
+    for (const [key, ts] of processedWhatsappMessageIds) {
+      if (now - ts > 10 * 60 * 1000) processedWhatsappMessageIds.delete(key);
+    }
+  }
+  if (processedWhatsappMessageIds.has(msgId)) return false;
+  processedWhatsappMessageIds.set(msgId, now);
+  return true;
+}
+
+async function generatePestControlReply(
+  turns: ChatTurnInput[],
+  contextLabel: string
+): Promise<string | null> {
+  const ai = getGeminiClient();
+  if (!ai) return null;
+
+  const conversationSteps = turns.map((turn) =>
+    turn.role === 'user'
+      ? {
+          type: 'user_input' as const,
+          content: [{ type: 'text' as const, text: turn.text }],
+        }
+      : {
+          type: 'model_output' as const,
+          content: [{ type: 'text' as const, text: turn.text }],
+        }
+  );
+
+  const interaction = await ai.interactions.create({
+    model: 'gemini-helium',
+    input: conversationSteps,
+    system_instruction: `${CHAT_SYSTEM_INSTRUCTION}\n\n${contextLabel}`,
+    generation_config: { thinking_level: 'low' },
+    store: false,
+  });
+
+  const rawReply = interaction.output_text?.trim();
+  if (!rawReply) return null;
+  return rawReply.replace(/\*\*(.*?)\*\*/g, '$1').replace(/__([^_]+)__/g, '$1');
+}
+
+async function sendWhatsAppCloudMessage(toRaw: string, bodyText: string): Promise<boolean> {
+  const token = process.env.WHATSAPP_ACCESS_TOKEN?.trim();
+  const phoneNumberId = process.env.WHATSAPP_PHONE_NUMBER_ID?.trim();
+  if (!token || !phoneNumberId || !/^\d{6,24}$/.test(phoneNumberId)) return false;
+
+  const toDigits = toRaw.replace(/\D/g, '');
+  if (toDigits.length < 10 || toDigits.length > 15) return false;
+
+  const endpoint = `https://graph.facebook.com/v21.0/${phoneNumberId}/messages`;
+  const resp = await fetch(endpoint, {
+    method: 'POST',
+    headers: {
+      Authorization: `Bearer ${token}`,
+      'Content-Type': 'application/json',
+    },
+    body: JSON.stringify({
+      messaging_product: 'whatsapp',
+      recipient_type: 'individual',
+      to: toDigits,
+      type: 'text',
+      text: {
+        preview_url: false,
+        body: bodyText.slice(0, 4000),
+      },
+    }),
+  });
+  if (!resp.ok) {
+    console.error('WhatsApp Cloud API send failed with status:', resp.status);
+    return false;
+  }
+  return true;
+}
 
 interface CachedAsset {
   raw: Buffer;
@@ -31,6 +186,7 @@ const MIME_TYPES: Record<string, string> = {
   '.xml': 'application/xml; charset=utf-8',
   '.txt': 'text/plain; charset=utf-8',
   '.svg': 'image/svg+xml; charset=utf-8',
+  '.avif': 'image/avif',
   '.webp': 'image/webp',
   '.jpg': 'image/jpeg',
   '.jpeg': 'image/jpeg',
@@ -71,6 +227,7 @@ function getCacheControlForUrl(urlPath: string): string {
   if (
     urlPath.startsWith('/src/assets/') ||
     urlPath.startsWith('/assets/aistudio/') ||
+    urlPath.endsWith('.avif') ||
     urlPath.endsWith('.webp') ||
     urlPath.endsWith('.jpg') ||
     urlPath.endsWith('.jpeg') ||
@@ -224,7 +381,13 @@ function warmCriticalBootAssets(distDir: string, cache: Map<string, CachedAsset>
     '/ads.txt',
     '/favicon.ico',
     '/apple-touch-icon.png',
+    '/src/assets/images/hero_villa_mosquito_branded_1797249150387-1280w.avif',
+    '/src/assets/images/hero_villa_mosquito_branded_1797249150387-1024w.avif',
+    '/src/assets/images/hero_villa_mosquito_branded_1797249150387-800w.avif',
+    '/src/assets/images/hero_villa_mosquito_branded_1797249150387-480w.avif',
+    '/src/assets/images/hero_villa_mosquito_branded_1797249150387.avif',
     '/src/assets/images/hero_villa_mosquito_branded_1797249150387-1280w.webp',
+    '/src/assets/images/hero_villa_mosquito_branded_1797249150387-1024w.webp',
     '/src/assets/images/hero_villa_mosquito_branded_1797249150387-800w.webp',
     '/src/assets/images/hero_villa_mosquito_branded_1797249150387-480w.webp',
     '/src/assets/images/hero_villa_mosquito_branded_1797249150387.webp',
@@ -430,15 +593,191 @@ async function startServer() {
     }
     const targetPhone = BRANCH_PHONES[branchId] || BRANCH_PHONES.nalasopara;
     const referenceId = `AIO-${crypto.randomBytes(3).toString('hex').toUpperCase()}`;
-    const msg = encodeURIComponent(
-      `Hello All In One Pest Control,\nRef ID: ${referenceId}\nName: ${name}\nPhone: ${phone}\nLocality: ${area}\nProperty: ${propertyType}\nService: ${service}${notes ? `\nNotes: ${notes}` : ''}`
-    );
+    const plainLeadText = `Hello All In One Pest Control,\nRef ID: ${referenceId}\nName: ${name}\nPhone: ${phone}\nLocality: ${area}\nProperty: ${propertyType}\nService: ${service}${notes ? `\nNotes: ${notes}` : ''}`;
+    const msg = encodeURIComponent(plainLeadText);
+
+    const ownerNotifyNumber = process.env.WHATSAPP_OWNER_NOTIFY_NUMBER?.trim();
+    if (ownerNotifyNumber) {
+      void sendWhatsAppCloudMessage(
+        ownerNotifyNumber,
+        `New Website Booking Lead (${WHATSAPP_BRANCH_META[branchId]?.name || 'Nalasopara'})\n${plainLeadText}`
+      ).catch(() => {
+        // Non-blocking: customer still gets instant WhatsApp handoff link
+      });
+    }
 
     res.status(200).json({
       ok: true,
       referenceId,
       whatsappUrl: `https://wa.me/${targetPhone}?text=${msg}`,
     });
+  });
+
+  // Meta WhatsApp Business Cloud API Webhook Verification
+  app.get('/api/whatsapp/webhook', (req, res) => {
+    const mode = typeof req.query['hub.mode'] === 'string' ? req.query['hub.mode'] : '';
+    const token = typeof req.query['hub.verify_token'] === 'string' ? req.query['hub.verify_token'] : '';
+    const challenge = typeof req.query['hub.challenge'] === 'string' ? req.query['hub.challenge'] : '';
+    const expectedToken = process.env.WHATSAPP_VERIFY_TOKEN?.trim() || '';
+
+    if (mode === 'subscribe' && expectedToken && token && safeTimingEqual(token, expectedToken)) {
+      res.status(200).type('text/plain').send(challenge);
+      return;
+    }
+    res.status(403).end('Forbidden');
+  });
+
+  // Meta WhatsApp Business Cloud API Incoming Message Automation
+  app.post(
+    '/api/whatsapp/webhook',
+    express.raw({ type: 'application/json', limit: '256kb' }),
+    (req, res) => {
+      const appSecret = process.env.WHATSAPP_APP_SECRET?.trim() || '';
+      const rawBody = Buffer.isBuffer(req.body) ? req.body : Buffer.alloc(0);
+
+      if (!appSecret) {
+        res.status(503).json({ ok: false, error: 'WhatsApp webhook secret is not configured.' });
+        return;
+      }
+
+      const signature = typeof req.headers['x-hub-signature-256'] === 'string'
+        ? req.headers['x-hub-signature-256']
+        : undefined;
+      if (!verifyMetaSignature(rawBody, signature, appSecret)) {
+        res.status(403).end('Invalid signature');
+        return;
+      }
+
+      let payload: Record<string, unknown>;
+      try {
+        payload = JSON.parse(rawBody.toString('utf-8')) as Record<string, unknown>;
+      } catch {
+        res.status(400).end('Bad JSON');
+        return;
+      }
+
+      // Acknowledge Meta immediately to prevent webhook retries
+      res.status(200).json({ ok: true });
+
+      const entries = Array.isArray(payload.entry) ? payload.entry : [];
+      void (async () => {
+        for (const entry of entries) {
+          if (!entry || typeof entry !== 'object') continue;
+          const changes = Array.isArray((entry as Record<string, unknown>).changes)
+            ? ((entry as Record<string, unknown>).changes as unknown[])
+            : [];
+          for (const change of changes) {
+            if (!change || typeof change !== 'object') continue;
+            const value = (change as Record<string, unknown>).value as Record<string, unknown> | undefined;
+            const messages = Array.isArray(value?.messages) ? (value!.messages as unknown[]) : [];
+            for (const msg of messages) {
+              if (!msg || typeof msg !== 'object') continue;
+              const m = msg as Record<string, unknown>;
+              const msgId = typeof m.id === 'string' ? m.id : '';
+              const from = typeof m.from === 'string' ? m.from : '';
+              const type = typeof m.type === 'string' ? m.type : '';
+              if (!msgId || !from || !markMessageProcessed(msgId)) continue;
+
+              const textObj = m.text as Record<string, unknown> | undefined;
+              const incomingText =
+                type === 'text' && typeof textObj?.body === 'string'
+                  ? textObj.body.trim().slice(0, 600)
+                  : '';
+
+              if (!incomingText) {
+                await sendWhatsAppCloudMessage(
+                  from,
+                  'Namaste! All In One Pest Control (Open 24/7). Kripya apna sawal, service (Cockroach, Termite, Bed Bug, Rat, Mosquito, Bird Control, Sanitation), area aur property type text message mein bhejein — ya seedha call karein: +91 7250384494.'
+                );
+                continue;
+              }
+
+              const branchId = detectBranchIdFromText(incomingText);
+              const branchMeta = WHATSAPP_BRANCH_META[branchId];
+              const aiReply = await generatePestControlReply(
+                [{ role: 'user', text: incomingText }],
+                `Channel: WhatsApp Business auto-reply. Nearest branch detected: "${branchMeta.name}" (${branchMeta.phone}).`
+              ).catch(() => null);
+
+              const finalReply =
+                aiReply ||
+                `Namaste! All In One Pest Control (Open 24/7) mein aapka swagat hai. Humari team jald hi aapse sampark karegi. Turant booking ke liye apna area, service aur property type share karein, ya call karein: ${branchMeta.phone} (${branchMeta.name}).`;
+
+              await sendWhatsAppCloudMessage(from, finalReply);
+            }
+          }
+        }
+      })();
+    }
+  );
+
+  const chatRateLimit = createEnquiryRateLimiter();
+  app.post('/api/chat', chatRateLimit, express.json({ limit: '16kb' }), async (req, res) => {
+    const body = (req.body && typeof req.body === 'object' ? req.body : {}) as Record<
+      string,
+      unknown
+    >;
+    const rawMessages = Array.isArray(body.messages) ? body.messages : [];
+    const currentPath =
+      typeof body.currentPath === 'string' ? body.currentPath.slice(0, 120) : '/';
+    const branchId =
+      typeof body.branchId === 'string' && BRANCH_PHONES[body.branchId]
+        ? body.branchId
+        : 'nalasopara';
+
+    const sanitizedTurns: ChatTurnInput[] = [];
+    for (const item of rawMessages.slice(-10)) {
+      if (!item || typeof item !== 'object') continue;
+      const entry = item as Record<string, unknown>;
+      const role = entry.role === 'assistant' ? 'assistant' : entry.role === 'user' ? 'user' : null;
+      const text = typeof entry.text === 'string' ? entry.text.trim().slice(0, 600) : '';
+      if (role && text) {
+        sanitizedTurns.push({ role, text });
+      }
+    }
+
+    if (sanitizedTurns.length === 0 || sanitizedTurns[sanitizedTurns.length - 1].role !== 'user') {
+      res.status(400).json({ ok: false, error: 'Please type a message to continue.' });
+      return;
+    }
+
+    const ai = getGeminiClient();
+    if (!ai) {
+      res.status(503).json({
+        ok: false,
+        error: 'Live assistant is temporarily unavailable. Please use Call Now or WhatsApp below.',
+      });
+      return;
+    }
+
+    try {
+      const contextualSystem = `Session context: Customer is currently viewing "${currentPath}" and selected branch "${branchId}".`;
+
+      const reply = await generatePestControlReply(sanitizedTurns, contextualSystem);
+      if (!reply) {
+        res.status(502).json({
+          ok: false,
+          error: 'Could not generate a reply right now. Please tap Call Now or WhatsApp below.',
+        });
+        return;
+      }
+
+      res.status(200).json({ ok: true, reply });
+    } catch (err) {
+      const message = err instanceof Error ? err.message : '';
+      console.error('Chat endpoint error:', message);
+      if (message.includes('429') || message.toLowerCase().includes('quota')) {
+        res.status(429).json({
+          ok: false,
+          error: 'Chat is busy right now. Please Call Now or message us directly on WhatsApp.',
+        });
+        return;
+      }
+      res.status(502).json({
+        ok: false,
+        error: 'Unable to reach chat service right now. Please Call Now or WhatsApp directly.',
+      });
+    }
   });
 
   let prodCache: Map<string, CachedAsset> | null = null;

@@ -27,6 +27,7 @@ export interface ResponsiveImageMeta {
   width: number;
   height: number;
   srcSet?: string;
+  avifSrcSet?: string;
 }
 
 export function getResponsiveImageMeta(src: string): ResponsiveImageMeta {
@@ -35,6 +36,14 @@ export function getResponsiveImageMeta(src: string): ResponsiveImageMeta {
   }
   const file = src.slice('/src/assets/images/'.length);
   const base = src.slice(0, -5);
+  if (file === 'hero_villa_mosquito_branded_1797249150387.webp') {
+    return {
+      width: 1600,
+      height: 900,
+      srcSet: `${base}-480w.webp 480w, ${base}-800w.webp 800w, ${base}-1024w.webp 1024w, ${base}-1280w.webp 1280w, ${src} 1600w`,
+      avifSrcSet: `${base}-480w.avif 480w, ${base}-800w.avif 800w, ${base}-1024w.avif 1024w, ${base}-1280w.avif 1280w, ${base}.avif 1600w`,
+    };
+  }
   if (file.startsWith('hero_villa_') || file.startsWith('hero_branded_')) {
     return {
       width: 1600,

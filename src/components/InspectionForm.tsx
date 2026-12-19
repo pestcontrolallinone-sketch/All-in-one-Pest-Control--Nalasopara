@@ -128,6 +128,21 @@ export default function InspectionForm({
     );
   }
 
+  const directWhatsappMessage = encodeURIComponent(
+    [
+      `Hello All In One Pest Control (${selectedBranch.shortName}),`,
+      name.trim() ? `Name: ${name.trim()}` : null,
+      phone.trim() ? `Phone: ${phone.trim()}` : null,
+      area.trim() ? `Locality: ${area.trim()}` : null,
+      `Property: ${propertyType}`,
+      `Service: ${service}`,
+      notes.trim() ? `Notes: ${notes.trim()}` : null,
+    ]
+      .filter((line): line is string => line !== null)
+      .join('\n')
+  );
+  const directWhatsappHref = `https://wa.me/${selectedBranch.phoneDigits}?text=${directWhatsappMessage}`;
+
   return (
     <form onSubmit={handleSubmit} className="space-y-4 rounded-xl border border-slate-200 bg-white p-6">
       <div>
@@ -266,13 +281,34 @@ export default function InspectionForm({
         />
       </div>
 
-      <button
-        type="submit"
-        disabled={submitting}
-        className="inline-flex min-h-11 w-full items-center justify-center rounded-lg bg-teal-700 px-5 py-2.5 text-sm font-medium text-white transition-colors duration-150 hover:bg-teal-800 disabled:opacity-60 sm:w-auto"
-      >
-        {submitting ? 'Preparing Request...' : 'Prepare Inspection Request'}
-      </button>
+      <div className="space-y-3 pt-1">
+        <button
+          type="submit"
+          disabled={submitting}
+          className="inline-flex min-h-11 w-full items-center justify-center rounded-lg bg-teal-700 px-5 py-2.5 text-sm font-semibold text-white transition-colors duration-150 hover:bg-teal-800 disabled:opacity-60 sm:w-auto"
+        >
+          {submitting ? 'Preparing Request...' : 'Prepare Inspection Request'}
+        </button>
+
+        <div className="grid grid-cols-1 gap-2.5 sm:flex sm:flex-wrap sm:items-center">
+          <a
+            href={`tel:${selectedBranch.phoneDigits}`}
+            className="inline-flex min-h-11 items-center justify-center gap-2 rounded-lg bg-slate-900 px-4 py-2.5 text-sm font-semibold text-white transition-colors duration-150 hover:bg-slate-800 whitespace-nowrap tabular-nums"
+          >
+            <Phone className="h-4 w-4 text-teal-300" />
+            Call {selectedBranch.phone}
+          </a>
+          <a
+            href={directWhatsappHref}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex min-h-11 items-center justify-center gap-2 rounded-lg bg-emerald-600 px-4 py-2.5 text-sm font-semibold text-white transition-colors duration-150 hover:bg-emerald-700 whitespace-nowrap"
+          >
+            <MessageCircle className="h-4 w-4" />
+            WhatsApp Now ({selectedBranch.shortName})
+          </a>
+        </div>
+      </div>
     </form>
   );
 }

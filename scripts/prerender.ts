@@ -10,7 +10,7 @@ const publicDir = path.resolve(rootDir, 'public');
 const ssrBundlePath = path.resolve(rootDir, '.ssr-temp/entry-server.js');
 
 const HERO_LCP_PRELOAD_TAG =
-  '<link rel="preload" as="image" href="/src/assets/images/hero_villa_mosquito_branded_1797249150387-1280w.webp" imagesrcset="/src/assets/images/hero_villa_mosquito_branded_1797249150387-480w.webp 480w, /src/assets/images/hero_villa_mosquito_branded_1797249150387-800w.webp 800w, /src/assets/images/hero_villa_mosquito_branded_1797249150387-1280w.webp 1280w, /src/assets/images/hero_villa_mosquito_branded_1797249150387.webp 1600w" imagesizes="(max-width: 767px) 100vw, (max-width: 1536px) 1280px, 1600px" fetchpriority="high" />';
+  '<link rel="preload" as="image" type="image/avif" href="/src/assets/images/hero_villa_mosquito_branded_1797249150387-1024w.avif" imagesrcset="/src/assets/images/hero_villa_mosquito_branded_1797249150387-480w.avif 480w, /src/assets/images/hero_villa_mosquito_branded_1797249150387-800w.avif 800w, /src/assets/images/hero_villa_mosquito_branded_1797249150387-1024w.avif 1024w, /src/assets/images/hero_villa_mosquito_branded_1797249150387-1280w.avif 1280w, /src/assets/images/hero_villa_mosquito_branded_1797249150387.avif 1600w" imagesizes="(max-width: 767px) 100vw, (max-width: 1366px) 1024px, (max-width: 1680px) 1280px, 1600px" fetchpriority="high" />';
 
 const COMPRESSIBLE_EXTS = new Set([
   '.html',
@@ -220,13 +220,13 @@ function buildRenderedHtml(
   );
 
   const jsonLdScript = `<script id="dynamic-page-jsonld" type="application/ld+json">${safeJsonLd}</script>`;
-  pageHtml = pageHtml.replace(
-    '</head>',
-    () => `  ${trackingTags.headTags}${jsonLdScript}\n  </head>`
-  );
-  if (trackingTags.bodyTags) {
-    pageHtml = pageHtml.replace('</body>', () => `  ${trackingTags.bodyTags}\n  </body>`);
+  if (trackingTags.headTags) {
+    pageHtml = pageHtml.replace('</head>', () => `  ${trackingTags.headTags}\n  </head>`);
   }
+  pageHtml = pageHtml.replace(
+    '</body>',
+    () => `  ${jsonLdScript}${trackingTags.bodyTags}\n  </body>`
+  );
   pageHtml = pageHtml.replace('<div id="root"></div>', () => `<div id="root">${cleanAppHtml}</div>`);
   return pageHtml;
 }

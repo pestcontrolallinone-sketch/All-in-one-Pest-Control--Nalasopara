@@ -268,23 +268,32 @@ export default function HomeView({ page, onNavigate }: HomeViewProps) {
                     {!shouldRenderImg ? (
                       <div className="h-full w-full bg-slate-900" aria-hidden="true" />
                     ) : !isFailed ? (
-                      <img
-                        src={slide.spec.src}
-                        srcSet={slideMeta.srcSet}
-                        sizes="(max-width: 767px) 100vw, (max-width: 1536px) 1280px, 1600px"
-                        alt={slide.spec.alt}
-                        title={slide.spec.caption}
-                        width={slideMeta.width}
-                        height={slideMeta.height}
-                        loading={idx === 0 ? 'eager' : 'lazy'}
-                        fetchPriority={idx === 0 ? 'high' : 'low'}
-                        decoding="async"
-                        referrerPolicy="no-referrer"
-                        onError={() =>
-                          setFailedSlides((prev) => ({ ...prev, [slide.key]: true }))
-                        }
-                        className="h-full w-full object-cover object-center"
-                      />
+                      <picture className="block h-full w-full">
+                        {slideMeta.avifSrcSet && (
+                          <source
+                            type="image/avif"
+                            srcSet={slideMeta.avifSrcSet}
+                            sizes="(max-width: 767px) 100vw, (max-width: 1366px) 1024px, (max-width: 1680px) 1280px, 1600px"
+                          />
+                        )}
+                        <img
+                          src={slide.spec.src}
+                          srcSet={slideMeta.srcSet}
+                          sizes="(max-width: 767px) 100vw, (max-width: 1366px) 1024px, (max-width: 1680px) 1280px, 1600px"
+                          alt={slide.spec.alt}
+                          title={slide.spec.caption}
+                          width={slideMeta.width}
+                          height={slideMeta.height}
+                          loading={idx === 0 ? 'eager' : 'lazy'}
+                          fetchPriority={idx === 0 ? 'high' : 'low'}
+                          decoding={idx === 0 ? 'sync' : 'async'}
+                          referrerPolicy="no-referrer"
+                          onError={() =>
+                            setFailedSlides((prev) => ({ ...prev, [slide.key]: true }))
+                          }
+                          className="h-full w-full object-cover object-center"
+                        />
+                      </picture>
                     ) : (
                       <div className="flex h-full w-full flex-col items-center justify-center gap-2 bg-gradient-to-br from-slate-900 to-teal-950 p-6 text-center">
                         <ShieldCheck className="h-10 w-10 text-teal-400" />

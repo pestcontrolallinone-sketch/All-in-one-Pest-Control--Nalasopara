@@ -1,8 +1,15 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
-import { ExternalLink, MessageCircle, RotateCcw, Send, X } from 'lucide-react';
+import {
+  ExternalLink,
+  MessageCircle,
+  Phone,
+  RotateCcw,
+  Send,
+  X,
+} from 'lucide-react';
 import { BRANCHES, BUSINESS } from '../data/business';
 
-type ChatStep = 'service' | 'area' | 'property' | 'contact' | 'ready';
+type BranchId = 'nalasopara' | 'vasai' | 'virar' | 'naigaon';
 
 interface ChatMessage {
   id: string;
@@ -11,44 +18,22 @@ interface ChatMessage {
   time: string;
 }
 
-interface LeadData {
-  service: string;
-  area: string;
-  propertyType: string;
-  customerName: string;
-  customerPhone: string;
-}
-
 interface WhatsAppChatbotProps {
   currentPath: string;
 }
 
-const SERVICE_OPTIONS = [
-  'Cockroach Control',
-  'Termite / Deemak',
-  'Bed Bugs / Khatmal',
-  'Rat / Rodent Control',
-  'Mosquito / Society',
-  'General Pest Control',
-];
+const BRANCH_ORDER: BranchId[] = ['nalasopara', 'vasai', 'virar', 'naigaon'];
 
-const AREA_OPTIONS: string[] = [
-  'Nalasopara',
-  'Vasai',
-  'Virar',
-  'Naigaon',
-  'Mira Road / Mumbai / Thane',
+const QUICK_CHIPS = [
+  'Cockroach gel control details',
+  'Termite / Deemak treatment',
+  'Bed bug treatment',
+  'Rat / Rodent control',
+  'Mosquito & society fogging',
+  'Bird control & netting',
+  'Sanitation service',
+  'Charges & free inspection',
 ];
-
-const PROPERTY_OPTIONS = [
-  '1 RK / 1 BHK Flat',
-  '2 BHK / 3 BHK Flat',
-  'Shop / Office',
-  'Restaurant / Hotel',
-  'Society / Warehouse',
-];
-
-const NALASOPARA_BRANCH = BRANCHES.nalasopara;
 
 function formatTimeNow(): string {
   try {
@@ -61,32 +46,15 @@ function formatTimeNow(): string {
   }
 }
 
-function mentionsAreaKeyword(text: string): boolean {
+function detectBranchFromText(text: string): BranchId | null {
   const lower = text.toLowerCase();
-  return [
-    'vasai',
-    'navghar',
-    'evershine',
-    'sativali',
-    'virar',
-    'sahakar',
-    'global city',
-    'arnala',
-    'naigaon',
-    'rashmi',
-    'sunteck',
-    'juchandra',
-    'nalasopara',
-    'nallasopara',
-    'yashvant',
-    'mira',
-    'bhayandar',
-    'mumbai',
-    'thane',
-    'borivali',
-    'andheri',
-    'palghar',
-  ].some((kw) => lower.includes(kw));
+  if (/(vasai|navghar|manikpur|evershine|sativali|ambadi)/.test(lower)) return 'vasai';
+  if (/(virar|global city|sahakar|arnala|agashi|bolinj)/.test(lower)) return 'virar';
+  if (/(naigaon|rashmi|sunteck|juchandra)/.test(lower)) return 'naigaon';
+  if (/(nalasopara|nallasopara|yashvant|laxmi niwas|mira|bhayandar|mumbai|thane|borivali|andheri|palghar|bandra|powai|pune)/.test(lower)) {
+    return 'nalasopara';
+  }
+  return null;
 }
 
 function extractPhoneDigits(text: string): string | null {
@@ -97,12 +65,25 @@ function extractPhoneDigits(text: string): string | null {
   return null;
 }
 
+function detectServiceFromText(text: string): string | null {
+  const lower = text.toLowerCase();
+  if (/(cockroach|roach|jhingur)/.test(lower)) return 'Cockroach Pest Control';
+  if (/(termite|deemak|dimak|wood)/.test(lower)) return 'Termite Control';
+  if (/(bed\s*bug|khatmal)/.test(lower)) return 'Bed Bug Treatment';
+  if (/(rat|rodent|mouse|mice|chuha)/.test(lower)) return 'Rat & Rodent Control';
+  if (/(mosquito|machhar|machchar|fogging|dengue)/.test(lower)) return 'Mosquito Control';
+  if (/(bird|pigeon|kabutar|netting|spike)/.test(lower)) return 'Bird Control Service';
+  if (/(sanit|disinfect|cold\s*mist|ulv)/.test(lower)) return 'Sanitation Service';
+  if (/(ant|chinti|lizard|chipkali|spider|fly|tick|flea)/.test(lower)) return 'General Pest Control';
+  return null;
+}
+
 function initialBotMessages(): ChatMessage[] {
   return [
     {
       id: 'welcome-1',
       sender: 'bot',
-      text: `Namaste! Welcome to ${BUSINESS.brandName}. Aapko kaunsi pest control service ke liye inspection ya quote chahiye? Niche option chunein ya apna message likhein.`,
+      text: `Namaste! Welcome to ${BUSINESS.brandName}. Main aapki pest control booking, service details ya branch connect mein madad kar sakta hoon. Kaunsi service aur area chahiye?`,
       time: formatTimeNow(),
     },
   ];
@@ -110,182 +91,159 @@ function initialBotMessages(): ChatMessage[] {
 
 export default function WhatsAppChatbot({ currentPath }: WhatsAppChatbotProps) {
   const [isOpen, setIsOpen] = useState(false);
-  const [step, setStep] = useState<ChatStep>('service');
+  const [branchId, setBranchId] = useState<BranchId>('nalasopara');
   const [inputText, setInputText] = useState('');
+  const [isLoading, setIsLoading] = useState(false);
+  const [errorText, setErrorText] = useState('');
+  const [capturedPhone, setCapturedPhone] = useState('');
+  const [capturedService, setCapturedService] = useState('');
   const [messages, setMessages] = useState<ChatMessage[]>(initialBotMessages);
-  const [lead, setLead] = useState<LeadData>({
-    service: '',
-    area: '',
-    propertyType: '',
-    customerName: '',
-    customerPhone: '',
-  });
 
   const scrollRef = useRef<HTMLDivElement | null>(null);
+  const activeBranch = BRANCHES[branchId];
+
+  useEffect(() => {
+    const detectedFromPath = detectBranchFromText(currentPath);
+    if (detectedFromPath) {
+      setBranchId(detectedFromPath);
+    }
+    const serviceFromPath = detectServiceFromText(currentPath);
+    if (serviceFromPath) {
+      setCapturedService(serviceFromPath);
+    }
+  }, [currentPath]);
 
   useEffect(() => {
     if (isOpen && scrollRef.current) {
       scrollRef.current.scrollTop = scrollRef.current.scrollHeight;
     }
-  }, [messages, isOpen, step]);
+  }, [messages, isOpen, isLoading, errorText]);
 
   const whatsappHref = useMemo(() => {
-    const userChatLines = messages
-      .filter((m) => m.sender === 'user')
-      .map((m) => `- Customer: ${m.text}`)
+    const transcript = messages
+      .filter((m) => m.id !== 'welcome-1')
+      .slice(-8)
+      .map((m) => `${m.sender === 'user' ? 'Customer' : 'Support'}: ${m.text}`)
       .join('\n');
 
     const lines = [
-      `*New Website Chat Lead – ${BUSINESS.brandName}*`,
-      `• *WhatsApp Desk:* ${NALASOPARA_BRANCH.name} (${NALASOPARA_BRANCH.phone})`,
-      lead.service ? `• *Service:* ${lead.service}` : null,
-      lead.area ? `• *Area / Location:* ${lead.area}` : null,
-      lead.propertyType ? `• *Property Type:* ${lead.propertyType}` : null,
-      lead.customerName ? `• *Customer Name:* ${lead.customerName}` : null,
-      lead.customerPhone ? `• *Customer Phone:* ${lead.customerPhone}` : null,
-      `• *Website Page:* ${currentPath}`,
+      `*New Website Chat Enquiry – ${BUSINESS.brandName}*`,
+      `• *Branch:* ${activeBranch.name} (${activeBranch.phone})`,
+      capturedService ? `• *Service:* ${capturedService}` : null,
+      capturedPhone ? `• *Customer Mobile:* ${capturedPhone}` : null,
+      `• *Page:* ${currentPath}`,
       '',
-      userChatLines ? `*Customer Chat Transcript:*\n${userChatLines}` : '• *Enquiry:* Customer started live website chat.',
+      transcript || '• Customer started live chat and wants inspection booking details.',
     ].filter((item): item is string => item !== null);
 
-    return `https://wa.me/${NALASOPARA_BRANCH.phoneDigits}?text=${encodeURIComponent(lines.join('\n'))}`;
-  }, [currentPath, lead, messages]);
+    return `https://wa.me/${activeBranch.phoneDigits}?text=${encodeURIComponent(lines.join('\n'))}`;
+  }, [activeBranch, capturedPhone, capturedService, currentPath, messages]);
 
-  const appendTurn = (userText: string, botReply: string) => {
-    const now = formatTimeNow();
-    const uid = `${Date.now()}-${Math.random().toString(36).slice(2, 6)}`;
-    setMessages((prev) => [
-      ...prev,
-      { id: `u-${uid}`, sender: 'user', text: userText, time: now },
-      { id: `b-${uid}`, sender: 'bot', text: botReply, time: now },
-    ]);
-  };
+  const sendMessage = async (rawText: string) => {
+    const trimmed = rawText.trim();
+    if (!trimmed || isLoading) return;
 
-  const handleSelectService = (serviceName: string) => {
-    setLead((prev) => ({ ...prev, service: serviceName }));
-    setStep('area');
-    appendTurn(
-      serviceName,
-      `${serviceName} ke liye aapka area / locality kaunsa hai? (Nalasopara, Vasai, Virar, Naigaon ya Mumbai/Thane)`
-    );
-  };
+    const detectedBranch = detectBranchFromText(trimmed);
+    const nextBranchId = detectedBranch || branchId;
+    if (detectedBranch) {
+      setBranchId(detectedBranch);
+    }
 
-  const handleSelectArea = (areaLabel: string) => {
-    setLead((prev) => ({ ...prev, area: areaLabel }));
-    setStep('property');
-    appendTurn(
-      areaLabel,
-      `Got it (${areaLabel}) — aapki booking ${NALASOPARA_BRANCH.name} desk (${NALASOPARA_BRANCH.phone}) se handle hogi. Aapki property kaunsi hai?`
-    );
-  };
-
-  const handleSelectProperty = (propertyType: string) => {
-    setLead((prev) => ({ ...prev, propertyType }));
-    setStep('contact');
-    appendTurn(
-      propertyType,
-      'Great! Apna Naam aur 10-digit Mobile Number likhein (ya niche "Send Lead on WhatsApp" button dabayein — poori baat direct Nalasopara branch WhatsApp par receive hogi).'
-    );
-  };
-
-  const handleSendText = (e: React.FormEvent) => {
-    e.preventDefault();
-    const trimmed = inputText.trim();
-    if (!trimmed) return;
-    setInputText('');
-
-    const hasAreaMention = mentionsAreaKeyword(trimmed);
     const detectedPhone = extractPhoneDigits(trimmed);
+    if (detectedPhone) {
+      setCapturedPhone(detectedPhone);
+    }
+    const detectedService = detectServiceFromText(trimmed);
+    if (detectedService) {
+      setCapturedService(detectedService);
+    }
 
-    if (step === 'service') {
-      setLead((prev) => ({
-        ...prev,
-        service: trimmed,
-        ...(hasAreaMention ? { area: trimmed } : {}),
-        ...(detectedPhone ? { customerPhone: detectedPhone } : {}),
-      }));
-      if (hasAreaMention) {
-        setStep('property');
-        appendTurn(
-          trimmed,
-          `Aapki enquiry ${NALASOPARA_BRANCH.name} WhatsApp desk ke liye note ho gayi hai. Property type batayein (1 BHK, 2 BHK, Shop, Office ya Society)?`
+    const userMsg: ChatMessage = {
+      id: `u-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`,
+      sender: 'user',
+      text: trimmed,
+      time: formatTimeNow(),
+    };
+
+    const nextHistory = [...messages, userMsg];
+    setMessages(nextHistory);
+    setInputText('');
+    setErrorText('');
+    setIsLoading(true);
+
+    try {
+      const apiMessages = nextHistory
+        .filter((m) => m.id !== 'welcome-1')
+        .slice(-10)
+        .map((m) => ({
+          role: m.sender === 'user' ? 'user' : 'assistant',
+          text: m.text,
+        }));
+
+      const resp = await fetch('/api/chat', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          messages: apiMessages,
+          currentPath,
+          branchId: nextBranchId,
+        }),
+      });
+
+      const data = (await resp.json().catch(() => ({}))) as {
+        ok?: boolean;
+        reply?: string;
+        error?: string;
+      };
+
+      if (!resp.ok || !data.ok || !data.reply) {
+        setErrorText(
+          data.error ||
+            'Chat reply nahi mil paaya. Kripya Call Now ya WhatsApp par direct message karein.'
         );
-      } else {
-        setStep('area');
-        appendTurn(
-          trimmed,
-          'Samajh gaya! Ab apna area / locality batayein (jaise Nalasopara, Vasai, Virar, Naigaon ya Mumbai)?'
-        );
+        return;
       }
-      return;
-    }
 
-    if (step === 'area') {
-      setLead((prev) => ({
+      setMessages((prev) => [
         ...prev,
-        area: trimmed,
-        ...(detectedPhone ? { customerPhone: detectedPhone } : {}),
-      }));
-      setStep('property');
-      appendTurn(
-        trimmed,
-        `Thank you! Yeh booking ${NALASOPARA_BRANCH.name} (${NALASOPARA_BRANCH.phone}) par connect hogi. Property type kya hai (Flat, Shop, Restaurant ya Society)?`
+        {
+          id: `b-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`,
+          sender: 'bot',
+          text: data.reply as string,
+          time: formatTimeNow(),
+        },
+      ]);
+    } catch {
+      setErrorText(
+        'Network issue aa raha hai. Turant madad ke liye Call Now ya WhatsApp button dabayein.'
       );
-      return;
+    } finally {
+      setIsLoading(false);
     }
+  };
 
-    if (step === 'property') {
-      setLead((prev) => ({
-        ...prev,
-        propertyType: trimmed,
-        ...(detectedPhone ? { customerPhone: detectedPhone } : {}),
-      }));
-      setStep('contact');
-      appendTurn(
-        trimmed,
-        'Ab apna Naam aur Mobile Number type karein, fir niche green WhatsApp button par click karke direct Nalasopara branch se connect karein.'
-      );
-      return;
-    }
-
-    // step === 'contact' or 'ready'
-    const cleanedName = detectedPhone
-      ? trimmed.replace(/[\d+\-()]/g, '').trim()
-      : !lead.customerName
-        ? trimmed
-        : lead.customerName;
-
-    setLead((prev) => ({
-      ...prev,
-      ...(detectedPhone ? { customerPhone: detectedPhone } : {}),
-      ...(cleanedName ? { customerName: cleanedName } : {}),
-    }));
-    setStep('ready');
-    appendTurn(
-      trimmed,
-      `Dhanyawad! Aapki poori chat aur booking lead ${NALASOPARA_BRANCH.name} WhatsApp (${NALASOPARA_BRANCH.phone}) ke liye ready hai. Niche green button par click karein taaki aapka message direct WhatsApp par send ho.`
-    );
+  const handleFormSubmit = (e: React.FormEvent) => {
+    e.preventDefault();
+    void sendMessage(inputText);
   };
 
   const handleReset = () => {
-    setStep('service');
     setInputText('');
-    setLead({
-      service: '',
-      area: '',
-      propertyType: '',
-      customerName: '',
-      customerPhone: '',
-    });
+    setErrorText('');
+    setCapturedPhone('');
+    setCapturedService('');
+    setIsLoading(false);
     setMessages(initialBotMessages());
   };
 
-  return (
-    <div className="fixed right-4 bottom-4 z-50 sm:right-6 sm:bottom-6">
-      {isOpen ? (
+  const showQuickChips = messages.length <= 1 && !isLoading;
+
+  if (isOpen) {
+    return (
+      <div className="fixed inset-x-3 bottom-3 z-50 sm:inset-x-auto sm:right-6 sm:bottom-6">
         <section
-          aria-label="WhatsApp Live Lead Assistant"
-          className="flex max-h-[82vh] w-[calc(100vw-2rem)] flex-col overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-2xl sm:w-[375px]"
+          aria-label="Live Pest Control Chat Assistant"
+          className="flex max-h-[80dvh] w-full flex-col overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-2xl sm:w-[385px]"
         >
           {/* Chat Header */}
           <div className="flex items-center justify-between gap-3 bg-slate-900 px-4 py-3 text-white">
@@ -294,7 +252,7 @@ export default function WhatsAppChatbot({ currentPath }: WhatsAppChatbotProps) {
                 {BUSINESS.brandName}
               </p>
               <p className="truncate text-[11px] text-emerald-300 tabular-nums">
-                WhatsApp Booking · {NALASOPARA_BRANCH.name} ({NALASOPARA_BRANCH.phone})
+                24/7 Support · {activeBranch.shortName} ({activeBranch.phone})
               </p>
             </div>
             <div className="flex items-center gap-1 shrink-0">
@@ -318,12 +276,28 @@ export default function WhatsAppChatbot({ currentPath }: WhatsAppChatbotProps) {
             </div>
           </div>
 
-          {/* Direct Nalasopara Branch Indicator */}
-          <div className="flex items-center justify-between gap-2 border-b border-slate-200 bg-slate-50 px-3.5 py-2 text-[11px]">
-            <span className="font-medium text-slate-600">Booking WhatsApp:</span>
-            <span className="font-semibold text-teal-800 tabular-nums">
-              {NALASOPARA_BRANCH.name} ({NALASOPARA_BRANCH.phone})
-            </span>
+          {/* 4-Branch Selector */}
+          <div className="border-b border-slate-200 bg-slate-50 px-3 py-2">
+            <div className="grid grid-cols-4 gap-1" role="group" aria-label="Select nearest branch">
+              {BRANCH_ORDER.map((id) => {
+                const branch = BRANCHES[id];
+                const isSelected = id === branchId;
+                return (
+                  <button
+                    key={id}
+                    type="button"
+                    onClick={() => setBranchId(id)}
+                    className={`rounded-md px-1.5 py-1 text-[11px] font-semibold transition-colors ${
+                      isSelected
+                        ? 'bg-teal-700 text-white'
+                        : 'bg-white text-slate-700 border border-slate-200 hover:bg-slate-100'
+                    }`}
+                  >
+                    {branch.shortName}
+                  </button>
+                );
+              })}
+            </div>
           </div>
 
           {/* Chat Thread */}
@@ -337,7 +311,7 @@ export default function WhatsAppChatbot({ currentPath }: WhatsAppChatbotProps) {
                 className={`flex flex-col ${msg.sender === 'user' ? 'items-end' : 'items-start'}`}
               >
                 <div
-                  className={`max-w-[85%] rounded-xl px-3 py-2 text-xs leading-relaxed shadow-xs ${
+                  className={`max-w-[88%] whitespace-pre-line rounded-xl px-3 py-2 text-xs leading-relaxed shadow-xs ${
                     msg.sender === 'user'
                       ? 'bg-teal-700 text-white'
                       : 'border border-slate-200 bg-white text-slate-800'
@@ -351,103 +325,141 @@ export default function WhatsAppChatbot({ currentPath }: WhatsAppChatbotProps) {
               </div>
             ))}
 
-            {/* Quick Reply Options by Step */}
-            {step === 'service' && (
-              <div className="flex flex-wrap gap-1.5 pt-1">
-                {SERVICE_OPTIONS.map((opt) => (
-                  <button
-                    key={opt}
-                    type="button"
-                    onClick={() => handleSelectService(opt)}
-                    className="rounded-lg border border-teal-700/30 bg-white px-2.5 py-1.5 text-[11px] font-semibold text-teal-800 transition-colors hover:bg-teal-50"
-                  >
-                    {opt}
-                  </button>
-                ))}
+            {isLoading && (
+              <div className="flex items-start">
+                <div
+                  aria-label="Typing reply"
+                  className="inline-flex items-center gap-1 rounded-xl border border-slate-200 bg-white px-3.5 py-2.5 shadow-xs"
+                >
+                  <span className="h-1.5 w-1.5 animate-bounce rounded-full bg-teal-700 [animation-delay:-0.2s]" />
+                  <span className="h-1.5 w-1.5 animate-bounce rounded-full bg-teal-700 [animation-delay:-0.1s]" />
+                  <span className="h-1.5 w-1.5 animate-bounce rounded-full bg-teal-700" />
+                </div>
               </div>
             )}
 
-            {step === 'area' && (
-              <div className="flex flex-wrap gap-1.5 pt-1">
-                {AREA_OPTIONS.map((areaLabel) => (
-                  <button
-                    key={areaLabel}
-                    type="button"
-                    onClick={() => handleSelectArea(areaLabel)}
-                    className="rounded-lg border border-teal-700/30 bg-white px-2.5 py-1.5 text-[11px] font-semibold text-teal-800 transition-colors hover:bg-teal-50"
-                  >
-                    {areaLabel}
-                  </button>
-                ))}
+            {errorText && (
+              <div
+                role="alert"
+                className="rounded-xl border border-amber-200 bg-amber-50 px-3 py-2 text-xs leading-relaxed text-amber-900"
+              >
+                {errorText}
               </div>
             )}
 
-            {step === 'property' && (
+            {showQuickChips && (
               <div className="flex flex-wrap gap-1.5 pt-1">
-                {PROPERTY_OPTIONS.map((opt) => (
+                {QUICK_CHIPS.map((chip) => (
                   <button
-                    key={opt}
+                    key={chip}
                     type="button"
-                    onClick={() => handleSelectProperty(opt)}
+                    onClick={() => void sendMessage(chip)}
                     className="rounded-lg border border-teal-700/30 bg-white px-2.5 py-1.5 text-[11px] font-semibold text-teal-800 transition-colors hover:bg-teal-50"
                   >
-                    {opt}
+                    {chip}
                   </button>
                 ))}
               </div>
             )}
           </div>
 
-          {/* Direct WhatsApp Lead Action */}
-          <div className="border-t border-slate-200 bg-emerald-50/80 px-3.5 py-2.5">
+          {/* Direct Call & WhatsApp Actions */}
+          <div className="grid grid-cols-2 gap-2 border-t border-slate-200 bg-emerald-50/80 px-3 py-2">
+            <a
+              href={`tel:${activeBranch.phoneDigits}`}
+              className="inline-flex min-h-10 items-center justify-center gap-1.5 rounded-lg bg-slate-900 px-3 py-2 text-xs font-bold text-white transition-colors hover:bg-slate-800 whitespace-nowrap"
+            >
+              <Phone className="h-3.5 w-3.5 shrink-0 text-teal-300" />
+              <span>Call Now</span>
+            </a>
             <a
               href={whatsappHref}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex min-h-10 w-full items-center justify-center gap-2 rounded-lg bg-emerald-600 px-3 py-2 text-xs font-bold text-white shadow-sm transition-colors hover:bg-emerald-700"
+              className="inline-flex min-h-10 items-center justify-center gap-1.5 rounded-lg bg-emerald-600 px-3 py-2 text-xs font-bold text-white transition-colors hover:bg-emerald-700 whitespace-nowrap"
             >
-              <MessageCircle className="h-4 w-4 shrink-0" />
-              <span>Book on WhatsApp ({NALASOPARA_BRANCH.shortName})</span>
-              <ExternalLink className="h-3.5 w-3.5 shrink-0 opacity-85" />
+              <MessageCircle className="h-3.5 w-3.5 shrink-0" />
+              <span>WhatsApp</span>
+              <ExternalLink className="h-3 w-3 shrink-0 opacity-85" />
             </a>
           </div>
 
           {/* Chat Input */}
           <form
-            onSubmit={handleSendText}
+            onSubmit={handleFormSubmit}
             className="flex items-center gap-2 border-t border-slate-200 bg-white p-2.5"
           >
             <input
               type="text"
               value={inputText}
               onChange={(e) => setInputText(e.target.value)}
-              placeholder={
-                step === 'contact'
-                  ? 'Type your Name & Phone Number...'
-                  : 'Type pest problem, area or message...'
-              }
-              className="min-w-0 flex-1 rounded-lg border border-slate-300 px-3 py-2 text-xs text-slate-900 placeholder:text-slate-400 focus:border-teal-700 focus:outline-none"
+              disabled={isLoading}
+              maxLength={600}
+              placeholder="Apna sawal, area ya number likhein..."
+              className="min-w-0 flex-1 rounded-lg border border-slate-300 px-3 py-2 text-xs text-slate-900 placeholder:text-slate-400 focus:border-teal-700 focus:outline-none disabled:bg-slate-100"
             />
             <button
               type="submit"
+              disabled={isLoading || !inputText.trim()}
               aria-label="Send message"
-              className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-teal-700 text-white transition-colors hover:bg-teal-800"
+              className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-teal-700 text-white transition-colors hover:bg-teal-800 disabled:opacity-50"
             >
               <Send className="h-4 w-4" />
             </button>
           </form>
         </section>
-      ) : (
+      </div>
+    );
+  }
+
+  return (
+    <>
+      {/* Mobile Sticky Bottom Quick-Action Bar (Call | WhatsApp Chat) */}
+      <nav
+        aria-label="Quick Contact Actions"
+        className="fixed inset-x-0 bottom-0 z-50 border-t border-slate-200 bg-white/95 px-3 py-2 shadow-[0_-4px_20px_rgba(15,23,42,0.12)] backdrop-blur-sm sm:hidden"
+      >
+        <div className="mx-auto grid max-w-md grid-cols-2 gap-2.5">
+          <a
+            href={`tel:${activeBranch.phoneDigits}`}
+            aria-label="Call All In One Pest Control"
+            className="inline-flex min-h-11 items-center justify-center gap-2 rounded-lg bg-slate-900 px-3 py-2 text-sm font-bold text-white transition-colors active:bg-slate-800"
+          >
+            <Phone className="h-4 w-4 shrink-0 text-teal-300" />
+            <span>Call Now</span>
+          </a>
+          <button
+            type="button"
+            onClick={() => setIsOpen(true)}
+            aria-label="Open WhatsApp Chat"
+            className="inline-flex min-h-11 items-center justify-center gap-2 rounded-lg bg-emerald-600 px-3 py-2 text-sm font-bold text-white transition-colors active:bg-emerald-700"
+          >
+            <MessageCircle className="h-4 w-4 shrink-0" />
+            <span>WhatsApp Chat</span>
+          </button>
+        </div>
+      </nav>
+
+      {/* Desktop Floating Action Buttons (Call + Chat / WhatsApp) */}
+      <div className="fixed right-6 bottom-6 z-50 hidden items-center gap-2.5 sm:flex">
+        <a
+          href={`tel:${activeBranch.phoneDigits}`}
+          aria-label={`Call ${activeBranch.phone}`}
+          className="inline-flex min-h-12 items-center gap-2 rounded-xl bg-slate-900 px-4 py-3 text-sm font-bold text-white shadow-lg transition-all hover:bg-slate-800 hover:shadow-xl tabular-nums"
+        >
+          <Phone className="h-4 w-4 shrink-0 text-teal-300" />
+          <span>Call {activeBranch.phone}</span>
+        </a>
         <button
           type="button"
           onClick={() => setIsOpen(true)}
           aria-label="Open WhatsApp Chat"
-          className="inline-flex min-h-12 items-center gap-2.5 rounded-xl bg-emerald-600 px-4 py-3 text-sm font-bold text-white shadow-lg transition-all hover:bg-emerald-700 hover:shadow-xl"
+          className="inline-flex min-h-12 items-center gap-2 rounded-xl bg-emerald-600 px-4 py-3 text-sm font-bold text-white shadow-lg transition-all hover:bg-emerald-700 hover:shadow-xl"
         >
           <MessageCircle className="h-5 w-5 shrink-0" />
-          <span>Chat &amp; Book on WhatsApp</span>
+          <span>Chat / WhatsApp</span>
         </button>
-      )}
-    </div>
+      </div>
+    </>
   );
 }

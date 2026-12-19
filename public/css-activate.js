@@ -1,36 +1,17 @@
 (function () {
-  function unlock(link) {
-    if (link && link.media !== 'all') {
-      link.media = 'all';
-    }
-  }
-
-  function scan() {
+  function unlockAll() {
     var links = document.querySelectorAll('link[data-async-css="1"]');
     for (var i = 0; i < links.length; i++) {
-      var link = links[i];
-      if (link.sheet) {
-        unlock(link);
-      } else {
-        link.addEventListener('load', function () {
-          unlock(this);
-        });
+      if (links[i] && links[i].media !== 'all') {
+        links[i].media = 'all';
       }
     }
   }
 
-  if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', scan, { once: true });
+  if (document.readyState === 'complete') {
+    unlockAll();
+  } else {
+    window.addEventListener('load', unlockAll, { once: true });
+    window.setTimeout(unlockAll, 1500);
   }
-  window.addEventListener(
-    'load',
-    function () {
-      var links = document.querySelectorAll('link[data-async-css="1"]');
-      for (var i = 0; i < links.length; i++) {
-        unlock(links[i]);
-      }
-    },
-    { once: true }
-  );
-  scan();
 })();

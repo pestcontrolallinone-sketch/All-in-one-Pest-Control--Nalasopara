@@ -59,7 +59,7 @@ export default function SiteFooter({ onNavigate }: SiteFooterProps) {
 
   return (
     <footer className="border-t border-slate-200 bg-slate-900 text-slate-300">
-      <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
+      <div className="mx-auto max-w-7xl px-4 pt-12 pb-24 sm:px-6 sm:pb-12 lg:px-8">
         <div className="grid grid-cols-1 gap-10 md:grid-cols-2 lg:grid-cols-4">
           {/* Brand, Owner, Protected Email & Key Profiles */}
           <div className="space-y-4">
