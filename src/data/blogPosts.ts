@@ -366,7 +366,7 @@ export const BLOG_POSTS: BlogPostRecord[] = [
     url: '/blog/monsoon-mosquito-prevention-for-vasai-virar-societies/',
     category: 'Local Hygiene Guide',
     relatedPageUrl: '/mosquito-control/',
-    seoTitle: 'Monsoon Mosquito Prevention Checklist for Vasai-Virar Societies',
+    seoTitle: 'Monsoon Mosquito Prevention | Vasai-Virar Societies',
     metaDescription:
       'How housing societies in Vasai, Virar, Nalasopara & Naigaon can combine drain larvicide, terrace checks, and evening fogging during monsoon.',
     h1: 'Monsoon Mosquito Control Checklist for Housing Societies & Bungalows',
@@ -535,7 +535,7 @@ export const BLOG_POSTS: BlogPostRecord[] = [
     url: '/blog/commercial-pest-control-and-amc-checklist-for-restaurants-offices/',
     category: 'Service Guide',
     relatedPageUrl: '/commercial-pest-control/',
-    seoTitle: 'Commercial Pest Control & AMC Guide for Restaurants & Offices',
+    seoTitle: 'Commercial Pest Control & AMC Guide | Restaurants & Offices',
     metaDescription:
       'How restaurants, cloud kitchens, clinics, and offices across Vasai-Virar, Thane & Mumbai structure monthly pest AMCs and hygiene logs.',
     h1: 'Commercial Pest Control & AMC Checklist for Food & Office Spaces',
@@ -708,7 +708,7 @@ export const BLOG_POSTS: BlogPostRecord[] = [
     url: '/blog/pest-control-charges-and-cost-guide-mumbai-vasai-virar/',
     category: 'Service Guide',
     relatedPageUrl: '/offers/',
-    seoTitle: 'Pest Control Charges & Treatment Cost Guide | Mumbai, Vasai-Virar',
+    seoTitle: 'Pest Control Charges & Cost Guide | Mumbai & Vasai-Virar',
     metaDescription:
       'Understand what determines pest control charges for 1 RK, 1 BHK, 2 BHK, 3 BHK flats, termites & commercial kitchens across Mumbai, Thane & Vasai-Virar.',
     h1: 'Pest Control Charges & Treatment Cost Guide for Mumbai, Vasai-Virar & Maharashtra Homes',

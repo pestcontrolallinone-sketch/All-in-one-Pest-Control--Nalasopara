@@ -12,6 +12,7 @@ import {
 import { BRANCHES, BUSINESS, FOUNDER, getResponsiveImageMeta, makeImageSpec } from '../data/business';
 import { REGION_GROUP_TABS, RegionGroupId, SERVICE_REGIONS } from '../data/serviceRegions';
 import { HOME_BLOG_PREVIEWS } from '../data/homeBlogPreviews';
+import { getPageDates } from '../data/pageDates';
 import { PageRecord } from '../types/seo';
 import ResilientImage from './ResilientImage';
 import ProtectedEmailLink from './ProtectedEmailLink';
@@ -126,6 +127,7 @@ const HERO_SLIDES = [
 const TOTAL_LOCATION_PAGES_COUNT = 32;
 
 export default function HomeView({ page, onNavigate }: HomeViewProps) {
+  const homeDates = getPageDates('/');
   const [regionGroup, setRegionGroup] = useState<'all' | RegionGroupId>('all');
   const [showAllAreas, setShowAllAreas] = useState(false);
   const [heroIndex, setHeroIndex] = useState(0);
@@ -374,7 +376,7 @@ export default function HomeView({ page, onNavigate }: HomeViewProps) {
                 <p className="text-xs text-slate-300">
                   Sole Owner: {BUSINESS.ownerName} ·{' '}
                   <strong className="font-semibold text-white">Open 24/7 (Monday – Sunday)</strong> ·{' '}
-                  <time dateTime="2026-12-18">Updated Dec 18, 2026</time>
+                  <time dateTime={homeDates.dateModified}>Updated {homeDates.displayModified}</time>
                 </p>
               </div>
 
@@ -387,7 +389,7 @@ export default function HomeView({ page, onNavigate }: HomeViewProps) {
           <div className="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8">
           <div data-aio-summary="true" className="rounded-xl border border-slate-200 bg-slate-50 px-5 py-4">
             <p className="text-xs font-semibold tracking-wide text-teal-800 uppercase">
-              Quick Summary · 4 Local Branches · HQ: Laxmi Niwas, Nalasopara East · Updated Dec 18, 2026
+              Quick Summary · 4 Local Branches · HQ: Laxmi Niwas, Nalasopara East · Updated {homeDates.displayModified}
             </p>
             <p className="mt-1 text-sm leading-relaxed text-slate-700">{page.aeoDirectAnswer}</p>
           </div>
@@ -895,7 +897,7 @@ export default function HomeView({ page, onNavigate }: HomeViewProps) {
                 Our Service Areas · Dedicated City Landing Pages
               </p>
               <h2 className="font-display text-2xl font-bold tracking-tight text-white sm:text-4xl">
-                {TOTAL_LOCATION_PAGES_COUNT} Main City Landing Pages Covering 200+ Neighborhoods
+                {TOTAL_LOCATION_PAGES_COUNT} City Hubs &amp; 73 East/West &amp; Priority Landing Pages
               </h2>
               <p className="max-w-2xl text-sm leading-relaxed text-slate-300 sm:text-base">
                 Every major city—Nalasopara, Vasai, Virar, Naigaon, Mira Road, Bhayandar, Dahisar, Borivali, Kandivali, Malad, Goregaon, Andheri, Thane, Palghar, and Mumbai—has one focused, fast-booking City Landing Page covering all local East/West sectors and societies.

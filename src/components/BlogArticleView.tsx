@@ -1,5 +1,6 @@
 import { ArrowLeft, ArrowRight, ChevronRight, MessageCircle, Phone } from 'lucide-react';
 import { BRANCHES } from '../data/business';
+import { getPageDates } from '../data/pageDates';
 import { BlogPostRecord } from '../types/seo';
 import ResilientImage from './ResilientImage';
 import FaqAccordion from './FaqAccordion';
@@ -11,6 +12,7 @@ interface BlogArticleViewProps {
 
 export default function BlogArticleView({ post, onNavigate }: BlogArticleViewProps) {
   const branch = BRANCHES[post.primaryBranchId];
+  const dates = getPageDates(post.url, post.publishedDate);
 
   const handleNav = (e: React.MouseEvent<HTMLAnchorElement>, url: string) => {
     e.preventDefault();
@@ -38,8 +40,8 @@ export default function BlogArticleView({ post, onNavigate }: BlogArticleViewPro
             <span aria-hidden="true">·</span>
             <span>{post.publishedDate}</span>
             <span aria-hidden="true">·</span>
-            <time dateTime="2026-12-18" className="font-medium text-teal-800">
-              Updated Dec 18, 2026
+            <time dateTime={dates.dateModified} className="font-medium text-teal-800">
+              Updated {dates.displayModified}
             </time>
             <span aria-hidden="true">·</span>
             <span>{post.readTime}</span>
@@ -128,6 +130,7 @@ export default function BlogArticleView({ post, onNavigate }: BlogArticleViewPro
         {post.comparisonTable && (
           <section
             id="comparison"
+            data-aio-table="true"
             className="rounded-xl border border-slate-200 bg-white overflow-hidden scroll-mt-24"
           >
             <div className="border-b border-slate-200 bg-slate-50/80 px-6 py-4">

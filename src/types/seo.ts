@@ -120,6 +120,8 @@ export interface PageRecord {
     nearestBranchLabel: string;
     localFactors: string[];
     commonPests: string[];
+    parentCityName?: string;
+    parentCityUrl?: string;
   };
   serviceMeta?: {
     serviceName: string;

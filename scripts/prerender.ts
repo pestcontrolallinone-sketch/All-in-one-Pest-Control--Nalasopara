@@ -158,6 +158,31 @@ function buildRenderedHtml(
   );
   pageHtml = replaceOrInsertHeadTag(
     pageHtml,
+    /<link\s+rel="alternate"\s+hreflang="en-in"[\s\S]*?\/>/i,
+    `<link rel="alternate" hreflang="en-in" href="${escapeAttr(canonicalFull)}" />`
+  );
+  pageHtml = replaceOrInsertHeadTag(
+    pageHtml,
+    /<link\s+rel="alternate"\s+hreflang="x-default"[\s\S]*?\/>/i,
+    `<link rel="alternate" hreflang="x-default" href="${escapeAttr(canonicalFull)}" />`
+  );
+  const graphList = Array.isArray(seo.jsonLd?.['@graph']) ? seo.jsonLd['@graph'] : [];
+  const modNode = graphList.find((n: any) => typeof n?.dateModified === 'string');
+  if (modNode?.dateModified) {
+    const modIso = `${modNode.dateModified}T00:00:00+05:30`;
+    pageHtml = replaceOrInsertHeadTag(
+      pageHtml,
+      /<meta\s+property="article:modified_time"[\s\S]*?\/>/i,
+      `<meta property="article:modified_time" content="${escapeAttr(modIso)}" />`
+    );
+    pageHtml = replaceOrInsertHeadTag(
+      pageHtml,
+      /<meta\s+property="og:updated_time"[\s\S]*?\/>/i,
+      `<meta property="og:updated_time" content="${escapeAttr(modIso)}" />`
+    );
+  }
+  pageHtml = replaceOrInsertHeadTag(
+    pageHtml,
     /<meta\s+property="og:type"[\s\S]*?\/>/i,
     `<meta property="og:type" content="${escapeAttr(seo.ogType)}" />`
   );
@@ -247,9 +272,10 @@ function writePrecompressedSidecars(dir: string): number {
       const raw = fs.readFileSync(fullPath);
       if (raw.length < 256) continue;
 
+      const brotliQuality = ext === '.html' ? 6 : 11;
       const br = zlib.brotliCompressSync(raw, {
         params: {
-          [zlib.constants.BROTLI_PARAM_QUALITY]: 11,
+          [zlib.constants.BROTLI_PARAM_QUALITY]: brotliQuality,
         },
       });
       const gz = zlib.gzipSync(raw, { level: 9 });
@@ -264,7 +290,7 @@ function writePrecompressedSidecars(dir: string): number {
 
 async function run() {
   const ssrModule = await import(pathToFileURL(ssrBundlePath).href);
-  const { ALL_PRERENDER_ROUTES, renderRoute, generateSitemapXml } = ssrModule;
+  const { ALL_PRERENDER_ROUTES, ALL_REDIRECT_ALIASES, renderRoute, generateSitemapXml } = ssrModule;
 
   const rawTemplateHtml = fs.readFileSync(path.join(distDir, 'index.html'), 'utf-8');
   const preparedTemplateHtml = prepareHtmlTemplate(rawTemplateHtml);
@@ -310,6 +336,14 @@ async function run() {
   fs.writeFileSync(path.join(distDir, 'sitemap.xml'), sitemapXml, 'utf-8');
   fs.writeFileSync(path.join(publicDir, 'sitemap.xml'), sitemapXml, 'utf-8');
 
+  if (ALL_REDIRECT_ALIASES && typeof ALL_REDIRECT_ALIASES === 'object') {
+    fs.writeFileSync(
+      path.join(distDir, 'redirects.json'),
+      JSON.stringify(ALL_REDIRECT_ALIASES),
+      'utf-8'
+    );
+  }
+
   const robotsPath = path.join(publicDir, 'robots.txt');
   if (fs.existsSync(robotsPath)) {
     const robotsTxt = fs
@@ -320,7 +354,7 @@ async function run() {
 
   const compressedCount = writePrecompressedSidecars(distDir);
   console.log(
-    `Pre-rendered ${count} static HTML pages + 404.html, pre-compressed ${compressedCount} assets (.br/.gz), and synced sitemap.xml.`
+    `Pre-rendered ${count} static HTML pages + 404.html, wrote ${Object.keys(ALL_REDIRECT_ALIASES || {}).length} 301 redirect rules, pre-compressed ${compressedCount} assets (.br/.gz), and synced sitemap.xml.`
   );
 }
 

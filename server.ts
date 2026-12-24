@@ -245,11 +245,13 @@ function getCacheControlForUrl(urlPath: string): string {
   return 'public, max-age=60, s-maxage=3600, stale-while-revalidate=86400';
 }
 
-const KNOWN_ORIGIN_REGEX = /https:\/\/(?:www\.)?(?:all-in-one-pest-control\.ai\.studio|allinonepestcontrolnallasopara\.in)/g;
+const KNOWN_ORIGIN_REGEX = /https:\/\/(?:www\.)?(?:all-in-one-pest-control\.ai\.studio|allinonepestcontrolnallasopara\.in|allinonepestcontrols\.in)/g;
 const PUBLIC_HOST_MAP: Record<string, string> = {
   'all-in-one-pest-control.ai.studio': 'https://all-in-one-pest-control.ai.studio',
   'allinonepestcontrolnallasopara.in': 'https://allinonepestcontrolnallasopara.in',
   'www.allinonepestcontrolnallasopara.in': 'https://allinonepestcontrolnallasopara.in',
+  'allinonepestcontrols.in': 'https://www.allinonepestcontrols.in',
+  'www.allinonepestcontrols.in': 'https://www.allinonepestcontrols.in',
 };
 
 function resolvePublicOriginFromRequest(req: Request): string | null {
@@ -560,6 +562,11 @@ async function startServer() {
     next();
   });
 
+  app.use('/api', (_req, res, next) => {
+    res.setHeader('X-Robots-Tag', 'noindex, nofollow');
+    next();
+  });
+
   app.get('/api/health', (_req, res) => {
     res.json({ ok: true, status: 'healthy' });
   });
@@ -786,6 +793,21 @@ async function startServer() {
     const cache = prodCache;
     warmCriticalBootAssets(distDir, cache);
 
+    const redirectMap = new Map<string, string>();
+    const redirectsPath = path.join(distDir, 'redirects.json');
+    if (fs.existsSync(redirectsPath)) {
+      try {
+        const parsed = JSON.parse(fs.readFileSync(redirectsPath, 'utf-8')) as Record<string, string>;
+        for (const [fromPath, toPath] of Object.entries(parsed)) {
+          if (typeof fromPath === 'string' && typeof toPath === 'string' && toPath.startsWith('/')) {
+            redirectMap.set(fromPath.toLowerCase(), toPath);
+          }
+        }
+      } catch {
+        // Ignore malformed redirects file gracefully
+      }
+    }
+
     app.use((req, res, next) => {
       if (req.method !== 'GET' && req.method !== 'HEAD') {
         next();
@@ -820,7 +842,15 @@ async function startServer() {
 
       const hasFileExt = path.posix.basename(cleanPath).includes('.');
       if (!hasFileExt) {
-        const withSlash = cleanPath.endsWith('/') ? cleanPath : `${cleanPath}/`;
+        const withSlash = (cleanPath.endsWith('/') ? cleanPath : `${cleanPath}/`).toLowerCase();
+        const redirectTarget = redirectMap.get(withSlash);
+        if (redirectTarget && redirectTarget !== withSlash) {
+          const qs = req.originalUrl.includes('?')
+            ? req.originalUrl.slice(req.originalUrl.indexOf('?'))
+            : '';
+          res.redirect(301, `${redirectTarget}${qs}`);
+          return;
+        }
         const routeAssetKey = `${withSlash}index.html`;
         const routeHtml = loadAssetFromDisk(distDir, routeAssetKey, cache);
         if (routeHtml) {
@@ -840,6 +870,7 @@ async function startServer() {
         loadAssetFromDisk(distDir, '/404.html', cache) ||
         loadAssetFromDisk(distDir, '/index.html', cache);
       if (notFoundAsset) {
+        res.setHeader('X-Robots-Tag', 'noindex, nofollow');
         sendCachedAsset(req, res, getHostAwareAsset(req, '/404.html', notFoundAsset, cache), 404);
         return;
       }

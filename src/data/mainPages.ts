@@ -304,7 +304,7 @@ export const MAIN_PAGES: PageRecord[] = [
     phase: 'Phase 1 – Main Pages',
     title: 'Pest Control Services',
     url: '/pest-control-services/',
-    seoTitle: 'Pest Control Services | Professional Residential & Commercial',
+    seoTitle: 'Pest Control Services | Residential & Commercial Care',
     metaDescription:
       'Professional pest control services near you for residential homes & commercial spaces—cockroach, termite, bed bug, rodent & AMC in Mumbai, Thane & Vasai-Virar.',
     primaryKeyword: 'Pest Control Services',
@@ -443,7 +443,7 @@ export const MAIN_PAGES: PageRecord[] = [
     phase: 'Phase 1 – Main Pages',
     title: 'Blog',
     url: '/blog/',
-    seoTitle: 'Pest Control Blog & Prevention Guides | All In One Pest Control',
+    seoTitle: 'Pest Control Blog & Prevention Guides | All In One',
     metaDescription:
       'Practical pest prevention guides for Vasai-Virar, Naigaon & Mumbai homeowners: cockroach gel tips, termite warning signs, bed bug inspection & monsoon hygiene.',
     primaryKeyword: 'pest control blog tips India',
@@ -1352,7 +1352,7 @@ export const MAIN_PAGES: PageRecord[] = [
     url: '/cookie-policy/',
     seoTitle: 'Cookie Policy | All In One Pest Control',
     metaDescription:
-      'Learn how All In One Pest Control uses essential browser storage cleanly with zero intrusive third-party ad tracking.',
+      'Learn how All In One Pest Control uses essential browser storage cleanly with zero intrusive third-party ad tracking across our site.',
     primaryKeyword: 'All In One Pest Control cookie policy',
     secondaryKeywords: ['website cookie disclosure Maharashtra'],
     longTailKeywords: ['does All In One Pest Control use tracking cookies'],

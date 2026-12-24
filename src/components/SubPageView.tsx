@@ -14,10 +14,11 @@ import {
   User,
 } from 'lucide-react';
 import { BRANCHES, BUSINESS, FOUNDER, getResponsiveImageMeta, makeImageSpec } from '../data/business';
-import { getCityFamousAreas } from '../data/locationPages';
+import { getCityFamousAreas, getRealCityAreaNames } from '../data/locationPages';
 import { SERVICE_PAGES } from '../data/servicePages';
 import { REGION_GROUP_TABS, RegionGroupId, SERVICE_REGIONS } from '../data/serviceRegions';
 import { BLOG_POSTS } from '../data/blogPosts';
+import { getPageDates } from '../data/pageDates';
 import { PageRecord } from '../types/seo';
 import ResilientImage from './ResilientImage';
 import ProtectedEmailLink from './ProtectedEmailLink';
@@ -75,6 +76,7 @@ export default function SubPageView({ page, onNavigate }: SubPageViewProps) {
   }, [page.url, page.phase, BranchMapComp]);
 
   const branch = BRANCHES[page.primaryBranchId];
+  const pageDates = getPageDates(page.url);
   const cityFamousAreas = page.locationMeta ? getCityFamousAreas(page.url) : [];
 
   const handleNav = (e: React.MouseEvent<HTMLAnchorElement>, url: string) => {
@@ -157,6 +159,18 @@ export default function SubPageView({ page, onNavigate }: SubPageViewProps) {
                   Service Areas
                 </a>
                 <ChevronRight className="h-3.5 w-3.5" />
+                {page.locationMeta.parentCityUrl && page.locationMeta.parentCityName && (
+                  <>
+                    <a
+                      href={page.locationMeta.parentCityUrl}
+                      onClick={(e) => handleNav(e, page.locationMeta!.parentCityUrl!)}
+                      className="hover:text-teal-700 hover:underline underline-offset-4"
+                    >
+                      {page.locationMeta.parentCityName}
+                    </a>
+                    <ChevronRight className="h-3.5 w-3.5" />
+                  </>
+                )}
               </>
             ) : (
               <>
@@ -196,8 +210,8 @@ export default function SubPageView({ page, onNavigate }: SubPageViewProps) {
                         <span aria-hidden="true" className="text-slate-300">·</span>
                       </>
                     )}
-                    <time dateTime="2026-12-18" className="text-teal-800">
-                      Updated Dec 18, 2026
+                    <time dateTime={pageDates.dateModified} className="text-teal-800">
+                      Updated {pageDates.displayModified}
                     </time>
                   </div>
                 </div>
@@ -1040,6 +1054,7 @@ export default function SubPageView({ page, onNavigate }: SubPageViewProps) {
                   {page.comparisonTable && (
                     <div
                       id="comparison"
+                      data-aio-table="true"
                       className="rounded-xl border border-slate-200 bg-white overflow-hidden scroll-mt-24"
                     >
                       <div className="border-b border-slate-200 bg-slate-50/80 px-6 py-4">
@@ -1178,28 +1193,53 @@ export default function SubPageView({ page, onNavigate }: SubPageViewProps) {
                       {cityFamousAreas.map((loc) => {
                         const isPicked = selectedCityArea.startsWith(loc.label);
                         return (
-                          <button
+                          <div
                             key={loc.label}
-                            type="button"
-                            onClick={() => handleSelectFamousArea(loc.label)}
-                            className={`text-left rounded-lg border p-3.5 transition-colors cursor-pointer ${
+                            className={`flex flex-col justify-between rounded-lg border p-3.5 transition-colors ${
                               isPicked
                                 ? 'border-teal-700 bg-teal-50/70'
                                 : 'border-slate-200 bg-slate-50/50 hover:border-teal-600 hover:bg-white'
                             }`}
                           >
-                            <div className="flex items-center justify-between gap-2">
-                              <span className="inline-flex items-center gap-1.5 text-sm font-bold text-slate-900">
-                                <MapPin className="h-3.5 w-3.5 shrink-0 text-teal-700" />
-                                {loc.label}
-                              </span>
-                              <span className="text-[11px] font-semibold text-teal-800">
-                                Book Here →
-                              </span>
+                            <div>
+                              <div className="flex items-start justify-between gap-2">
+                                {loc.url ? (
+                                  <a
+                                    href={loc.url}
+                                    onClick={(e) => handleNav(e, loc.url!)}
+                                    className="inline-flex items-center gap-1.5 text-sm font-bold text-slate-900 hover:text-teal-700 hover:underline underline-offset-2"
+                                  >
+                                    <MapPin className="h-3.5 w-3.5 shrink-0 text-teal-700" />
+                                    {loc.label}
+                                  </a>
+                                ) : (
+                                  <span className="inline-flex items-center gap-1.5 text-sm font-bold text-slate-900">
+                                    <MapPin className="h-3.5 w-3.5 shrink-0 text-teal-700" />
+                                    {loc.label}
+                                  </span>
+                                )}
+                                <button
+                                  type="button"
+                                  onClick={() => handleSelectFamousArea(loc.label)}
+                                  className="text-[11px] font-semibold text-teal-800 hover:text-teal-950 whitespace-nowrap shrink-0 cursor-pointer"
+                                >
+                                  Book Here →
+                                </button>
+                              </div>
+                              <p className="mt-1 text-xs text-slate-500">{loc.landmarks}</p>
+                              <p className="mt-1.5 text-xs leading-relaxed text-slate-700">{loc.tip}</p>
                             </div>
-                            <p className="mt-1 text-xs text-slate-500">{loc.landmarks}</p>
-                            <p className="mt-1.5 text-xs leading-relaxed text-slate-700">{loc.tip}</p>
-                          </button>
+                            {loc.url && (
+                              <a
+                                href={loc.url}
+                                onClick={(e) => handleNav(e, loc.url!)}
+                                className="mt-2 inline-flex items-center gap-1 text-[11px] font-semibold text-teal-700 hover:underline"
+                              >
+                                View {loc.label} page
+                                <ArrowRight className="h-3 w-3" />
+                              </a>
+                            )}
+                          </div>
                         );
                       })}
                     </div>
@@ -1208,26 +1248,49 @@ export default function SubPageView({ page, onNavigate }: SubPageViewProps) {
               </div>
             )}
 
-            {page.locationMeta && (
-              <div className="rounded-xl border border-slate-200 bg-white p-6 space-y-4">
-                <div className="flex items-center gap-2 text-sm font-semibold text-teal-800">
-                  <MapPin className="h-4 w-4" />
-                  <span>{page.locationMeta.cityOrArea} Local Service Profile</span>
-                </div>
-                <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-                  <div>
-                    <p className="text-xs font-medium text-slate-500">Dispatch Schedule</p>
-                    <p className="mt-1 text-sm font-semibold text-slate-900">{page.locationMeta.dispatchType}</p>
+            {page.locationMeta && (() => {
+              const areaNames = getRealCityAreaNames(page.url, 26);
+              return (
+                <div className="rounded-xl border border-slate-200 bg-white p-6 space-y-4">
+                  <div className="flex items-center gap-2 text-sm font-semibold text-teal-800">
+                    <MapPin className="h-4 w-4" />
+                    <span>{page.locationMeta.cityOrArea} Local Service Profile &amp; Nearby Coverage</span>
                   </div>
-                  <div>
-                    <p className="text-xs font-medium text-slate-500">Coordinating Branch</p>
-                    <p className="mt-1 text-sm font-semibold text-slate-900 tabular-nums">
-                      {page.locationMeta.nearestBranchLabel}
-                    </p>
+                  <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+                    <div>
+                      <p className="text-xs font-medium text-slate-500">Dispatch Schedule</p>
+                      <p className="mt-1 text-sm font-semibold text-slate-900">{page.locationMeta.dispatchType}</p>
+                    </div>
+                    <div>
+                      <p className="text-xs font-medium text-slate-500">Coordinating Branch</p>
+                      <p className="mt-1 text-sm font-semibold text-slate-900 tabular-nums">
+                        {page.locationMeta.nearestBranchLabel}
+                      </p>
+                    </div>
                   </div>
+                  {areaNames.length > 0 && (
+                    <div className="border-t border-slate-100 pt-4 space-y-1.5">
+                      <p className="text-xs font-semibold text-slate-700">
+                        East, West &amp; Nearby Areas Served Around {page.locationMeta.cityOrArea}
+                      </p>
+                      <p className="text-xs leading-relaxed text-slate-600">
+                        {areaNames.join(' · ')}
+                      </p>
+                    </div>
+                  )}
+                  {page.secondaryKeywords.length > 0 && (
+                    <div className="border-t border-slate-100 pt-3 space-y-1">
+                      <p className="text-xs font-semibold text-slate-700">
+                        Popular Local Searches Covered
+                      </p>
+                      <p className="text-xs leading-relaxed text-slate-500">
+                        {page.secondaryKeywords.slice(0, 18).join(' · ')}
+                      </p>
+                    </div>
+                  )}
                 </div>
-              </div>
-            )}
+              );
+            })()}
 
             {/* Specialized: Nalasopara Top-20 5-Star Highlighted Reviews */}
             {(page.url === '/reviews/' ||

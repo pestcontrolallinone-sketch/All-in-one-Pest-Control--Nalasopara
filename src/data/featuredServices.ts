@@ -223,7 +223,7 @@ export const FEATURED_SERVICE_INPUTS: ServiceTemplateInput[] = [
     pageNumber: 21,
     title: 'Termite Control',
     url: '/termite-control/',
-    seoTitle: 'Termite Control | Drill-Fill-Seal Wood & Soil Barrier Treatment',
+    seoTitle: 'Termite Control | Drill-Fill-Seal Wood & Soil Barrier',
     metaDescription:
       'Protect door frames, wardrobes, and floors from termites in Vasai, Virar, Nalasopara, Naigaon & Mumbai. Honest upfront inspection & quote.',
     primaryKeyword: 'termite control Vasai Virar Nalasopara',

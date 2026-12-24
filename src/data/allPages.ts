@@ -1,21 +1,54 @@
 import { MAIN_PAGES } from './mainPages';
 import { BRANCH_PAGES } from './branchPages';
 import { SERVICE_PAGES } from './servicePages';
-import { LOCATION_PAGES, CONSOLIDATED_CITY_ALIASES } from './locationPages';
+import { LOCATION_PAGES, CONSOLIDATED_CITY_ALIASES, getRealCityAreaNames } from './locationPages';
+import { LOCALITY_PAGES } from './localityPages';
+import { MICRO_LOCALITY_GEO, RETIRED_LOCALITY_REDIRECTS } from './cityMicroLocalities';
 import { BLOG_POSTS } from './blogPosts';
 import { BRANCHES, BRANCH_GEO, BUSINESS, SOCIAL_PROFILES } from './business';
 import { buildHomeSeoPayload, normalizeRoutePath, type ResolvedSeoPayload } from './homeSeo';
 import { NALASOPARA_TOP_20_REVIEWS } from './nalasoparaReviews';
+import {
+  BLOG_TABLE_FALLBACKS,
+  SERVICE_HOWTO_FALLBACKS,
+  SERVICE_TABLE_FALLBACKS,
+  buildBranchComparisonTable,
+  buildBranchHowToSteps,
+} from './aioEnrichment';
+import { getPageDates } from './pageDates';
 import { BlogPostRecord, ImageSeoSpec, PageRecord } from '../types/seo';
 
 export { normalizeRoutePath, type ResolvedSeoPayload };
+
+function enrichPageAio(page: PageRecord): PageRecord {
+  const isBranch = page.phase === 'Phase 2 – Branch Pages';
+  const branch = BRANCHES[page.primaryBranchId];
+  const nextTable =
+    page.comparisonTable ||
+    SERVICE_TABLE_FALLBACKS[page.url] ||
+    (isBranch ? buildBranchComparisonTable(branch.shortName, branch.phone) : undefined);
+  const nextSteps =
+    page.howToSteps && page.howToSteps.length > 0
+      ? page.howToSteps
+      : SERVICE_HOWTO_FALLBACKS[page.url] ||
+        (isBranch ? buildBranchHowToSteps(branch.name, branch.phone) : undefined);
+  if (nextTable === page.comparisonTable && nextSteps === page.howToSteps) return page;
+  return {
+    ...page,
+    ...(nextTable ? { comparisonTable: nextTable } : {}),
+    ...(nextSteps ? { howToSteps: nextSteps } : {}),
+  };
+}
 
 export const ALL_66_PAGES: PageRecord[] = [
   ...MAIN_PAGES,
   ...BRANCH_PAGES,
   ...SERVICE_PAGES,
   ...LOCATION_PAGES,
-].sort((a, b) => a.pageNumber - b.pageNumber);
+  ...LOCALITY_PAGES,
+]
+  .map(enrichPageAio)
+  .sort((a, b) => a.pageNumber - b.pageNumber);
 
 const ROUTE_ALIASES: Record<string, string> = {
   '/amc-plans/': '/annual-maintenance-contract/',
@@ -34,17 +67,27 @@ const ROUTE_ALIASES: Record<string, string> = {
   '/disinfection-sanitation/': '/sanitation-service/',
   '/sanitization-service/': '/sanitation-service/',
   ...CONSOLIDATED_CITY_ALIASES,
+  ...RETIRED_LOCALITY_REDIRECTS,
 };
 
 export function findPageByPath(rawPath: string): PageRecord | undefined {
   const normalized = normalizeRoutePath(rawPath);
-  const resolved = ROUTE_ALIASES[normalized] || normalized;
+  const direct = ALL_66_PAGES.find((p) => normalizeRoutePath(p.url) === normalized);
+  if (direct) return direct;
+  const resolved = ROUTE_ALIASES[normalized];
+  if (!resolved) return undefined;
   return ALL_66_PAGES.find((p) => normalizeRoutePath(p.url) === resolved);
 }
 
 export function findBlogByPath(rawPath: string): BlogPostRecord | undefined {
   const normalized = normalizeRoutePath(rawPath);
-  return BLOG_POSTS.find((b) => normalizeRoutePath(b.url) === normalized);
+  const found = BLOG_POSTS.find((b) => normalizeRoutePath(b.url) === normalized);
+  if (!found) return undefined;
+  const fallbackTable = BLOG_TABLE_FALLBACKS[found.url];
+  if (!found.comparisonTable && fallbackTable) {
+    return { ...found, comparisonTable: fallbackTable };
+  }
+  return found;
 }
 
 const LOCALITY_GEO: Record<string, { latitude: number; longitude: number; placename: string }> = {
@@ -80,6 +123,7 @@ const LOCALITY_GEO: Record<string, { latitude: number; longitude: number; placen
   '/pest-control-nashik/': { latitude: 19.9975, longitude: 73.7898, placename: 'Nashik, Maharashtra' },
   '/pest-control-nagpur/': { latitude: 21.1458, longitude: 79.0882, placename: 'Nagpur, Maharashtra' },
   '/pest-control-maharashtra/': { latitude: 19.7515, longitude: 75.7139, placename: 'Maharashtra, India' },
+  ...MICRO_LOCALITY_GEO,
 };
 
 const SITE_NAV_ITEMS = [
@@ -167,6 +211,7 @@ function buildCollectionListForUrl(url: string): Record<string, unknown> | null 
 export function buildPageJsonLd(page: PageRecord): Record<string, unknown> {
   const branch = BRANCHES[page.primaryBranchId];
   const branchGeo = BRANCH_GEO[page.primaryBranchId];
+  const pageDates = getPageDates(page.url);
   const canonicalUrl = `${BUSINESS.domain}${page.url}`;
   const fallbackImage: ImageSeoSpec = {
     filename: 'all-in-one-pest-control-nalasopara-office-interior-and-storefront.jpg',
@@ -397,6 +442,14 @@ export function buildPageJsonLd(page: PageRecord): Record<string, unknown> {
         name: 'Service Areas',
         item: `${BUSINESS.domain}/service-areas/`,
       });
+      if (page.locationMeta.parentCityUrl && page.locationMeta.parentCityName) {
+        breadcrumbItems.push({
+          '@type': 'ListItem',
+          position: breadcrumbItems.length + 1,
+          name: `Pest Control ${page.locationMeta.parentCityName}`,
+          item: `${BUSINESS.domain}${page.locationMeta.parentCityUrl}`,
+        });
+      }
     } else if (page.serviceMeta) {
       breadcrumbItems.push({
         '@type': 'ListItem',
@@ -445,7 +498,8 @@ export function buildPageJsonLd(page: PageRecord): Record<string, unknown> {
 
   if (page.schemaType === 'Service') {
     const locGeo = LOCALITY_GEO[normalizeRoutePath(page.url)];
-    const serviceArea = locGeo
+    const cityAreaNames = page.locationMeta ? getRealCityAreaNames(page.url, 24) : [];
+    const primaryServiceArea = locGeo
       ? {
           '@type': 'AdministrativeArea',
           name: page.locationMeta?.cityOrArea || locGeo.placename,
@@ -462,19 +516,38 @@ export function buildPageJsonLd(page: PageRecord): Record<string, unknown> {
           containedInPlace: { '@type': 'Place', name: 'Maharashtra, India' },
         };
 
+    const serviceAreaValue =
+      cityAreaNames.length > 0
+        ? [
+            primaryServiceArea,
+            ...cityAreaNames.map((areaName) => ({
+              '@type': 'Place',
+              name: areaName,
+            })),
+          ]
+        : primaryServiceArea;
+
+    const webPageKeywords = Array.from(
+      new Set([
+        page.primaryKeyword,
+        ...page.secondaryKeywords.slice(0, 24),
+        ...page.longTailKeywords.slice(0, 8),
+      ])
+    ).join(', ');
+
     graph.push({
       '@type': 'Service',
       name: page.h1,
       serviceType: page.primaryKeyword,
       description: page.metaDescription,
       provider: { '@id': `${BUSINESS.domain}/#organization` },
-      areaServed: serviceArea,
+      areaServed: serviceAreaValue,
       offers: {
         '@type': 'Offer',
         availability: 'https://schema.org/InStock',
         priceCurrency: 'INR',
         description: 'Clear scope inspection and upfront estimate confirmed before starting work.',
-        areaServed: serviceArea,
+        areaServed: primaryServiceArea,
       },
       hoursAvailable: {
         '@type': 'OpeningHoursSpecification',
@@ -491,8 +564,9 @@ export function buildPageJsonLd(page: PageRecord): Record<string, unknown> {
       description: page.metaDescription,
       url: canonicalUrl,
       inLanguage: 'en-IN',
-      datePublished: '2026-01-15',
-      dateModified: '2026-12-18',
+      datePublished: pageDates.datePublished,
+      dateModified: pageDates.dateModified,
+      keywords: webPageKeywords,
       isPartOf: { '@id': `${BUSINESS.domain}/#website` },
       about: { '@id': `${BUSINESS.domain}/#organization` },
       primaryImageOfPage: primaryImageObject,
@@ -513,8 +587,8 @@ export function buildPageJsonLd(page: PageRecord): Record<string, unknown> {
       '@type': 'ProfilePage',
       name: page.seoTitle,
       url: canonicalUrl,
-      datePublished: '2026-01-15',
-      dateModified: '2026-12-18',
+      datePublished: pageDates.datePublished,
+      dateModified: pageDates.dateModified,
       inLanguage: 'en-IN',
       mainEntity: founderNode,
       primaryImageOfPage: primaryImageObject,
@@ -527,8 +601,8 @@ export function buildPageJsonLd(page: PageRecord): Record<string, unknown> {
       description: page.metaDescription,
       url: canonicalUrl,
       inLanguage: 'en-IN',
-      datePublished: '2026-01-15',
-      dateModified: '2026-12-18',
+      datePublished: pageDates.datePublished,
+      dateModified: pageDates.dateModified,
       isPartOf: { '@id': `${BUSINESS.domain}/#website` },
       ...(collectionList ? { mainEntity: collectionList } : {}),
       ...(page.url === '/pest-control-services/' ? { about: offerCatalog } : {}),
@@ -545,8 +619,8 @@ export function buildPageJsonLd(page: PageRecord): Record<string, unknown> {
       description: page.metaDescription,
       url: canonicalUrl,
       inLanguage: 'en-IN',
-      datePublished: '2026-01-15',
-      dateModified: '2026-12-18',
+      datePublished: pageDates.datePublished,
+      dateModified: pageDates.dateModified,
       isPartOf: { '@id': `${BUSINESS.domain}/#website` },
       mainEntity: { '@id': branchEntityId },
       primaryImageOfPage: primaryImageObject,
@@ -561,8 +635,8 @@ export function buildPageJsonLd(page: PageRecord): Record<string, unknown> {
       description: page.metaDescription,
       url: canonicalUrl,
       inLanguage: 'en-IN',
-      datePublished: '2026-01-15',
-      dateModified: '2026-12-18',
+      datePublished: pageDates.datePublished,
+      dateModified: pageDates.dateModified,
       isPartOf: { '@id': `${BUSINESS.domain}/#website` },
       mainEntity: { '@id': `${BUSINESS.domain}/#organization` },
       primaryImageOfPage: primaryImageObject,
@@ -575,12 +649,24 @@ export function buildPageJsonLd(page: PageRecord): Record<string, unknown> {
       '@type': 'HowTo',
       name: page.h1,
       description: page.aeoDirectAnswer,
+      dateModified: pageDates.dateModified,
       step: page.howToSteps.map((step, i) => ({
         '@type': 'HowToStep',
         position: i + 1,
         name: step.name,
         text: step.text,
       })),
+    });
+  }
+
+  if (page.comparisonTable) {
+    graph.push({
+      '@type': 'Table',
+      about: page.comparisonTable.caption,
+      name: page.comparisonTable.caption,
+      dateModified: pageDates.dateModified,
+      inLanguage: 'en-IN',
+      isPartOf: { '@id': `${BUSINESS.domain}${page.url}` },
     });
   }
 
@@ -628,6 +714,7 @@ export function buildPageJsonLd(page: PageRecord): Record<string, unknown> {
 
 export function buildBlogJsonLd(post: BlogPostRecord): Record<string, unknown> {
   const canonicalUrl = `${BUSINESS.domain}${post.url}`;
+  const articleDates = getPageDates(post.url, post.publishedDate);
   const articleImageObject = buildImageObject(post.image, true);
   const branch = BRANCHES[post.primaryBranchId];
   const branchGeo = BRANCH_GEO[post.primaryBranchId];
@@ -677,8 +764,8 @@ export function buildBlogJsonLd(post: BlogPostRecord): Record<string, unknown> {
         headline: post.h1,
         description: post.metaDescription,
         image: articleImageObject,
-        datePublished: '2026-12-01',
-        dateModified: '2026-12-18',
+        datePublished: articleDates.datePublished,
+        dateModified: articleDates.dateModified,
         inLanguage: 'en-IN',
         speakable: {
           '@type': 'SpeakableSpecification',
@@ -705,6 +792,18 @@ export function buildBlogJsonLd(post: BlogPostRecord): Record<string, unknown> {
           { '@type': 'ListItem', position: 3, name: post.h1, item: canonicalUrl },
         ],
       },
+      ...(post.comparisonTable
+        ? [
+            {
+              '@type': 'Table',
+              about: post.comparisonTable.caption,
+              name: post.comparisonTable.caption,
+              dateModified: articleDates.dateModified,
+              inLanguage: 'en-IN',
+              isPartOf: { '@id': canonicalUrl },
+            },
+          ]
+        : []),
       {
         '@type': 'FAQPage',
         mainEntity: post.faqs.map((f) => ({
@@ -732,7 +831,7 @@ export function resolveSeoForPath(rawPath: string): ResolvedSeoPayload {
 
   if (currentPath === '/sitemap/') {
     return {
-      title: 'HTML Sitemap & Complete Page Directory | All In One Pest Control',
+      title: 'HTML Sitemap & Directory | All In One Pest Control',
       description:
         'Browse all verified branches, 20 pest control, bird control & sanitation treatments, Mumbai & Maharashtra city service areas, hygiene guides, and policies.',
       canonical: '/sitemap/',
@@ -750,8 +849,8 @@ export function resolveSeoForPath(rawPath: string): ResolvedSeoPayload {
             name: 'HTML Sitemap – All In One Pest Control',
             description:
               'Complete directory of verified physical branches, 20 pest control, bird control & sanitation treatments, city service areas, hygiene guides, and policies.',
-            datePublished: '2026-01-15',
-            dateModified: '2026-12-18',
+            datePublished: getPageDates('/sitemap/').datePublished,
+            dateModified: getPageDates('/sitemap/').dateModified,
             inLanguage: 'en-IN',
             isPartOf: { '@id': `${BUSINESS.domain}/#website` },
             url: `${BUSINESS.domain}/sitemap/`,

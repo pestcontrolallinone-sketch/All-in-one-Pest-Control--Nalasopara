@@ -13,6 +13,7 @@ export interface CityAreaHighlight {
   label: string;
   landmarks: string;
   tip: string;
+  url?: string;
 }
 
 interface LocationSeed {
@@ -161,7 +162,7 @@ const LOCATION_SEEDS: LocationSeed[] = [
     dispatchType: 'Same-Day Local Branch Dispatch',
     primaryBranchId: 'nalasopara',
     landmarks:
-      'Yashvant Viva Township, Alkapuri Road, Achole Road, Tulinj Road, Central Park, Oswal Nagari, Sri Prastha, Patankar Park & Nilemore',
+      'Yashvant Viva Township, Alkapuri Road, Achole Road, Tulinj Road, Central Park, Oswal Nagari, Pragati Nagar, Vijay Nagar, Sri Prastha, Patankar Park, Nilemore, Sopara Gaon, Dhaniv, Bilalpada & Kalamb',
     housingProfile:
       'co-operative apartments, planned multi-wing townships, older 4-to-7 storey buildings, bungalows, clinics, and high-street retail shops',
     localClimateNote:
@@ -170,9 +171,9 @@ const LOCATION_SEEDS: LocationSeed[] = [
     localTip:
       'Headquartered right inside Yashvant Viva Township on Alkapuri Road (+91 7250384494), our local crew dispatches rapidly to both Nalasopara East and Nalasopara West—seal sink drain collars and inspect used furniture before moving.',
     imageKey: 'areaNalasoparaSociety',
-    customSeoTitle: 'Pest Control in Nalasopara East & West | All In One Pest Control',
+    customSeoTitle: 'Pest Control Nalasopara East & West | All In One',
     customMetaDescription:
-      'Trusted pest control in Nalasopara East & West. Headquartered at Yashvant Viva (+91 7250384494) for cockroach gel, termites, bed bugs & rodents 24/7.',
+      'Pest control in Nalasopara East & West for cockroach, termite, bed bug & rodents. Same-day HQ at Yashvant Viva (+91 7250384494), Achole, Tulinj & Sri Prastha.',
     customH1: 'Pest Control in Nalasopara (East & West) — Same-Day Local Service',
     customParagraphs: [
       'From busy Nalasopara East townships like Yashvant Viva, Achole Road, Tulinj Road, Central Park, Moregaon, Oswal Nagari, Santosh Bhuvan, and Pelhar to established Nalasopara West neighborhoods like Sri Prastha, Patankar Park, Nilemore, Sopara Gaon, Samel Pada, and Panchal Nagar, our headquarters sits right inside Nalasopara East for rapid same-day arrival.',
@@ -196,7 +197,7 @@ const LOCATION_SEEDS: LocationSeed[] = [
     dispatchType: 'Same-Day Local Branch Dispatch',
     primaryBranchId: 'vasai',
     landmarks:
-      'Vartak College Road, Navghar-Manikpur, Evershine City, Vasant Nagari, Ambadi Road, Sativali MIDC, Waliv, Chulne & Sun City',
+      'Vartak College Road, Navghar-Manikpur, Evershine City, Vasant Nagari, Ambadi Road, Sativali MIDC, Waliv, Chulne, Diwanman, Sun City, Papdy, Sandor, Bhabola, Barampur, Kaman, Gokhivare, Fatherwadi & Rajodi',
     housingProfile:
       'industrial gala workshops and gated townships in Vasai East alongside tree-lined residential societies and garden bungalows in Vasai West',
     localClimateNote:
@@ -205,10 +206,10 @@ const LOCATION_SEEDS: LocationSeed[] = [
     localTip:
       'Served directly from our Vasai Branch at Office No. 12, Shree Sai Plaza, Near Vartak College Road, Vasai West (+91 85418 12412) with zero outstation charges.',
     imageKey: 'locVasai',
-    customSeoTitle: 'Pest Control in Vasai East & West | All In One Pest Control',
+    customSeoTitle: 'Pest Control Vasai East & West | All In One Pest Control',
     customMetaDescription:
-      'Trusted pest control in Vasai West & East from our Shree Sai Plaza branch (+91 85418 12412). Same-day cockroach gel, termite, bed bug & AMC service.',
-    customH1: 'Pest Control in Vasai (West & East) — Verified Local Branch',
+      'Pest control in Vasai East & West for cockroach, termite, bed bug & rodents. Local branch near Vartak College (+91 85418 12412), Evershine, Sativali & Waliv.',
+    customH1: 'Pest Control in Vasai (East & West) — Verified Local Branch',
     extraImages: buildCityWorkGallery('vasai', 'Vasai', true, 1, 'locVasai'),
     extraInternalLinks: [
       { label: 'Vasai Branch Office (Shree Sai Plaza)', url: '/branches/vasai/' },
@@ -226,7 +227,7 @@ const LOCATION_SEEDS: LocationSeed[] = [
     dispatchType: 'Same-Day Local Branch Dispatch',
     primaryBranchId: 'virar',
     landmarks:
-      'Global City, Sahakar Nagar, Jivdani Road, Bolinj, Agashi, Viva College Road, Manvelpada, Phoolpada & Arnala',
+      'Global City, Sahakar Nagar, Jivdani Road, Bolinj, Agashi, Viva College Road, Manvelpada, Phoolpada, Virar Phata, Yashwant Nagar, Chandansar, Naringi, Shirgaon, Nirmal, Umrale & Arnala',
     housingProfile:
       'high-rise gated residential towers in Virar West alongside independent colonies, coastal homes, and retail lanes in Virar East',
     localClimateNote:
@@ -235,9 +236,9 @@ const LOCATION_SEEDS: LocationSeed[] = [
     localTip:
       'Direct same-day dispatch operates from our Virar East Branch at Flat No. 110, Vrindavan Complex, Sahakar Nagar (+91 9031384494) for both East and Global City / West pockets.',
     imageKey: 'locVirarWest',
-    customSeoTitle: 'Pest Control in Virar East & West | All In One Pest Control',
+    customSeoTitle: 'Pest Control Virar East & West | All In One Pest Control',
     customMetaDescription:
-      'Fast pest control in Virar West (Global City) & Virar East (Sahakar Nagar). Call +91 9031384494 for same-day cockroach, termite & bed bug care.',
+      'Pest control in Virar East & West for cockroach, termite, bed bug & mosquito. Branch at Sahakar Nagar (+91 9031384494), Global City, Bolinj, Agashi & Arnala.',
     customH1: 'Pest Control in Virar (East & West) — Global City & Local Hub',
     extraImages: buildCityWorkGallery('virar', 'Virar', false, 2, 'locVirarWest'),
     extraInternalLinks: [
@@ -256,7 +257,7 @@ const LOCATION_SEEDS: LocationSeed[] = [
     dispatchType: 'Same-Day Local Branch Dispatch',
     primaryBranchId: 'naigaon',
     landmarks:
-      'Rashmi Star City, Sunteck WestWorld, Nakshatra, Rashmi Pink City, Juchandra, Umelman, Tivri Road & Naigaon Station',
+      'Rashmi Star City, Sunteck WestWorld, Nakshatra, Rashmi Pink City, Juchandra, Umelman, Tivri Road, Chinchoti, Kaman Road, Ornella, Poman, Mori, Bapane & Naigaon Station',
     housingProfile:
       'modern high-rise townships, newly shifting residential wings, podium shops, clinics, and coastal village-belt homes',
     localClimateNote:
@@ -265,9 +266,9 @@ const LOCATION_SEEDS: LocationSeed[] = [
     localTip:
       'Walk-in and same-day dispatch operate straight from Shop No. 12, Rashmi Star City Commercial Wing near Naigaon Station East (+91 9650816145).',
     imageKey: 'locNaigaon',
-    customSeoTitle: 'Pest Control in Naigaon East & West | All In One Pest Control',
+    customSeoTitle: 'Pest Control Naigaon East & West | All In One Pest Control',
     customMetaDescription:
-      'Same-day pest control in Naigaon East & West from our Rashmi Star City office (+91 9650816145). Serving Sunteck WestWorld, Juchandra & Nakshatra 24/7.',
+      'Pest control in Naigaon East & West for cockroach, termite, bed bug & rodents. Branch at Rashmi Star City (+91 9650816145), Sunteck WestWorld & Juchandra.',
     customH1: 'Pest Control in Naigaon (East & West) — Township & Home Specialists',
     extraImages: buildCityWorkGallery('naigaon', 'Naigaon', false, 3, 'locNaigaon'),
     extraInternalLinks: [
@@ -295,7 +296,8 @@ const LOCATION_SEEDS: LocationSeed[] = [
     localTip:
       'Priority route slots across Shanti Nagar, Kanakia, Golden Nest, and Kashimira are scheduled cleanly via +91 7250384494 with punctual arrival windows.',
     imageKey: 'areaMiraBhayandar',
-    customH1: 'Pest Control in Mira Road — Home, Society & Commercial Service',
+    customSeoTitle: 'Pest Control Mira Road East & West | All In One',
+    customH1: 'Pest Control in Mira Road East & West — Home, Society & Commercial Service',
     extraImages: buildCityWorkGallery('mira-road', 'Mira Road', false, 4, 'areaMiraBhayandar'),
     extraInternalLinks: [
       { label: 'Pest Control Bhayandar', url: '/pest-control-bhayandar/' },
@@ -321,6 +323,7 @@ const LOCATION_SEEDS: LocationSeed[] = [
     localTip:
       'Keep under-sink woodwork ventilated and book pre-monsoon drill-fill-seal termite checks via +91 7250384494.',
     imageKey: 'locBhayandar',
+    customSeoTitle: 'Pest Control Bhayandar East & West | All In One',
     customH1: 'Pest Control in Bhayandar East & West — Odorless & Reliable Care',
     extraImages: buildCityWorkGallery('bhayandar', 'Bhayandar', false, 5, 'locBhayandar'),
     extraInternalLinks: [
@@ -347,7 +350,17 @@ const LOCATION_SEEDS: LocationSeed[] = [
     localTip:
       'Older buildings undergoing society plumbing repairs benefit from targeted woodwork termite protection immediately afterward.',
     imageKey: 'locDahisar',
+    customSeoTitle: 'Pest Control Dahisar East & West | All In One',
     customH1: 'Pest Control in Dahisar East & West — Apartment & Clinic Care',
+    customLeadSummary:
+      'Dedicated low-odor pest control for Dahisar East & West flats, clinics, bakeries, and older co-operative societies across Anand Nagar, Rawalpada, Kandarpada, and SV Road — 24/7 dispatch via +91 7250384494.',
+    customAeoDirectAnswer:
+      'Need dependable pest control in Dahisar East or West? All In One Pest Control (Est. 2019, UDYAM-MH-17-0196761) covers Anand Nagar, Rawalpada, Kandarpada, Link Road, and IC Colony Edge on +91 7250384494 with inspection-first termite, ant, cockroach, and lizard care.',
+    customParagraphs: [
+      'Positioned at Mumbai’s northern gateway right beside the green fringe of Sanjay Gandhi National Park, Dahisar homes face noticeably higher ant trails, seasonal subterranean termite swarms, and wall lizard activity than central concrete wards. From Anand Nagar East towers to quieter Kandarpada and IC Colony Edge lanes, our visits begin by inspecting window frames, damp bathroom risers, and balcony ledges.',
+      'Many 1990s co-operative buildings along SV Road, Rawalpada, and Link Road undergo frequent exterior repainting and plumbing pipe replacements. Those exact renovation gaps open fresh paths for mud-tube termites and kitchen cockroaches—so we time drill-fill-seal woodwork protection and hinge-level odorless gel baiting right around real harbourage points rather than spraying bare walls.',
+      'Whether you manage a neighbourhood clinic, bakery counter, or occupied 2 BHK apartment in Dahisar, our permanent technicians work cleanly around family schedules with upfront written quotes. Call or WhatsApp our Nalasopara HQ desk on +91 7250384494 (open 24/7, weekday mornings, evenings, and Sundays).',
+    ],
     extraImages: buildCityWorkGallery('dahisar', 'Dahisar', false, 6, 'locDahisar'),
     extraInternalLinks: [
       { label: 'Pest Control Borivali', url: '/pest-control-borivali/' },
@@ -373,6 +386,7 @@ const LOCATION_SEEDS: LocationSeed[] = [
     localTip:
       'Book convenient morning, evening, or Sunday residential slots directly via Call or WhatsApp on +91 7250384494.',
     imageKey: 'locBorivali',
+    customSeoTitle: 'Pest Control Borivali East & West | All In One',
     customH1: 'Pest Control in Borivali East & West — IC Colony, Shimpoli & Beyond',
     extraImages: buildCityWorkGallery('borivali', 'Borivali', false, 7, 'locBorivali'),
     extraInternalLinks: [
@@ -394,12 +408,22 @@ const LOCATION_SEEDS: LocationSeed[] = [
     housingProfile:
       'sprawling gated residential townships, popular food streets, tuition centers, and co-operative plots',
     localClimateNote:
-      'High-density apartment blocks plus bustling street-food hubs demand odorless gel baiting in homes and drain-fly/rodent AMC for shops.',
+      'High-density apartment blocks plus busy street-food hubs demand odorless gel baiting in homes and drain-fly/rodent AMC for shops.',
     commonPests: ['Cockroaches', 'Termites', 'Ants', 'Bed Bugs'],
     localTip:
       'Food businesses along Mahavir Nagar and homes in Thakur Village can pick scheduled low-odor evening slots on +91 7250384494.',
     imageKey: 'locKandivali',
-    customH1: 'Pest Control in Kandivali — Thakur Village, Mahavir Nagar & Charkop',
+    customSeoTitle: 'Pest Control Kandivali East & West | All In One',
+    customH1: 'Pest Control in Kandivali East & West — Thakur Village, Mahavir Nagar & Charkop',
+    customLeadSummary:
+      'Low-odor pest control across Kandivali East & West — from Thakur Village and Lokhandwala Township towers to Mahavir Nagar food streets and Charkop sectors. Call +91 7250384494 (24/7).',
+    customAeoDirectAnswer:
+      'Looking for pest control in Kandivali East or West? All In One Pest Control (Est. 2019, UDYAM-MH-17-0196761) covers Thakur Village, Thakur Complex, Mahavir Nagar, Lokhandwala Township, and Charkop Sectors on +91 7250384494 with odorless gel, termite, and bed bug care.',
+    customParagraphs: [
+      'Kandivali brings two very different pest environments together on opposite sides of the railway line. On the east side, gated townships around Thakur Village, Thakur Complex, and Lokhandwala deal mostly with shared kitchen-shaft cockroaches, pantry ants, and cabinet dampness across tall residential wings. On the west side, Mahavir Nagar’s lively food street and Charkop’s sector layouts experience higher rodent pressure, drain flies, and late-night cockroach activity around cafés and sweet shops.',
+      'Rather than using one strong chemical everywhere, our crew keeps household flats comfortable with odorless hinge-level gel baiting that needs no utensil emptying, while restaurants and tuition centers get targeted crevice sealing, locked bait boxes, and quiet post-closing evening visits. Wooden modular wardrobes in renovated Kandivali homes are tapped carefully for early hollow-sound termite trails before damage spreads.',
+      'Whether booking a 2 BHK apartment near Thakur Village, a bungalow in Charkop, or monthly kitchen maintenance along Mahavir Nagar, you speak straight with our Nalasopara HQ desk on +91 7250384494 (open 24/7) for honest upfront inspection quotes and punctual arrival windows.',
+    ],
     extraImages: buildCityWorkGallery('kandivali', 'Kandivali', false, 8, 'locKandivali'),
     extraInternalLinks: [
       { label: 'Pest Control Malad', url: '/pest-control-malad/' },
@@ -425,6 +449,7 @@ const LOCATION_SEEDS: LocationSeed[] = [
     localTip:
       'Offices near Mindspace and busy family flats in Orlem can schedule weekend or post-shift servicing without operational pauses.',
     imageKey: 'areaMaladGoregaon',
+    customSeoTitle: 'Pest Control Malad East & West | All In One',
     customH1: 'Pest Control in Malad East & West — Homes & Mindspace Offices',
     extraImages: buildCityWorkGallery('malad', 'Malad', false, 0, 'areaMaladGoregaon'),
     extraInternalLinks: [
@@ -451,7 +476,17 @@ const LOCATION_SEEDS: LocationSeed[] = [
     localTip:
       'Inspect balcony window meshes and door sweeps ahead of monsoon rains; book scheduled visits via +91 7250384494.',
     imageKey: 'locGoregaon',
+    customSeoTitle: 'Pest Control Goregaon East & West | All In One',
     customH1: 'Pest Control in Goregaon East & West — Gokuldham, Bangur Nagar & Offices',
+    customLeadSummary:
+      'Inspection-first pest care in Goregaon East & West for Gokuldham, Yashodham, Aarey Edge societies, Bangur Nagar flats, and NESCO office corridors. Reach us 24/7 on +91 7250384494.',
+    customAeoDirectAnswer:
+      'All In One Pest Control serves Goregaon East & West (Gokuldham, Yashodham, NESCO, Bangur Nagar, Unnat Nagar & Aarey Edge) 24/7 on +91 7250384494. Our permanent crew handles ants, wall lizards, mosquitoes, termites, and odorless kitchen cockroach gel.',
+    customParagraphs: [
+      'Living close to the green belt of Aarey gives Gokuldham and Yashodham cooler evenings—and noticeably heavier ant trails, garden mosquitoes, monsoon lizards, and flying termite swarms after the first rains. Across the Western Express Highway toward Bangur Nagar, Unnat Nagar, and corporate parks near NESCO, sealed glass offices and older co-operative buildings battle hidden pantry cockroaches and nocturnal rodents slipping through AC ducts.',
+      'Our technicians tailor visits specifically to Goregaon’s mixed terrain. For hillside family societies we check window mesh gaps, damp bathroom skirting, and balcony planters before applying low-odor perimeter care. Inside NESCO-belt offices, clinics, and studio spaces, we schedule discreet Sunday or late-evening gel baiting so staff never face chemical fumes during working hours.',
+      'Every Goregaon booking is coordinated directly through our permanent crew on +91 7250384494 (Mon–Sun, 24/7)—no third-party brokers, clear room-by-room safety briefing, and transparent upfront quotes before any work starts.',
+    ],
     extraImages: buildCityWorkGallery('goregaon', 'Goregaon', false, 1, 'locGoregaon'),
     extraInternalLinks: [
       { label: 'Pest Control Jogeshwari', url: '/pest-control-jogeshwari/' },
@@ -477,7 +512,17 @@ const LOCATION_SEEDS: LocationSeed[] = [
     localTip:
       'Always check new or refurbished wooden beds and upholstered sofas before bringing them inside bedrooms.',
     imageKey: 'locJogeshwari',
-    customH1: 'Pest Control in Jogeshwari & Oshiwara — Home & Woodwork Care',
+    customSeoTitle: 'Pest Control Jogeshwari East & West | All In One',
+    customH1: 'Pest Control in Jogeshwari East & West — Oshiwara & Woodwork Care',
+    customLeadSummary:
+      'Targeted bed bug, termite, cockroach, and rodent control across Jogeshwari East & West — Oshiwara Furniture Market, Lokhandwala Back Road, Meghwadi, and Majas. Call +91 7250384494 (24/7).',
+    customAeoDirectAnswer:
+      'For safe pest control in Jogeshwari East or West, call All In One Pest Control on +91 7250384494. Covering Oshiwara, Lokhandwala Back Road, JVLR, Meghwadi, and Majas, we specialize in woodwork termite protection, two-visit bed bug care, and odorless kitchen gel.',
+    customParagraphs: [
+      'Constant movement of new, polished, and second-hand wooden furniture around Oshiwara makes Jogeshwari uniquely prone to drywood termites, tiny sawdust borers, and hitchhiking bed bugs tucked deep inside sofa tufting and bed joints. Alongside furniture showrooms and workshops, busy eateries and high-rises along Lokhandwala Back Road, Meghwadi, and Majas call us frequently for persistent kitchen cockroaches and evening rodents.',
+      'Because surface sprays cannot reach eggs hidden inside timber seams, our team pairs precision 6mm drill-fill-seal termite barriers for wooden wardrobes and frames with structured two-visit bed bug inspections spaced to catch newly hatched nymphs. Kitchens receive neat hinge-level gel bait dots—virtually odorless and requiring zero utensil shifting.',
+      'Before moving any refurbished bed or sofa into a Jogeshwari flat, ask for a quick preventive check. Our crew covers both Jogeshwari East and West on confirmed morning, evening, and Sunday slots via +91 7250384494 (open 24/7).',
+    ],
     extraImages: buildCityWorkGallery('jogeshwari', 'Jogeshwari', false, 2, 'locJogeshwari'),
     extraInternalLinks: [
       { label: 'Pest Control Andheri', url: '/pest-control-andheri/' },
@@ -503,7 +548,17 @@ const LOCATION_SEEDS: LocationSeed[] = [
     localTip:
       'Both Andheri West homes/cafes and Andheri East MIDC/Marol offices are booked cleanly with confirmed timing via +91 7250384494.',
     imageKey: 'areaAndheriOffice',
+    customSeoTitle: 'Pest Control Andheri East & West | All In One',
     customH1: 'Pest Control in Andheri (West & East) — Homes, Offices & Studios',
+    customLeadSummary:
+      'Quiet, after-hours pest control in Andheri East & West — Lokhandwala, Versova, Seven Bungalows, Veera Desai, Marol, Chakala, Saki Naka, and MIDC/SEEPZ. Call +91 7250384494 (24/7).',
+    customAeoDirectAnswer:
+      'All In One Pest Control serves all of Andheri East & West 24/7 via +91 7250384494 — covering Lokhandwala, Versova, Marol, Chakala, Saki Naka, and MIDC/SEEPZ with low-odor gel, two-visit bed bug control for flats & PGs, and commercial AMC.',
+    customParagraphs: [
+      'Andheri operates nearly round the clock—from Versova seafront flats, Lokhandwala cafés, and Veera Desai production studios on the west side to MIDC industrial offices, SEEPZ campuses, airport hotels, and shared PG rooms across Marol, Chakala, and Saki Naka. High guest turnover in PGs and late-night food traffic in cloud kitchens mean bed bugs, German cockroaches, drain flies, and rodents return fast unless hiding gaps are treated systematically.',
+      'We plan Andheri visits around active schedules: discreet late-evening or Sunday kitchen gel inside restaurants and offices so business never pauses, two-stage mattress-and-frame protocols for PGs and family bedrooms, and locked rodent bait stations paired with entry-gap pointers around basement shutters and false ceilings.',
+      'Every Andheri West and East appointment is dispatched directly by our permanent staff under sole owner Mr. Vivek Kumar Jha (Est. 2019 · UDYAM-MH-17-0196761) on +91 7250384494—with clear written quotes and dated AMC sheets where commercial teams need documentation.',
+    ],
     extraImages: buildCityWorkGallery('andheri', 'Andheri', true, 3, 'areaAndheriOffice'),
     extraInternalLinks: [
       { label: 'Pest Control Vile Parle', url: '/pest-control-vile-parle/' },
@@ -529,6 +584,7 @@ const LOCATION_SEEDS: LocationSeed[] = [
     localTip:
       'Schedule annual timber door-frame checks before monsoon if any bedroom wall backs onto a damp plumbing shaft.',
     imageKey: 'locVileParle',
+    customSeoTitle: 'Pest Control Vile Parle East & West | All In One',
     customH1: 'Pest Control in Vile Parle East & West — Clinics, Homes & Bakeries',
     extraImages: buildCityWorkGallery('vile-parle', 'Vile Parle', false, 4, 'locVileParle'),
     extraInternalLinks: [
@@ -555,6 +611,7 @@ const LOCATION_SEEDS: LocationSeed[] = [
     localTip:
       'Seal ground-floor pantry door sweeps and replace thin plastic bathroom drain covers with metal gratings.',
     imageKey: 'locSantacruz',
+    customSeoTitle: 'Pest Control Santacruz East & West | All In One',
     customH1: 'Pest Control in Santacruz East & West — Kalina, Vakola & Linking Road',
     extraImages: buildCityWorkGallery('santacruz', 'Santacruz', false, 5, 'locSantacruz'),
     extraInternalLinks: [
@@ -581,6 +638,7 @@ const LOCATION_SEEDS: LocationSeed[] = [
     localTip:
       'Odorless kitchen gel and precision skirting barrier injections protect designer interiors cleanly without harsh smell.',
     imageKey: 'locKhar',
+    customSeoTitle: 'Pest Control Khar East & West | All In One',
     customH1: 'Pest Control in Khar East & West — Discreet Care for Premium Homes',
     extraImages: buildCityWorkGallery('khar', 'Khar', false, 6, 'locKhar'),
     extraInternalLinks: [
@@ -607,6 +665,7 @@ const LOCATION_SEEDS: LocationSeed[] = [
     localTip:
       'Appointed service windows for Bandra homes, cafes, and BKC offices are handled by our senior team via +91 7250384494.',
     imageKey: 'areaBandraWoodwork',
+    customSeoTitle: 'Pest Control Bandra East & West | All In One',
     customH1: 'Pest Control in Bandra East & West — Bungalows, Flats & BKC',
     extraImages: buildCityWorkGallery('bandra', 'Bandra', false, 7, 'areaBandraWoodwork'),
     extraInternalLinks: [
@@ -633,6 +692,7 @@ const LOCATION_SEEDS: LocationSeed[] = [
     localTip:
       'Pre-booked route appointments cover Hiranandani, Chandivali, and Nahar Amrit Shakti cleanly with confirmed windows.',
     imageKey: 'areaPowaiEastern',
+    customSeoTitle: 'Pest Control Powai & Chandivali | All In One',
     customH1: 'Pest Control in Powai — Hiranandani Gardens & Chandivali Service',
     extraImages: buildCityWorkGallery('powai', 'Powai', false, 8, 'areaPowaiEastern'),
     extraInternalLinks: [
@@ -659,6 +719,7 @@ const LOCATION_SEEDS: LocationSeed[] = [
     localTip:
       'Both home kitchens and sweet/namkeen stores in Ghatkopar benefit from scheduled quarterly gel rotation.',
     imageKey: 'locGhatkopar',
+    customSeoTitle: 'Pest Control Ghatkopar East & West | All In One',
     customH1: 'Pest Control in Ghatkopar East & West — Homes & Food Stores',
     extraImages: buildCityWorkGallery('ghatkopar', 'Ghatkopar', false, 0, 'locGhatkopar'),
     extraInternalLinks: [
@@ -685,6 +746,7 @@ const LOCATION_SEEDS: LocationSeed[] = [
     localTip:
       'Seal false-ceiling utility pipe openings cleanly to block rodent trails between adjacent shop and flat units.',
     imageKey: 'locKurla',
+    customSeoTitle: 'Pest Control Kurla East & West | All In One',
     customH1: 'Pest Control in Kurla East & West — Commercial & Society Care',
     extraImages: buildCityWorkGallery('kurla', 'Kurla', true, 1, 'locKurla'),
     extraInternalLinks: [
@@ -711,6 +773,7 @@ const LOCATION_SEEDS: LocationSeed[] = [
     localTip:
       'Historic teak frames in Sindhi Society and Pestom Sagar stay protected through targeted perimeter soil and frame treatment.',
     imageKey: 'locChembur',
+    customSeoTitle: 'Pest Control Chembur & Deonar | All In One',
     customH1: 'Pest Control in Chembur — Termite, Mosquito & Apartment Specialists',
     extraImages: buildCityWorkGallery('chembur', 'Chembur', false, 2, 'locChembur'),
     extraInternalLinks: [
@@ -737,6 +800,7 @@ const LOCATION_SEEDS: LocationSeed[] = [
     localTip:
       'Scheduled Thane-Mulund corridor visits confirm punctual morning or weekend timings via +91 7250384494.',
     imageKey: 'locMulund',
+    customSeoTitle: 'Pest Control Mulund East & West | All In One',
     customH1: 'Pest Control in Mulund East & West — Family Society Protection',
     extraImages: buildCityWorkGallery('mulund', 'Mulund', false, 3, 'locMulund'),
     extraInternalLinks: [
@@ -763,7 +827,8 @@ const LOCATION_SEEDS: LocationSeed[] = [
     localTip:
       'Direct Ghodbunder Road access enables prompt scheduled visits for flats and society AMCs across Hiranandani Estate and Majiwada.',
     imageKey: 'areaThaneCorridor',
-    customH1: 'Pest Control in Thane & Ghodbunder Road — Township & Home Care',
+    customSeoTitle: 'Pest Control Thane West & East | All In One',
+    customH1: 'Pest Control in Thane West & East — Ghodbunder Road & Society Care',
     extraImages: buildCityWorkGallery('thane', 'Thane', false, 4, 'areaThaneCorridor'),
     extraInternalLinks: [
       { label: 'Pest Control Mulund', url: '/pest-control-mulund/' },
@@ -787,9 +852,10 @@ const LOCATION_SEEDS: LocationSeed[] = [
       'Open soil plots, heavy coastal monsoon showers, and industrial warehouse loading docks demand strong plinth anti-termite and rodent bait systems.',
     commonPests: ['Subterranean Termites', 'Industrial & Home Rodents', 'Ants', 'Monsoon Mosquitoes'],
     localTip:
-      'Scheduled Palghar & Boisar MIDC residential and industrial bookings run seamlessly via +91 7250384494.',
+      'Scheduled Palghar & Boisar MIDC residential and industrial bookings run smoothly via +91 7250384494.',
     imageKey: 'areaPalgharHomes',
-    customH1: 'Pest Control in Palghar & Boisar MIDC — Home & Industrial Care',
+    customSeoTitle: 'Pest Control Palghar East & West, Boisar | All In One',
+    customH1: 'Pest Control in Palghar East & West, Boisar & Tarapur MIDC',
     extraImages: buildCityWorkGallery('palghar', 'Palghar', true, 5, 'areaPalgharHomes'),
     extraInternalLinks: [
       { label: 'Pest Control Virar', url: '/pest-control-virar/' },
@@ -815,6 +881,7 @@ const LOCATION_SEEDS: LocationSeed[] = [
     localTip:
       'All Mumbai residential and commercial inspections are confirmed in advance via Call or WhatsApp on +91 7250384494 with zero surprise pricing.',
     imageKey: 'areaMumbaiSuburb',
+    customSeoTitle: 'Pest Control Mumbai East & West Suburbs | All In One',
     customH1: 'Pest Control in Mumbai — Scheduled Home & Commercial Suburb Service',
     extraImages: buildCityWorkGallery('mumbai', 'Mumbai', false, 6, 'areaMumbaiSuburb'),
     extraInternalLinks: [
@@ -842,6 +909,7 @@ const LOCATION_SEEDS: LocationSeed[] = [
     localTip:
       'Older wood-framed heritage homes from Colaba to Matunga benefit from pin-point wall-skirting inspection before hidden termite mud tubes damage skirting boards.',
     imageKey: 'locMumbai',
+    customSeoTitle: 'Pest Control South & Central Mumbai | All In One',
     customMetaDescription:
       'Pest control in South & Central Mumbai for termites, cockroaches, bed bugs & rodents. Scheduled visits via Nalasopara: +91 7250384494 (24/7).',
     customH1: 'Pest Control in South & Central Mumbai — Colaba, Dadar, Worli & Lower Parel',
@@ -857,7 +925,7 @@ const LOCATION_SEEDS: LocationSeed[] = [
     phase: 'Phase 4 – City SEO Pages',
     cityOrArea: 'Kalyan-Dombivli & Central Thane',
     url: '/pest-control-kalyan-dombivli/',
-    customSeoTitle: 'Pest Control in Kalyan-Dombivli | All In One Pest Control',
+    customSeoTitle: 'Pest Control Kalyan-Dombivli East & West | All In One',
     regionZone: 'Thane & Metro',
     dispatchType: 'Priority Scheduled Dispatch',
     primaryBranchId: 'nalasopara',
@@ -897,6 +965,7 @@ const LOCATION_SEEDS: LocationSeed[] = [
     localTip:
       'Sectors near mangrove creeks in Vashi, Nerul, Seawoods, and Ulwe stay comfortable when sliding balcony screens and society storm drains are maintained regularly.',
     imageKey: 'areaPowaiEastern',
+    customSeoTitle: 'Pest Control Navi Mumbai, Vashi & Panvel | All In One',
     customH1: 'Pest Control in Navi Mumbai — Vashi, Nerul, Kharghar, Panvel & Airoli',
     extraImages: buildCityWorkGallery('navi-mumbai', 'Navi Mumbai', false, 9, 'areaPowaiEastern'),
     extraInternalLinks: [
@@ -923,6 +992,7 @@ const LOCATION_SEEDS: LocationSeed[] = [
     localTip:
       'Coordinated via our Maharashtra desk (+91 7250384494) on pre-booked route schedules—ideal for residential apartments, societies, Chakan industrial audits, and pre-construction termite contracts.',
     imageKey: 'areaAndheriOffice',
+    customSeoTitle: 'Pest Control Pune & Pimpri-Chinchwad | All In One',
     customH1: 'Pest Control in Pune & Pimpri-Chinchwad — Scheduled Society & Project Service',
     extraImages: buildCityWorkGallery('pune', 'Pune & Pimpri-Chinchwad', true, 1, 'areaAndheriOffice'),
     extraInternalLinks: [
@@ -949,6 +1019,7 @@ const LOCATION_SEEDS: LocationSeed[] = [
     localTip:
       'Pre-booked regional dispatch from our Maharashtra desk (+91 7250384494) serves societies, hospitality villas, and Satpur/Ambad industrial units.',
     imageKey: 'areaPalgharHomes',
+    customSeoTitle: 'Pest Control Nashik & Satpur MIDC | All In One',
     customH1: 'Pest Control in Nashik — Homes, Societies & Satpur-Ambad Industrial Care',
     extraImages: buildCityWorkGallery('nashik', 'Nashik', true, 2, 'areaPalgharHomes'),
     extraInternalLinks: [
@@ -975,6 +1046,7 @@ const LOCATION_SEEDS: LocationSeed[] = [
     localTip:
       'Independent bungalows and MIHAN godowns benefit from scheduled soil-barrier trenching and locked tamper-resistant rodent stations arranged via +91 7250384494.',
     imageKey: 'areaVasaiCommercial',
+    customSeoTitle: 'Pest Control Nagpur & MIHAN | All In One',
     customH1: 'Pest Control in Nagpur — Residential, Termite & MIHAN Commercial Service',
     extraImages: buildCityWorkGallery('nagpur', 'Nagpur', true, 3, 'areaVasaiCommercial'),
     extraInternalLinks: [
@@ -1002,7 +1074,7 @@ const LOCATION_SEEDS: LocationSeed[] = [
       'Our physical branches operate in Vasai-Virar / Palghar (MMR), and our project & commercial dispatch desk (+91 7250384494) coordinates pre-scheduled society, hotel, godown, and construction termite projects statewide across Maharashtra.',
     imageKey: 'commercialFacility',
     customTitle: 'Pest Control Maharashtra',
-    customSeoTitle: 'Pest Control Across Maharashtra | Society & Commercial',
+    customSeoTitle: 'Pest Control Maharashtra | Society & Commercial',
     customMetaDescription:
       'Scheduled society, hotel, godown & anti-termite pest control across Maharashtra (Pune, Nashik, Nagpur, Aurangabad, Kolhapur). Call +91 7250384494.',
     customPrimaryKeyword: 'Pest Control Maharashtra',
@@ -1032,6 +1104,9 @@ const NALASOPARA_HIGHLIGHTS: CityAreaHighlight[] = [
   { label: 'Nilemore & Sopara Gaon', landmarks: 'Nilemore Lake Belt, Independent Bungalows & Societies', tip: 'Soil-line anti-termite barrier protects older wooden doors and teak cupboards.' },
   { label: 'Samel Pada & Panchal Nagar', landmarks: 'Samel Pada, Panchal Nagar & Surrounding Colonies', tip: 'Two-visit bed bug checks prevent mattress egg re-infestations.' },
   { label: 'Patankar Park & Sri Prastha', landmarks: 'Sri Prastha Parks, Patankar Park Wings & Clinics', tip: 'Fast West-side visits for occupied 1 BHK / 2 BHK apartments and medical stores.' },
+  { label: 'Pragati Nagar & Vijay Nagar', landmarks: 'Pragati Nagar, Vijay Nagar & Station East Lanes', tip: 'Low-odor kitchen cockroach gel and drain-cover rodent sealing for family flats.' },
+  { label: 'Chakreshwar Talav & Station West', landmarks: 'Chakreshwar Lake, Station Road West & Market Belt', tip: 'Quick same-day West arrival for clinics, shops, and society apartments.' },
+  { label: 'Kalamb Beach & Nirmal Belt', landmarks: 'Kalamb Road, Gas-Kopar & Nalasopara West Coast', tip: 'Salt-air resistant anti-termite wood barrier and evening mosquito prevention.' },
 ];
 
 const EXTRA_CITY_AREA_HIGHLIGHTS: Record<string, CityAreaHighlight[]> = {
@@ -1040,16 +1115,22 @@ const EXTRA_CITY_AREA_HIGHLIGHTS: Record<string, CityAreaHighlight[]> = {
     { label: 'Vasai West (Navghar-Manikpur)', landmarks: 'Vartak College Road & Shree Sai Plaza', tip: 'Our local Vasai Branch desk (+91 85418 12412) dispatches straight to all West societies.' },
     { label: 'Vasai East & Evershine City', landmarks: 'Evershine City, Madhuban & Vasant Nagari', tip: 'Popular gated societies covered for kitchen cockroach gel and society mosquito care.' },
     { label: 'Sativali & Waliv Industrial', landmarks: 'Sativali MIDC Road & Packaging Godowns', tip: 'Locked perimeter rodent stations and FSSAI-aligned commercial logs for factory units.' },
+    { label: 'Fatherwadi & Rajodi Coast', landmarks: 'Fatherwadi Cross, Rajodi Beach & Rangaon Belt', tip: 'Moisture-proof wardrobe termite care and bungalow perimeter mosquito control.' },
+    { label: 'Giriz, Kaular & Dindayal Nagar', landmarks: 'Giriz, Kaular, Aanand Nagar & Vasai Road West', tip: 'Same-day apartment cockroach gel, bed bug two-visit care, and bird netting.' },
   ],
   virar: [
     { label: 'Virar East (Sahakar Nagar)', landmarks: 'Vrindavan Complex, Jivdani Cross Road & Manvelpada', tip: 'Home to our Virar East office (+91 9031384494) serving foothills & colonies.' },
     { label: 'Virar West (Global City)', landmarks: 'Global City, HDIL Avenue & Viva College Road', tip: 'Pre-move-in woodwork termite and odorless kitchen gel checks for high-rise flats.' },
     { label: 'Bolinj, Agashi, Nirmal & Arnala', landmarks: 'Bolinj Road, Nirmal, Agashi Village & Arnala Coast', tip: 'Moisture-resistant wardrobe protection against salt sea breeze and termites.' },
+    { label: 'Dongarpada, Kopri & Tirupati Nagar', landmarks: 'Dongarpada, Kopri, Tirupati Nagar & Virar West', tip: 'Family-safe odorless kitchen gel and balcony pigeon net installation.' },
+    { label: 'Narangi Bypass & Chikhal Dongri', landmarks: 'Narangi Bypass, Chikhal Dongri & Umrale Belt', tip: 'Pre-monsoon anti-termite wood drilling and society drain mosquito control.' },
   ],
   naigaon: [
     { label: 'Naigaon East (Rashmi Star City)', landmarks: 'Near Railway Station East & Rashmi Pink City', tip: 'Direct walk-in Shop No. 12 office (+91 9650816145) for instant booking.' },
     { label: 'Naigaon West (Sunteck WestWorld)', landmarks: 'Sunteck WestWorld, Umelman & Pali Road', tip: 'Scheduled high-rise flat gel, bed bug & creek mosquito protection.' },
     { label: 'Juchandra & Tivri Road', landmarks: 'Juchandra Hills Edge & Developing Towers', tip: 'Early pre-shifting pest barriers keep new flats protected from day one.' },
+    { label: 'Nakshatra, Bapane & Kaman Road', landmarks: 'Nakshatra Towers, Bapane, Kolhi & Kaman Belt', tip: 'Same-day move-in cockroach gel, termite barriers, and warehouse rodent boxes.' },
+    { label: 'Bhayandar-Naigaon Link & Pali', landmarks: 'Pali Road, Naigaon Koliwada & Station West', tip: 'Coastal mosquito misting, balcony bird netting, and odorless flat sanitation.' },
   ],
   andheri: [
     { label: 'Andheri West (Lokhandwala & Versova)', landmarks: 'Lokhandwala, Four Bungalows & Veera Desai', tip: 'Quiet low-odor apartment and studio care booked cleanly in advance.' },
@@ -1103,18 +1184,49 @@ const EXTRA_CITY_AREA_HIGHLIGHTS: Record<string, CityAreaHighlight[]> = {
   ],
 };
 
+const SERVICE_ONLY_AREA_LABEL_RE =
+  /\b(control|treatment|proofing|amc|hygiene|service|gel|inspection)\b/i;
+
+export const TWIN_EAST_WEST_CITY_IDS = new Set([
+  'nalasopara',
+  'vasai',
+  'virar',
+  'naigaon',
+  'mira-road',
+  'bhayandar',
+  'dahisar',
+  'borivali',
+  'kandivali',
+  'malad',
+  'goregaon',
+  'jogeshwari',
+  'andheri',
+  'vile-parle',
+  'santacruz',
+  'khar',
+  'bandra',
+  'ghatkopar',
+  'kurla',
+  'mulund',
+  'thane',
+  'palghar',
+  'kalyan-dombivli',
+]);
+
 export function getCityFamousAreas(cityUrl: string): CityAreaHighlight[] {
   const clean = cityUrl.toLowerCase();
   const cityId = clean.replace(/^\/pest-control-|\/$/g, '');
   const extras = EXTRA_CITY_AREA_HIGHLIGHTS[cityId] || [];
-  const micros = MICRO_LOCALITIES.filter((m) => m.parentCityUrl === clean).map((m) => ({
+  const micros: CityAreaHighlight[] = MICRO_LOCALITIES.filter((m) => m.parentCityUrl === clean).map((m) => ({
     label: m.label,
     landmarks: m.landmarks,
     tip: m.localTip,
+    url: m.url,
   }));
   const seen = new Set<string>();
   const combined: CityAreaHighlight[] = [];
-  for (const item of [...extras, ...micros]) {
+  for (const item of [...micros, ...extras]) {
+    if (SERVICE_ONLY_AREA_LABEL_RE.test(item.label)) continue;
     const key = item.label.toLowerCase();
     if (!seen.has(key)) {
       seen.add(key);
@@ -1122,6 +1234,129 @@ export function getCityFamousAreas(cityUrl: string): CityAreaHighlight[] {
     }
   }
   return combined;
+}
+
+export function getRealCityAreaNames(cityUrl: string, limit = 28): string[] {
+  const clean = cityUrl.toLowerCase();
+  const cityId = clean.replace(/^\/pest-control-|\/$/g, '');
+  const baseHighlights = getCityFamousAreas(clean);
+  const seed = LOCATION_SEEDS.find((s) => s.url.toLowerCase() === clean);
+  const out: string[] = [];
+  const seen = new Set<string>();
+
+  const pushUnique = (raw: string) => {
+    const val = raw.trim();
+    if (!val || SERVICE_ONLY_AREA_LABEL_RE.test(val)) return;
+    const key = val.toLowerCase();
+    if (seen.has(key)) return;
+    seen.add(key);
+    out.push(val);
+  };
+
+  if (seed) {
+    const shortArea = seed.cityOrArea.split(',')[0].trim();
+    if (TWIN_EAST_WEST_CITY_IDS.has(cityId)) {
+      if (cityId === 'kalyan-dombivli') {
+        pushUnique('Kalyan East');
+        pushUnique('Kalyan West');
+        pushUnique('Dombivli East');
+        pushUnique('Dombivli West');
+      } else {
+        pushUnique(`${shortArea} East`);
+        pushUnique(`${shortArea} West`);
+      }
+    }
+    seed.landmarks
+      .split(/,|&/)
+      .map((s) => s.replace(/\(.*?\)/g, '').trim())
+      .forEach((p) => {
+        if (p.length >= 3 && p.length <= 42) pushUnique(p);
+      });
+  }
+
+  for (const item of baseHighlights) {
+    pushUnique(item.label.replace(/\s*\(.*?\)\s*/g, '').trim());
+  }
+
+  return out.slice(0, limit);
+}
+
+function buildLocationKeywordPack(
+  loc: LocationSeed,
+  shortArea: string
+): { secondaryKeywords: string[]; longTailKeywords: string[] } {
+  const cityId = loc.url.toLowerCase().replace(/^\/pest-control-|\/$/g, '');
+  const isTwin = TWIN_EAST_WEST_CITY_IDS.has(cityId);
+  const nearbyNames = getRealCityAreaNames(loc.url, 18);
+
+  const secSet = new Set<string>([
+    'Pest Control',
+    `Pest Control ${shortArea}`,
+    `Pest Control in ${shortArea}`,
+    `Pest Control Services ${shortArea}`,
+    ...(isTwin
+      ? cityId === 'kalyan-dombivli'
+        ? [
+            'Pest Control Kalyan East',
+            'Pest Control Kalyan West',
+            'Pest Control Dombivli East',
+            'Pest Control Dombivli West',
+            'Pest Control Kalyan Dombivli East & West',
+          ]
+        : [
+            `Pest Control ${shortArea} East`,
+            `Pest Control ${shortArea} West`,
+            `Pest Control ${shortArea} East & West`,
+            `Pest Control Services ${shortArea} East`,
+            `Pest Control Services ${shortArea} West`,
+          ]
+      : []),
+    `Residential Pest Control ${shortArea}`,
+    `Commercial Pest Control ${shortArea}`,
+    `Cockroach Pest Control ${shortArea}`,
+    `Termite Control ${shortArea}`,
+    `Deemak Treatment ${shortArea}`,
+    `Bed Bug Control ${shortArea}`,
+    `Khatmal Treatment ${shortArea}`,
+    `Rat Rodent Control ${shortArea}`,
+    `Chuha Control ${shortArea}`,
+    `Mosquito Control ${shortArea}`,
+    `Bird Control & Pigeon Net ${shortArea}`,
+    `Sanitation Service ${shortArea}`,
+    `Pest Control AMC ${shortArea}`,
+    `Best Pest Control ${shortArea}`,
+    `Odorless Pest Control ${shortArea}`,
+  ]);
+
+  for (const areaName of nearbyNames.slice(0, 12)) {
+    secSet.add(`Pest Control ${areaName}`);
+  }
+
+  const ltSet = new Set<string>([
+    `best pest control service in ${loc.cityOrArea} near me`,
+    `24/7 pest control in ${shortArea} near me`,
+    `cockroach gel treatment in ${shortArea}${isTwin ? ' east and west' : ''}`,
+    `anti termite treatment cost in ${shortArea}${isTwin ? ' east and west' : ''}`,
+    `bed bug treatment near me in ${shortArea}${isTwin ? ' east and west' : ''}`,
+    `rodent and rat control service in ${shortArea}`,
+    `pigeon net and bird control service in ${shortArea}`,
+    `home and society pest control amc in ${shortArea}`,
+    ...(isTwin && cityId !== 'kalyan-dombivli'
+      ? [
+          `best pest control in ${shortArea} east near me`,
+          `best pest control in ${shortArea} west near me`,
+        ]
+      : []),
+  ]);
+
+  for (const areaName of nearbyNames.slice(0, 6)) {
+    ltSet.add(`pest control service in ${areaName} ${shortArea}`);
+  }
+
+  return {
+    secondaryKeywords: [...secSet],
+    longTailKeywords: [...ltSet],
+  };
 }
 
 /**
@@ -1213,7 +1448,6 @@ export const CONSOLIDATED_CITY_ALIASES: Record<string, string> = {
   '/pest-control-ahmednagar/': '/pest-control-maharashtra/',
   '/pest-control-ahilyanagar/': '/pest-control-maharashtra/',
   '/pest-control-alibaug/': '/pest-control-maharashtra/',
-  ...Object.fromEntries(MICRO_LOCALITIES.map((m) => [m.url, m.parentCityUrl])),
 };
 
 function hashSlug(str: string): number {
@@ -1269,7 +1503,7 @@ function buildVariedParagraphs(
   shortArea: string,
   branchName: string,
   branchPhone: string,
-  h: number
+  seedKey: string
 ): string[] {
   const primaryLandmark = loc.landmarks.split(',')[0].trim();
   const pestA = loc.commonPests[0] || 'Kitchen Cockroaches';
@@ -1291,9 +1525,9 @@ function buildVariedParagraphs(
   ];
 
   return [
-    openings[h % openings.length],
-    buildPestMethodParagraph(pestA, pestB, shortArea, loc.housingProfile, (h >> 2) % 8),
-    closings[(h >> 4) % closings.length],
+    openings[hashSlug(`${seedKey}|open`) % openings.length],
+    buildPestMethodParagraph(pestA, pestB, shortArea, loc.housingProfile, hashSlug(`${seedKey}|mid`) % 8),
+    closings[hashSlug(`${seedKey}|close`) % closings.length],
   ];
 }
 
@@ -1423,14 +1657,33 @@ function buildVariedFaqs(
     },
   ];
 
-  const prepSafety = [
+  const prepVariants = [
     {
       question: `Do I need to empty kitchen shelves before cockroach gel treatment in ${shortArea}?`,
       answer: `No. Odorless gel bait dots go discreetly inside cabinet hinges, drawer tracks, and sink ledges while plates and jars remain inside closed shelves.`,
     },
     {
+      question: `What preparation is needed before pest control starts in ${shortArea}?`,
+      answer: `For gel baiting, simply wipe oil and water near sinks dry. If treating bed bugs or hollow wood frames around ${landmark}, pull light items off bedsides and skirting corners.`,
+    },
+    {
+      question: `Will cockroach or termite care leave oily marks inside my ${shortArea} kitchen?`,
+      answer: `No. Tiny gel dots stay hidden behind hinge plates and under counters, and 6mm termite drill holes are sealed cleanly with matching filler.`,
+    },
+  ];
+
+  const safetyVariants = [
+    {
       question: `Are your treatments safe around children, senior citizens, and pets?`,
       answer: `Yes, provided the simple guidance for each method is followed. Gel treatments have virtually zero odor, while bed bug or seam sprays include clear 3–4 hour ventilation windows explained beforehand.`,
+    },
+    {
+      question: `When can my family return to normal room use in ${shortArea}?`,
+      answer: `Gel-treated kitchens stay usable right away. After termite drilling or two-stage bed bug work inside ${loc.housingProfile}, plan 2–4 hours of fresh air before normal occupancy.`,
+    },
+    {
+      question: `Do you use harsh smelling sprays inside occupied ${shortArea} flats?`,
+      answer: `Never in routine kitchens. Food areas receive low-odor gel baiting, while targeted barrier or crevice sprays are reserved only for active infestation zones with clear airing notes.`,
     },
   ];
 
@@ -1446,12 +1699,12 @@ function buildVariedFaqs(
   ];
 
   return [
-    bookingVariants[h % bookingVariants.length],
-    dispatchVariants[(h >> 1) % dispatchVariants.length],
-    scopeVariants[(h >> 2) % scopeVariants.length],
-    prepSafety[0],
-    prepSafety[1],
-    prevention[(h >> 3) % prevention.length],
+    bookingVariants[hashSlug(`${loc.url}|fq1`) % bookingVariants.length],
+    dispatchVariants[hashSlug(`${loc.url}|fq2`) % dispatchVariants.length],
+    scopeVariants[hashSlug(`${loc.url}|fq3`) % scopeVariants.length],
+    prepVariants[hashSlug(`${loc.url}|fq4`) % prepVariants.length],
+    safetyVariants[hashSlug(`${loc.url}|fq5`) % safetyVariants.length],
+    prevention[hashSlug(`${loc.url}|fq6`) % prevention.length],
   ];
 }
 
@@ -1481,13 +1734,13 @@ export const LOCATION_PAGES: PageRecord[] = LOCATION_SEEDS.map((loc, idx) => {
     makeImageSpec(img.key, img.filename, img.alt, img.caption)
   );
 
-  const defaultParagraphs = buildVariedParagraphs(loc, shortArea, branch.name, branch.phone, h);
-  const areaWhyChoose = buildVariedWhyChoose(loc, shortArea, branch.name, branch.phone, isCore, h >> 1);
+  const defaultParagraphs = buildVariedParagraphs(loc, shortArea, branch.name, branch.phone, loc.url);
+  const areaWhyChoose = buildVariedWhyChoose(loc, shortArea, branch.name, branch.phone, isCore, hashSlug(`${loc.url}|why`));
   const areaTreatmentSteps = buildVariedSteps(
     shortArea,
     primaryLandmark,
     loc.commonPests[0] || 'Cockroaches',
-    h >> 2
+    hashSlug(`${loc.url}|steps`)
   );
 
   const h2SetA = [
@@ -1526,7 +1779,7 @@ export const LOCATION_PAGES: PageRecord[] = LOCATION_SEEDS.map((loc, idx) => {
 
   const sections = [
     {
-      h2: h2SetA[h % h2SetA.length],
+      h2: h2SetA[hashSlug(`${loc.url}|h2a`) % h2SetA.length],
       paragraphs: loc.customParagraphs || defaultParagraphs,
       h3Sections: [
         {
@@ -1541,8 +1794,8 @@ export const LOCATION_PAGES: PageRecord[] = LOCATION_SEEDS.map((loc, idx) => {
       ],
     },
     {
-      h2: h2SetB[(h >> 1) % h2SetB.length],
-      paragraphs: [oversightIntros[h % oversightIntros.length]],
+      h2: h2SetB[hashSlug(`${loc.url}|h2b`) % h2SetB.length],
+      paragraphs: [oversightIntros[hashSlug(`${loc.url}|over`) % oversightIntros.length]],
       h3Sections: [
         {
           h3: `6-Stage Visit Flow in ${shortArea}`,
@@ -1557,8 +1810,8 @@ export const LOCATION_PAGES: PageRecord[] = LOCATION_SEEDS.map((loc, idx) => {
       ],
     },
     {
-      h2: h2SetC[(h >> 2) % h2SetC.length],
-      paragraphs: [dispatchParagraphs[h % dispatchParagraphs.length]],
+      h2: h2SetC[hashSlug(`${loc.url}|h2c`) % h2SetC.length],
+      paragraphs: [dispatchParagraphs[hashSlug(`${loc.url}|disp`) % dispatchParagraphs.length]],
     },
   ];
 
@@ -1603,6 +1856,33 @@ export const LOCATION_PAGES: PageRecord[] = LOCATION_SEEDS.map((loc, idx) => {
           isCore ? 'Same-day service' : 'Scheduled visits'
         } via ${branch.shortName}: ${branch.phone} (24/7).`;
 
+  const keywordPack = buildLocationKeywordPack(loc, shortArea);
+
+  const howToSteps = areaTreatmentSteps.map((raw) => {
+    const clean = raw.replace(/^\d+\.\s*/, '');
+    const colonIdx = clean.indexOf(':');
+    if (colonIdx > 0) {
+      return {
+        name: clean.slice(0, colonIdx).trim(),
+        text: clean.slice(colonIdx + 1).trim(),
+      };
+    }
+    return { name: `Step for ${shortArea}`, text: clean };
+  });
+
+  const comparisonTable = {
+    caption: `Pest Control Treatments & Prep Guide for ${loc.cityOrArea}`,
+    headers: ['Treatment', 'Method Used', 'Kitchen / Room Prep', 'Typical Re-Entry'],
+    rows: [
+      ['Cockroach Control (Kitchen)', 'Odorless slow-transfer gel dots', 'No utensil emptying needed', 'Immediate use'],
+      ['Termite Control (Deemak)', '6mm drill-fill-seal & wood care', 'Shift small skirting items', '2–3 hrs ventilation'],
+      ['Bed Bug Control (Khatmal)', 'Two-visit seam & frame treatment', 'Hot-wash linens; expose mattress', '3–4 hrs ventilation'],
+      ['Rat & Rodent Control (Chuha)', 'Mesh proofing & locked bait boxes', 'Keep wall edges reachable', 'Immediate use'],
+      ['Mosquito & General Pest', 'Drain larvicide + perimeter care', 'Cover open food & aquariums', '1–2 hrs light airing'],
+      ['Bird Netting & Sanitation', 'HDPE pigeon net + ULV misting', 'Clear balcony floor plants', '30–60 mins'],
+    ],
+  };
+
   return {
     pageNumber: loc.pageNumber,
     phase: loc.phase,
@@ -1611,16 +1891,8 @@ export const LOCATION_PAGES: PageRecord[] = LOCATION_SEEDS.map((loc, idx) => {
     seoTitle: finalSeoTitle,
     metaDescription: loc.customMetaDescription || compactCityDesc,
     primaryKeyword: loc.customPrimaryKeyword || `Pest Control ${loc.cityOrArea}`,
-    secondaryKeywords: [
-      `Pest Control Services ${shortArea}`,
-      `Residential Pest Control ${shortArea}`,
-      `Commercial Pest Control ${shortArea}`,
-      `Cockroach Pest Control ${shortArea}`,
-      `Termite Control ${shortArea}`,
-    ],
-    longTailKeywords: [
-      `best pest control service in ${loc.cityOrArea} near me`,
-    ],
+    secondaryKeywords: keywordPack.secondaryKeywords,
+    longTailKeywords: keywordPack.longTailKeywords,
     h1: loc.customH1 || `Pest Control in ${loc.cityOrArea} — Residential & Commercial Services`,
     leadSummary:
       loc.customLeadSummary ||
@@ -1629,6 +1901,8 @@ export const LOCATION_PAGES: PageRecord[] = LOCATION_SEEDS.map((loc, idx) => {
       loc.customAeoDirectAnswer ||
       `All In One Pest Control serves all areas of ${loc.cityOrArea} (${loc.landmarks}) 24/7 via ${loc.dispatchType.toLowerCase()} from our ${branch.name} (${branch.phone}), specializing in ${loc.commonPests.join(', ').toLowerCase()}.`,
     sections,
+    howToSteps,
+    comparisonTable,
     eeatNotes: [
       `Dedicated local crew serving residential societies, bungalows, shops, and offices across ${loc.cityOrArea}.`,
       `Direct supervision under sole owner Mr. Vivek Kumar Jha (Est. 2019 · Open 24/7).`,
@@ -1636,7 +1910,7 @@ export const LOCATION_PAGES: PageRecord[] = LOCATION_SEEDS.map((loc, idx) => {
     ],
     technicalSeoNotes: [
       `Canonical URL: https://all-in-one-pest-control.ai.studio${loc.url}`,
-      `Schema: BreadcrumbList + Service + LocalBusiness & HomeAndConstructionBusiness areaServed (${loc.cityOrArea}) + ImageObject + SpeakableSpecification + FAQPage`,
+      `Schema: BreadcrumbList + Service + LocalBusiness & HomeAndConstructionBusiness areaServed (${loc.cityOrArea}) + ImageObject + HowTo + SpeakableSpecification + FAQPage`,
     ],
     images: [primaryImage, ...extraImages],
     internalLinks,

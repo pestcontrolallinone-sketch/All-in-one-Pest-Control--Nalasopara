@@ -26,16 +26,18 @@
 - [Annual Maintenance Contracts (AMC)](https://all-in-one-pest-control.ai.studio/annual-maintenance-contract/): Scheduled society, restaurant, warehouse, and clinic IPM programs.
 
 ## Key Local & Regional Service Landing Pages
-- [Pest Control Mumbai](https://all-in-one-pest-control.ai.studio/pest-control-mumbai/)
-- [Pest Control South & Central Mumbai](https://all-in-one-pest-control.ai.studio/pest-control-south-mumbai/)
-- [Pest Control Nalasopara](https://all-in-one-pest-control.ai.studio/pest-control-nalasopara/)
-- [Pest Control Vasai](https://all-in-one-pest-control.ai.studio/pest-control-vasai/)
-- [Pest Control Virar](https://all-in-one-pest-control.ai.studio/pest-control-virar/)
-- [Pest Control Naigaon](https://all-in-one-pest-control.ai.studio/pest-control-naigaon/)
-- [Pest Control Mira Road](https://all-in-one-pest-control.ai.studio/pest-control-mira-road/)
-- [Pest Control Thane](https://all-in-one-pest-control.ai.studio/pest-control-thane/)
-- [Pest Control Kalyan-Dombivli & Bhiwandi](https://all-in-one-pest-control.ai.studio/pest-control-kalyan-dombivli/)
-- [Pest Control Navi Mumbai](https://all-in-one-pest-control.ai.studio/pest-control-navi-mumbai/)
+- [Pest Control Nalasopara East & West](https://all-in-one-pest-control.ai.studio/pest-control-nalasopara/): Yashvant Viva, Alkapuri, Achole Road, Tulinj Road, Central Park, Oswal Nagari, Pragati Nagar, Vijay Nagar, Moregaon, Santosh Bhuvan, Pelhar, Bilalpada, Dhaniv, Sri Prastha, Patankar Park, Nilemore, Sopara Gaon, Samel Pada, Panchal Nagar & Kalamb.
+- [Pest Control Vasai East & West](https://all-in-one-pest-control.ai.studio/pest-control-vasai/): Navghar-Manikpur, Vartak College Road, Evershine City, Vasant Nagari, Ambadi Road, Sativali MIDC, Waliv, Chulne, Diwanman, Sun City, Papdy, Sandor, Bhabola, Barampur, Kaman, Gokhivare, Fatherwadi & Rajodi.
+- [Pest Control Virar East & West](https://all-in-one-pest-control.ai.studio/pest-control-virar/): Global City, Sahakar Nagar, Jivdani Road, Bolinj, Agashi, Viva College Road, Manvelpada, Phoolpada, Virar Phata, Yashwant Nagar, Chandansar, Naringi, Shirgaon, Nirmal, Umrale, Dongarpada & Arnala.
+- [Pest Control Naigaon East & West](https://all-in-one-pest-control.ai.studio/pest-control-naigaon/): Rashmi Star City, Sunteck WestWorld, Nakshatra, Rashmi Pink City, Juchandra, Umelman, Tivri Road, Chinchoti, Kaman Road, Ornella, Poman, Mori & Bapane.
+- [Pest Control Mira Road East & West](https://all-in-one-pest-control.ai.studio/pest-control-mira-road/): Shanti Nagar, Kanakia, Poonam Sagar, Beverly Park, Pleasant Park, Golden Nest, Hatkesh & Kashimira.
+- [Pest Control Bhayandar East & West](https://all-in-one-pest-control.ai.studio/pest-control-bhayandar/): Navghar, Jesal Park, Maxus Mall, BP Road, Indralok & Uttan.
+- [Pest Control Mumbai East & West Suburbs](https://all-in-one-pest-control.ai.studio/pest-control-mumbai/): Dahisar, Borivali, Kandivali, Malad, Goregaon, Jogeshwari, Andheri, Vile Parle, Santacruz, Khar, Bandra, Powai, Ghatkopar, Kurla, Chembur & Mulund (East & West).
+- [Pest Control South & Central Mumbai](https://all-in-one-pest-control.ai.studio/pest-control-south-mumbai/): Colaba, Marine Lines, Worli, Lower Parel, Dadar, Mahim, Sion & Matunga.
+- [Pest Control Palghar East & West, Boisar](https://all-in-one-pest-control.ai.studio/pest-control-palghar/): Boisar, Tarapur MIDC, Kelve Road, Manor Road, Saphale & Dahanu.
+- [Pest Control Thane West & East](https://all-in-one-pest-control.ai.studio/pest-control-thane/): Ghodbunder Road, Hiranandani Estate, Kasarvadavali, Majiwada, Vartak Nagar, Naupada & Wagle Estate.
+- [Pest Control Kalyan-Dombivli East & West](https://all-in-one-pest-control.ai.studio/pest-control-kalyan-dombivli/): Kalyan, Dombivli, Bhiwandi, Ulhasnagar, Ambernath & Badlapur.
+- [Pest Control Navi Mumbai](https://all-in-one-pest-control.ai.studio/pest-control-navi-mumbai/): Vashi, Nerul, Seawoods, CBD Belapur, Kharghar, Panvel, Airoli & Ulwe.
 - [Pest Control Pune & Pimpri-Chinchwad](https://all-in-one-pest-control.ai.studio/pest-control-pune/)
 - [Pest Control Nashik](https://all-in-one-pest-control.ai.studio/pest-control-nashik/)
 - [Pest Control Nagpur](https://all-in-one-pest-control.ai.studio/pest-control-nagpur/)
@@ -48,5 +50,5 @@
 - [Privacy Policy](https://all-in-one-pest-control.ai.studio/privacy-policy/)
 - [Refund & Cancellation Policy](https://all-in-one-pest-control.ai.studio/refund-cancellation-policy/)
 - [Cookie Policy](https://all-in-one-pest-control.ai.studio/cookie-policy/)
-- [HTML Sitemap](https://all-in-one-pest-control.ai.studio/sitemap/)
+- [HTML Sitemap (All 159 High-Authority Pages incl. 32 City Hubs & 73 East/West Priority Pages)](https://all-in-one-pest-control.ai.studio/sitemap/)
 - [XML Sitemap](https://all-in-one-pest-control.ai.studio/sitemap.xml)

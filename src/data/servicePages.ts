@@ -219,7 +219,7 @@ const REMAINING_SERVICE_INPUTS: ServiceTemplateInput[] = [
     pageNumber: 25,
     title: 'Lizard Control',
     url: '/lizard-control/',
-    seoTitle: 'Lizard Control | Safe Indoor Deterrent & Insect-Source Reduction',
+    seoTitle: 'Lizard Control | Safe Deterrent & Insect-Source Care',
     metaDescription:
       'Practical residential lizard control and entry deterrence across Vasai, Nalasopara, Virar, Naigaon & Mumbai. Targets insect food sources and wall gaps.',
     primaryKeyword: 'lizard control service Vasai Virar',
@@ -448,7 +448,7 @@ const REMAINING_SERVICE_INPUTS: ServiceTemplateInput[] = [
     pageNumber: 29,
     title: 'Commercial Pest Control',
     url: '/commercial-pest-control/',
-    seoTitle: 'Commercial Pest Control | Offices, Restaurants & Shops – Mumbai',
+    seoTitle: 'Commercial Pest Control | Offices, Cafes & Shops',
     metaDescription:
       'Professional commercial pest control for restaurants, offices, shops, clinics & godowns in Vasai, Virar, Nalasopara, Naigaon, Thane & Mumbai.',
     primaryKeyword: 'Commercial Pest Control',
@@ -517,7 +517,7 @@ const REMAINING_SERVICE_INPUTS: ServiceTemplateInput[] = [
     pageNumber: 30,
     title: 'Annual Maintenance Contract',
     url: '/annual-maintenance-contract/',
-    seoTitle: 'Annual Maintenance Contract (AMC) | Scheduled Year-Round Care',
+    seoTitle: 'Annual Maintenance Contract (AMC) | Pest Control Plans',
     metaDescription:
       'Cost-effective pest control AMC plans for housing societies, apartments, restaurants, and offices across Vasai, Virar, Nalasopara, Naigaon & Mumbai.',
     primaryKeyword: 'pest control AMC Vasai Virar Mumbai',
@@ -580,7 +580,7 @@ const REMAINING_SERVICE_INPUTS: ServiceTemplateInput[] = [
     pageNumber: 70,
     title: 'Residential Pest Control',
     url: '/residential-pest-control/',
-    seoTitle: 'Residential Pest Control | Safe Home & Flat Pest Control Near Me',
+    seoTitle: 'Residential Pest Control | Safe Home & Flat Care',
     metaDescription:
       'Trusted residential pest control for 1 RK, 1 BHK, 2 BHK, 3 BHK flats & homes in Nalasopara, Vasai, Virar, Naigaon, Thane & Mumbai. Call +91 7250384494.',
     primaryKeyword: 'Residential Pest Control',

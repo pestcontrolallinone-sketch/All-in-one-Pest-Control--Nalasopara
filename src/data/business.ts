@@ -148,7 +148,7 @@ export const BRANCHES: Record<'nalasopara' | 'vasai' | 'virar' | 'naigaon', Bran
       'Flat No. 404, B Wing, Laxmi Niwas, Alkapuri Road, Opp. Kailash Darshan, Shiv Chaya Chawl, Yashvant Viva Township, Nalasopara East, Vasai-Virar, Maharashtra 401209, India',
     pincode: '401209',
     hours: 'Open 24/7 (Monday – Sunday, 24 Hours)',
-    coverageSummary: 'Nalasopara East & West, Yashvant Viva, Mira-Bhayandar, Thane, Palghar & Mumbai',
+    coverageSummary: 'Nalasopara East & West, Yashvant Viva, Achole Road, Tulinj, Oswal Nagari, Sri Prastha, Patankar Park, Mira-Bhayandar, Thane, Palghar & Mumbai',
     googleMapsUrl: 'https://maps.app.goo.gl/o8poHV5SoXYBjDo77',
     googleReviewUrl: 'https://g.page/r/CavofWuTz-rIEBE/review',
   },
@@ -164,7 +164,7 @@ export const BRANCHES: Record<'nalasopara' | 'vasai' | 'virar' | 'naigaon', Bran
       'Office No. 12, Shree Sai Plaza, Near Vartak College Road, Navghar-Manikpur, Vasai West, Vasai-Virar, Palghar, Maharashtra 401202, India',
     pincode: '401202',
     hours: 'Open 24/7 (Monday – Sunday, 24 Hours)',
-    coverageSummary: 'Vasai West, Vasai East, Navghar-Manikpur, Ambadi Road, Evershine City & Sativali',
+    coverageSummary: 'Vasai East & West, Navghar-Manikpur, Evershine City, Vasant Nagari, Ambadi Road, Sativali MIDC, Waliv, Chulne, Sun City, Papdy & Sandor',
     googleMapsUrl:
       'https://www.google.com/maps/search/?api=1&query=All+In+One+Pest+Control+Shree+Sai+Plaza+Near+Vartak+College+Road+Navghar+Manikpur+Vasai+West+Maharashtra+401202',
   },
@@ -180,7 +180,7 @@ export const BRANCHES: Record<'nalasopara' | 'vasai' | 'virar' | 'naigaon', Bran
       'Flat No. 110, Vrindavan Complex, Jivdani Cross Road, Sahakar Nagar, Virar East, Vasai-Virar, Maharashtra 401305, India',
     pincode: '401305',
     hours: 'Open 24/7 (Monday – Sunday, 24 Hours)',
-    coverageSummary: 'Virar East & West, Global City, Arnala, Bolinj & Agashi',
+    coverageSummary: 'Virar East & West, Global City, Sahakar Nagar, Manvelpada, Phoolpada, Viva College Road, Bolinj, Agashi, Yashwant Nagar & Arnala',
     googleMapsUrl:
       'https://www.google.com/maps/search/?api=1&query=All+In+One+Pest+Control+Vrindavan+Complex+Jivdani+Cross+Road+Sahakar+Nagar+Virar+East+Maharashtra+401305',
   },
@@ -196,7 +196,7 @@ export const BRANCHES: Record<'nalasopara' | 'vasai' | 'virar' | 'naigaon', Bran
       'Shop No. 12, Rashmi Star City Commercial Wing, Near Naigaon Railway Station East, Naigaon East, Palghar, Maharashtra 401208, India',
     pincode: '401208',
     hours: 'Open 24/7 (Monday – Sunday, 24 Hours)',
-    coverageSummary: 'Naigaon East & West, Rashmi Star City, Sunteck WestWorld & Juchandra',
+    coverageSummary: 'Naigaon East & West, Rashmi Star City, Sunteck WestWorld, Nakshatra, Juchandra, Umelman, Tivri, Chinchoti & Kaman Road',
     googleMapsUrl:
       'https://www.google.com/maps/search/?api=1&query=All+In+One+Pest+Control+Rashmi+Star+City+Near+Naigaon+Railway+Station+East+Naigaon+East+Maharashtra+401208',
   },

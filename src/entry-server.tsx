@@ -9,6 +9,9 @@ import {
 } from './data/allPages';
 import { BLOG_POSTS } from './data/blogPosts';
 import { BUSINESS } from './data/business';
+import { getPageDates } from './data/pageDates';
+import { RETIRED_LOCALITY_REDIRECTS } from './data/cityMicroLocalities';
+import { CONSOLIDATED_CITY_ALIASES } from './data/locationPages';
 import SubPageView from './components/SubPageView';
 import BlogArticleView from './components/BlogArticleView';
 import HtmlSitemapView from './components/HtmlSitemapView';
@@ -28,6 +31,26 @@ export const ALL_PRERENDER_ROUTES: string[] = Array.from(
     '/sitemap/',
   ])
 );
+
+export const ALL_REDIRECT_ALIASES: Record<string, string> = {
+  '/amc-plans/': '/annual-maintenance-contract/',
+  '/annual-pest-control-amc/': '/annual-maintenance-contract/',
+  '/services/': '/pest-control-services/',
+  '/bed-bug-treatment/': '/bed-bug-pest-control/',
+  '/termite-treatment/': '/termite-control/',
+  '/mosquito-pest-control/': '/mosquito-control/',
+  '/ant-pest-control/': '/ant-control/',
+  '/lizard-pest-control/': '/lizard-control/',
+  '/fly-pest-control/': '/fly-control/',
+  '/bird-netting-control/': '/bird-control-service/',
+  '/bird-control/': '/bird-control-service/',
+  '/pigeon-netting/': '/bird-control-service/',
+  '/sanitation-services/': '/sanitation-service/',
+  '/disinfection-sanitation/': '/sanitation-service/',
+  '/sanitization-service/': '/sanitation-service/',
+  ...CONSOLIDATED_CITY_ALIASES,
+  ...RETIRED_LOCALITY_REDIRECTS,
+};
 
 export function renderRoute(routeUrl: string) {
   const normalizedPath = normalizeRoutePath(routeUrl);
@@ -56,9 +79,17 @@ const PRIORITY_09_ROUTES = new Set([
   '/mosquito-control/',
   '/pest-control-mumbai/',
   '/pest-control-nalasopara/',
+  '/pest-control-nalasopara-east/',
+  '/pest-control-nalasopara-west/',
   '/pest-control-vasai/',
+  '/pest-control-vasai-east/',
+  '/pest-control-vasai-west/',
   '/pest-control-virar/',
+  '/pest-control-virar-east/',
+  '/pest-control-virar-west/',
   '/pest-control-naigaon/',
+  '/pest-control-naigaon-east/',
+  '/pest-control-naigaon-west/',
   '/pest-control-mira-road/',
   '/pest-control-borivali/',
   '/pest-control-andheri/',
@@ -77,7 +108,6 @@ function escapeXml(value: string): string {
 }
 
 export function generateSitemapXml(): string {
-  const today = new Date().toISOString().slice(0, 10);
   const urls = ALL_PRERENDER_ROUTES.map((url) => {
     const priority =
       url === '/'
@@ -92,6 +122,7 @@ export function generateSitemapXml(): string {
 
     const matchedPage = findPageByPath(url);
     const matchedBlog = findBlogByPath(url);
+    const { dateModified } = getPageDates(url, matchedBlog?.publishedDate);
     const images = matchedBlog
       ? [matchedBlog.image]
       : matchedPage
@@ -105,7 +136,7 @@ export function generateSitemapXml(): string {
       )
       .join('\n');
 
-    return `  <url>\n    <loc>${escapeXml(`${BUSINESS.domain}${url}`)}</loc>\n    <lastmod>${today}</lastmod>\n    <priority>${priority}</priority>${imageNodes ? `\n${imageNodes}` : ''}\n  </url>`;
+    return `  <url>\n    <loc>${escapeXml(`${BUSINESS.domain}${url}`)}</loc>\n    <lastmod>${dateModified}</lastmod>\n    <priority>${priority}</priority>${imageNodes ? `\n${imageNodes}` : ''}\n  </url>`;
   });
 
   return `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">\n${urls.join('\n')}\n</urlset>\n`;
