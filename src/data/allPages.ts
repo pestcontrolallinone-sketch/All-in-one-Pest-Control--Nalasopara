@@ -299,48 +299,14 @@ export function buildPageJsonLd(page: PageRecord): Record<string, unknown> {
       ? {
           '@type': 'OfferCatalog',
           name: 'Professional Residential & Commercial Pest Control Services',
-          itemListElement: [
-            {
-              '@type': 'Offer',
-              itemOffered: { '@type': 'Service', name: 'Residential Pest Control', url: `${BUSINESS.domain}/residential-pest-control/` },
+          itemListElement: SERVICE_PAGES.map((svc) => ({
+            '@type': 'Offer',
+            itemOffered: {
+              '@type': 'Service',
+              name: svc.title,
+              url: `${BUSINESS.domain}${svc.url}`,
             },
-            {
-              '@type': 'Offer',
-              itemOffered: { '@type': 'Service', name: 'Commercial Pest Control', url: `${BUSINESS.domain}/commercial-pest-control/` },
-            },
-            {
-              '@type': 'Offer',
-              itemOffered: { '@type': 'Service', name: 'Cockroach Pest Control Near Me', url: `${BUSINESS.domain}/cockroach-pest-control/` },
-            },
-            {
-              '@type': 'Offer',
-              itemOffered: { '@type': 'Service', name: 'Anti-Termite Drilling & Barrier Treatment', url: `${BUSINESS.domain}/termite-control/` },
-            },
-            {
-              '@type': 'Offer',
-              itemOffered: { '@type': 'Service', name: 'Bed Bug Steam & Residual Treatment', url: `${BUSINESS.domain}/bed-bug-pest-control/` },
-            },
-            {
-              '@type': 'Offer',
-              itemOffered: { '@type': 'Service', name: 'Rodent Proofing & Baiting Control', url: `${BUSINESS.domain}/rat-rodent-control/` },
-            },
-            {
-              '@type': 'Offer',
-              itemOffered: { '@type': 'Service', name: 'Mosquito Fogging & Larvicide Control', url: `${BUSINESS.domain}/mosquito-control/` },
-            },
-            {
-              '@type': 'Offer',
-              itemOffered: { '@type': 'Service', name: 'Bird Control Service', url: `${BUSINESS.domain}/bird-control-service/` },
-            },
-            {
-              '@type': 'Offer',
-              itemOffered: { '@type': 'Service', name: 'Sanitation Service', url: `${BUSINESS.domain}/sanitation-service/` },
-            },
-            {
-              '@type': 'Offer',
-              itemOffered: { '@type': 'Service', name: 'Annual Maintenance Contract (AMC)', url: `${BUSINESS.domain}/annual-maintenance-contract/` },
-            },
-          ],
+          })),
         }
       : undefined;
 
@@ -610,9 +576,50 @@ export function buildPageJsonLd(page: PageRecord): Record<string, unknown> {
       speakable,
     });
   } else if (page.schemaType === 'LocalBusiness') {
-    const branchEntityId = page.url.startsWith('/branches/')
+    const isSingleBranchPage = page.url.startsWith('/branches/') && page.url !== '/branches/';
+    const branchEntityId = isSingleBranchPage
       ? `${BUSINESS.domain}/branches/${page.primaryBranchId}/#branch`
       : `${BUSINESS.domain}/#organization`;
+    if (isSingleBranchPage) {
+      const b = BRANCHES[page.primaryBranchId];
+      const coords = BRANCH_GEO[page.primaryBranchId];
+      graph.push({
+        '@type': ['LocalBusiness', 'HomeAndConstructionBusiness', 'ProfessionalService'],
+        '@id': branchEntityId,
+        name: `${BUSINESS.brandName} – ${b.name}`,
+        url: canonicalUrl,
+        telephone: b.phone,
+        email: BUSINESS.email,
+        priceRange: '₹₹',
+        hasMap: b.googleMapsUrl,
+        parentOrganization: { '@id': `${BUSINESS.domain}/#organization` },
+        image: primaryImageObject,
+        openingHours: 'Mo-Su 00:00-23:59',
+        openingHoursSpecification: {
+          '@type': 'OpeningHoursSpecification',
+          dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'],
+          opens: '00:00',
+          closes: '23:59',
+        },
+        areaServed: {
+          '@type': 'AdministrativeArea',
+          name: b.coverageSummary,
+        },
+        geo: {
+          '@type': 'GeoCoordinates',
+          latitude: coords.latitude,
+          longitude: coords.longitude,
+        },
+        address: {
+          '@type': 'PostalAddress',
+          streetAddress: b.address,
+          addressLocality: b.shortName,
+          addressRegion: 'Maharashtra',
+          postalCode: b.pincode,
+          addressCountry: 'IN',
+        },
+      });
+    }
     graph.push({
       '@type': 'WebPage',
       name: page.seoTitle,

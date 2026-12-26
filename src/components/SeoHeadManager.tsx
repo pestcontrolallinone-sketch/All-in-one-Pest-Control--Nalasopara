@@ -85,8 +85,8 @@ export default function SeoHeadManager({
       document.head.appendChild(schemaEl);
     }
     schemaEl.textContent = JSON.stringify(jsonLd).replace(
-      /Pestcontrolallinone@gmail\.com/gi,
-      'Pestcontrolallinone\\u0040gmail.com'
+      /pestcontrolallinone@gmail\.com/gi,
+      'pestcontrolallinone\\u0040gmail.com'
     );
   }, [
     seoTitle,

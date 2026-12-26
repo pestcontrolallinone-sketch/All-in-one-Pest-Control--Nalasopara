@@ -6,15 +6,17 @@ interface SiteFooterProps {
 }
 
 const FOOTER_SERVICES = [
+  { label: 'Residential Pest Control', url: '/residential-pest-control/' },
+  { label: 'Commercial Pest Control', url: '/commercial-pest-control/' },
+  { label: 'Hotel & Restaurant Control', url: '/restaurant-hotel-pest-control/' },
+  { label: 'Housing Society Control', url: '/apartment-society-pest-control/' },
+  { label: 'Office & Shop Pest Control', url: '/office-shop-pest-control/' },
+  { label: 'Warehouse & Industrial', url: '/warehouse-industrial-pest-control/' },
   { label: 'Cockroach Pest Control', url: '/cockroach-pest-control/' },
   { label: 'Termite Control', url: '/termite-control/' },
   { label: 'Bed Bug Treatment', url: '/bed-bug-pest-control/' },
   { label: 'Rat & Rodent Control', url: '/rat-rodent-control/' },
   { label: 'Mosquito Control', url: '/mosquito-control/' },
-  { label: 'Residential Pest Control', url: '/residential-pest-control/' },
-  { label: 'Commercial Pest Control', url: '/commercial-pest-control/' },
-  { label: 'Bird Control Service', url: '/bird-control-service/' },
-  { label: 'Sanitation Service', url: '/sanitation-service/' },
   { label: 'Annual Maintenance (AMC)', url: '/annual-maintenance-contract/' },
 ];
 
@@ -46,9 +48,19 @@ const FOOTER_COMPANY_LINKS = [
 ];
 
 const FOOTER_PROFILES = SOCIAL_PROFILES.filter((s) =>
-  ['google_maps', 'google_reviews', 'justdial', 'indiamart', 'facebook', 'instagram', 'youtube', 'linkedin'].includes(
-    s.id
-  )
+  [
+    'google_maps',
+    'google_maps_vasai',
+    'google_maps_virar',
+    'google_maps_naigaon',
+    'google_reviews',
+    'justdial',
+    'indiamart',
+    'facebook',
+    'instagram',
+    'youtube',
+    'linkedin',
+  ].includes(s.id)
 );
 
 export default function SiteFooter({ onNavigate }: SiteFooterProps) {

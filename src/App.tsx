@@ -236,7 +236,21 @@ export default function App({ initialPath, initialRoute, eagerViews }: AppProps 
       {showChatbot && (
         <ErrorBoundary fallback={null}>
           <Suspense fallback={null}>
-            <LazyWhatsAppChatbot currentPath={routeState.path} />
+            <LazyWhatsAppChatbot
+              currentPath={routeState.path}
+              areaContext={
+                routeState.matchedPage
+                  ? {
+                      cityOrArea: routeState.matchedPage.locationMeta?.cityOrArea,
+                      dispatchType: routeState.matchedPage.locationMeta?.dispatchType,
+                      regionZone: routeState.matchedPage.locationMeta?.regionZone,
+                      primaryBranchId: routeState.matchedPage.primaryBranchId,
+                      commonPests: routeState.matchedPage.locationMeta?.commonPests,
+                      pageTitle: routeState.matchedPage.title,
+                    }
+                  : undefined
+              }
+            />
           </Suspense>
         </ErrorBoundary>
       )}

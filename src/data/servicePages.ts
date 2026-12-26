@@ -4,6 +4,7 @@ import {
   ServiceTemplateInput,
   buildServicePageRecord,
 } from './featuredServices';
+import { SECTOR_SERVICE_INPUTS } from './sectorServicePages';
 
 const REMAINING_SERVICE_INPUTS: ServiceTemplateInput[] = [
   {
@@ -492,9 +493,14 @@ const REMAINING_SERVICE_INPUTS: ServiceTemplateInput[] = [
           'Yes. We schedule commercial visits outside busy customer hours so food prep and retail billing continue smoothly.',
       },
       {
-        question: 'Do you provide written visit service records for facility audits?',
+        question: 'Do you provide written visit service records for FSSAI, HACCP, or ISO audits?',
         answer:
-          'Yes. Commercial clients and restaurants receive documented visit checklists noting treated areas, materials used, and structural hygiene observations.',
+          'Yes. Commercial clients, restaurants, and warehouses receive signed visit checklists documenting treated zones, CIBRC-approved materials used, numbered bait-station checks, and structural hygiene observations suitable for FSSAI/HACCP/ISO hygiene binders.',
+      },
+      {
+        question: 'How is commercial pest control AMC priced and what is the complaint response SLA?',
+        answer:
+          'Commercial rates depend on carpet area sq. ft., risk class (food vs office vs godown), and visit frequency—indicative market benchmarks start around ₹1–₹3+ per sq. ft. per visit cycle or custom annual packages starting from roughly ₹5,000/year for small outlets. Urgent callbacks inside our core belt target a 24–48 hour response SLA.',
       },
       {
         question: 'Can Vasai East MIDC and Sativali godowns book monthly rodent checks?',
@@ -1158,4 +1164,5 @@ const REMAINING_SERVICE_INPUTS: ServiceTemplateInput[] = [
 export const SERVICE_PAGES: PageRecord[] = [
   ...FEATURED_SERVICE_INPUTS,
   ...REMAINING_SERVICE_INPUTS,
+  ...SECTOR_SERVICE_INPUTS,
 ].map(buildServicePageRecord);

@@ -20,7 +20,7 @@ const MONTHS_SHORT = [
   'Dec',
 ];
 
-const SITE_EPOCH_MS = Date.UTC(2026, 11, 24); // 2026-12-24
+const SITE_EPOCH_MS = Date.UTC(2026, 11, 26); // 2026-12-26
 
 function hashRoute(str: string): number {
   let h = 2166136261;
@@ -50,8 +50,8 @@ export function formatIsoDateShort(iso: string): string {
 }
 
 const FIXED_PAGE_DATES: Record<string, { pub: string; mod: string }> = {
-  '/': { pub: '2025-11-12', mod: '2026-12-24' },
-  '/sitemap/': { pub: '2026-01-15', mod: '2026-12-24' },
+  '/': { pub: '2025-11-12', mod: '2026-12-26' },
+  '/sitemap/': { pub: '2026-01-15', mod: '2026-12-26' },
   '/branches/nalasopara/': { pub: '2025-11-18', mod: '2026-12-21' },
   '/branches/vasai/': { pub: '2025-11-22', mod: '2026-12-16' },
   '/branches/virar/': { pub: '2025-11-26', mod: '2026-12-11' },
@@ -69,15 +69,43 @@ const FIXED_PAGE_DATES: Record<string, { pub: string; mod: string }> = {
   '/owner-vivek-kumar-jha/': { pub: '2025-11-15', mod: '2026-12-09' },
   '/contact-us/': { pub: '2025-11-16', mod: '2026-12-18' },
   '/branches/': { pub: '2025-11-20', mod: '2026-12-22' },
-  '/pest-control-services/': { pub: '2026-01-12', mod: '2026-12-19' },
+  '/pest-control-services/': { pub: '2026-01-12', mod: '2026-12-26' },
   '/service-areas/': { pub: '2026-01-16', mod: '2026-12-23' },
   '/reviews/': { pub: '2026-02-02', mod: '2026-12-17' },
   '/faqs/': { pub: '2026-01-28', mod: '2026-12-12' },
-  '/blog/': { pub: '2026-02-10', mod: '2026-12-16' },
+  '/blog/': { pub: '2026-02-10', mod: '2026-12-25' },
   '/gallery/': { pub: '2026-02-14', mod: '2026-11-28' },
   '/our-process/': { pub: '2026-01-20', mod: '2026-11-21' },
   '/safety-guidelines/': { pub: '2026-01-24', mod: '2026-11-19' },
   '/offers/': { pub: '2026-02-05', mod: '2026-12-10' },
+  // 16 Dedicated Commercial & Residential Sector Pages — distinct staggered dates
+  '/cloud-kitchen-bakery-pest-control/': { pub: '2026-03-04', mod: '2026-12-25' },
+  '/hospital-clinic-pest-control/': { pub: '2026-03-11', mod: '2026-12-24' },
+  '/school-college-hostel-pest-control/': { pub: '2026-03-19', mod: '2026-12-22' },
+  '/factory-food-processing-pest-control/': { pub: '2026-03-27', mod: '2026-12-19' },
+  '/shopping-mall-supermarket-pest-control/': { pub: '2026-04-05', mod: '2026-12-15' },
+  '/bank-corporate-office-pest-control/': { pub: '2026-04-14', mod: '2026-12-13' },
+  '/banquet-marriage-hall-pest-control/': { pub: '2026-04-22', mod: '2026-12-08' },
+  '/gym-salon-spa-pest-control/': { pub: '2026-05-03', mod: '2026-12-04' },
+  '/lodge-guest-house-resort-pest-control/': { pub: '2026-05-12', mod: '2026-11-29' },
+  '/temple-community-hall-pest-control/': { pub: '2026-05-21', mod: '2026-11-24' },
+  '/flat-apartment-pest-control/': { pub: '2026-06-02', mod: '2026-12-21' },
+  '/bungalow-villa-pest-control/': { pub: '2026-06-11', mod: '2026-12-16' },
+  '/chawl-room-pest-control/': { pub: '2026-06-19', mod: '2026-12-09' },
+  '/kitchen-pest-control/': { pub: '2026-06-28', mod: '2026-12-05' },
+  '/bedroom-bathroom-pest-control/': { pub: '2026-07-06', mod: '2026-11-30' },
+  '/home-pest-control-amc/': { pub: '2026-07-15', mod: '2026-11-25' },
+  // 10 Blog Articles — zero publish/modified date collisions
+  '/blog/why-cockroach-gel-works-better-than-spray-in-indian-kitchens/': { pub: '2026-12-01', mod: '2026-12-24' },
+  '/blog/early-termite-warning-signs-in-vasai-virar-apartments/': { pub: '2026-12-03', mod: '2026-12-20' },
+  '/blog/bed-bug-inspection-and-two-visit-treatment-explained/': { pub: '2026-12-06', mod: '2026-12-22' },
+  '/blog/rat-and-mouse-entry-proofing-for-flats-and-shops/': { pub: '2026-12-09', mod: '2026-12-18' },
+  '/blog/pest-control-charges-and-cost-guide-mumbai-vasai-virar/': { pub: '2026-12-12', mod: '2026-12-25' },
+  '/blog/seasonal-pest-prevention-calendar-maharashtra-homes/': { pub: '2026-12-14', mod: '2026-12-23' },
+  '/blog/monsoon-mosquito-prevention-for-vasai-virar-societies/': { pub: '2026-11-04', mod: '2026-11-18' },
+  '/blog/new-flat-move-in-pest-control-nalasopara-naigaon/': { pub: '2026-11-10', mod: '2026-11-27' },
+  '/blog/commercial-pest-control-and-amc-checklist-for-restaurants-offices/': { pub: '2026-11-17', mod: '2026-12-07' },
+  '/blog/managing-ants-lizards-spiders-and-drain-flies-at-home/': { pub: '2026-11-23', mod: '2026-12-11' },
 };
 
 const CORE_SERVICE_SLUGS = new Set([

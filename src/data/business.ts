@@ -6,7 +6,7 @@ const ENV_SITE_URL =
   (typeof process !== 'undefined' ? process.env?.SITE_URL || process.env?.VITE_SITE_URL : undefined);
 
 export const CANONICAL_DOMAIN = (
-  ENV_SITE_URL || 'https://all-in-one-pest-control.ai.studio'
+  ENV_SITE_URL || 'https://allinonepestcontrolnallasopara.in'
 ).replace(/\/+$/, '');
 
 export const BUSINESS = {
@@ -16,8 +16,8 @@ export const BUSINESS = {
   ownershipNote: 'Sole owner – All four branches are under Vivek Kumar Jha',
   establishedYear: 2019,
   udyamRegistration: 'UDYAM-MH-17-0196761',
-  email: 'Pestcontrolallinone@gmail.com',
-  supportEmail: 'Pestcontrolallinone@gmail.com',
+  email: 'pestcontrolallinone@gmail.com',
+  supportEmail: 'pestcontrolallinone@gmail.com',
   domain: CANONICAL_DOMAIN,
   serviceHours: 'Open 24/7 (Monday – Sunday, 24 Hours)',
   regionSummary: 'Vasai-Virar, Nalasopara, Naigaon, Palghar, Thane & Mumbai Metropolitan Region',
@@ -341,6 +341,13 @@ export const SOCIAL_PROFILES: SocialProfile[] = [
     name: 'Google Profile – Nalasopara',
     handle: 'Maps & Directions · +91 7250384494',
     url: 'https://maps.app.goo.gl/o8poHV5SoXYBjDo77',
+  },
+  {
+    id: 'google_maps_vasai',
+    category: 'directory',
+    name: 'Google Profile – Vasai',
+    handle: 'Navghar-Manikpur, Vasai West · +91 85418 12412',
+    url: 'https://www.google.com/maps/search/?api=1&query=All+In+One+Pest+Control+Shree+Sai+Plaza+Near+Vartak+College+Road+Navghar+Manikpur+Vasai+West+Maharashtra+401202',
   },
   {
     id: 'google_maps_virar',

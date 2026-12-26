@@ -108,9 +108,17 @@ function buildHumanParagraphs(
 ): string[] {
   const isCore = loc.dispatchType === 'Same-Day Local Branch Dispatch';
   const primaryLandmark = loc.landmarks.split(',')[0].trim();
-  const pestA = (loc.commonPests[0] || 'kitchen cockroaches').toLowerCase();
-  const pestB = (loc.commonPests[1] || 'termites').toLowerCase();
-  const pestC = (loc.commonPests[2] || 'rodents').toLowerCase();
+  const shortPest = (raw: string | undefined, fallback: string) => {
+    const t = (raw || fallback)
+      .toLowerCase()
+      .replace(/inspection\s*&\s*clearance|wood\s*&\s*soil\s*barrier|gel\s*baiting|entry\s*proofing|treatment|control|management|fogging|services?/gi, '')
+      .replace(/\s+/g, ' ')
+      .trim();
+    return t || fallback;
+  };
+  const pestA = shortPest(loc.commonPests[0], 'kitchen cockroaches');
+  const pestB = shortPest(loc.commonPests[1], 'termites');
+  const pestC = shortPest(loc.commonPests[2], 'rodents');
   const place = getPlaceDisplay(loc.label, loc.parentCityName);
   const includesParent = labelIncludesParent(loc.label, loc.parentCityName);
   const placeParen = includesParent ? loc.label : `${loc.label} (${shortParentName(loc.parentCityName)})`;
@@ -129,6 +137,9 @@ function buildHumanParagraphs(
     `A small patch of mud on a bathroom doorframe or a few roaches behind the fridge in ${loc.label} is usually an early warning sign. Covering ${loc.housingProfile} near ${primaryLandmark}, our team handles pest concerns early before repair bills grow.`,
     `When neighbours share kitchen shafts and common balconies in ${placeParen}, one untreated pocket quickly spreads pests next door. Our crew works thoughtfully across ${loc.housingProfile} near ${loc.landmarks} to break that cycle.`,
     `No two flats in ${loc.label} behave the same way—a sunlit top-floor home near ${primaryLandmark} faces different pests than a damp ground-level room. We inspect ${loc.housingProfile} individually and explain every finding in plain English, Hindi, or Marathi.`,
+    `Across ${loc.label}, pest problems rarely start with uncleanliness—pipe joints, grocery cartons, and shifting ${shortParentName(loc.parentCityName)} seasons carry insects indoors. We inspect ${loc.housingProfile} near ${primaryLandmark} calmly and treat only what is actually active.`,
+    `Property owners near ${primaryLandmark} in ${placeParen} call our team when they want clear answers instead of sales talk. We walk through kitchens, wardrobes, and utility corners across ${loc.housingProfile} before sharing an upfront quote.`,
+    `If ants, roaches, or mud trails keep reappearing around ${loc.landmarks}, quick surface sprays rarely reach where colonies breed. Our ${branchName} crew serves ${loc.housingProfile} in ${loc.label} with methodical, low-odor care.`,
   ];
 
   const middles = [
@@ -142,6 +153,8 @@ function buildHumanParagraphs(
     `Wood damage from ${pestB} rarely shows on the surface until frames sound hollow. Checking lower skirting, bathroom door bottoms, and storage cabinets in ${loc.label} early helps protect expensive modular kitchens and wardrobes.`,
     `If you notice ${pestC} or droppings near kitchen corners or false ceilings, poison alone creates bad odors inside walls. We combine entry-gap proofing guidance with safe traps or locked bait boxes suited to ${loc.label} layouts.`,
     `Over-spraying rarely beats smart placement. Our crew maps warm motors, damp under-sink corners, and quiet loft edges inside ${loc.housingProfile}, applying measured doses right where pests travel and nest.`,
+    `In ${loc.label}, recurring ${pestA} and ${pestB} issues usually respond faster to steady observation than heavy fogging. By marking active droppings, egg capsules, and wood-dust trails first, we protect living areas cleanly.`,
+    `Every ${loc.housingProfile} layout around ${primaryLandmark} has distinct blind spots—under dishwashers, behind electrical boxes, and along terrace doors. Checking those quietly keeps your home fresher for longer.`,
   ];
 
   const closings = [
@@ -159,6 +172,8 @@ function buildHumanParagraphs(
       : `Our route crew covers ${loc.label} reliably on pre-confirmed timings so you never wait around all afternoon. Book directly with ${branchName} on ${branchPhone}.`,
     `Keep your ${loc.label} home or workplace calm and pest-free without strong fumes or confusing hidden fees. Reach ${branchName} directly at ${branchPhone} for a friendly chat and inspection quote.`,
     `Good pest control leaves you with peace of mind, not extra chores. Contact ${branchName} on ${branchPhone} (Mon–Sun, 24/7) to plan a neat, well-timed visit around ${primaryLandmark}.`,
+    `Our technicians explain every step inside ${loc.label} before starting, leave work areas tidy, and share practical maintenance notes after finishing. Speak directly to ${branchName} at ${branchPhone} anytime.`,
+    `For one-time relief or scheduled society upkeep near ${primaryLandmark}, ${branchName} gives you punctual arrivals and transparent pricing. Call or WhatsApp ${branchPhone} (open 24/7).`,
   ];
 
   const localInsights = [
@@ -170,13 +185,15 @@ function buildHumanParagraphs(
     `Serving ${loc.housingProfile} near ${primaryLandmark} teaches you what actually lasts in ${loc.label}. ${loc.localClimateNote} We focus on sealing key entry points alongside measured baiting so ${pestA} and ${pestC} stay under control.`,
     `What sets ${loc.label} apart locally? Around ${loc.landmarks}, ${loc.housingProfile} sit close to active drains and changing monsoon moisture. ${loc.localTip}`,
     `Whether managing a family flat, clinic, or ground-floor shop near ${primaryLandmark}, keeping ${pestA}, ${pestB}, and ${pestC} away calls for practical local maintenance. ${loc.localClimateNote}`,
+    `Looking closely at ${loc.housingProfile} around ${loc.landmarks} reveals how quickly ${pestA} and ${pestB} exploit damp plaster or warm appliance backs. Practical inspection catches those spots early before infestations spread.`,
+    `Across ${place}, seasonal shifts quickly change which pests move indoors—from monsoon termites near ${primaryLandmark} to dry-month rodents and ants. ${loc.localTip}`,
   ];
 
   return [
-    openers[hashText(`${loc.url}|op`) % openers.length],
-    localInsights[hashText(`${loc.url}|in`) % localInsights.length],
-    middles[hashText(`${loc.url}|md`) % middles.length],
-    closings[hashText(`${loc.url}|cl`) % closings.length],
+    openers[(hashText(`${loc.url}|op3`) + h) % openers.length],
+    localInsights[(hashText(`${loc.url}|in3`) + h) % localInsights.length],
+    middles[(hashText(`${loc.url}|md3`) + h) % middles.length],
+    closings[(hashText(`${loc.url}|cl3`) + h) % closings.length],
   ];
 }
 
@@ -270,6 +287,10 @@ function buildLocalityFaqs(
       question: `When can my family use the treated rooms in ${loc.label} again?`,
       answer: `Gel-treated kitchens stay usable right away. After termite drilling or two-visit bed bug care inside ${loc.housingProfile}, plan 2–4 hours of fresh air before normal use.`,
     },
+    {
+      question: `Do you use strong-smelling chemicals inside occupied ${loc.label} homes?`,
+      answer: `We prioritize CIB&RC-approved low-odor gel baits and measured crack applications around ${firstLandmark}, reserving wet treatments strictly for targeted structural spots with clear re-entry times.`,
+    },
   ];
 
   const q6Variants = [
@@ -281,14 +302,18 @@ function buildLocalityFaqs(
       question: `What local pest issue is most common around ${firstLandmark}, ${loc.label}?`,
       answer: `${loc.localClimateNote} Regular checks across ${loc.landmarks} help stop ${pestList} early before woodwork or kitchen hygiene suffers.`,
     },
+    {
+      question: `Can I combine multiple pest services in one visit in ${loc.label}?`,
+      answer: `Yes. Many ${loc.housingProfile} owners around ${firstLandmark} pair cockroach gel with termite checks, rodent proofing, or balcony pigeon netting in a single scheduled slot.`,
+    },
   ];
 
-  const q1 = q1Variants[hashText(`${loc.url}|q1`) % q1Variants.length];
-  const q2 = q2Variants[hashText(`${loc.url}|q2`) % q2Variants.length];
-  const q3 = q3Variants[hashText(`${loc.url}|q3`) % q3Variants.length];
-  const q4 = q4Variants[hashText(`${loc.url}|q4`) % q4Variants.length];
-  const q5 = q5Variants[hashText(`${loc.url}|q5`) % q5Variants.length];
-  const q6 = q6Variants[hashText(`${loc.url}|q6`) % q6Variants.length];
+  const q1 = q1Variants[hashText(`${loc.url}|q1b`) % q1Variants.length];
+  const q2 = q2Variants[hashText(`${loc.url}|q2b`) % q2Variants.length];
+  const q3 = q3Variants[hashText(`${loc.url}|q3b`) % q3Variants.length];
+  const q4 = q4Variants[hashText(`${loc.url}|q4b`) % q4Variants.length];
+  const q5 = q5Variants[hashText(`${loc.url}|q5b`) % q5Variants.length];
+  const q6 = q6Variants[hashText(`${loc.url}|q6b`) % q6Variants.length];
 
   return hashText(`${loc.url}|ord`) % 2 === 0 ? [q1, q2, q4, q3, q5, q6] : [q1, q4, q2, q6, q3, q5];
 }
@@ -308,11 +333,22 @@ export const LOCALITY_PAGES: PageRecord[] = MICRO_LOCALITIES.map((loc, idx) => {
     .filter((s) => s.length >= 3 && s.length <= 40);
 
   const siblings = (SIBLINGS_BY_CITY[loc.parentCityId] || []).filter((s) => s.url !== loc.url);
-  const neighborLinks = siblings.slice(idx % Math.max(1, siblings.length), (idx % Math.max(1, siblings.length)) + 5);
-  if (neighborLinks.length < 5 && siblings.length > 0) {
-    for (const s of siblings) {
-      if (neighborLinks.length >= 5) break;
-      if (!neighborLinks.some((n) => n.url === s.url)) neighborLinks.push(s);
+  let neighborLinks: MicroLocalityDef[] = [];
+  if (loc.parentCityId === 'maharashtra' && siblings.length > 0) {
+    neighborLinks = [...siblings]
+      .sort((a, b) => {
+        const da = (a.lat - loc.lat) ** 2 + (a.lng - loc.lng) ** 2;
+        const db = (b.lat - loc.lat) ** 2 + (b.lng - loc.lng) ** 2;
+        return da - db;
+      })
+      .slice(0, 5);
+  } else {
+    neighborLinks = siblings.slice(idx % Math.max(1, siblings.length), (idx % Math.max(1, siblings.length)) + 5);
+    if (neighborLinks.length < 5 && siblings.length > 0) {
+      for (const s of siblings) {
+        if (neighborLinks.length >= 5) break;
+        if (!neighborLinks.some((n) => n.url === s.url)) neighborLinks.push(s);
+      }
     }
   }
   const neighborListText =
@@ -361,7 +397,7 @@ export const LOCALITY_PAGES: PageRecord[] = MICRO_LOCALITIES.map((loc, idx) => {
     `Operating since 2019 (UDYAM-MH-17-0196761), All In One Pest Control dispatches permanent technicians to ${place}—covering ${loc.landmarks}—for cockroach, termite, bed bug, rat, mosquito, bird netting, and sanitation needs on ${branch.phone}.`,
     `Looking for safe pest control in ${place}? ${branch.name} (${branch.phone}) serves ${loc.housingProfile} around ${loc.landmarks} 24/7. Local advice: ${loc.localTip}`,
     `All In One Pest Control covers ${loc.landmarks} in ${place} via ${loc.dispatchType.toLowerCase()} (${branch.phone}). Led directly by Vivek Kumar Jha, we prioritize odorless solutions suited for occupied families, societies, and commercial spaces.`,
-  ][hashText(`${loc.url}|aeo`) % 6];
+  ][hashText(`${loc.url}|aeo2`) % 6];
 
   const coverageParagraphs = [
     `Our trained local crew covers ${loc.landmarks} in ${loc.label} without third-party contractors, alongside neighboring pockets including ${neighborListText}.`,
@@ -528,7 +564,7 @@ export const LOCALITY_PAGES: PageRecord[] = MICRO_LOCALITIES.map((loc, idx) => {
       `Honest upfront inspection quotes with zero unrealistic "lifetime" claims.`,
     ],
     technicalSeoNotes: [
-      `Canonical URL: https://all-in-one-pest-control.ai.studio${loc.url}`,
+      `Canonical URL: https://allinonepestcontrolnallasopara.in${loc.url}`,
       `Schema: BreadcrumbList (4-level) + Service + LocalBusiness + HowTo + Table + FAQPage + SpeakableSpecification`,
     ],
     images: [primaryImage],

@@ -171,10 +171,10 @@ const LOCATION_SEEDS: LocationSeed[] = [
     localTip:
       'Headquartered right inside Yashvant Viva Township on Alkapuri Road (+91 7250384494), our local crew dispatches rapidly to both Nalasopara East and Nalasopara West—seal sink drain collars and inspect used furniture before moving.',
     imageKey: 'areaNalasoparaSociety',
-    customSeoTitle: 'Pest Control Nalasopara East & West | All In One',
+    customSeoTitle: 'Pest Control Nalasopara | Home, Hotel & Society AMC',
     customMetaDescription:
-      'Pest control in Nalasopara East & West for cockroach, termite, bed bug & rodents. Same-day HQ at Yashvant Viva (+91 7250384494), Achole, Tulinj & Sri Prastha.',
-    customH1: 'Pest Control in Nalasopara (East & West) — Same-Day Local Service',
+      'Residential & commercial pest control in Nalasopara East & West for homes, flats, hotels & society AMC. 24/7 HQ at Yashvant Viva (+91 7250384494).',
+    customH1: 'Residential & Commercial Pest Control Services in Nalasopara',
     customParagraphs: [
       'From busy Nalasopara East townships like Yashvant Viva, Achole Road, Tulinj Road, Central Park, Moregaon, Oswal Nagari, Santosh Bhuvan, and Pelhar to established Nalasopara West neighborhoods like Sri Prastha, Patankar Park, Nilemore, Sopara Gaon, Samel Pada, and Panchal Nagar, our headquarters sits right inside Nalasopara East for rapid same-day arrival.',
       'Across Nalasopara apartments and shops, German cockroaches settle quickly inside modular kitchen hinges, concealed termites hollow out bathroom door chaukhats, bed bugs hide in box-bed seams, and rodents climb exterior riser pipes. We diagnose the root entry path first instead of relying on smelly guesswork sprays.',
@@ -206,10 +206,10 @@ const LOCATION_SEEDS: LocationSeed[] = [
     localTip:
       'Served directly from our Vasai Branch at Office No. 12, Shree Sai Plaza, Near Vartak College Road, Vasai West (+91 85418 12412) with zero outstation charges.',
     imageKey: 'locVasai',
-    customSeoTitle: 'Pest Control Vasai East & West | All In One Pest Control',
+    customSeoTitle: 'Pest Control Vasai | Home, Hotel & Industrial AMC',
     customMetaDescription:
-      'Pest control in Vasai East & West for cockroach, termite, bed bug & rodents. Local branch near Vartak College (+91 85418 12412), Evershine, Sativali & Waliv.',
-    customH1: 'Pest Control in Vasai (East & West) — Verified Local Branch',
+      'Residential & commercial pest control in Vasai East & West for homes, hotels, societies & factories. Branch near Vartak College (+91 85418 12412).',
+    customH1: 'Residential & Commercial Pest Control Services in Vasai',
     extraImages: buildCityWorkGallery('vasai', 'Vasai', true, 1, 'locVasai'),
     extraInternalLinks: [
       { label: 'Vasai Branch Office (Shree Sai Plaza)', url: '/branches/vasai/' },
@@ -236,10 +236,10 @@ const LOCATION_SEEDS: LocationSeed[] = [
     localTip:
       'Direct same-day dispatch operates from our Virar East Branch at Flat No. 110, Vrindavan Complex, Sahakar Nagar (+91 9031384494) for both East and Global City / West pockets.',
     imageKey: 'locVirarWest',
-    customSeoTitle: 'Pest Control Virar East & West | All In One Pest Control',
+    customSeoTitle: 'Pest Control Virar | Home, Society & Hotel AMC',
     customMetaDescription:
-      'Pest control in Virar East & West for cockroach, termite, bed bug & mosquito. Branch at Sahakar Nagar (+91 9031384494), Global City, Bolinj, Agashi & Arnala.',
-    customH1: 'Pest Control in Virar (East & West) — Global City & Local Hub',
+      'Residential & commercial pest control in Virar East & West for flats, societies, hotels & shops. Branch at Sahakar Nagar (+91 9031384494), Global City & Bolinj.',
+    customH1: 'Residential & Commercial Pest Control Services in Virar',
     extraImages: buildCityWorkGallery('virar', 'Virar', false, 2, 'locVirarWest'),
     extraInternalLinks: [
       { label: 'Virar Branch Office (Sahakar Nagar)', url: '/branches/virar/' },
@@ -266,10 +266,10 @@ const LOCATION_SEEDS: LocationSeed[] = [
     localTip:
       'Walk-in and same-day dispatch operate straight from Shop No. 12, Rashmi Star City Commercial Wing near Naigaon Station East (+91 9650816145).',
     imageKey: 'locNaigaon',
-    customSeoTitle: 'Pest Control Naigaon East & West | All In One Pest Control',
+    customSeoTitle: 'Pest Control Naigaon | Home & Commercial AMC',
     customMetaDescription:
-      'Pest control in Naigaon East & West for cockroach, termite, bed bug & rodents. Branch at Rashmi Star City (+91 9650816145), Sunteck WestWorld & Juchandra.',
-    customH1: 'Pest Control in Naigaon (East & West) — Township & Home Specialists',
+      'Residential & commercial pest control in Naigaon East & West for flats, townships, hotels & shops. Branch at Rashmi Star City (+91 9650816145).',
+    customH1: 'Residential & Commercial Pest Control Services in Naigaon',
     extraImages: buildCityWorkGallery('naigaon', 'Naigaon', false, 3, 'locNaigaon'),
     extraInternalLinks: [
       { label: 'Naigaon Branch Office (Rashmi Star City)', url: '/branches/naigaon/' },
@@ -827,8 +827,8 @@ const LOCATION_SEEDS: LocationSeed[] = [
     localTip:
       'Direct Ghodbunder Road access enables prompt scheduled visits for flats and society AMCs across Hiranandani Estate and Majiwada.',
     imageKey: 'areaThaneCorridor',
-    customSeoTitle: 'Pest Control Thane West & East | All In One',
-    customH1: 'Pest Control in Thane West & East — Ghodbunder Road & Society Care',
+    customSeoTitle: 'Pest Control Thane | Home, Society & Office AMC',
+    customH1: 'Residential & Commercial Pest Control Services in Thane',
     extraImages: buildCityWorkGallery('thane', 'Thane', false, 4, 'areaThaneCorridor'),
     extraInternalLinks: [
       { label: 'Pest Control Mulund', url: '/pest-control-mulund/' },
@@ -881,8 +881,8 @@ const LOCATION_SEEDS: LocationSeed[] = [
     localTip:
       'All Mumbai residential and commercial inspections are confirmed in advance via Call or WhatsApp on +91 7250384494 with zero surprise pricing.',
     imageKey: 'areaMumbaiSuburb',
-    customSeoTitle: 'Pest Control Mumbai East & West Suburbs | All In One',
-    customH1: 'Pest Control in Mumbai — Scheduled Home & Commercial Suburb Service',
+    customSeoTitle: 'Pest Control Mumbai | Home, Hotel & Commercial AMC',
+    customH1: 'Residential & Commercial Pest Control Services in Mumbai',
     extraImages: buildCityWorkGallery('mumbai', 'Mumbai', false, 6, 'areaMumbaiSuburb'),
     extraInternalLinks: [
       { label: 'Pest Control Andheri', url: '/pest-control-andheri/' },
@@ -1312,8 +1312,24 @@ function buildLocationKeywordPack(
           ]
       : []),
     `Residential Pest Control ${shortArea}`,
+    `Home Pest Control ${shortArea}`,
+    `House Pest Control ${shortArea}`,
+    `Flat Pest Control ${shortArea}`,
+    `1RK 1BHK 2BHK 3BHK Pest Control ${shortArea}`,
+    `Bungalow & Villa Pest Control ${shortArea}`,
+    `Home Pest Control AMC ${shortArea}`,
     `Commercial Pest Control ${shortArea}`,
+    `Commercial Pest Control AMC ${shortArea}`,
+    `Hotel Pest Control ${shortArea}`,
+    `Restaurant & Cloud Kitchen Pest Control ${shortArea}`,
+    `Housing Society Pest Control ${shortArea}`,
+    `Society Pest Control AMC ${shortArea}`,
+    `Office & Shop Pest Control ${shortArea}`,
+    `Warehouse & Godown Pest Control ${shortArea}`,
+    `Factory & Industrial Pest Control ${shortArea}`,
+    `Hospital Clinic & School Pest Control ${shortArea}`,
     `Cockroach Pest Control ${shortArea}`,
+    `Cockroach Gel Treatment ${shortArea}`,
     `Termite Control ${shortArea}`,
     `Deemak Treatment ${shortArea}`,
     `Bed Bug Control ${shortArea}`,
@@ -1321,9 +1337,10 @@ function buildLocationKeywordPack(
     `Rat Rodent Control ${shortArea}`,
     `Chuha Control ${shortArea}`,
     `Mosquito Control ${shortArea}`,
+    `Ant Lizard Spider Fly Control ${shortArea}`,
     `Bird Control & Pigeon Net ${shortArea}`,
     `Sanitation Service ${shortArea}`,
-    `Pest Control AMC ${shortArea}`,
+    `Monthly Quarterly Yearly Pest Control Contract ${shortArea}`,
     `Best Pest Control ${shortArea}`,
     `Odorless Pest Control ${shortArea}`,
   ]);
@@ -1334,13 +1351,19 @@ function buildLocationKeywordPack(
 
   const ltSet = new Set<string>([
     `best pest control service in ${loc.cityOrArea} near me`,
-    `24/7 pest control in ${shortArea} near me`,
+    `24/7 residential and commercial pest control in ${shortArea}`,
+    `home pest control price for 1bhk 2bhk 3bhk flat in ${shortArea}`,
+    `residential pest control amc for home and apartment in ${shortArea}`,
+    `commercial pest control contract and amc in ${shortArea}`,
+    `hotel restaurant and commercial kitchen pest control amc in ${shortArea}`,
+    `housing society annual pest control contract in ${shortArea}`,
+    `office shop warehouse factory pest control contract in ${shortArea}`,
+    `hospital clinic school pest control service in ${shortArea}`,
     `cockroach gel treatment in ${shortArea}${isTwin ? ' east and west' : ''}`,
     `anti termite treatment cost in ${shortArea}${isTwin ? ' east and west' : ''}`,
     `bed bug treatment near me in ${shortArea}${isTwin ? ' east and west' : ''}`,
     `rodent and rat control service in ${shortArea}`,
     `pigeon net and bird control service in ${shortArea}`,
-    `home and society pest control amc in ${shortArea}`,
     ...(isTwin && cityId !== 'kalyan-dombivli'
       ? [
           `best pest control in ${shortArea} east near me`,
@@ -1439,15 +1462,9 @@ export const CONSOLIDATED_CITY_ALIASES: Record<string, string> = {
   '/pest-control-wakad/': '/pest-control-pune/',
   '/pest-control-hinjewadi/': '/pest-control-pune/',
   '/pest-control-baner/': '/pest-control-pune/',
-  '/pest-control-aurangabad/': '/pest-control-maharashtra/',
-  '/pest-control-chhatrapati-sambhajinagar/': '/pest-control-maharashtra/',
-  '/pest-control-kolhapur/': '/pest-control-maharashtra/',
-  '/pest-control-solapur/': '/pest-control-maharashtra/',
-  '/pest-control-sangli/': '/pest-control-maharashtra/',
-  '/pest-control-satara/': '/pest-control-maharashtra/',
-  '/pest-control-ahmednagar/': '/pest-control-maharashtra/',
-  '/pest-control-ahilyanagar/': '/pest-control-maharashtra/',
-  '/pest-control-alibaug/': '/pest-control-maharashtra/',
+  '/pest-control-aurangabad/': '/pest-control-chhatrapati-sambhajinagar/',
+  '/pest-control-ahmednagar/': '/pest-control-ahilyanagar/',
+  '/pest-control-osmanabad/': '/pest-control-dharashiv/',
 };
 
 function hashSlug(str: string): number {
@@ -1777,6 +1794,223 @@ export const LOCATION_PAGES: PageRecord[] = LOCATION_SEEDS.map((loc, idx) => {
         `Dedicated route technicians cover ${shortArea} on confirmed scheduled appointments managed by ${branch.name} (${branch.phone})—supporting weekday mornings, evenings, and Sunday slots transparently.`,
       ];
 
+  const landmarksArr = loc.landmarks
+    .split(/[,&]/)
+    .map((s) => s.trim())
+    .filter(Boolean);
+  const altLandmark = landmarksArr[1] || primaryLandmark;
+  const pick = <T,>(arr: T[], salt: string): T => arr[hashSlug(`${loc.url}|${salt}`) % arr.length];
+
+  const resSection = {
+    h2: pick(
+      [
+        `Residential Pest Control in ${shortArea} for Homes, Flats & Bungalows`,
+        `Home, 1RK to 4BHK & Villa Pest Care Across ${shortArea}`,
+        `Apartment, Kitchen & Family Home Treatments in ${loc.cityOrArea}`,
+        `House, Chawl & Flat Protection for ${shortArea} Families`,
+        `Domestic Pest Solutions Around ${primaryLandmark} & ${shortArea}`,
+        `Safe Residential Services for ${shortArea} Apartments & Houses`,
+      ],
+      'rh2'
+    ),
+    paragraphs: [
+      pick(
+        [
+          `Families around ${primaryLandmark} and ${altLandmark} rely on our crew for 1RK, 1BHK, 2BHK, 3BHK, 4BHK, duplex flats, bungalows, villas, and chawl rooms in ${shortArea}. Low-odor gel and targeted barriers fit busy daily schedules.`,
+          `From compact rooms near ${altLandmark} to multi-bedroom apartments, houses, and independent villas across ${loc.cityOrArea}, we treat ${loc.commonPests[0]?.toLowerCase() || 'household pests'} at nesting spots without harsh lingering smell.`,
+          `Residents in ${shortArea} receive calm, room-by-room home pest visits covering rented flats, family bungalows, duplexes, and chawl units—with upfront flat-size pricing confirmed prior to arrival.`,
+          `Whether moving into a new flat near ${primaryLandmark} or maintaining an older house in ${shortArea}, our residential team schedules discreet visits suited to kids, seniors, and pets.`,
+          `Homeowners throughout ${loc.cityOrArea} book one-time relief or yearly maintenance for kitchens, bedrooms, bathrooms, balconies, and terraces with clear pre-visit guidance.`,
+        ],
+        'rp'
+      ),
+    ],
+    h3Sections: [
+      {
+        h3: pick(
+          [
+            `Living Spaces Covered Across ${shortArea}`,
+            `Room-by-Room Home Care in ${shortArea}`,
+            `Domestic Zones We Protect in ${loc.cityOrArea}`,
+            `Key Home Areas Treated Around ${primaryLandmark}`,
+          ],
+          'rh3a'
+        ),
+        body: pick(
+          [
+            `Every flat and house appointment in ${shortArea} inspects nesting gaps across living zones:`,
+            `Practical low-odor care tailored to ${loc.housingProfile}:`,
+            `Targeted residential methods matched to each room around ${altLandmark}:`,
+          ],
+          'rbod'
+        ),
+        bullets: [
+          pick(
+            [
+              `${shortArea} kitchens & sinks: odorless cockroach gel, ant line care & drain collar checks`,
+              `Modular kitchens & pantries in ${shortArea}: slow-transfer cockroach gel with no utensil unloading`,
+              `Cooking zones around ${primaryLandmark}: targeted gel dots, fly hygiene & sink pipe proofing`,
+              `Kitchen cabinets & gas-stove corners: low-odor roach, ant & silverfish protection`,
+            ],
+            'rb1'
+          ),
+          pick(
+            [
+              `Bedrooms, box-beds & sofas: planned two-visit bed bug care for ${shortArea} flats`,
+              `Sleeping quarters & mattresses: thorough bed bug seam treatment and follow-up visit`,
+              `Bedrooms & luggage storage near ${altLandmark}: careful khatmal checks and wood inspection`,
+              `Living rooms, curtains & bed frames: discreet bed bug and spider control`,
+            ],
+            'rb2'
+          ),
+          pick(
+            [
+              `Bathrooms, chaukhats & wardrobes: 6mm anti-termite drilling across ${shortArea}`,
+              `Door frames, lofts & skirting edges: damp-zone termite (deemak) protection`,
+              `Washrooms & duct shafts in ${loc.cityOrArea}: drain fly, lizard, spider & rodent sealing`,
+              `Wooden cupboards & bathroom frames: concealed termite barrier work around ${primaryLandmark}`,
+            ],
+            'rb3'
+          ),
+          pick(
+            [
+              `Balconies, terraces & home gardens: mosquito, lizard & bird netting options`,
+              `Exterior walls, villa gardens & window sills: seasonal mosquito, fly & rat proofing`,
+              `Terrace water edges & utility balconies in ${shortArea}: larvicide and pigeon mesh`,
+              `Duplex stairs, chawl corridors & compound gardens: rodent and mosquito checks`,
+            ],
+            'rb4'
+          ),
+        ],
+      },
+      {
+        h3: pick(
+          [
+            `Home Pest Control Charges & AMC in ${shortArea}`,
+            `Yearly Residential AMC Plans for ${loc.cityOrArea}`,
+            `Flat-Wise Pricing & Annual Home Care in ${shortArea}`,
+            `Transparent Domestic Quotes Around ${primaryLandmark}`,
+          ],
+          'rh3b'
+        ),
+        body: pick(
+          [
+            `Pricing for 1RK, 1BHK, 2BHK, 3BHK, 4BHK flats, bungalows, or villas in ${shortArea} depends strictly on room count and pest type. Pick a single treatment or yearly Home AMC via ${branch.phone}.`,
+            `Send your flat layout in ${loc.cityOrArea} on WhatsApp (${branch.phone}) for an upfront quote—or lock in quarterly Residential Pest Control AMC covering kitchens, bedrooms, and washrooms.`,
+            `Families around ${altLandmark} save on repeat call-outs by opting for annual Home & Apartment Pest Control AMC scheduled directly with ${branch.shortName} (${branch.phone}).`,
+            `Zero hidden charges for ${shortArea} residents: single-visit rates and yearly home contracts are shared clearly in writing before dispatch on ${branch.phone}.`,
+          ],
+          'ramc'
+        ),
+      },
+    ],
+  };
+
+  const comSection = {
+    h2: pick(
+      [
+        `Commercial Pest Control & AMC in ${shortArea} — Hotels, Societies & Offices`,
+        `Business, Hospitality & Society Contracts Across ${shortArea}`,
+        `Monthly, Quarterly & Yearly Commercial Service in ${loc.cityOrArea}`,
+        `Industrial, Kitchen & Institutional Pest Care Around ${primaryLandmark}`,
+        `Commercial Contracts for ${shortArea} Shops, Warehouses & Clinics`,
+        `Documented Commercial Pest Management in ${shortArea}`,
+      ],
+      'ch2'
+    ),
+    paragraphs: [
+      pick(
+        [
+          `Commercial sites in ${loc.cityOrArea} get the exact same priority as homes. Owners and managing committees around ${primaryLandmark} book monthly, quarterly, or yearly AMC visits with written service logs ready for inspections.`,
+          `Hotels, restaurants, housing societies, and factories near ${altLandmark} need steady prevention rather than harsh one-off sprays. Our team handles quiet early-morning or late-night slots across ${shortArea}.`,
+          `Shared delivery bays and drainage lines spread pests quickly inside ${shortArea} commercial buildings. We work directly with facility managers and secretaries—never passing contracts to unknown third parties.`,
+          `From busy food counters around ${primaryLandmark} to dry stock godowns and corporate offices in ${shortArea}, our commercial crew delivers scheduled IPM visits backed by clear station maps.`,
+          `Equal focus on business and housing committees keeps ${loc.cityOrArea} compliant: we document every inspection, chemical dilution note, and follow-up date on ${branch.phone}.`,
+        ],
+        'cp'
+      ),
+    ],
+    h3Sections: [
+      {
+        h3: pick(
+          [
+            `Commercial Properties Served in ${shortArea}`,
+            `Key Business Sectors Covered in ${loc.cityOrArea}`,
+            `Premises Under ${shortArea} Commercial AMC`,
+            `Industries & Venues Supported Around ${altLandmark}`,
+          ],
+          'ch3a'
+        ),
+        body: pick(
+          [
+            `Scheduled after-hours or daytime service across all ${shortArea} business categories:`,
+            `Tailored visit frequency based on footfall, storage risk, and hygiene rules:`,
+            `Local AMC coverage supporting hospitality, housing, retail, industrial, and public sites:`,
+          ],
+          'cbod'
+        ),
+        bullets: [
+          pick(
+            [
+              `Hospitality & dining in ${shortArea}: hotels, lodges, resorts, restaurants, cafes, bars, bakeries, food courts & cloud kitchens`,
+              `Food & stay near ${primaryLandmark}: commercial kitchens, guest houses, hotels, bars, bakeries, cloud kitchens & restaurants`,
+              `Dining & lodging across ${loc.cityOrArea}: resorts, lodges, cafes, food courts, commercial kitchens & hotel AMCs`,
+              `Kitchen & hospitality venues: restaurants, cloud kitchens, bakeries, bars, guest houses, cafes & resorts in ${shortArea}`,
+            ],
+            'cb1'
+          ),
+          pick(
+            [
+              `Societies & retail in ${shortArea}: housing societies, apartment buildings, offices, shops, showrooms, malls & supermarkets`,
+              `Committees & trade around ${altLandmark}: residential societies, commercial complexes, banks, showrooms, supermarkets & offices`,
+              `Corporate & society hubs: multi-wing buildings, shopping malls, offices, retail shops & housing society AMCs in ${shortArea}`,
+              `Offices, retail & housing: apartment societies, shops, banks, malls, supermarkets & commercial complexes`,
+            ],
+            'cb2'
+          ),
+          pick(
+            [
+              `Storage & plants in ${shortArea}: warehouses, godowns, factories, industrial units & food processing floors`,
+              `Industrial & logistics near ${primaryLandmark}: godowns, factories, workshops, packaging warehouses & food processing units`,
+              `Manufacturing & bulk storage: industrial estates, warehouses, godowns & food processing facilities in ${loc.cityOrArea}`,
+              `Warehouses & factories: locked rodent bait stations and perimeter pest barriers for ${shortArea} industry`,
+            ],
+            'cb3'
+          ),
+          pick(
+            [
+              `Care, schools & venues in ${shortArea}: hospitals, clinics, pharmacies, schools, colleges, hostels, gyms, salons, spas, cinemas, banquet & marriage halls, and temples`,
+              `Public institutions near ${altLandmark}: clinics, medical stores, hospitals, colleges, schools, hostels, banks, gyms, spas, cinema & banquet halls, and temples`,
+              `Healthcare & community halls: hospitals, medical stores, schools, hostels, salons, gyms, marriage halls, cinemas & temples in ${shortArea}`,
+              `Civic & service buildings: medical clinics, schools, colleges, hostels, salons, spas, gyms, banquet halls, marriage halls & temples`,
+            ],
+            'cb4'
+          ),
+        ],
+      },
+      {
+        h3: pick(
+          [
+            `Commercial Contract & AMC Quotation in ${shortArea}`,
+            `Audit Logs & Flexible Visit Schedules for ${loc.cityOrArea}`,
+            `Monthly, Quarterly & Yearly Contracts Around ${primaryLandmark}`,
+            `Get a Written Commercial Quote in ${shortArea}`,
+          ],
+          'ch3b'
+        ),
+        body: pick(
+          [
+            `Choose monthly kitchen gel, quarterly general pest spray, rodent station servicing, termite barriers, mosquito control, or ULV disinfection—written AMC quotes issued via ${branch.phone}.`,
+            `Share your premises type, floor area, and preferred quiet hours in ${shortArea} on WhatsApp (${branch.phone}) to receive a tailored Commercial Pest Control Contract proposal.`,
+            `Every contract visit in ${loc.cityOrArea} records inspected zones, rodent bait logs, and next service dates to keep hotel, restaurant, society, hospital, and school audits straightforward.`,
+            `Society secretaries, business owners, and facility heads around ${altLandmark} get direct AMC support from ${branch.shortName} on ${branch.phone} with zero call-center delays.`,
+          ],
+          'camc'
+        ),
+      },
+    ],
+  };
+
   const sections = [
     {
       h2: h2SetA[hashSlug(`${loc.url}|h2a`) % h2SetA.length],
@@ -1793,6 +2027,8 @@ export const LOCATION_PAGES: PageRecord[] = LOCATION_SEEDS.map((loc, idx) => {
         },
       ],
     },
+    resSection,
+    comSection,
     {
       h2: h2SetB[hashSlug(`${loc.url}|h2b`) % h2SetB.length],
       paragraphs: [oversightIntros[hashSlug(`${loc.url}|over`) % oversightIntros.length]],
@@ -1817,12 +2053,17 @@ export const LOCATION_PAGES: PageRecord[] = LOCATION_SEEDS.map((loc, idx) => {
 
   const baseLinks = [
     ...(loc.extraInternalLinks || []),
+    { label: 'Residential Pest Control', url: '/residential-pest-control/' },
+    { label: 'Commercial Pest Control', url: '/commercial-pest-control/' },
+    { label: 'Hotel & Restaurant Pest Control', url: '/restaurant-hotel-pest-control/' },
+    { label: 'Housing Society Pest Control', url: '/apartment-society-pest-control/' },
+    { label: 'Office & Shop Pest Control', url: '/office-shop-pest-control/' },
+    { label: 'Warehouse & Industrial Care', url: '/warehouse-industrial-pest-control/' },
+    { label: 'Annual Maintenance Contracts (AMC)', url: '/annual-maintenance-contract/' },
     { label: 'Cockroach Pest Control', url: '/cockroach-pest-control/' },
     { label: 'Termite Control', url: '/termite-control/' },
     { label: 'Bed Bug Treatment', url: '/bed-bug-pest-control/' },
     { label: 'Rat & Rodent Control', url: '/rat-rodent-control/' },
-    { label: 'Residential Pest Control', url: '/residential-pest-control/' },
-    { label: 'Commercial Pest Control', url: '/commercial-pest-control/' },
     { label: 'All Service Areas & Cities', url: '/service-areas/' },
     { label: `${branch.shortName} Branch Details`, url: `/branches/${loc.primaryBranchId}/` },
   ];
@@ -1893,7 +2134,7 @@ export const LOCATION_PAGES: PageRecord[] = LOCATION_SEEDS.map((loc, idx) => {
     primaryKeyword: loc.customPrimaryKeyword || `Pest Control ${loc.cityOrArea}`,
     secondaryKeywords: keywordPack.secondaryKeywords,
     longTailKeywords: keywordPack.longTailKeywords,
-    h1: loc.customH1 || `Pest Control in ${loc.cityOrArea} — Residential & Commercial Services`,
+    h1: loc.customH1 || `Residential & Commercial Pest Control Services in ${loc.cityOrArea}`,
     leadSummary:
       loc.customLeadSummary ||
       `Dedicated home, society, and commercial pest protection across ${loc.cityOrArea} (${loc.landmarks})—${loc.dispatchType.toLowerCase()} managed by ${branch.name} (${branch.phone}), open 24/7.`,
@@ -1909,7 +2150,7 @@ export const LOCATION_PAGES: PageRecord[] = LOCATION_SEEDS.map((loc, idx) => {
       `Verified dispatch phone: ${branch.phone} (${branch.name}).`,
     ],
     technicalSeoNotes: [
-      `Canonical URL: https://all-in-one-pest-control.ai.studio${loc.url}`,
+      `Canonical URL: https://allinonepestcontrolnallasopara.in${loc.url}`,
       `Schema: BreadcrumbList + Service + LocalBusiness & HomeAndConstructionBusiness areaServed (${loc.cityOrArea}) + ImageObject + HowTo + SpeakableSpecification + FAQPage`,
     ],
     images: [primaryImage, ...extraImages],

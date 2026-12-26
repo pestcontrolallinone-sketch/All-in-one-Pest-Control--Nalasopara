@@ -105,7 +105,7 @@ function buildRenderedHtml(
   const canonicalFull = `${domain}${seo.canonical}`;
   const safeJsonLd = JSON.stringify(seo.jsonLd)
     .replace(/</g, '\\u003c')
-    .replace(/Pestcontrolallinone@gmail\.com/gi, 'Pestcontrolallinone\\u0040gmail.com');
+    .replace(/pestcontrolallinone@gmail\.com/gi, 'pestcontrolallinone\\u0040gmail.com');
   const icbmValue = seo.geoPosition.replace(';', ', ');
 
   let pageHtml = preparedTemplateHtml;
@@ -297,7 +297,7 @@ async function run() {
   const domain = (
     process.env.SITE_URL ||
     process.env.VITE_SITE_URL ||
-    'https://all-in-one-pest-control.ai.studio'
+    'https://allinonepestcontrolnallasopara.in'
   ).replace(/\/+$/, '');
   const trackingTags = buildOptionalTrackingTags();
 

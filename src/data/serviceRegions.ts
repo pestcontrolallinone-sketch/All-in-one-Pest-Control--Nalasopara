@@ -22,8 +22,8 @@ export interface ServiceRegionDef {
 }
 
 export const REGION_GROUP_TABS: { id: 'all' | RegionGroupId; label: string }[] = [
-  { id: 'all', label: 'All 31 Regions (City Landing Pages)' },
-  { id: 'vasai-virar-core', label: 'Nalasopara · Vasai · Virar · Naigaon' },
+  { id: 'all', label: 'All 32 City Hubs (Mumbai & Maharashtra)' },
+  { id: 'vasai-virar-core', label: 'Primary Target: Nalasopara · Vasai · Virar · Naigaon' },
   { id: 'mira-western', label: 'Mira-Bhayandar & Western Suburbs' },
   { id: 'east-thane-palghar', label: 'Eastern Suburbs · Thane · Palghar' },
   { id: 'maharashtra-metro', label: 'Navi Mumbai · Pune · Nashik · Nagpur' },
@@ -683,6 +683,31 @@ export const SERVICE_REGIONS: ServiceRegionDef[] = [
     localities: [
       { label: 'Maharashtra Regional Hub', url: '/pest-control-maharashtra/' },
       ...(REGION_LOCALITY_LINKS.maharashtra || []).map((m) => ({ label: m.label, url: m.url })),
+    ],
+  },
+  {
+    id: 'mumbai',
+    number: '32',
+    regionName: 'Mumbai (All Suburbs & City)',
+    hubUrl: '/pest-control-mumbai/',
+    group: 'mira-western',
+    branchId: 'nalasopara',
+    isSameDayLocal: false,
+    summary:
+      'Master Mumbai service hub connecting Western Suburbs, Central & Eastern Suburbs, and South Mumbai—covering Dahisar to Colaba & Mulund for homes, societies, offices, and restaurants.',
+    image: makeImageSpec(
+      'locMumbai',
+      'all-in-one-pest-control-mumbai-master-hub.jpg',
+      'All In One Pest Control technicians serving residential and commercial properties across Mumbai',
+      'Citywide Mumbai pest control coverage coordinated from our Nalasopara HQ desk.'
+    ),
+    localities: [
+      { label: 'Bandra West', url: '/pest-control-bandra-west/' },
+      { label: 'Andheri West', url: '/pest-control-andheri-west/' },
+      { label: 'Dadar West', url: '/pest-control-dadar-west/' },
+      { label: 'Ghatkopar East', url: '/pest-control-ghatkopar-east/' },
+      { label: 'Powai', url: '/pest-control-powai/' },
+      { label: 'South & Central Mumbai', url: '/pest-control-south-mumbai/' },
     ],
   },
 ];

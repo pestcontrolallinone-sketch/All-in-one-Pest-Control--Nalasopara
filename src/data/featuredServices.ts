@@ -64,7 +64,7 @@ export const FEATURED_SERVICE_INPUTS: ServiceTemplateInput[] = [
     treatmentApproach:
       'Micro-dot gel baiting inside harbourage crevices for occupied kitchens, paired with residual spot treatment in utility drains or heavy commercial infestations where appropriate.',
     safetyGuidance:
-      'Gel droplets are applied inside concealed cabinet hinges and appliance gaps away from food plates, leaving no lingering airborne chemical odor for children, elders, or pets.',
+      'CIBRC-approved gel droplets are applied strictly inside concealed cabinet hinges and appliance gaps away from food plates, leaving no lingering airborne chemical odor for children, elders, or pets.',
     preparationSteps: [
       'Store open food, spices, and uncovered drinking water in sealed containers.',
       'Wipe away excess cooking grease from stove backsplashes so gel bait remains the primary food attractant.',
@@ -95,6 +95,16 @@ export const FEATURED_SERVICE_INPUTS: ServiceTemplateInput[] = [
         question: 'How long does one cockroach gel visit take for a 1 BHK or 2 BHK flat?',
         answer:
           'A thorough kitchen, bathroom drain, and utility-area gel inspection and application typically takes 30 to 45 minutes.',
+      },
+      {
+        question: 'What does cockroach gel pest control typically cost in Nalasopara & Mumbai?',
+        answer:
+          'Typical local market quotes for odorless cockroach gel + drain care start around ₹800–₹1,500 for 1 BHK, ₹900–₹2,200 for 2 BHK, and ₹1,200–₹2,800 for 3 BHK flats depending on infestation level. Final pricing is confirmed upfront after inspection.',
+      },
+      {
+        question: 'Is a follow-up service or written warranty provided for cockroach control?',
+        answer:
+          'Yes. Eligible service invoices specify the coverage period (commonly 30–60 days for single visits or full-year schedules under quarterly AMC), with targeted follow-up support if active cockroaches persist inside treated kitchen areas.',
       },
       {
         question: 'Can cockroaches return after treatment?',
@@ -183,6 +193,16 @@ export const FEATURED_SERVICE_INPUTS: ServiceTemplateInput[] = [
         question: 'Can I sleep in the bedroom the same night after bed bug treatment?',
         answer:
           'Yes, once the recommended 3–4 hour drying and cross-ventilation window is complete and fresh laundered sheets are placed on dry mattresses.',
+      },
+      {
+        question: 'How much does 2-visit bed bug treatment cost in Vasai-Virar & Mumbai?',
+        answer:
+          'Indicative market pricing varies by room count and sofa/storage density—roughly ₹1,200–₹2,500 per bedroom or ₹2,500–₹4,500 for full 1–2 BHK apartments including scheduled follow-up planning. Exact quotes are confirmed before starting.',
+      },
+      {
+        question: 'Do you give a written follow-up window for bed bug treatment?',
+        answer:
+          'Yes. Where a two-visit bed bug package is booked, the invoice documents the scheduled 14–21 day Stage 2 check and applicable follow-up window (commonly 1–3 months) provided hot-wash prep and drying advice are followed.',
       },
       {
         question: 'Should I throw away my mattress if bed bugs are found?',
@@ -277,6 +297,16 @@ export const FEATURED_SERVICE_INPUTS: ServiceTemplateInput[] = [
         answer:
           'While spot treatment works for isolated frames, full-flat perimeter Drill-Fill-Seal is strongly recommended because termite colonies travel unseen behind shared wall plaster.',
       },
+      {
+        question: 'What is the typical anti-termite treatment cost per sq. ft. or per flat?',
+        answer:
+          'Post-construction Drill-Fill-Seal pricing depends on carpet area, woodwork volume, and seepage severity—typically ranging around ₹6–₹15 per sq. ft. (or ₹3,500–₹10,000+ for 1–3 BHK flats). Final quotes are confirmed after a free physical inspection.',
+      },
+      {
+        question: 'Does anti-termite treatment include a written service warranty?',
+        answer:
+          'Yes. Full-flat post-construction barriers carry a written warranty duration noted on the invoice (typically 1 to 5 years depending on treatment scope), covering remedial spot checks if subterranean mud tubes re-appear without new wall renovations or water leaks.',
+      },
     ],
     externalRefKey: 'cibrc',
     comparisonTable: {
@@ -286,6 +316,7 @@ export const FEATURED_SERVICE_INPUTS: ServiceTemplateInput[] = [
         ['Timing', 'During foundation, plinth & floor-bed stages', 'Occupied flats, shops, offices & renovations'],
         ['Barrier Placement', 'Soil perimeter, pits & slab under-bed', 'Discrete tile-grout holes along wall-floor skirting & wood frames'],
         ['Visible Finish', 'Covered completely beneath final flooring', 'Sealed cleanly flush with matching white/colored cement grout'],
+        ['Typical Warranty Scope', 'Long-term structural soil barrier (written contract)', '1–5 yr written warranty depending on full-flat scope'],
       ],
     },
     howToSteps: [
@@ -356,12 +387,12 @@ export function buildServicePageRecord(item: ServiceTemplateInput): PageRecord {
       'Zero false lifetime elimination claims or unverified chemical certifications.',
     ],
     technicalSeoNotes: [
-      `Canonical URL: https://all-in-one-pest-control.ai.studio${item.url}`,
+      `Canonical URL: https://allinonepestcontrolnallasopara.in${item.url}`,
       'Schema: Service + FAQPage + BreadcrumbList',
     ],
     images: [makeImageSpec(item.imageKey, item.imageFilename, item.imageAlt, item.imageCaption)],
     internalLinks: [
-      { label: 'View All 20 Services', url: '/pest-control-services/' },
+      { label: 'View All 36 Services', url: '/pest-control-services/' },
       { label: 'How Our Process Works', url: '/our-process/' },
       { label: 'Safety Guidelines', url: '/safety-guidelines/' },
       { label: 'Book This Service', url: '/contact-us/' },

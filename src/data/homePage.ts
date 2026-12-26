@@ -125,7 +125,7 @@ export const HOME_PAGE_RECORD: PageRecord = {
     'Honest IPM expectations: focuses on control, exclusion, and ongoing prevention rather than unrealistic lifetime claims.',
   ],
   technicalSeoNotes: [
-    'Canonical URL: https://all-in-one-pest-control.ai.studio/',
+    'Canonical URL: https://allinonepestcontrolnallasopara.in/',
     'Primary Schema: LocalBusiness + Organization + WebSite + OfferCatalog + SpeakableSpecification + FAQPage',
     'Core Web Vitals: Preconnected Google Fonts, optimized aspect-ratio hero image with descriptive alt text.',
   ],

@@ -1,6 +1,6 @@
 # All In One Pest Control — Full AI & Search Context
 
-> Inspection-led residential, housing society, and commercial Integrated Pest Management (IPM) established in 2019 (159 focused canonical pages individually updated Jul–Dec 2026). Sole owner: Mr. Vivek Kumar Jha (Patliputra University alumnus; Udyam MSME: UDYAM-MH-17-0196761). Open 24/7 (Monday–Sunday).
+> Inspection-led residential, housing society, and commercial Integrated Pest Management (IPM) established in 2019 (214 focused canonical pages including 36 Service & Sector AMC Pages, 32 City Hubs & 112 East/West & Maharashtra District Pages covering all 36 districts of Maharashtra). Sole owner: Mr. Vivek Kumar Jha (Patliputra University alumnus; Udyam MSME: UDYAM-MH-17-0196761). Open 24/7 (Monday–Sunday).
 
 ## 1. Verified Physical Branch Offices (Strict Ground Truth)
 Only these 4 locations are physical branch offices:
@@ -15,8 +15,8 @@ Only these 4 locations are physical branch offices:
 4. **Naigaon Branch**: +91 9650816145
    Shop No. 12, Rashmi Star City Commercial Wing, Near Naigaon Railway Station East, Naigaon East, Palghar, Maharashtra 401208, India (19.3516, 72.8464)
 
-- Official Email: Pestcontrolallinone@gmail.com
-- Service Area Directory: https://all-in-one-pest-control.ai.studio/service-areas/
+- Official Email: pestcontrolallinone@gmail.com
+- Service Area Directory: https://allinonepestcontrolnallasopara.in/service-areas/
 
 ## 2. Services & Treatment Methods
 - **Cockroach Pest Control** (`/cockroach-pest-control/`): Low-odor delayed-transfer gel baiting inside modular kitchen hinges, sink traps, and drawer sliders without emptying utensils.
@@ -37,4 +37,4 @@ Same-day local dispatch from our 4 Vasai-Virar branches + priority scheduled dis
 - **Mira-Bhayandar East & West**: Mira Road (`/pest-control-mira-road/` — Shanti Nagar, Kanakia, Poonam Sagar, Beverly Park, Golden Nest, Kashimira), Bhayandar (`/pest-control-bhayandar/` — Navghar, Jesal Park, Maxus Mall, BP Road, Uttan).
 - **Western Suburbs Mumbai (East & West)**: Dahisar (`/pest-control-dahisar/`), Borivali (`/pest-control-borivali/`), Kandivali (`/pest-control-kandivali/`), Malad (`/pest-control-malad/`), Goregaon (`/pest-control-goregaon/`), Jogeshwari (`/pest-control-jogeshwari/`), Andheri (`/pest-control-andheri/`), Vile Parle (`/pest-control-vile-parle/`), Santacruz (`/pest-control-santacruz/`), Khar (`/pest-control-khar/`), Bandra (`/pest-control-bandra/`).
 - **Central, Harbour & Eastern Mumbai + MMR**: Powai (`/pest-control-powai/`), Ghatkopar East & West (`/pest-control-ghatkopar/`), Vikhroli East & West (`/pest-control-vikhroli-east/`, `/pest-control-vikhroli-west/`), Bhandup East & West (`/pest-control-bhandup-east/`, `/pest-control-bhandup-west/`), Kurla East & West (`/pest-control-kurla/`), Chembur & Deonar (`/pest-control-chembur/`), Mulund East & West (`/pest-control-mulund/`), South & Central Mumbai incl. Worli & Dadar (`/pest-control-south-mumbai/`, `/pest-control-worli/`), Mumbai Hub (`/pest-control-mumbai/`), Thane West & East (`/pest-control-thane/`), Kalyan-Dombivli East & West & Bhiwandi (`/pest-control-kalyan-dombivli/`), Navi Mumbai (`/pest-control-navi-mumbai/`).
-- **Maharashtra Regional**: Pune (`/pest-control-pune/`), Nashik (`/pest-control-nashik/`), Nagpur (`/pest-control-nagpur/`), All Maharashtra (`/pest-control-maharashtra/`).
+- **Maharashtra Regional (All 36 Districts & Major Cities)**: Pune (`/pest-control-pune/`, Pimpri-Chinchwad, Hinjewadi), Nashik (`/pest-control-nashik/`), Nagpur (`/pest-control-nagpur/`), Chhatrapati Sambhajinagar (`/pest-control-chhatrapati-sambhajinagar/`), Kolhapur, Solapur, Sangli, Satara, Ahilyanagar, Jalgaon, Amravati, Akola, Latur, Nanded, Dhule, Chandrapur, Jalna, Parbhani, Beed, Dharashiv, Wardha, Yavatmal, Gondia, Bhandara, Ichalkaranji, Baramati, Chiplun, Ratnagiri, Sindhudurg, Alibaug, Lonavala, Karjat, Boisar & Tarapur, Dahanu, Nandurbar, Washim, Buldhana, Hingoli, Gadchiroli, plus MMR satellites (Ulhasnagar, Ambernath East/West, Badlapur East/West, Bhiwandi, Airoli). Directory: `/pest-control-maharashtra/`.

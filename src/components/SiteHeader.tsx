@@ -16,8 +16,10 @@ const NAV_ITEMS = [
   { label: 'Gallery', url: '/gallery/' },
   { label: 'Blog', url: '/blog/' },
   { label: 'FAQs', url: '/faqs/' },
-  { label: 'Contact Us', url: '/contact-us/' },
+  { label: 'Contact', url: '/contact-us/' },
 ];
+
+const MOBILE_EXTRA_ITEMS: { label: string; url: string }[] = [];
 
 export default function SiteHeader({ currentPath, onNavigate }: SiteHeaderProps) {
   const [mobileOpen, setMobileOpen] = useState(false);
@@ -83,7 +85,7 @@ export default function SiteHeader({ currentPath, onNavigate }: SiteHeaderProps)
       {mobileOpen && (
         <div className="border-t border-slate-200 bg-white px-4 py-4 xl:hidden">
           <nav aria-label="Mobile navigation" className="grid grid-cols-1 gap-1 sm:grid-cols-2">
-            {NAV_ITEMS.map((item) => {
+            {[...NAV_ITEMS, ...MOBILE_EXTRA_ITEMS].map((item) => {
               const active = currentPath === item.url;
               return (
                 <a

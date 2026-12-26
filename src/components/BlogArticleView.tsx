@@ -1,6 +1,7 @@
 import { ArrowLeft, ArrowRight, ChevronRight, MessageCircle, Phone } from 'lucide-react';
 import { BRANCHES } from '../data/business';
 import { getPageDates } from '../data/pageDates';
+import { buildAreaWhatsAppUrl } from '../data/whatsappAutomation';
 import { BlogPostRecord } from '../types/seo';
 import ResilientImage from './ResilientImage';
 import FaqAccordion from './FaqAccordion';
@@ -189,7 +190,11 @@ export default function BlogArticleView({ post, onNavigate }: BlogArticleViewPro
               Call {branch.phone}
             </a>
             <a
-              href={branch.whatsappUrl}
+              href={buildAreaWhatsAppUrl({
+                branchId: branch.id,
+                serviceName: post.h1,
+                pagePath: post.url,
+              })}
               target="_blank"
               rel="noopener noreferrer"
               className="inline-flex min-h-11 items-center gap-2 rounded-lg border border-slate-300 bg-white px-4 py-2 text-sm font-medium text-slate-800 hover:bg-slate-50"

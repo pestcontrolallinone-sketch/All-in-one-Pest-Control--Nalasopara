@@ -80,7 +80,7 @@ export const MAIN_PAGES: PageRecord[] = [
       'MSME Udyam Registration Number: UDYAM-MH-17-0196761.',
     ],
     technicalSeoNotes: [
-      'Canonical URL: https://all-in-one-pest-control.ai.studio/about-us/',
+      'Canonical URL: https://allinonepestcontrolnallasopara.in/about-us/',
       'Schema: AboutPage + Organization + Person',
     ],
     images: [
@@ -168,18 +168,18 @@ export const MAIN_PAGES: PageRecord[] = [
             bullets: [
               'Explain the inspection findings and exact quote before beginning any treatment.',
               'Share realistic prevention steps—such as sealing drain gaps or checking damp woodwork—alongside chemical or bait application.',
-              'Remain reachable by direct branch phone, WhatsApp, and email (Pestcontrolallinone [at] gmail [dot] com) for post-visit questions.',
+              'Remain reachable by direct branch phone, WhatsApp, and email (pestcontrolallinone@gmail.com) for post-visit questions.',
             ],
           },
         ],
       },
     ],
     eeatNotes: [
-      'Founder: Vivek Kumar Jha (All Branches — Established 2019, Udyam MSME: UDYAM-MH-17-0196761, Email: Pestcontrolallinone [at] gmail [dot] com).',
+      'Founder: Vivek Kumar Jha (All Branches — Established 2019, Udyam MSME: UDYAM-MH-17-0196761, Email: pestcontrolallinone@gmail.com).',
       'Education: Patliputra University, Patna, Bihar · Hometown: Madhepur, Madhubani, Bihar – 847408 · Current Residence: Nalasopara, Mumbai, Maharashtra.',
     ],
     technicalSeoNotes: [
-      'Canonical URL: https://all-in-one-pest-control.ai.studio/owner-vivek-kumar-jha/',
+      'Canonical URL: https://allinonepestcontrolnallasopara.in/owner-vivek-kumar-jha/',
       'Schema: Person + worksFor Organization',
     ],
     images: [
@@ -200,7 +200,7 @@ export const MAIN_PAGES: PageRecord[] = [
       {
         question: 'How can I escalate a service question directly to management?',
         answer:
-          'You can email Pestcontrolallinone [at] gmail [dot] com or call your nearest branch number (+91 7250384494, +91 85418 12412, +91 9031384494, or +91 9650816145) and request a callback from Founder Vivek Kumar Jha.',
+          'You can email pestcontrolallinone@gmail.com or call your nearest branch number (+91 7250384494, +91 85418 12412, +91 9031384494, or +91 9650816145) and request a callback from Founder Vivek Kumar Jha.',
       },
     ],
     primaryBranchId: 'nalasopara',
@@ -260,7 +260,7 @@ export const MAIN_PAGES: PageRecord[] = [
       '100% consistent NAP (Name, Address, Phone) across all four verified branches under sole owner Mr. Vivek Kumar Jha (Established 2019).',
     ],
     technicalSeoNotes: [
-      'Canonical URL: https://all-in-one-pest-control.ai.studio/branches/',
+      'Canonical URL: https://allinonepestcontrolnallasopara.in/branches/',
       'Schema: Multi-location LocalBusiness subOrganization nodes',
     ],
     images: [
@@ -321,15 +321,15 @@ export const MAIN_PAGES: PageRecord[] = [
     ],
     h1: 'Professional Pest Control Services — Residential & Commercial',
     leadSummary:
-      'Twenty practical pest control, bird control, and sanitation treatments for occupied flats, bungalows, housing societies, restaurants, clinics, offices, retail shops, and godowns across Vasai-Virar, Thane, and Mumbai.',
+      'Thirty-six dedicated pest control, sector AMC, bird control, and sanitation services covering every residential home type (1RK–4BHK flats, bungalows, chawls, kitchens, bedrooms, Home AMC) and commercial sector (hotels, cloud kitchens, societies, offices, warehouses, hospitals, schools, malls, banks, factories & temples).',
     aeoDirectAnswer:
-      'All In One Pest Control (Est. 2019, Udyam UDYAM-MH-17-0196761) operates 24/7 with 20 dedicated services: Residential Pest Control, Commercial Pest Control, Cockroach Gel Control, Bed Bug Treatment, Termite Control, Rodent Control, Mosquito Control, Ant Control, Lizard Control, Spider Control, Fly Control, General Pest Control, Restaurant & Hotel Care, Office & Shop Care, Society Care, Warehouse Care, Pre/Post Construction Termite Barrier, Bird Control Service, Sanitation Service, and AMC Plans.',
+      'All In One Pest Control (Est. 2019, Udyam UDYAM-MH-17-0196761) operates 24/7 with 36 dedicated services spanning Residential (Home, Flat 1RK–4BHK, Bungalow, Chawl, Kitchen, Bedroom/Bathroom, Home AMC), Commercial (Hotel & Restaurant, Cloud Kitchen & Bakery, Housing Society, Office & Shop, Bank & IT Park, Mall & Supermarket, Warehouse, Factory & Food Processing, Hospital & Clinic, School & Hostel, Banquet & Cinema Hall, Gym/Salon/Spa, Lodge & Resort, Temple & Community Hall), plus 12 core pest, bird control & sanitation treatments.',
     sections: [
       {
         h2: 'Choosing the Right Pest Control Treatment for Your Space',
         paragraphs: [
           'Every pest behaves differently, so one standard spray never works for everything. Small kitchen cockroaches respond best to tiny odorless gel drops near cabinet hinges and fridge motors, while termites hidden inside wooden door frames need careful drilling and barrier filling.',
-          'Whether you need home pest control for your family flat or scheduled commercial pest control for a shop, clinic, or restaurant, pick any treatment below to see what we check, how to prepare your rooms, and what to do afterward.',
+          'Whether you need home pest control for your family flat or scheduled commercial pest control for a hotel, cloud kitchen, housing society, clinic, school, or factory, filter or pick any of the 36 services below to see our inspection process, prep checklist, comparison guide, and FAQs.',
         ],
       },
     ],
@@ -338,8 +338,8 @@ export const MAIN_PAGES: PageRecord[] = [
       'Supervised directly by sole owner Mr. Vivek Kumar Jha with 4 verified branches open 24/7.',
     ],
     technicalSeoNotes: [
-      'Canonical URL: https://all-in-one-pest-control.ai.studio/pest-control-services/',
-      'Schema: ItemList + Service + OfferCatalog + SpeakableSpecification + FAQPage',
+      'Canonical URL: https://allinonepestcontrolnallasopara.in/pest-control-services/',
+      'Schema: ItemList + Service + OfferCatalog (36 Services) + SpeakableSpecification + FAQPage',
     ],
     images: [
       makeImageSpec(
@@ -351,12 +351,17 @@ export const MAIN_PAGES: PageRecord[] = [
     ],
     internalLinks: [
       { label: 'Residential Pest Control', url: '/residential-pest-control/' },
+      { label: '1RK–4BHK Flat Pest Control', url: '/flat-apartment-pest-control/' },
+      { label: 'Bungalow & Villa Care', url: '/bungalow-villa-pest-control/' },
+      { label: 'Home Pest Control AMC', url: '/home-pest-control-amc/' },
       { label: 'Commercial Pest Control', url: '/commercial-pest-control/' },
-      { label: 'Cockroach Pest Control Near Me', url: '/cockroach-pest-control/' },
-      { label: 'Bed Bug Pest Control', url: '/bed-bug-pest-control/' },
-      { label: 'Pre & Post Construction Termite', url: '/pre-post-construction-termite-treatment/' },
-      { label: 'Pest Control Mumbai', url: '/pest-control-mumbai/' },
+      { label: 'Cloud Kitchen & Bakery Care', url: '/cloud-kitchen-bakery-pest-control/' },
+      { label: 'Hospital & Clinic Care', url: '/hospital-clinic-pest-control/' },
+      { label: 'School, College & Hostel Care', url: '/school-college-hostel-pest-control/' },
+      { label: 'Factory & Food Processing Care', url: '/factory-food-processing-pest-control/' },
       { label: 'Annual Maintenance Contract (AMC)', url: '/annual-maintenance-contract/' },
+      { label: 'Hotel & Restaurant Pest Control', url: '/restaurant-hotel-pest-control/' },
+      { label: 'Housing Society Pest Control', url: '/apartment-society-pest-control/' },
     ],
     externalReferences: [AUTHORITATIVE_EXTERNAL_REFS.fssai],
     faqs: [
@@ -368,11 +373,11 @@ export const MAIN_PAGES: PageRecord[] = [
       {
         question: 'Do you provide commercial pest control services with AMC documentation?',
         answer:
-          'Yes. Restaurants, offices, shops, clinics, and warehouses receive FSSAI-aligned service logs, scheduled quarterly or monthly visits, and tamper-resistant monitoring stations.',
+          'Yes. Restaurants, cloud kitchens, hospitals, schools, malls, offices, and factories receive FSSAI-aligned service logs, scheduled monthly or quarterly visits, and tamper-resistant monitoring stations.',
       },
     ],
     primaryBranchId: 'nalasopara',
-    availabilityNote: 'All 20 residential, bird control, sanitation & commercial services available 24/7 for booking.',
+    availabilityNote: 'All 36 residential, commercial, AMC, bird control & sanitation services available 24/7 for booking.',
     schemaType: 'CollectionPage',
   },
   {
@@ -409,7 +414,7 @@ export const MAIN_PAGES: PageRecord[] = [
       'Honest coverage framing: explicitly marks which areas are immediate local dispatch vs. scheduled appointment zones.',
     ],
     technicalSeoNotes: [
-      'Canonical URL: https://all-in-one-pest-control.ai.studio/service-areas/',
+      'Canonical URL: https://allinonepestcontrolnallasopara.in/service-areas/',
       'Hub page linking cleanly to all 32 dedicated City & Maharashtra Regional Landing Pages across Vasai-Virar, Palghar, Mira-Bhayandar, Thane, Mumbai & Maharashtra.',
     ],
     images: [
@@ -472,7 +477,7 @@ export const MAIN_PAGES: PageRecord[] = [
       'Original articles grounded in coastal Maharashtra apartment realities—no AI fluff or unrealistic miracle cures.',
     ],
     technicalSeoNotes: [
-      'Canonical URL: https://all-in-one-pest-control.ai.studio/blog/',
+      'Canonical URL: https://allinonepestcontrolnallasopara.in/blog/',
       'Schema: Blog + Article links',
     ],
     images: [
@@ -532,7 +537,7 @@ export const MAIN_PAGES: PageRecord[] = [
       'Direct, cautious safety guidance—never claims chemical treatments are edible or zero-precaution.',
     ],
     technicalSeoNotes: [
-      'Canonical URL: https://all-in-one-pest-control.ai.studio/faqs/',
+      'Canonical URL: https://allinonepestcontrolnallasopara.in/faqs/',
       'Schema: FAQPage',
     ],
     images: [
@@ -585,7 +590,7 @@ export const MAIN_PAGES: PageRecord[] = [
     primaryKeyword: 'contact All In One Pest Control',
     secondaryKeywords: [
       'book pest inspection Vasai Virar',
-      'Pestcontrolallinone [at] gmail [dot] com',
+      'pestcontrolallinone@gmail.com',
     ],
     longTailKeywords: [
       'book cockroach or termite inspection near me Vasai Virar',
@@ -594,7 +599,7 @@ export const MAIN_PAGES: PageRecord[] = [
     leadSummary:
       'Connect directly with our Nalasopara, Vasai, Virar, or Naigaon branch by phone, WhatsApp, email, or the inspection request form below.',
     aeoDirectAnswer:
-      'Contact All In One Pest Control by calling +91 7250384494 (Nalasopara), +91 85418 12412 (Vasai), +91 9031384494 (Virar), or +91 9650816145 (Naigaon), or emailing Pestcontrolallinone [at] gmail [dot] com.',
+      'Contact All In One Pest Control by calling +91 7250384494 (Nalasopara), +91 85418 12412 (Vasai), +91 9031384494 (Virar), or +91 9650816145 (Naigaon), or emailing pestcontrolallinone@gmail.com.',
     sections: [
       {
         h2: 'Direct Branch Contacts & Response Times',
@@ -607,7 +612,7 @@ export const MAIN_PAGES: PageRecord[] = [
             body: BRANCHES.nalasopara.address,
             bullets: [
               'Phone / WhatsApp: +91 7250384494',
-              'Email ID: Pestcontrolallinone [at] gmail [dot] com',
+              'Email ID: pestcontrolallinone@gmail.com',
               `Opening Hours: ${BRANCHES.nalasopara.hours}`,
             ],
           },
@@ -616,7 +621,7 @@ export const MAIN_PAGES: PageRecord[] = [
             body: BRANCHES.vasai.address,
             bullets: [
               `Phone / WhatsApp: ${BRANCHES.vasai.phone}`,
-              `Email ID: Pestcontrolallinone [at] gmail [dot] com`,
+              `Email ID: pestcontrolallinone@gmail.com`,
               `Opening Hours: ${BRANCHES.vasai.hours}`,
             ],
           },
@@ -625,7 +630,7 @@ export const MAIN_PAGES: PageRecord[] = [
             body: BRANCHES.virar.address,
             bullets: [
               `Phone / WhatsApp: ${BRANCHES.virar.phone}`,
-              `Email ID: Pestcontrolallinone [at] gmail [dot] com`,
+              `Email ID: pestcontrolallinone@gmail.com`,
               `Opening Hours: ${BRANCHES.virar.hours}`,
             ],
           },
@@ -634,7 +639,7 @@ export const MAIN_PAGES: PageRecord[] = [
             body: BRANCHES.naigaon.address,
             bullets: [
               `Phone / WhatsApp: ${BRANCHES.naigaon.phone}`,
-              `Email ID: Pestcontrolallinone [at] gmail [dot] com`,
+              `Email ID: pestcontrolallinone@gmail.com`,
               `Opening Hours: ${BRANCHES.naigaon.hours}`,
             ],
           },
@@ -645,7 +650,7 @@ export const MAIN_PAGES: PageRecord[] = [
       'Verified branch street addresses, phone numbers, and official email address.',
     ],
     technicalSeoNotes: [
-      'Canonical URL: https://all-in-one-pest-control.ai.studio/contact-us/',
+      'Canonical URL: https://allinonepestcontrolnallasopara.in/contact-us/',
       'Schema: ContactPage + LocalBusiness ContactPoint',
     ],
     images: [
@@ -692,7 +697,7 @@ export const MAIN_PAGES: PageRecord[] = [
     leadSummary:
       'We publish zero fabricated testimonials. Every customer review is collected organically via our official branch WhatsApp feedback check-in or verified Google Business Profile listings.',
     aeoDirectAnswer:
-      'All In One Pest Control maintains a strict anti-fake-review policy: customers receive a post-visit feedback check-in and can submit authentic ratings directly on our branch Google profiles or via email at Pestcontrolallinone [at] gmail [dot] com.',
+      'All In One Pest Control maintains a strict anti-fake-review policy: customers receive a post-visit feedback check-in and can submit authentic ratings directly on our branch Google profiles or via email at pestcontrolallinone@gmail.com.',
     sections: [
       {
         h2: 'Why You Will Not See Invented 5-Star Quotes Here',
@@ -717,7 +722,7 @@ export const MAIN_PAGES: PageRecord[] = [
       '100% compliant with no-fake-reviews policy: transparent quality criteria and interactive real customer feedback submission form.',
     ],
     technicalSeoNotes: [
-      'Canonical URL: https://all-in-one-pest-control.ai.studio/reviews/',
+      'Canonical URL: https://allinonepestcontrolnallasopara.in/reviews/',
       'No misleading AggregateRating schema markup without verified live third-party data.',
     ],
     images: [
@@ -737,7 +742,7 @@ export const MAIN_PAGES: PageRecord[] = [
       {
         question: 'How can I share feedback after my treatment visit?',
         answer:
-          'You can submit your visit feedback directly using the feedback form on this page, reply to your branch WhatsApp message, or email Pestcontrolallinone [at] gmail [dot] com.',
+          'You can submit your visit feedback directly using the feedback form on this page, reply to your branch WhatsApp message, or email pestcontrolallinone@gmail.com.',
       },
     ],
     primaryBranchId: 'nalasopara',
@@ -778,7 +783,7 @@ export const MAIN_PAGES: PageRecord[] = [
       'Includes verified Nalasopara and Vasai Branch office storefronts alongside service execution and local area photographs.',
     ],
     technicalSeoNotes: [
-      'Canonical URL: https://all-in-one-pest-control.ai.studio/gallery/',
+      'Canonical URL: https://allinonepestcontrolnallasopara.in/gallery/',
       'ImageObject structured metadata.',
     ],
     images: [
@@ -911,13 +916,13 @@ export const MAIN_PAGES: PageRecord[] = [
           },
           {
             h3: 'Data Updates & Deletion Requests',
-            body: 'To update or delete your contact record, email Pestcontrolallinone [at] gmail [dot] com with your name and phone number.',
+            body: 'To update or delete your contact record, email pestcontrolallinone@gmail.com with your name and phone number.',
           },
         ],
       },
     ],
     eeatNotes: ['Clear, plain-English privacy terms naming the real business email and branches.'],
-    technicalSeoNotes: ['Canonical URL: https://all-in-one-pest-control.ai.studio/privacy-policy/'],
+    technicalSeoNotes: ['Canonical URL: https://allinonepestcontrolnallasopara.in/privacy-policy/'],
     images: [
       makeImageSpec(
         'commercialFacility',
@@ -976,7 +981,7 @@ export const MAIN_PAGES: PageRecord[] = [
       },
     ],
     eeatNotes: ['Realistic legal terms avoiding misleading lifetime guarantees.'],
-    technicalSeoNotes: ['Canonical URL: https://all-in-one-pest-control.ai.studio/terms-and-conditions/'],
+    technicalSeoNotes: ['Canonical URL: https://allinonepestcontrolnallasopara.in/terms-and-conditions/'],
     images: [
       makeImageSpec(
         'termiteWood',
@@ -1028,7 +1033,7 @@ export const MAIN_PAGES: PageRecord[] = [
       },
     ],
     eeatNotes: ['Explicit compliance with honest, non-exaggerated pest control claims.'],
-    technicalSeoNotes: ['Canonical URL: https://all-in-one-pest-control.ai.studio/disclaimer/'],
+    technicalSeoNotes: ['Canonical URL: https://allinonepestcontrolnallasopara.in/disclaimer/'],
     images: [
       makeImageSpec(
         'vasaiVirarArea',
@@ -1104,7 +1109,7 @@ export const MAIN_PAGES: PageRecord[] = [
       'Documents real IPM workflow without exaggerated promises.',
     ],
     technicalSeoNotes: [
-      'Canonical URL: https://all-in-one-pest-control.ai.studio/our-process/',
+      'Canonical URL: https://allinonepestcontrolnallasopara.in/our-process/',
     ],
     images: [
       makeImageSpec(
@@ -1212,7 +1217,7 @@ export const MAIN_PAGES: PageRecord[] = [
       'Clear CIB&RC-aligned household safety and ventilation guidance.',
     ],
     technicalSeoNotes: [
-      'Canonical URL: https://all-in-one-pest-control.ai.studio/safety-guidelines/',
+      'Canonical URL: https://allinonepestcontrolnallasopara.in/safety-guidelines/',
     ],
     images: [
       makeImageSpec(
@@ -1308,7 +1313,7 @@ export const MAIN_PAGES: PageRecord[] = [
       'Zero misleading timers or exaggerated percentage claims; clear quote confirmed upfront.',
     ],
     technicalSeoNotes: [
-      'Canonical URL: https://all-in-one-pest-control.ai.studio/offers/',
+      'Canonical URL: https://allinonepestcontrolnallasopara.in/offers/',
     ],
     images: [
       makeImageSpec(
@@ -1381,7 +1386,7 @@ export const MAIN_PAGES: PageRecord[] = [
     ],
     eeatNotes: ['Clear, plain-English disclosure matching minimal storage usage.'],
     technicalSeoNotes: [
-      'Canonical URL: https://all-in-one-pest-control.ai.studio/cookie-policy/',
+      'Canonical URL: https://allinonepestcontrolnallasopara.in/cookie-policy/',
     ],
     images: [
       makeImageSpec(
@@ -1436,14 +1441,14 @@ export const MAIN_PAGES: PageRecord[] = [
           },
           {
             h3: 'Post-Treatment Follow-Up Support',
-            body: 'If pest activity persists beyond the normal bait/barrier settling period covered by a written warranty/AMC invoice, we prioritize an inspection and targeted touch-up visit rather than leaving customers unsupported. Write to Pestcontrolallinone [at] gmail [dot] com for direct resolution.',
+            body: 'If pest activity persists beyond the normal bait/barrier settling period covered by a written warranty/AMC invoice, we prioritize an inspection and targeted touch-up visit rather than leaving customers unsupported. Write to pestcontrolallinone@gmail.com for direct resolution.',
           },
         ],
       },
     ],
     eeatNotes: ['Direct accountability under Founder Vivek Kumar Jha with email escalation.'],
     technicalSeoNotes: [
-      'Canonical URL: https://all-in-one-pest-control.ai.studio/refund-cancellation-policy/',
+      'Canonical URL: https://allinonepestcontrolnallasopara.in/refund-cancellation-policy/',
     ],
     images: [
       makeImageSpec(

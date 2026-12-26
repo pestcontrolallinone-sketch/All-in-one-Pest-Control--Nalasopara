@@ -19,6 +19,10 @@ import { SERVICE_PAGES } from '../data/servicePages';
 import { REGION_GROUP_TABS, RegionGroupId, SERVICE_REGIONS } from '../data/serviceRegions';
 import { BLOG_POSTS } from '../data/blogPosts';
 import { getPageDates } from '../data/pageDates';
+import {
+  buildAreaWhatsAppUrl,
+  detectCategoryFromText,
+} from '../data/whatsappAutomation';
 import { PageRecord } from '../types/seo';
 import ResilientImage from './ResilientImage';
 import ProtectedEmailLink from './ProtectedEmailLink';
@@ -47,6 +51,7 @@ export default function SubPageView({ page, onNavigate }: SubPageViewProps) {
   const [regionGroup, setRegionGroup] = useState<'all' | RegionGroupId>('all');
   const [areaSearch, setAreaSearch] = useState('');
   const [selectedCityArea, setSelectedCityArea] = useState<string>('');
+  const [bookingMode, setBookingMode] = useState<'residential' | 'commercial'>('residential');
   const [BranchMapComp, setBranchMapComp] = useState<ComponentType<BranchMapProps> | null>(null);
 
   useEffect(() => {
@@ -86,6 +91,14 @@ export default function SubPageView({ page, onNavigate }: SubPageViewProps) {
 
   const handleSelectFamousArea = (areaLabel: string) => {
     setSelectedCityArea(`${areaLabel}, ${page.locationMeta?.cityOrArea || ''}`);
+    const formEl = document.getElementById('city-booking-form');
+    if (formEl) {
+      formEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+  };
+
+  const handleBookMode = (mode: 'residential' | 'commercial') => {
+    setBookingMode(mode);
     const formEl = document.getElementById('city-booking-form');
     if (formEl) {
       formEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
@@ -228,7 +241,14 @@ export default function SubPageView({ page, onNavigate }: SubPageViewProps) {
                   Call {branch.shortName}: {branch.phone}
                 </a>
                 <a
-                  href={branch.whatsappUrl}
+                  href={buildAreaWhatsAppUrl({
+                    branchId: branch.id,
+                    areaName: page.locationMeta?.cityOrArea,
+                    dispatchType: page.locationMeta?.dispatchType,
+                    serviceName: page.serviceMeta ? page.title : undefined,
+                    category: detectCategoryFromText(`${page.url} ${page.title}`) || undefined,
+                    pagePath: page.url,
+                  })}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="inline-flex min-h-11 items-center gap-2 rounded-lg border border-slate-300 bg-white px-4 py-2.5 text-sm font-medium text-slate-800 hover:bg-slate-50 whitespace-nowrap shrink-0"
@@ -237,13 +257,24 @@ export default function SubPageView({ page, onNavigate }: SubPageViewProps) {
                   WhatsApp Branch
                 </a>
                 {page.locationMeta ? (
-                  <a
-                    href="#city-booking-form"
-                    className="inline-flex min-h-11 items-center gap-2 rounded-lg border border-teal-700/30 bg-teal-50/70 px-4 py-2.5 text-sm font-semibold text-teal-900 hover:bg-teal-100 whitespace-nowrap shrink-0"
-                  >
-                    Book {page.locationMeta.cityOrArea} Inspection
-                    <ArrowRight className="h-4 w-4" />
-                  </a>
+                  <>
+                    <button
+                      type="button"
+                      onClick={() => handleBookMode('residential')}
+                      className="inline-flex min-h-11 items-center gap-2 rounded-lg border border-teal-700/30 bg-teal-50/80 px-4 py-2.5 text-sm font-semibold text-teal-900 hover:bg-teal-100 whitespace-nowrap shrink-0 cursor-pointer"
+                    >
+                      Book Home Pest Control
+                      <ArrowRight className="h-4 w-4" />
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => handleBookMode('commercial')}
+                      className="inline-flex min-h-11 items-center gap-2 rounded-lg bg-slate-900 px-4 py-2.5 text-sm font-semibold text-white hover:bg-slate-800 whitespace-nowrap shrink-0 cursor-pointer"
+                    >
+                      Get Commercial Contract Quote
+                      <ArrowRight className="h-4 w-4 text-teal-300" />
+                    </button>
+                  </>
                 ) : (
                   branch.googleMapsUrl && (
                     <a
@@ -503,7 +534,11 @@ export default function SubPageView({ page, onNavigate }: SubPageViewProps) {
                       Call {b.phone}
                     </a>
                     <a
-                      href={b.whatsappUrl}
+                      href={buildAreaWhatsAppUrl({
+                        branchId: b.id,
+                        areaName: b.name,
+                        pagePath: `/branches/${b.id}/`,
+                      })}
                       target="_blank"
                       rel="noopener noreferrer"
                       className="inline-flex min-h-10 items-center gap-1.5 rounded-lg border border-slate-300 bg-white px-3.5 py-2 text-xs font-semibold text-slate-800 hover:bg-slate-50 whitespace-nowrap shrink-0"
@@ -744,7 +779,14 @@ export default function SubPageView({ page, onNavigate }: SubPageViewProps) {
                               Call {regBranch.shortName}: {regBranch.phone}
                             </a>
                             <a
-                              href={regBranch.whatsappUrl}
+                              href={buildAreaWhatsAppUrl({
+                                branchId: regBranch.id,
+                                areaName: reg.regionName,
+                                dispatchType: reg.isSameDayLocal
+                                  ? 'Same-Day Local Branch Dispatch'
+                                  : 'Priority Scheduled Dispatch',
+                                pagePath: reg.hubUrl,
+                              })}
                               target="_blank"
                               rel="noopener noreferrer"
                               className="inline-flex min-h-10 items-center gap-1.5 rounded-lg border border-slate-300 bg-white px-3.5 py-2 text-xs font-semibold text-slate-800 hover:bg-slate-50"
@@ -1140,36 +1182,99 @@ export default function SubPageView({ page, onNavigate }: SubPageViewProps) {
             {/* City Landing Page: Interactive Treatments + Famous Neighborhoods Booking Grid */}
             {page.locationMeta && (
               <div className="space-y-8">
-                <div className="rounded-xl border border-slate-200 bg-white p-6 space-y-4">
-                  <div className="space-y-1">
-                    <p className="text-xs font-medium text-teal-800">
-                      Available in {page.locationMeta.cityOrArea} · Residential &amp; Commercial
-                    </p>
-                    <h2 className="font-display text-xl font-bold text-slate-900">
-                      Pest Control Treatments Available in {page.locationMeta.cityOrArea}
-                    </h2>
+                <div className="grid grid-cols-1 gap-5 md:grid-cols-2">
+                  {/* 50% Residential Card */}
+                  <div className="flex flex-col justify-between rounded-xl border border-teal-200 bg-teal-50/35 p-6 space-y-4">
+                    <div className="space-y-3">
+                      <div>
+                        <p className="text-xs font-semibold uppercase tracking-wide text-teal-800">
+                          Residential Pest Control · Homes &amp; Flats
+                        </p>
+                        <h2 className="mt-1 font-display text-lg font-bold text-slate-900">
+                          1RK, 1BHK, 2BHK, 3BHK, Bungalows &amp; Villas in {page.locationMeta.cityOrArea}
+                        </h2>
+                        <p className="mt-1 text-xs leading-relaxed text-slate-600">
+                          Low-odor treatments for kitchens, bedrooms, bathrooms, balconies, terraces &amp; gardens — plus yearly Home Pest Control AMC.
+                        </p>
+                      </div>
+                      <div className="grid grid-cols-2 gap-2">
+                        {[
+                          { label: 'Residential Pest Care', url: '/residential-pest-control/' },
+                          { label: 'Cockroach Gel Control', url: '/cockroach-pest-control/' },
+                          { label: 'Bed Bug 2-Visit Care', url: '/bed-bug-pest-control/' },
+                          { label: 'Anti-Termite Drilling', url: '/termite-control/' },
+                          { label: 'Rat & Rodent Control', url: '/rat-rodent-control/' },
+                          { label: 'Mosquito & General', url: '/mosquito-control/' },
+                          { label: 'Ant / Lizard / Spider', url: '/ant-control/' },
+                          { label: 'Home Pest AMC', url: '/annual-maintenance-contract/' },
+                        ].map((svc) => (
+                          <a
+                            key={`res-${svc.url}`}
+                            href={svc.url}
+                            onClick={(e) => handleNav(e, svc.url)}
+                            className="group flex items-center justify-between rounded-lg border border-slate-200 bg-white px-2.5 py-2 text-xs font-medium text-slate-800 hover:border-teal-600 hover:text-teal-800"
+                          >
+                            <span className="truncate">{svc.label}</span>
+                            <ArrowRight className="h-3 w-3 shrink-0 text-teal-700" />
+                          </a>
+                        ))}
+                      </div>
+                    </div>
+                    <button
+                      type="button"
+                      onClick={() => handleBookMode('residential')}
+                      className="inline-flex min-h-10 w-full items-center justify-center gap-2 rounded-lg bg-teal-700 px-4 py-2 text-xs font-semibold text-white hover:bg-teal-800 cursor-pointer"
+                    >
+                      Book Home Pest Control
+                      <ArrowRight className="h-3.5 w-3.5" />
+                    </button>
                   </div>
-                  <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
-                    {[
-                      { label: 'Cockroach Gel Control', url: '/cockroach-pest-control/' },
-                      { label: 'Anti-Termite Drilling', url: '/termite-control/' },
-                      { label: 'Bed Bug 2-Visit Care', url: '/bed-bug-pest-control/' },
-                      { label: 'Rat & Rodent Proofing', url: '/rat-rodent-control/' },
-                      { label: 'Mosquito Fogging', url: '/mosquito-control/' },
-                      { label: 'Ant Colony Baiting', url: '/ant-control/' },
-                      { label: 'Lizard Deterrence', url: '/lizard-control/' },
-                      { label: 'Commercial & Society AMC', url: '/annual-maintenance-contract/' },
-                    ].map((svc) => (
-                      <a
-                        key={svc.url}
-                        href={svc.url}
-                        onClick={(e) => handleNav(e, svc.url)}
-                        className="group flex items-center justify-between rounded-lg border border-slate-200 bg-slate-50/70 px-3 py-2.5 text-xs font-semibold text-slate-800 transition-colors hover:border-teal-600 hover:bg-white hover:text-teal-800"
-                      >
-                        <span className="truncate">{svc.label}</span>
-                        <ArrowRight className="h-3.5 w-3.5 shrink-0 text-teal-700 transition-transform group-hover:translate-x-0.5" />
-                      </a>
-                    ))}
+
+                  {/* 50% Commercial Card */}
+                  <div className="flex flex-col justify-between rounded-xl border border-slate-300 bg-slate-50 p-6 space-y-4">
+                    <div className="space-y-3">
+                      <div>
+                        <p className="text-xs font-semibold uppercase tracking-wide text-slate-700">
+                          Commercial Pest Control · Contracts &amp; AMC
+                        </p>
+                        <h2 className="mt-1 font-display text-lg font-bold text-slate-900">
+                          Hotels, Restaurants, Societies, Offices &amp; Industrial in {page.locationMeta.cityOrArea}
+                        </h2>
+                        <p className="mt-1 text-xs leading-relaxed text-slate-600">
+                          FSSAI-aligned audit logs &amp; monthly, quarterly or yearly AMC for kitchens, cafes, bakeries, malls, warehouses, hospitals, schools &amp; banks.
+                        </p>
+                      </div>
+                      <div className="grid grid-cols-2 gap-2">
+                        {[
+                          { label: 'Commercial Pest Care', url: '/commercial-pest-control/' },
+                          { label: 'Hotels & Restaurants', url: '/restaurant-hotel-pest-control/' },
+                          { label: 'Housing Societies AMC', url: '/apartment-society-pest-control/' },
+                          { label: 'Offices, Shops & Malls', url: '/office-shop-pest-control/' },
+                          { label: 'Warehouses & Factories', url: '/warehouse-industrial-pest-control/' },
+                          { label: 'Pre/Post Termite', url: '/pre-post-construction-termite-treatment/' },
+                          { label: 'ULV Sanitation', url: '/sanitation-service/' },
+                          { label: 'Monthly/Yearly AMC', url: '/annual-maintenance-contract/' },
+                        ].map((svc) => (
+                          <a
+                            key={`com-${svc.url}`}
+                            href={svc.url}
+                            onClick={(e) => handleNav(e, svc.url)}
+                            className="group flex items-center justify-between rounded-lg border border-slate-200 bg-white px-2.5 py-2 text-xs font-medium text-slate-800 hover:border-slate-700 hover:text-slate-950"
+                          >
+                            <span className="truncate">{svc.label}</span>
+                            <ArrowRight className="h-3 w-3 shrink-0 text-slate-600" />
+                          </a>
+                        ))}
+                      </div>
+                    </div>
+                    <button
+                      type="button"
+                      onClick={() => handleBookMode('commercial')}
+                      className="inline-flex min-h-10 w-full items-center justify-center gap-2 rounded-lg bg-slate-900 px-4 py-2 text-xs font-semibold text-white hover:bg-slate-800 cursor-pointer"
+                    >
+                      Get Commercial Contract Quotation
+                      <ArrowRight className="h-3.5 w-3.5 text-teal-300" />
+                    </button>
                   </div>
                 </div>
 
@@ -1364,7 +1469,16 @@ export default function SubPageView({ page, onNavigate }: SubPageViewProps) {
           <aside id="city-booking-form" className="space-y-6 lg:col-span-4 scroll-mt-24">
             <InspectionForm
               defaultArea={selectedCityArea || page.locationMeta?.cityOrArea || ''}
-              defaultService={page.serviceMeta?.serviceName || 'Cockroach Pest Control'}
+              defaultService={
+                bookingMode === 'commercial'
+                  ? 'Commercial Pest Control / AMC'
+                  : page.serviceMeta?.serviceName || 'Cockroach Pest Control'
+              }
+              defaultPropertyType={
+                bookingMode === 'commercial'
+                  ? 'Hotel / Restaurant / Commercial Kitchen'
+                  : '1 BHK / 2 BHK Apartment'
+              }
               defaultBranchId={page.primaryBranchId}
             />
 

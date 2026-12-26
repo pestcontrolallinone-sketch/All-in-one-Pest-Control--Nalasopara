@@ -11,6 +11,7 @@ import {
 } from 'lucide-react';
 import { BRANCHES, BUSINESS, FOUNDER, getResponsiveImageMeta, makeImageSpec } from '../data/business';
 import { REGION_GROUP_TABS, RegionGroupId, SERVICE_REGIONS } from '../data/serviceRegions';
+import { REGION_LOCALITY_LINKS } from '../data/regionLinks';
 import { HOME_BLOG_PREVIEWS } from '../data/homeBlogPreviews';
 import { getPageDates } from '../data/pageDates';
 import { PageRecord } from '../types/seo';
@@ -125,11 +126,14 @@ const HERO_SLIDES = [
 ];
 
 const TOTAL_LOCATION_PAGES_COUNT = 32;
+const TOTAL_LOCALITY_PAGES_COUNT = 112;
+const TOTAL_AREA_PAGES_COUNT = TOTAL_LOCATION_PAGES_COUNT + TOTAL_LOCALITY_PAGES_COUNT;
 
 export default function HomeView({ page, onNavigate }: HomeViewProps) {
   const homeDates = getPageDates('/');
   const [regionGroup, setRegionGroup] = useState<'all' | RegionGroupId>('all');
   const [showAllAreas, setShowAllAreas] = useState(false);
+  const [homeBookingMode, setHomeBookingMode] = useState<'residential' | 'commercial'>('residential');
   const [heroIndex, setHeroIndex] = useState(0);
   const [loadedSlides, setLoadedSlides] = useState<Record<number, boolean>>({ 0: true });
   const [failedSlides, setFailedSlides] = useState<Record<string, boolean>>({});
@@ -237,7 +241,7 @@ export default function HomeView({ page, onNavigate }: HomeViewProps) {
     regionGroup === 'all' ? true : reg.group === regionGroup
   );
   const displayedRegions =
-    regionGroup === 'all' && !showAllAreas ? filteredRegions.slice(0, 3) : filteredRegions;
+    regionGroup === 'all' && !showAllAreas ? filteredRegions.slice(0, 6) : filteredRegions;
   const founderMeta = getResponsiveImageMeta(FOUNDER.photo);
 
   return (
@@ -613,7 +617,7 @@ export default function HomeView({ page, onNavigate }: HomeViewProps) {
           <div className="max-w-2xl space-y-2">
             <p className="text-xs font-medium text-teal-800">Our Pest, Bird Control &amp; Sanitation Services</p>
             <h2 className="font-display text-2xl font-bold tracking-tight text-slate-900 sm:text-3xl">
-              All 20 Specialized Treatments for Homes &amp; Workplaces
+              All 36 Specialized Treatments for Homes &amp; Workplaces
             </h2>
           </div>
           <a
@@ -621,7 +625,7 @@ export default function HomeView({ page, onNavigate }: HomeViewProps) {
             onClick={(e) => handleNav(e, '/pest-control-services/')}
             className="inline-flex items-center gap-1.5 text-sm font-semibold text-teal-700 hover:text-teal-800 whitespace-nowrap shrink-0"
           >
-            View all 20 service guides
+            View all 36 service guides
             <ArrowRight className="h-4 w-4" />
           </a>
         </div>
@@ -802,30 +806,43 @@ export default function HomeView({ page, onNavigate }: HomeViewProps) {
                     Apartments, Bungalows, Societies &amp; Move-In Prep
                   </h3>
                   <p className="text-sm leading-relaxed text-slate-600">
-                    Low-odor kitchen cockroach gel, pre- &amp; post-construction termite barriers for wooden wardrobes, and multi-stage bed bug inspection designed around busy family schedules.
+                    Low-odor kitchen cockroach gel, pre- &amp; post-construction termite barriers for wooden wardrobes, and multi-stage bed bug inspection designed for 1RK, 1BHK, 2BHK, 3BHK, 4BHK flats, duplexes, bungalows, villas &amp; chawls — plus annual Home Pest Control AMC.
+                  </p>
+                  <p className="text-xs leading-relaxed text-slate-500">
+                    Covers: Kitchen · Bedroom · Bathroom · Balcony · Terrace · Garden · Home AMC
                   </p>
                 </div>
-                <div className="flex flex-wrap gap-4 pt-1 text-sm font-medium">
+                <div className="space-y-3 pt-1">
+                  <div className="flex flex-wrap gap-4 text-sm font-medium">
+                    <a
+                      href="/residential-pest-control/"
+                      onClick={(e) => handleNav(e, '/residential-pest-control/')}
+                      className="text-teal-700 underline underline-offset-4 hover:text-teal-800"
+                    >
+                      Residential Pest Control
+                    </a>
+                    <a
+                      href="/cockroach-pest-control/"
+                      onClick={(e) => handleNav(e, '/cockroach-pest-control/')}
+                      className="text-slate-700 underline underline-offset-4 hover:text-slate-900"
+                    >
+                      Cockroach &amp; Bed Bug
+                    </a>
+                    <a
+                      href="/pre-post-construction-termite-treatment/"
+                      onClick={(e) => handleNav(e, '/pre-post-construction-termite-treatment/')}
+                      className="text-slate-700 underline underline-offset-4 hover:text-slate-900"
+                    >
+                      Termite &amp; Home AMC
+                    </a>
+                  </div>
                   <a
-                    href="/residential-pest-control/"
-                    onClick={(e) => handleNav(e, '/residential-pest-control/')}
-                    className="text-teal-700 underline underline-offset-4 hover:text-teal-800"
+                    href="#free-enquiry"
+                    onClick={() => setHomeBookingMode('residential')}
+                    className="inline-flex min-h-10 items-center gap-2 rounded-lg bg-teal-700 px-4 py-2 text-xs font-semibold text-white hover:bg-teal-800"
                   >
-                    Residential Pest Control
-                  </a>
-                  <a
-                    href="/apartment-society-pest-control/"
-                    onClick={(e) => handleNav(e, '/apartment-society-pest-control/')}
-                    className="text-slate-700 underline underline-offset-4 hover:text-slate-900"
-                  >
-                    Housing Societies
-                  </a>
-                  <a
-                    href="/pre-post-construction-termite-treatment/"
-                    onClick={(e) => handleNav(e, '/pre-post-construction-termite-treatment/')}
-                    className="text-slate-700 underline underline-offset-4 hover:text-slate-900"
-                  >
-                    Pre/Post Termite
+                    Book Home Pest Control
+                    <ArrowRight className="h-3.5 w-3.5" />
                   </a>
                 </div>
               </div>
@@ -846,35 +863,55 @@ export default function HomeView({ page, onNavigate }: HomeViewProps) {
               />
               <div className="flex flex-1 flex-col justify-between p-6 space-y-4">
                 <div className="space-y-2">
-                  <p className="text-xs font-medium text-teal-800">Commercial Pest Control</p>
+                  <p className="text-xs font-medium text-teal-800">Commercial Pest Control &amp; AMC (50% Focus)</p>
                   <h3 className="font-display text-xl font-bold text-slate-900">
-                    Restaurants, Hotels, Offices, Shops &amp; Warehouses
+                    Hotels, Restaurants, Societies, Offices, Shops &amp; Factories
                   </h3>
                   <p className="text-sm leading-relaxed text-slate-600">
-                    Scheduled monthly or quarterly visits with written service logs, drain-fly and rodent exclusion advice, and discreet off-hour pantry servicing for commercial establishments.
+                    Monthly, quarterly &amp; yearly contracts with FSSAI/HACCP inspection logs, commercial cockroach/rodent/termite control, and discreet off-hour visits.
+                  </p>
+                  <p className="text-xs leading-relaxed text-slate-500">
+                    Sectors: Hotels · Resorts · Restaurants · Cloud Kitchens · Cafes · Bakeries · Bars · Housing Societies · Malls · Supermarkets · Offices · Shops · Showrooms · Warehouses · Godowns · Factories · Hospitals · Clinics · Medical Stores · Schools · Colleges · Hostels · Banks · Gyms · Salons · Spas · Cinema/Banquet Halls &amp; Temples
                   </p>
                 </div>
-                <div className="flex flex-wrap gap-4 pt-1 text-sm font-medium">
+                <div className="space-y-3 pt-1">
+                  <div className="flex flex-wrap gap-4 text-sm font-medium">
+                    <a
+                      href="/restaurant-hotel-pest-control/"
+                      onClick={(e) => handleNav(e, '/restaurant-hotel-pest-control/')}
+                      className="text-teal-700 underline underline-offset-4 hover:text-teal-800"
+                    >
+                      Hotels &amp; Restaurants
+                    </a>
+                    <a
+                      href="/apartment-society-pest-control/"
+                      onClick={(e) => handleNav(e, '/apartment-society-pest-control/')}
+                      className="text-slate-700 underline underline-offset-4 hover:text-slate-900"
+                    >
+                      Housing Societies
+                    </a>
+                    <a
+                      href="/office-shop-pest-control/"
+                      onClick={(e) => handleNav(e, '/office-shop-pest-control/')}
+                      className="text-slate-700 underline underline-offset-4 hover:text-slate-900"
+                    >
+                      Offices &amp; Shops
+                    </a>
+                    <a
+                      href="/warehouse-industrial-pest-control/"
+                      onClick={(e) => handleNav(e, '/warehouse-industrial-pest-control/')}
+                      className="text-slate-700 underline underline-offset-4 hover:text-slate-900"
+                    >
+                      Warehouses &amp; MIDC
+                    </a>
+                  </div>
                   <a
-                    href="/restaurant-hotel-pest-control/"
-                    onClick={(e) => handleNav(e, '/restaurant-hotel-pest-control/')}
-                    className="text-teal-700 underline underline-offset-4 hover:text-teal-800"
+                    href="#free-enquiry"
+                    onClick={() => setHomeBookingMode('commercial')}
+                    className="inline-flex min-h-10 items-center gap-2 rounded-lg bg-slate-900 px-4 py-2 text-xs font-semibold text-white hover:bg-slate-800"
                   >
-                    Restaurants &amp; Hotels
-                  </a>
-                  <a
-                    href="/office-shop-pest-control/"
-                    onClick={(e) => handleNav(e, '/office-shop-pest-control/')}
-                    className="text-slate-700 underline underline-offset-4 hover:text-slate-900"
-                  >
-                    Offices &amp; Shops
-                  </a>
-                  <a
-                    href="/warehouse-industrial-pest-control/"
-                    onClick={(e) => handleNav(e, '/warehouse-industrial-pest-control/')}
-                    className="text-slate-700 underline underline-offset-4 hover:text-slate-900"
-                  >
-                    Warehouses &amp; MIDC
+                    Get Commercial Contract Quotation
+                    <ArrowRight className="h-3.5 w-3.5 text-teal-300" />
                   </a>
                 </div>
               </div>
@@ -888,19 +925,19 @@ export default function HomeView({ page, onNavigate }: HomeViewProps) {
         <BeforeAfterShowcase onNavigate={onNavigate} />
       </div>
 
-      {/* 7. Our Service Areas (25 Consolidated Main City Landing Pages) */}
+      {/* 7. Our Service Areas — Primary Core Target (Nalasopara, Vasai, Virar, Naigaon) + All Mumbai & Maharashtra */}
       <section className="cv-auto border-y border-slate-800 bg-slate-900 py-16 text-white">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 space-y-8">
           <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
             <div className="space-y-2.5">
               <p className="text-xs font-semibold tracking-wider text-teal-300 uppercase">
-                Our Service Areas · Dedicated City Landing Pages
+                Primary Core Belt + All Mumbai &amp; Maharashtra Network
               </p>
               <h2 className="font-display text-2xl font-bold tracking-tight text-white sm:text-4xl">
-                {TOTAL_LOCATION_PAGES_COUNT} City Hubs &amp; 73 East/West &amp; Priority Landing Pages
+                Nalasopara, Vasai &amp; Virar HQ — Covering All {TOTAL_LOCATION_PAGES_COUNT} City Hubs &amp; {TOTAL_LOCALITY_PAGES_COUNT} East/West &amp; District Pages
               </h2>
               <p className="max-w-2xl text-sm leading-relaxed text-slate-300 sm:text-base">
-                Every major city—Nalasopara, Vasai, Virar, Naigaon, Mira Road, Bhayandar, Dahisar, Borivali, Kandivali, Malad, Goregaon, Andheri, Thane, Palghar, and Mumbai—has one focused, fast-booking City Landing Page covering all local East/West sectors and societies.
+                Same-day local dispatch runs straight from our 4 physical branches in <strong className="font-semibold text-white">Nalasopara, Vasai, Virar &amp; Naigaon</strong>, alongside scheduled coverage across every Mumbai suburb, Thane, Palghar, Navi Mumbai, Pune, Nashik, Nagpur &amp; all 36 Maharashtra districts.
               </p>
             </div>
 
@@ -909,9 +946,100 @@ export default function HomeView({ page, onNavigate }: HomeViewProps) {
               onClick={(e) => handleNav(e, '/service-areas/')}
               className="inline-flex items-center gap-1.5 text-sm font-semibold text-teal-300 hover:text-white whitespace-nowrap shrink-0"
             >
-              Explore All {TOTAL_LOCATION_PAGES_COUNT} City Landing Pages
+              Explore All {TOTAL_AREA_PAGES_COUNT} Area Pages
               <ArrowRight className="h-4 w-4" />
             </a>
+          </div>
+
+          {/* Tier 1: Primary Target Spotlight — Nalasopara, Vasai, Virar & Naigaon (East & West) */}
+          <div className="rounded-xl border border-teal-500/40 bg-teal-950/35 p-5 sm:p-6">
+            <div className="mb-4 flex flex-col justify-between gap-2 sm:flex-row sm:items-center">
+              <p className="text-xs font-semibold tracking-wide text-teal-300 uppercase">
+                Main Target Zone · Same-Day Branch Dispatch (East &amp; West)
+              </p>
+              <span className="text-xs text-slate-300">Open 24/7 · Mon–Sun · Direct Local Technicians</span>
+            </div>
+            <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
+              {[
+                {
+                  city: 'Nalasopara',
+                  hub: '/pest-control-nalasopara/',
+                  east: '/pest-control-nalasopara-east/',
+                  west: '/pest-control-nalasopara-west/',
+                  phone: BRANCHES.nalasopara.phone,
+                  digits: BRANCHES.nalasopara.phoneDigits,
+                  note: 'Main HQ · Yashvant Viva Township',
+                },
+                {
+                  city: 'Vasai',
+                  hub: '/pest-control-vasai/',
+                  east: '/pest-control-vasai-east/',
+                  west: '/pest-control-vasai-west/',
+                  phone: BRANCHES.vasai.phone,
+                  digits: BRANCHES.vasai.phoneDigits,
+                  note: 'Branch · Shree Sai Plaza, Navghar',
+                },
+                {
+                  city: 'Virar',
+                  hub: '/pest-control-virar/',
+                  east: '/pest-control-virar-east/',
+                  west: '/pest-control-virar-west/',
+                  phone: BRANCHES.virar.phone,
+                  digits: BRANCHES.virar.phoneDigits,
+                  note: 'Branch · Vrindavan Complex, Sahakar Nagar',
+                },
+                {
+                  city: 'Naigaon',
+                  hub: '/pest-control-naigaon/',
+                  east: '/pest-control-naigaon-east/',
+                  west: '/pest-control-naigaon-west/',
+                  phone: BRANCHES.naigaon.phone,
+                  digits: BRANCHES.naigaon.phoneDigits,
+                  note: 'Branch · Rashmi Star City East',
+                },
+              ].map((core) => (
+                <div
+                  key={core.city}
+                  className="flex flex-col justify-between rounded-lg border border-teal-500/30 bg-slate-900/80 p-4"
+                >
+                  <div>
+                    <p className="text-[11px] font-medium text-teal-300">{core.note}</p>
+                    <h3 className="mt-1 font-display text-lg font-bold text-white">
+                      <a
+                        href={core.hub}
+                        onClick={(e) => handleNav(e, core.hub)}
+                        className="hover:text-teal-300"
+                      >
+                        Pest Control {core.city}
+                      </a>
+                    </h3>
+                    <div className="mt-2.5 flex flex-wrap gap-2 text-xs">
+                      <a
+                        href={core.east}
+                        onClick={(e) => handleNav(e, core.east)}
+                        className="rounded-md border border-slate-600 bg-slate-800 px-2.5 py-1 font-medium text-slate-200 hover:border-teal-400 hover:text-white"
+                      >
+                        {core.city} East
+                      </a>
+                      <a
+                        href={core.west}
+                        onClick={(e) => handleNav(e, core.west)}
+                        className="rounded-md border border-slate-600 bg-slate-800 px-2.5 py-1 font-medium text-slate-200 hover:border-teal-400 hover:text-white"
+                      >
+                        {core.city} West
+                      </a>
+                    </div>
+                  </div>
+                  <a
+                    href={`tel:${core.digits}`}
+                    className="mt-3 inline-flex items-center gap-1.5 font-mono text-xs font-semibold text-teal-300 hover:text-white tabular-nums"
+                  >
+                    <Phone className="h-3.5 w-3.5" />
+                    {core.phone}
+                  </a>
+                </div>
+              ))}
+            </div>
           </div>
 
           <div className="inline-flex flex-wrap items-center gap-1 rounded-lg border border-slate-700 bg-slate-800 p-1">
@@ -1034,7 +1162,7 @@ export default function HomeView({ page, onNavigate }: HomeViewProps) {
                 className="inline-flex min-h-11 items-center gap-2 rounded-lg border border-slate-600 bg-slate-800 px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:border-teal-400 hover:bg-slate-700 cursor-pointer"
               >
                 {showAllAreas
-                  ? 'Show Top 6 Hubs'
+                  ? 'Show Top 6 City Hubs'
                   : `Show All ${filteredRegions.length} City Landing Pages`}
               </button>
               <a
@@ -1042,11 +1170,127 @@ export default function HomeView({ page, onNavigate }: HomeViewProps) {
                 onClick={(e) => handleNav(e, '/service-areas/')}
                 className="inline-flex min-h-11 items-center gap-1.5 rounded-lg bg-teal-600 px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-teal-500"
               >
-                Search 200+ Localities
+                Explore All {TOTAL_AREA_PAGES_COUNT} Area Pages
                 <ArrowRight className="h-4 w-4" />
               </a>
             </div>
           )}
+
+          {/* Tier 3: Crawlable Complete Mumbai & Maharashtra Hub Directory (Always Rendered in SSR HTML) */}
+          <div className="rounded-xl border border-slate-700 bg-slate-800/50 p-5 sm:p-6">
+            <h3 className="font-display text-sm font-bold tracking-wide text-teal-300 uppercase">
+              Direct Links — All 32 City Hubs Across Mumbai &amp; Maharashtra
+            </h3>
+            <div className="mt-4 grid grid-cols-1 gap-6 text-xs sm:grid-cols-2 lg:grid-cols-3">
+              <div>
+                <p className="mb-2 font-semibold text-white">Mumbai Western Suburbs &amp; South/Central</p>
+                <div className="flex flex-wrap gap-x-3 gap-y-1.5 text-slate-300">
+                  {[
+                    ['Mumbai Hub', '/pest-control-mumbai/'],
+                    ['Mira Road', '/pest-control-mira-road/'],
+                    ['Bhayandar', '/pest-control-bhayandar/'],
+                    ['Dahisar', '/pest-control-dahisar/'],
+                    ['Borivali', '/pest-control-borivali/'],
+                    ['Kandivali', '/pest-control-kandivali/'],
+                    ['Malad', '/pest-control-malad/'],
+                    ['Goregaon', '/pest-control-goregaon/'],
+                    ['Jogeshwari', '/pest-control-jogeshwari/'],
+                    ['Andheri', '/pest-control-andheri/'],
+                    ['Vile Parle', '/pest-control-vile-parle/'],
+                    ['Santacruz', '/pest-control-santacruz/'],
+                    ['Khar', '/pest-control-khar/'],
+                    ['Bandra', '/pest-control-bandra/'],
+                    ['South & Central Mumbai', '/pest-control-south-mumbai/'],
+                  ].map(([label, url]) => (
+                    <a
+                      key={url}
+                      href={url}
+                      onClick={(e) => handleNav(e, url)}
+                      className="hover:text-teal-300 hover:underline underline-offset-4"
+                    >
+                      {label}
+                    </a>
+                  ))}
+                </div>
+              </div>
+              <div>
+                <p className="mb-2 font-semibold text-white">Eastern Suburbs, Thane &amp; Palghar Belt</p>
+                <div className="flex flex-wrap gap-x-3 gap-y-1.5 text-slate-300">
+                  {[
+                    ['Nalasopara', '/pest-control-nalasopara/'],
+                    ['Vasai', '/pest-control-vasai/'],
+                    ['Virar', '/pest-control-virar/'],
+                    ['Naigaon', '/pest-control-naigaon/'],
+                    ['Kurla', '/pest-control-kurla/'],
+                    ['Chembur', '/pest-control-chembur/'],
+                    ['Ghatkopar', '/pest-control-ghatkopar/'],
+                    ['Powai', '/pest-control-powai/'],
+                    ['Mulund', '/pest-control-mulund/'],
+                    ['Thane', '/pest-control-thane/'],
+                    ['Palghar', '/pest-control-palghar/'],
+                    ['Kalyan-Dombivli', '/pest-control-kalyan-dombivli/'],
+                  ].map(([label, url]) => (
+                    <a
+                      key={url}
+                      href={url}
+                      onClick={(e) => handleNav(e, url)}
+                      className="hover:text-teal-300 hover:underline underline-offset-4"
+                    >
+                      {label}
+                    </a>
+                  ))}
+                </div>
+              </div>
+              <div>
+                <p className="mb-2 font-semibold text-white">Navi Mumbai &amp; Major Maharashtra Cities</p>
+                <div className="flex flex-wrap gap-x-3 gap-y-1.5 text-slate-300">
+                  {[
+                    ['Navi Mumbai', '/pest-control-navi-mumbai/'],
+                    ['Pune & PCMC', '/pest-control-pune/'],
+                    ['Nashik', '/pest-control-nashik/'],
+                    ['Nagpur', '/pest-control-nagpur/'],
+                    ['All Maharashtra Regional', '/pest-control-maharashtra/'],
+                    ['Full HTML Sitemap', '/sitemap/'],
+                  ].map(([label, url]) => (
+                    <a
+                      key={url}
+                      href={url}
+                      onClick={(e) => handleNav(e, url)}
+                      className="hover:text-teal-300 hover:underline underline-offset-4"
+                    >
+                      {label}
+                    </a>
+                  ))}
+                </div>
+              </div>
+            </div>
+            <div className="mt-5 border-t border-slate-700/80 pt-4 text-xs">
+              <p className="mb-2 font-semibold text-white">
+                All Maharashtra District &amp; Regional City Pages ({REGION_LOCALITY_LINKS.maharashtra.length} Cities + MMR Satellites)
+              </p>
+              <div className="flex flex-wrap gap-x-3 gap-y-1.5 text-slate-300">
+                {[
+                  ...REGION_LOCALITY_LINKS.maharashtra,
+                  { label: 'Ulhasnagar', url: '/pest-control-ulhasnagar/' },
+                  { label: 'Ambernath East', url: '/pest-control-ambernath-east/' },
+                  { label: 'Ambernath West', url: '/pest-control-ambernath-west/' },
+                  { label: 'Badlapur East', url: '/pest-control-badlapur-east/' },
+                  { label: 'Badlapur West', url: '/pest-control-badlapur-west/' },
+                  { label: 'Bhiwandi', url: '/pest-control-bhiwandi/' },
+                  { label: 'Airoli', url: '/pest-control-airoli/' },
+                ].map((loc) => (
+                  <a
+                    key={loc.url}
+                    href={loc.url}
+                    onClick={(e) => handleNav(e, loc.url)}
+                    className="hover:text-teal-300 hover:underline underline-offset-4"
+                  >
+                    {loc.label}
+                  </a>
+                ))}
+              </div>
+            </div>
+          </div>
         </div>
       </section>
 
@@ -1505,7 +1749,18 @@ export default function HomeView({ page, onNavigate }: HomeViewProps) {
       <section id="free-enquiry" className="cv-auto mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 gap-10 lg:grid-cols-12">
           <div className="lg:col-span-7">
-            <InspectionForm />
+            <InspectionForm
+              defaultService={
+                homeBookingMode === 'commercial'
+                  ? 'Commercial Pest Control / AMC'
+                  : 'Cockroach Pest Control'
+              }
+              defaultPropertyType={
+                homeBookingMode === 'commercial'
+                  ? 'Hotel / Restaurant / Commercial Kitchen'
+                  : '1 BHK / 2 BHK Apartment'
+              }
+            />
           </div>
 
           <div className="flex flex-col justify-between rounded-xl border border-slate-200 bg-white p-6 space-y-6 lg:col-span-5">

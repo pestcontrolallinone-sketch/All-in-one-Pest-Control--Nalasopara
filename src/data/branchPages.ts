@@ -44,7 +44,7 @@ export const BRANCH_PAGES: PageRecord[] = [
     ],
     eeatNotes: ['Exact street-level address and dedicated branch phone (+91 7250384494).'],
     technicalSeoNotes: [
-      'Canonical URL: https://all-in-one-pest-control.ai.studio/branches/nalasopara/',
+      'Canonical URL: https://allinonepestcontrolnallasopara.in/branches/nalasopara/',
       'LocalBusiness JSON-LD with PostalAddress 401209.',
     ],
     images: [
@@ -66,7 +66,22 @@ export const BRANCH_PAGES: PageRecord[] = [
       {
         question: 'Does the Nalasopara branch cover Yashvant Viva Township and Nalasopara West?',
         answer:
-          'Yes. Our office is inside Yashvant Viva Township and technicians cover all sectors of Nalasopara East and Nalasopara West daily.',
+          'Yes. Our HQ sits inside Yashvant Viva Township (Alkapuri Road, Opp. Kailash Darshan) and permanent technicians cover every East and West sector of Nalasopara daily.',
+      },
+      {
+        question: 'How far is the Nalasopara branch from Nalasopara Railway Station?',
+        answer:
+          'Our Yashvant Viva Township office is a short auto ride from Nalasopara East station via Alkapuri Road and Achole Link Road, enabling same-day arrival across nearby societies.',
+      },
+      {
+        question: 'Which pest services are dispatched from Nalasopara HQ?',
+        answer:
+          'Cockroach gel baiting, 6mm anti-termite drilling, two-visit bed bug care, rodent proofing, mosquito fogging, pigeon bird netting, sanitation, and society AMC plans—24/7 via +91 7250384494.',
+      },
+      {
+        question: 'How do I check Google reviews or book an inspection in Nalasopara?',
+        answer:
+          'Call or WhatsApp +91 7250384494 anytime, or read verified homeowner feedback on our Nalasopara Google Business Profile linked directly from this page.',
       },
     ],
     primaryBranchId: 'nalasopara',
@@ -92,7 +107,7 @@ export const BRANCH_PAGES: PageRecord[] = [
     ],
     h1: 'Vasai Branch – Shree Sai Plaza Service Office',
     leadSummary: `Established in 2019 under sole owner Mr. Vivek Kumar Jha and operating at ${BRANCHES.vasai.address}, serving Vasai West, Vasai East, Navghar-Manikpur, Evershine City, and Sativali.`,
-    aeoDirectAnswer: `All In One Pest Control Vasai Branch is located at Office No. 12, Shree Sai Plaza, Near Vartak College Road, Navghar-Manikpur, Vasai West, Vasai-Virar, Palghar, Maharashtra 401202. Phone: +91 85418 12412. Email: Pestcontrolallinone [at] gmail [dot] com.`,
+    aeoDirectAnswer: `All In One Pest Control Vasai Branch is located at Office No. 12, Shree Sai Plaza, Near Vartak College Road, Navghar-Manikpur, Vasai West, Vasai-Virar, Palghar, Maharashtra 401202. Phone: +91 85418 12412. Email: pestcontrolallinone@gmail.com.`,
     sections: [
       {
         h2: 'Serving Vasai West & Vasai East From Our Navghar-Manikpur Office',
@@ -107,7 +122,7 @@ export const BRANCH_PAGES: PageRecord[] = [
             bullets: [
               'Sole Owner: Mr. Vivek Kumar Jha (All four branches under Vivek Kumar Jha)',
               'Phone / WhatsApp: +91 85418 12412',
-              'Email: Pestcontrolallinone [at] gmail [dot] com',
+              'Email: pestcontrolallinone@gmail.com',
               'Business Established: 2019 · Hours: Open 24/7 (Monday – Sunday, 24 Hours)',
             ],
           },
@@ -119,7 +134,7 @@ export const BRANCH_PAGES: PageRecord[] = [
       'Sole proprietorship under Mr. Vivek Kumar Jha; Business Established 2019; Udyam MSME: UDYAM-MH-17-0196761.',
     ],
     technicalSeoNotes: [
-      'Canonical URL: https://all-in-one-pest-control.ai.studio/branches/vasai/',
+      'Canonical URL: https://allinonepestcontrolnallasopara.in/branches/vasai/',
       'LocalBusiness JSON-LD with PostalAddress 401202.',
     ],
     images: [
@@ -147,6 +162,16 @@ export const BRANCH_PAGES: PageRecord[] = [
         question: 'Does the Vasai Branch also cover Vasai East and Evershine City?',
         answer:
           'Yes. Our Vasai Branch dispatches technicians across both Vasai West and Vasai East (including Evershine City, Madhuban, and Sativali) with zero outstation fee.',
+      },
+      {
+        question: 'How close is Shree Sai Plaza to Vasai Road Railway Station?',
+        answer:
+          'Located on Vartak College Road in Navghar-Manikpur, our Vasai West desk is minutes from Vasai Road West station, keeping arrival times fast for flats, clinics, and commercial galas.',
+      },
+      {
+        question: 'Do you handle society and MIDC gala pest AMC from the Vasai branch?',
+        answer:
+          'Yes. Sativali, Waliv, and Evershine City commercial units, restaurants, and co-operative societies can book monthly or quarterly IPM visits with written logs on +91 85418 12412.',
       },
     ],
     primaryBranchId: 'vasai',
@@ -195,7 +220,7 @@ export const BRANCH_PAGES: PageRecord[] = [
     ],
     eeatNotes: ['Verified Vrindavan Complex, Sahakar Nagar address and direct line +91 9031384494.'],
     technicalSeoNotes: [
-      'Canonical URL: https://all-in-one-pest-control.ai.studio/branches/virar/',
+      'Canonical URL: https://allinonepestcontrolnallasopara.in/branches/virar/',
       'LocalBusiness JSON-LD with PostalAddress 401305.',
     ],
     images: [
@@ -218,6 +243,21 @@ export const BRANCH_PAGES: PageRecord[] = [
         question: 'Do technicians from Virar East also visit Global City and Bolinj in Virar West?',
         answer:
           'Yes. Our Virar East team crosses via the flyover daily to serve Global City, Yazoo Park vicinity, Bolinj, Agashi, and Arnala.',
+      },
+      {
+        question: 'How far is the Virar branch from Virar Railway Station East?',
+        answer:
+          'Vrindavan Complex in Sahakar Nagar (Jivdani Cross Road) is a short drive from Virar East railway station, giving quick access to Manvelpada, Phoolpada, and Virar West townships.',
+      },
+      {
+        question: 'Are low-odor cockroach and termite options available in Virar?',
+        answer:
+          'Yes. Occupied towers and bungalows across Virar East and West receive odorless kitchen gel baiting, drill-fill-seal termite barriers, and two-stage bed bug visits via +91 9031384494.',
+      },
+      {
+        question: 'Can Virar housing societies book monsoon mosquito fogging?',
+        answer:
+          'Yes. We coordinate dusk perimeter fogging, sump larvicide dosing, and common-area rodent checks for residential societies across Virar East and West.',
       },
     ],
     primaryBranchId: 'virar',
@@ -266,7 +306,7 @@ export const BRANCH_PAGES: PageRecord[] = [
     ],
     eeatNotes: ['Verified Shop No. 12 storefront address and direct phone +91 9650816145.'],
     technicalSeoNotes: [
-      'Canonical URL: https://all-in-one-pest-control.ai.studio/branches/naigaon/',
+      'Canonical URL: https://allinonepestcontrolnallasopara.in/branches/naigaon/',
       'LocalBusiness JSON-LD with PostalAddress 401208.',
     ],
     images: [
@@ -289,6 +329,21 @@ export const BRANCH_PAGES: PageRecord[] = [
         question: 'Can I walk into the Naigaon East shop to discuss an AMC or home inspection?',
         answer:
           'Yes, Shop No. 12 in Rashmi Star City Commercial Wing is open during service hours, though calling +91 9650816145 beforehand ensures a coordinator is at the desk rather than out on an inspection.',
+      },
+      {
+        question: 'Does the Naigaon branch cover Sunteck WestWorld, Nakshatra, and Naigaon West?',
+        answer:
+          'Yes. Our local team dispatches directly to Sunteck WestWorld, Nakshatra, Rashmi Pink City, Juchandra, Umelman, and Naigaon West daily with zero outstation fee.',
+      },
+      {
+        question: 'What pest control services are most requested around Naigaon East?',
+        answer:
+          'Modular kitchen cockroach gel, monsoon termite protection for new tower woodwork, balcony pigeon netting, and two-visit bed bug care—booked 24/7 via +91 9650816145.',
+      },
+      {
+        question: 'Who handles Mira-Bhayandar and Mumbai calls linked to Naigaon?',
+        answer:
+          'Naigaon East and West run directly on +91 9650816145, while Mira-Bhayandar, Thane, and Mumbai bookings are coordinated centrally through our HQ helpline +91 7250384494.',
       },
     ],
     primaryBranchId: 'naigaon',

@@ -64,9 +64,15 @@ const WHATSAPP_BRANCH_META: Record<string, { name: string; phone: string }> = {
 
 function detectBranchIdFromText(text: string): string {
   const lower = text.toLowerCase();
-  if (/(vasai|navghar|manikpur|evershine|sativali|ambadi)/.test(lower)) return 'vasai';
-  if (/(virar|global city|sahakar|arnala|agashi|bolinj)/.test(lower)) return 'virar';
-  if (/(naigaon|rashmi|sunteck|juchandra)/.test(lower)) return 'naigaon';
+  if (/(vasai|navghar|manikpur|evershine|sativali|waliv|ambadi|chulne|sun city|papdy|sandor|bhabola|barampur|rajodi|fatherwadi|gokhivare|kaman)/.test(lower)) {
+    return 'vasai';
+  }
+  if (/(virar|global city|sahakar|arnala|agashi|bolinj|manvelpada|phoolpada|jivdani|chandansar|naringi|shirgaon|nirmal|umrale|palghar|boisar|tarapur|dahanu|safale|saphale|kelve|wada|jawhar|talasari|vikramgad|mokhada)/.test(lower)) {
+    return 'virar';
+  }
+  if (/(naigaon|rashmi|sunteck|juchandra|umelman|tivri|chinchoti|bapane|ornella|nakshatra|poman|mori)/.test(lower)) {
+    return 'naigaon';
+  }
   return 'nalasopara';
 }
 
@@ -250,8 +256,8 @@ const PUBLIC_HOST_MAP: Record<string, string> = {
   'all-in-one-pest-control.ai.studio': 'https://all-in-one-pest-control.ai.studio',
   'allinonepestcontrolnallasopara.in': 'https://allinonepestcontrolnallasopara.in',
   'www.allinonepestcontrolnallasopara.in': 'https://allinonepestcontrolnallasopara.in',
-  'allinonepestcontrols.in': 'https://www.allinonepestcontrols.in',
-  'www.allinonepestcontrols.in': 'https://www.allinonepestcontrols.in',
+  'allinonepestcontrols.in': 'https://allinonepestcontrolnallasopara.in',
+  'www.allinonepestcontrols.in': 'https://allinonepestcontrolnallasopara.in',
 };
 
 function resolvePublicOriginFromRequest(req: Request): string | null {
@@ -269,7 +275,9 @@ function getHostAwareAsset(
   const isTextManifest =
     baseAsset.contentType.startsWith('text/html') ||
     relUrl === '/sitemap.xml' ||
-    relUrl === '/robots.txt';
+    relUrl === '/robots.txt' ||
+    relUrl === '/llms.txt' ||
+    relUrl === '/llms-full.txt';
   if (!isTextManifest) return baseAsset;
 
   const targetOrigin = resolvePublicOriginFromRequest(req);
@@ -731,6 +739,10 @@ async function startServer() {
       typeof body.branchId === 'string' && BRANCH_PHONES[body.branchId]
         ? body.branchId
         : 'nalasopara';
+    const areaName =
+      typeof body.areaName === 'string' ? body.areaName.trim().slice(0, 80) : '';
+    const bookingCategory =
+      body.bookingCategory === 'commercial' ? 'commercial' : 'residential';
 
     const sanitizedTurns: ChatTurnInput[] = [];
     for (const item of rawMessages.slice(-10)) {
@@ -758,7 +770,7 @@ async function startServer() {
     }
 
     try {
-      const contextualSystem = `Session context: Customer is currently viewing "${currentPath}" and selected branch "${branchId}".`;
+      const contextualSystem = `Session context: Customer is viewing "${currentPath}", detected service area "${areaName || branchId}", selected branch "${branchId}", booking type "${bookingCategory === 'commercial' ? 'Commercial / Hotel / Society AMC' : 'Residential / Home / Flat'}".`;
 
       const reply = await generatePestControlReply(sanitizedTurns, contextualSystem);
       if (!reply) {

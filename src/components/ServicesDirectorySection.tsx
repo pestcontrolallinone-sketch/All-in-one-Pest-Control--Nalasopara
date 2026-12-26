@@ -2,6 +2,10 @@ import { useEffect, useState } from 'react';
 import { ArrowRight, ChevronDown, MessageCircle, Phone } from 'lucide-react';
 import { BRANCHES } from '../data/business';
 import { FEATURED_SERVICE_PAGES } from '../data/featuredServices';
+import {
+  buildAreaWhatsAppUrl,
+  detectCategoryFromText,
+} from '../data/whatsappAutomation';
 import { PageRecord } from '../types/seo';
 import ResilientImage from './ResilientImage';
 
@@ -13,8 +17,79 @@ interface ServicesDirectorySectionProps {
 }
 
 type CardTab = 'overview' | 'checklist' | 'faqs';
+type ServiceFilterId = 'all' | 'residential' | 'commercial' | 'treatments';
 
-const TOTAL_SERVICE_COUNT = 20;
+const PRIORITY_SERVICE_ORDER = [
+  '/cockroach-pest-control/',
+  '/bed-bug-pest-control/',
+  '/termite-control/',
+  '/residential-pest-control/',
+  '/commercial-pest-control/',
+  '/annual-maintenance-contract/',
+  '/restaurant-hotel-pest-control/',
+  '/office-shop-pest-control/',
+  '/apartment-society-pest-control/',
+  '/warehouse-industrial-pest-control/',
+];
+
+const PRIORITY_RANK = new Map<string, number>(
+  PRIORITY_SERVICE_ORDER.map((url, idx) => [url, idx])
+);
+
+const RESIDENTIAL_URLS = new Set([
+  '/residential-pest-control/',
+  '/flat-apartment-pest-control/',
+  '/bungalow-villa-pest-control/',
+  '/chawl-room-pest-control/',
+  '/kitchen-pest-control/',
+  '/bedroom-bathroom-pest-control/',
+  '/home-pest-control-amc/',
+  '/cockroach-pest-control/',
+  '/bed-bug-pest-control/',
+  '/termite-control/',
+  '/rat-rodent-control/',
+  '/mosquito-control/',
+  '/ant-control/',
+  '/lizard-control/',
+  '/spider-control/',
+  '/fly-control/',
+  '/general-pest-control/',
+  '/bird-control-service/',
+  '/sanitation-service/',
+  '/annual-maintenance-contract/',
+]);
+
+const COMMERCIAL_URLS = new Set([
+  '/commercial-pest-control/',
+  '/annual-maintenance-contract/',
+  '/restaurant-hotel-pest-control/',
+  '/apartment-society-pest-control/',
+  '/office-shop-pest-control/',
+  '/warehouse-industrial-pest-control/',
+  '/cloud-kitchen-bakery-pest-control/',
+  '/hospital-clinic-pest-control/',
+  '/school-college-hostel-pest-control/',
+  '/factory-food-processing-pest-control/',
+  '/shopping-mall-supermarket-pest-control/',
+  '/bank-corporate-office-pest-control/',
+  '/banquet-marriage-hall-pest-control/',
+  '/gym-salon-spa-pest-control/',
+  '/lodge-guest-house-resort-pest-control/',
+  '/temple-community-hall-pest-control/',
+  '/pre-post-construction-termite-treatment/',
+  '/rat-rodent-control/',
+  '/sanitation-service/',
+]);
+
+const FILTER_TABS: { id: ServiceFilterId; label: string }[] = [
+  { id: 'all', label: 'All Services' },
+  { id: 'residential', label: 'Residential & Home' },
+  { id: 'commercial', label: 'Commercial, Hotel & AMC' },
+  { id: 'treatments', label: 'Pest Treatments' },
+];
+
+const TOTAL_SERVICE_COUNT = 36;
+const PREVIEW_SERVICE_COUNT = 3;
 
 export default function ServicesDirectorySection({
   onNavigate,
@@ -35,9 +110,10 @@ export default function ServicesDirectorySection({
 
   const [activeTabs, setActiveTabs] = useState<Record<string, CardTab>>({});
   const [openFaqKey, setOpenFaqKey] = useState<string | null>(null);
+  const [activeFilter, setActiveFilter] = useState<ServiceFilterId>('all');
 
   useEffect(() => {
-    if ((variant === 'full' || showAllCards) && !allServices) {
+    if (!allServices) {
       let cancelled = false;
       setLoadingMore(true);
       import('../data/servicePages')
@@ -63,15 +139,53 @@ export default function ServicesDirectorySection({
         cancelled = true;
       };
     }
-  }, [variant, showAllCards, allServices, defaultExpandAll]);
+  }, [allServices, defaultExpandAll]);
 
-  const servicePool = allServices ?? FEATURED_SERVICE_PAGES;
+  const rawPool = allServices ?? FEATURED_SERVICE_PAGES;
+  const servicePool = [...rawPool].sort((a, b) => {
+    const ra = PRIORITY_RANK.has(a.url) ? (PRIORITY_RANK.get(a.url) as number) : 999;
+    const rb = PRIORITY_RANK.has(b.url) ? (PRIORITY_RANK.get(b.url) as number) : 999;
+    return ra - rb;
+  });
   const totalCount = allServices ? allServices.length : TOTAL_SERVICE_COUNT;
 
+  const filteredPool = servicePool.filter((svc) => {
+    if (activeFilter === 'residential') return RESIDENTIAL_URLS.has(svc.url);
+    if (activeFilter === 'commercial') return COMMERCIAL_URLS.has(svc.url);
+    if (activeFilter === 'treatments') {
+      return ![
+        '/residential-pest-control/',
+        '/commercial-pest-control/',
+        '/annual-maintenance-contract/',
+        '/restaurant-hotel-pest-control/',
+        '/apartment-society-pest-control/',
+        '/office-shop-pest-control/',
+        '/warehouse-industrial-pest-control/',
+        '/cloud-kitchen-bakery-pest-control/',
+        '/hospital-clinic-pest-control/',
+        '/school-college-hostel-pest-control/',
+        '/factory-food-processing-pest-control/',
+        '/shopping-mall-supermarket-pest-control/',
+        '/bank-corporate-office-pest-control/',
+        '/banquet-marriage-hall-pest-control/',
+        '/gym-salon-spa-pest-control/',
+        '/lodge-guest-house-resort-pest-control/',
+        '/temple-community-hall-pest-control/',
+        '/flat-apartment-pest-control/',
+        '/bungalow-villa-pest-control/',
+        '/chawl-room-pest-control/',
+        '/kitchen-pest-control/',
+        '/bedroom-bathroom-pest-control/',
+        '/home-pest-control-amc/',
+      ].includes(svc.url);
+    }
+    return true;
+  });
+
   const visibleServices =
-    variant === 'preview' && !showAllCards
-      ? servicePool.slice(0, 3)
-      : servicePool;
+    variant === 'preview' && !showAllCards && activeFilter === 'all'
+      ? filteredPool.slice(0, PREVIEW_SERVICE_COUNT)
+      : filteredPool;
 
   const allExpanded = visibleServices.every((svc) => expandedCards[svc.url]);
 
@@ -101,12 +215,30 @@ export default function ServicesDirectorySection({
   return (
     <div className="space-y-6">
       <div className="flex flex-wrap items-center justify-between gap-3 border-b border-slate-200 pb-4">
-        <p className="text-sm text-slate-600">
-          Showing <span className="font-semibold text-slate-900 tabular-nums">{visibleServices.length}</span> of{' '}
-          <span className="font-semibold text-slate-900 tabular-nums">{totalCount}</span> specialized pest treatments with inspection steps &amp; safety FAQs.
-        </p>
+        <div className="space-y-2">
+          <div className="inline-flex flex-wrap items-center gap-1 rounded-lg bg-slate-200/70 p-1">
+            {FILTER_TABS.map((tab) => (
+              <button
+                key={tab.id}
+                type="button"
+                onClick={() => setActiveFilter(tab.id)}
+                className={`rounded-md px-3 py-1.5 text-xs font-medium transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
+                  activeFilter === tab.id
+                    ? 'bg-white text-slate-900 shadow-sm'
+                    : 'text-slate-600 hover:text-slate-900'
+                }`}
+              >
+                {tab.label}
+              </button>
+            ))}
+          </div>
+          <p className="text-sm text-slate-600">
+            Showing <span className="font-semibold text-slate-900 tabular-nums">{visibleServices.length}</span> of{' '}
+            <span className="font-semibold text-slate-900 tabular-nums">{totalCount}</span> specialized pest treatments with inspection steps &amp; safety FAQs.
+          </p>
+        </div>
         <div className="flex flex-wrap items-center gap-2">
-          {variant === 'preview' && (
+          {variant === 'preview' && activeFilter === 'all' && (
             <button
               type="button"
               onClick={() => setShowAllCards((prev) => !prev)}
@@ -116,7 +248,7 @@ export default function ServicesDirectorySection({
               {loadingMore
                 ? 'Loading Services...'
                 : showAllCards
-                  ? 'Show Top 3 Services'
+                  ? `Show Top ${PREVIEW_SERVICE_COUNT} Services`
                   : `Show All ${totalCount} Services`}
             </button>
           )}
@@ -149,6 +281,26 @@ export default function ServicesDirectorySection({
           />
         ))}
       </div>
+
+      {variant === 'preview' && activeFilter === 'all' && (
+        <div className="flex flex-wrap items-center justify-center gap-3 pt-2">
+          <button
+            type="button"
+            onClick={() => setShowAllCards((prev) => !prev)}
+            disabled={loadingMore}
+            className="inline-flex min-h-11 items-center gap-2 rounded-lg bg-teal-700 px-6 py-2.5 text-sm font-semibold text-white shadow-sm transition-colors hover:bg-teal-800 whitespace-nowrap cursor-pointer disabled:opacity-70"
+          >
+            {loadingMore
+              ? 'Loading Services...'
+              : showAllCards
+                ? `Show Top ${PREVIEW_SERVICE_COUNT} Services`
+                : `Show All ${totalCount} Services`}
+            <ChevronDown
+              className={`h-4 w-4 transition-transform duration-150 ${showAllCards ? 'rotate-180' : ''}`}
+            />
+          </button>
+        </div>
+      )}
     </div>
   );
 }
@@ -390,7 +542,12 @@ function ServiceShowcaseCard({
             Call
           </a>
           <a
-            href={branch.whatsappUrl}
+            href={buildAreaWhatsAppUrl({
+              branchId: branch.id,
+              serviceName: svc.title,
+              category: detectCategoryFromText(`${svc.url} ${svc.title}`) || undefined,
+              pagePath: svc.url,
+            })}
             target="_blank"
             rel="noopener noreferrer"
             className="inline-flex min-h-9 items-center gap-1.5 rounded-lg bg-teal-700 px-3 py-1.5 text-xs font-medium text-white hover:bg-teal-800 whitespace-nowrap shrink-0"

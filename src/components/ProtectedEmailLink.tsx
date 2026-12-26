@@ -6,7 +6,7 @@ interface ProtectedEmailLinkProps {
   label?: string;
 }
 
-const LOCAL_PART = 'Pestcontrolallinone';
+const LOCAL_PART = 'pestcontrolallinone';
 const DOMAIN_HOST = 'gmail';
 const DOMAIN_TLD = 'com';
 

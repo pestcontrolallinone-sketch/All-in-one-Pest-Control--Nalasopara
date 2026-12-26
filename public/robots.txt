@@ -46,4 +46,4 @@ User-agent: Amazonbot
 Allow: /
 Disallow: /api/
 
-Sitemap: https://all-in-one-pest-control.ai.studio/sitemap.xml
+Sitemap: https://allinonepestcontrolnallasopara.in/sitemap.xml
