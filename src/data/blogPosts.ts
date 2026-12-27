@@ -535,7 +535,7 @@ export const BLOG_POSTS: BlogPostRecord[] = [
     url: '/blog/commercial-pest-control-and-amc-checklist-for-restaurants-offices/',
     category: 'Service Guide',
     relatedPageUrl: '/commercial-pest-control/',
-    seoTitle: 'Commercial Pest Control & AMC Guide | Restaurants & Offices',
+    seoTitle: 'Commercial Pest Control & AMC Guide for Businesses',
     metaDescription:
       'How restaurants, cloud kitchens, clinics, and offices across Vasai-Virar, Thane & Mumbai structure monthly pest AMCs and hygiene logs.',
     h1: 'Commercial Pest Control & AMC Checklist for Food & Office Spaces',

@@ -80,7 +80,7 @@ export const MAIN_PAGES: PageRecord[] = [
       'MSME Udyam Registration Number: UDYAM-MH-17-0196761.',
     ],
     technicalSeoNotes: [
-      'Canonical URL: https://allinonepestcontrolnallasopara.in/about-us/',
+      'Canonical URL: https://allinonepestcontrols.in/about-us/',
       'Schema: AboutPage + Organization + Person',
     ],
     images: [
@@ -179,7 +179,7 @@ export const MAIN_PAGES: PageRecord[] = [
       'Education: Patliputra University, Patna, Bihar · Hometown: Madhepur, Madhubani, Bihar – 847408 · Current Residence: Nalasopara, Mumbai, Maharashtra.',
     ],
     technicalSeoNotes: [
-      'Canonical URL: https://allinonepestcontrolnallasopara.in/owner-vivek-kumar-jha/',
+      'Canonical URL: https://allinonepestcontrols.in/owner-vivek-kumar-jha/',
       'Schema: Person + worksFor Organization',
     ],
     images: [
@@ -260,7 +260,7 @@ export const MAIN_PAGES: PageRecord[] = [
       '100% consistent NAP (Name, Address, Phone) across all four verified branches under sole owner Mr. Vivek Kumar Jha (Established 2019).',
     ],
     technicalSeoNotes: [
-      'Canonical URL: https://allinonepestcontrolnallasopara.in/branches/',
+      'Canonical URL: https://allinonepestcontrols.in/branches/',
       'Schema: Multi-location LocalBusiness subOrganization nodes',
     ],
     images: [
@@ -306,7 +306,7 @@ export const MAIN_PAGES: PageRecord[] = [
     url: '/pest-control-services/',
     seoTitle: 'Pest Control Services | Residential & Commercial Care',
     metaDescription:
-      'Professional pest control services near you for residential homes & commercial spaces—cockroach, termite, bed bug, rodent & AMC in Mumbai, Thane & Vasai-Virar.',
+      'Residential & commercial pest control services—cockroach, termite, bed bug, rodent & AMC plans across Nalasopara, Vasai-Virar, Thane & Mumbai.',
     primaryKeyword: 'Pest Control Services',
     secondaryKeywords: [
       'Professional Pest Control Services',
@@ -338,7 +338,7 @@ export const MAIN_PAGES: PageRecord[] = [
       'Supervised directly by sole owner Mr. Vivek Kumar Jha with 4 verified branches open 24/7.',
     ],
     technicalSeoNotes: [
-      'Canonical URL: https://allinonepestcontrolnallasopara.in/pest-control-services/',
+      'Canonical URL: https://allinonepestcontrols.in/pest-control-services/',
       'Schema: ItemList + Service + OfferCatalog (36 Services) + SpeakableSpecification + FAQPage',
     ],
     images: [
@@ -414,7 +414,7 @@ export const MAIN_PAGES: PageRecord[] = [
       'Honest coverage framing: explicitly marks which areas are immediate local dispatch vs. scheduled appointment zones.',
     ],
     technicalSeoNotes: [
-      'Canonical URL: https://allinonepestcontrolnallasopara.in/service-areas/',
+      'Canonical URL: https://allinonepestcontrols.in/service-areas/',
       'Hub page linking cleanly to all 32 dedicated City & Maharashtra Regional Landing Pages across Vasai-Virar, Palghar, Mira-Bhayandar, Thane, Mumbai & Maharashtra.',
     ],
     images: [
@@ -450,7 +450,7 @@ export const MAIN_PAGES: PageRecord[] = [
     url: '/blog/',
     seoTitle: 'Pest Control Blog & Prevention Guides | All In One',
     metaDescription:
-      'Practical pest prevention guides for Vasai-Virar, Naigaon & Mumbai homeowners: cockroach gel tips, termite warning signs, bed bug inspection & monsoon hygiene.',
+      'Practical pest prevention guides for Vasai-Virar, Naigaon & Mumbai homes: cockroach gel tips, termite signs, bed bug checks & monsoon care.',
     primaryKeyword: 'pest control blog tips India',
     secondaryKeywords: [
       'cockroach prevention tips Vasai Virar',
@@ -477,7 +477,7 @@ export const MAIN_PAGES: PageRecord[] = [
       'Original articles grounded in coastal Maharashtra apartment realities—no AI fluff or unrealistic miracle cures.',
     ],
     technicalSeoNotes: [
-      'Canonical URL: https://allinonepestcontrolnallasopara.in/blog/',
+      'Canonical URL: https://allinonepestcontrols.in/blog/',
       'Schema: Blog + Article links',
     ],
     images: [
@@ -537,7 +537,7 @@ export const MAIN_PAGES: PageRecord[] = [
       'Direct, cautious safety guidance—never claims chemical treatments are edible or zero-precaution.',
     ],
     technicalSeoNotes: [
-      'Canonical URL: https://allinonepestcontrolnallasopara.in/faqs/',
+      'Canonical URL: https://allinonepestcontrols.in/faqs/',
       'Schema: FAQPage',
     ],
     images: [
@@ -650,7 +650,7 @@ export const MAIN_PAGES: PageRecord[] = [
       'Verified branch street addresses, phone numbers, and official email address.',
     ],
     technicalSeoNotes: [
-      'Canonical URL: https://allinonepestcontrolnallasopara.in/contact-us/',
+      'Canonical URL: https://allinonepestcontrols.in/contact-us/',
       'Schema: ContactPage + LocalBusiness ContactPoint',
     ],
     images: [
@@ -722,7 +722,7 @@ export const MAIN_PAGES: PageRecord[] = [
       '100% compliant with no-fake-reviews policy: transparent quality criteria and interactive real customer feedback submission form.',
     ],
     technicalSeoNotes: [
-      'Canonical URL: https://allinonepestcontrolnallasopara.in/reviews/',
+      'Canonical URL: https://allinonepestcontrols.in/reviews/',
       'No misleading AggregateRating schema markup without verified live third-party data.',
     ],
     images: [
@@ -783,7 +783,7 @@ export const MAIN_PAGES: PageRecord[] = [
       'Includes verified Nalasopara and Vasai Branch office storefronts alongside service execution and local area photographs.',
     ],
     technicalSeoNotes: [
-      'Canonical URL: https://allinonepestcontrolnallasopara.in/gallery/',
+      'Canonical URL: https://allinonepestcontrols.in/gallery/',
       'ImageObject structured metadata.',
     ],
     images: [
@@ -922,7 +922,7 @@ export const MAIN_PAGES: PageRecord[] = [
       },
     ],
     eeatNotes: ['Clear, plain-English privacy terms naming the real business email and branches.'],
-    technicalSeoNotes: ['Canonical URL: https://allinonepestcontrolnallasopara.in/privacy-policy/'],
+    technicalSeoNotes: ['Canonical URL: https://allinonepestcontrols.in/privacy-policy/'],
     images: [
       makeImageSpec(
         'commercialFacility',
@@ -981,7 +981,7 @@ export const MAIN_PAGES: PageRecord[] = [
       },
     ],
     eeatNotes: ['Realistic legal terms avoiding misleading lifetime guarantees.'],
-    technicalSeoNotes: ['Canonical URL: https://allinonepestcontrolnallasopara.in/terms-and-conditions/'],
+    technicalSeoNotes: ['Canonical URL: https://allinonepestcontrols.in/terms-and-conditions/'],
     images: [
       makeImageSpec(
         'termiteWood',
@@ -1033,7 +1033,7 @@ export const MAIN_PAGES: PageRecord[] = [
       },
     ],
     eeatNotes: ['Explicit compliance with honest, non-exaggerated pest control claims.'],
-    technicalSeoNotes: ['Canonical URL: https://allinonepestcontrolnallasopara.in/disclaimer/'],
+    technicalSeoNotes: ['Canonical URL: https://allinonepestcontrols.in/disclaimer/'],
     images: [
       makeImageSpec(
         'vasaiVirarArea',
@@ -1109,7 +1109,7 @@ export const MAIN_PAGES: PageRecord[] = [
       'Documents real IPM workflow without exaggerated promises.',
     ],
     technicalSeoNotes: [
-      'Canonical URL: https://allinonepestcontrolnallasopara.in/our-process/',
+      'Canonical URL: https://allinonepestcontrols.in/our-process/',
     ],
     images: [
       makeImageSpec(
@@ -1217,7 +1217,7 @@ export const MAIN_PAGES: PageRecord[] = [
       'Clear CIB&RC-aligned household safety and ventilation guidance.',
     ],
     technicalSeoNotes: [
-      'Canonical URL: https://allinonepestcontrolnallasopara.in/safety-guidelines/',
+      'Canonical URL: https://allinonepestcontrols.in/safety-guidelines/',
     ],
     images: [
       makeImageSpec(
@@ -1313,7 +1313,7 @@ export const MAIN_PAGES: PageRecord[] = [
       'Zero misleading timers or exaggerated percentage claims; clear quote confirmed upfront.',
     ],
     technicalSeoNotes: [
-      'Canonical URL: https://allinonepestcontrolnallasopara.in/offers/',
+      'Canonical URL: https://allinonepestcontrols.in/offers/',
     ],
     images: [
       makeImageSpec(
@@ -1386,7 +1386,7 @@ export const MAIN_PAGES: PageRecord[] = [
     ],
     eeatNotes: ['Clear, plain-English disclosure matching minimal storage usage.'],
     technicalSeoNotes: [
-      'Canonical URL: https://allinonepestcontrolnallasopara.in/cookie-policy/',
+      'Canonical URL: https://allinonepestcontrols.in/cookie-policy/',
     ],
     images: [
       makeImageSpec(
@@ -1448,7 +1448,7 @@ export const MAIN_PAGES: PageRecord[] = [
     ],
     eeatNotes: ['Direct accountability under Founder Vivek Kumar Jha with email escalation.'],
     technicalSeoNotes: [
-      'Canonical URL: https://allinonepestcontrolnallasopara.in/refund-cancellation-policy/',
+      'Canonical URL: https://allinonepestcontrols.in/refund-cancellation-policy/',
     ],
     images: [
       makeImageSpec(

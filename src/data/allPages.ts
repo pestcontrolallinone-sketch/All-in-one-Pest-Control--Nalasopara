@@ -314,6 +314,7 @@ export function buildPageJsonLd(page: PageRecord): Record<string, unknown> {
     '@type': ['Organization', 'LocalBusiness', 'HomeAndConstructionBusiness', 'ProfessionalService'],
     '@id': `${BUSINESS.domain}/#organization`,
     name: BUSINESS.brandName,
+    alternateName: 'All In One Pest Controls',
     legalName: BUSINESS.brandName,
     url: `${BUSINESS.domain}/`,
     logo: {
@@ -323,6 +324,8 @@ export function buildPageJsonLd(page: PageRecord): Record<string, unknown> {
     image: primaryImageObject,
     email: BUSINESS.email,
     priceRange: '₹₹',
+    currenciesAccepted: 'INR',
+    paymentAccepted: 'Cash, UPI, Bank Transfer, Cheque',
     foundingDate: String(BUSINESS.establishedYear),
     knowsAbout: [
       'Cockroach Gel Baiting',
@@ -437,9 +440,13 @@ export function buildPageJsonLd(page: PageRecord): Record<string, unknown> {
     itemListElement: breadcrumbItems,
   };
 
+  const speakableSelectors = ['h1', '[data-aio-summary="true"]'];
+  if (page.comparisonTable) speakableSelectors.push('[data-aio-table="true"]');
+  if (page.faqs.length > 0) speakableSelectors.push('[data-aio-faq="true"]');
+
   const speakable = {
     '@type': 'SpeakableSpecification',
-    cssSelector: ['h1', '[data-aio-summary="true"]', '[data-aio-table="true"]', '[data-aio-faq="true"]'],
+    cssSelector: speakableSelectors,
   };
 
   const graph: Record<string, unknown>[] =
@@ -774,6 +781,12 @@ export function buildBlogJsonLd(post: BlogPostRecord): Record<string, unknown> {
         datePublished: articleDates.datePublished,
         dateModified: articleDates.dateModified,
         inLanguage: 'en-IN',
+        articleSection: post.category,
+        keywords: [post.primaryKeyword, ...post.secondaryKeywords].join(', '),
+        wordCount: [post.aeoSummary, ...post.sections.flatMap((s) => s.paragraphs)]
+          .join(' ')
+          .split(/\s+/)
+          .filter(Boolean).length,
         speakable: {
           '@type': 'SpeakableSpecification',
           cssSelector: ['h1', '[data-aio-summary="true"]', '[data-aio-faq="true"]'],
@@ -840,7 +853,7 @@ export function resolveSeoForPath(rawPath: string): ResolvedSeoPayload {
     return {
       title: 'HTML Sitemap & Directory | All In One Pest Control',
       description:
-        'Browse all verified branches, 20 pest control, bird control & sanitation treatments, Mumbai & Maharashtra city service areas, hygiene guides, and policies.',
+        'Browse all verified branches, 36 pest control, bird control & sanitation treatments, Mumbai & Maharashtra city service areas, hygiene guides, and policies.',
       canonical: '/sitemap/',
       ogType: 'website',
       ogImageUrl: defaultImg,
@@ -855,7 +868,7 @@ export function resolveSeoForPath(rawPath: string): ResolvedSeoPayload {
             '@type': 'CollectionPage',
             name: 'HTML Sitemap – All In One Pest Control',
             description:
-              'Complete directory of verified physical branches, 20 pest control, bird control & sanitation treatments, city service areas, hygiene guides, and policies.',
+              'Complete directory of verified physical branches, 36 pest control, bird control & sanitation treatments, city service areas, hygiene guides, and policies.',
             datePublished: getPageDates('/sitemap/').datePublished,
             dateModified: getPageDates('/sitemap/').dateModified,
             inLanguage: 'en-IN',

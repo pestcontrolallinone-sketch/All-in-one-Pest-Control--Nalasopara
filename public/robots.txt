@@ -46,4 +46,4 @@ User-agent: Amazonbot
 Allow: /
 Disallow: /api/
 
-Sitemap: https://allinonepestcontrolnallasopara.in/sitemap.xml
+Sitemap: https://allinonepestcontrols.in/sitemap.xml

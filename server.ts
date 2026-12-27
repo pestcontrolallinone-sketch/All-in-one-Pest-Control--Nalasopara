@@ -254,10 +254,10 @@ function getCacheControlForUrl(urlPath: string): string {
 const KNOWN_ORIGIN_REGEX = /https:\/\/(?:www\.)?(?:all-in-one-pest-control\.ai\.studio|allinonepestcontrolnallasopara\.in|allinonepestcontrols\.in)/g;
 const PUBLIC_HOST_MAP: Record<string, string> = {
   'all-in-one-pest-control.ai.studio': 'https://all-in-one-pest-control.ai.studio',
-  'allinonepestcontrolnallasopara.in': 'https://allinonepestcontrolnallasopara.in',
-  'www.allinonepestcontrolnallasopara.in': 'https://allinonepestcontrolnallasopara.in',
-  'allinonepestcontrols.in': 'https://allinonepestcontrolnallasopara.in',
-  'www.allinonepestcontrols.in': 'https://allinonepestcontrolnallasopara.in',
+  'allinonepestcontrols.in': 'https://allinonepestcontrols.in',
+  'www.allinonepestcontrols.in': 'https://allinonepestcontrols.in',
+  'allinonepestcontrolnallasopara.in': 'https://allinonepestcontrols.in',
+  'www.allinonepestcontrolnallasopara.in': 'https://allinonepestcontrols.in',
 };
 
 function resolvePublicOriginFromRequest(req: Request): string | null {

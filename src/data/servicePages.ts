@@ -664,7 +664,7 @@ const REMAINING_SERVICE_INPUTS: ServiceTemplateInput[] = [
     url: '/restaurant-hotel-pest-control/',
     seoTitle: 'Restaurant & Hotel Pest Control | Food-Safe Kitchen IPM',
     metaDescription:
-      'Discreet kitchen, pantry, dining & storage pest management for restaurants, cafes, hotels, bakeries & cloud kitchens in Vasai, Virar, Nalasopara & Mumbai.',
+      'Discreet kitchen, dining & storage pest care for restaurants, hotels, cafes & cloud kitchens in Vasai, Virar, Nalasopara & Mumbai.',
     primaryKeyword: 'restaurant pest control Vasai Virar Nalasopara',
     secondaryKeywords: [
       'hotel pest control service Mumbai',
@@ -848,7 +848,7 @@ const REMAINING_SERVICE_INPUTS: ServiceTemplateInput[] = [
     pageNumber: 74,
     title: 'Warehouse & Industrial Pest Control',
     url: '/warehouse-industrial-pest-control/',
-    seoTitle: 'Warehouse & Industrial Pest Control | Godowns & MIDC Units',
+    seoTitle: 'Warehouse & Industrial Pest Control | Godowns & MIDC',
     metaDescription:
       'Site-assessed warehouse, factory gala and godown pest control across Vasai East MIDC, Sativali, Bhiwandi, Nalasopara, Palghar & Mumbai industrial belts.',
     primaryKeyword: 'warehouse pest control Vasai East MIDC',
@@ -908,9 +908,9 @@ const REMAINING_SERVICE_INPUTS: ServiceTemplateInput[] = [
     pageNumber: 75,
     title: 'Pre & Post Construction Termite',
     url: '/pre-post-construction-termite-treatment/',
-    seoTitle: 'Pre & Post Construction Termite Treatment | Soil & Wood Care',
+    seoTitle: 'Pre & Post Construction Termite Control | Soil Barrier',
     metaDescription:
-      'Anti-termite soil treatment for under-construction buildings and Drill-Fill-Seal protection for occupied flats & bungalows across Vasai-Virar, Palghar & Mumbai.',
+      'Anti-termite soil treatment for new buildings and Drill-Fill-Seal protection for occupied homes in Vasai-Virar, Palghar & Mumbai.',
     primaryKeyword: 'pre and post construction termite treatment Vasai Virar',
     secondaryKeywords: [
       'pre construction anti termite soil treatment',

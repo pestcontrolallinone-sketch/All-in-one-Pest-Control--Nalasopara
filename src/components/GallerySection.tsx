@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { ArrowRight, ChevronLeft, ChevronRight, Expand, X } from 'lucide-react';
+import { ArrowRight, ChevronDown, ChevronLeft, ChevronRight, Expand, X } from 'lucide-react';
 import { SITE_IMAGES, getResponsiveImageMeta } from '../data/business';
 import { ImageSeoSpec } from '../types/seo';
 import ResilientImage from './ResilientImage';
@@ -275,16 +275,19 @@ interface GallerySectionProps {
 
 export default function GallerySection({ onNavigate, variant = 'full' }: GallerySectionProps) {
   const [category, setCategory] = useState<GalleryCategory>('All');
+  const [showAll, setShowAll] = useState(variant === 'full');
   const [lightboxIndex, setLightboxIndex] = useState<number | null>(null);
 
-  const visiblePool =
-    variant === 'preview'
-      ? GALLERY_ITEMS.filter((item) => item.featured).slice(0, 5)
-      : GALLERY_ITEMS;
-  const filteredItems =
+  const visiblePool = GALLERY_ITEMS;
+  const categoryFiltered =
     category === 'All'
       ? visiblePool
       : visiblePool.filter((item) => item.category === category);
+  const filteredItems =
+    variant === 'preview' && !showAll && category === 'All'
+      ? categoryFiltered.slice(0, 1)
+      : categoryFiltered;
+  const isCompactSingle = variant === 'preview' && !showAll && category === 'All';
 
   useEffect(() => {
     if (lightboxIndex === null) return;
@@ -314,10 +317,13 @@ export default function GallerySection({ onNavigate, variant = 'full' }: Gallery
   const activeLightboxItem =
     lightboxIndex !== null && filteredItems[lightboxIndex] ? filteredItems[lightboxIndex] : null;
 
-  const categories: GalleryCategory[] =
-    variant === 'preview'
-      ? ['All', 'Treatments & Inspection', 'Commercial & Societies']
-      : ['All', 'Treatments & Inspection', 'Commercial & Societies', 'Branch Offices', 'Service Areas'];
+  const categories: GalleryCategory[] = [
+    'All',
+    'Treatments & Inspection',
+    'Commercial & Societies',
+    'Branch Offices',
+    'Service Areas',
+  ];
 
   return (
     <div className="space-y-6">
@@ -347,39 +353,24 @@ export default function GallerySection({ onNavigate, variant = 'full' }: Gallery
         </p>
       </div>
 
-      {/* Bento Media Grid */}
-      <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
-        {filteredItems.map((item, idx) => {
-          const isHeroTile = category === 'All' && idx === 0;
+      {/* Bento Media Grid (or single spotlight card on homepage preview) */}
+      {isCompactSingle && filteredItems[0] ? (
+        (() => {
+          const item = filteredItems[0];
           return (
-            <article
-              key={item.id}
-              className={`group flex flex-col justify-between overflow-hidden rounded-xl border border-slate-200 bg-white transition-colors hover:border-teal-600 ${
-                isHeroTile ? 'sm:col-span-2 lg:col-span-2 lg:row-span-2' : ''
-              }`}
-            >
+            <article className="group grid grid-cols-1 overflow-hidden rounded-xl border border-slate-200 bg-white transition-colors hover:border-teal-600 md:grid-cols-12">
               <button
                 type="button"
-                onClick={() => setLightboxIndex(idx)}
-                className={`relative block w-full overflow-hidden border-b border-slate-200 text-left focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-teal-700 ${
-                  item.id === 'nalasopara-office-signboard'
-                    ? 'flex aspect-[4/3] items-center justify-center bg-slate-100'
-                    : ''
-                }`}
+                onClick={() => setLightboxIndex(0)}
+                className="relative block w-full overflow-hidden border-b border-slate-200 text-left focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-teal-700 md:col-span-6 md:border-r md:border-b-0"
                 aria-label={`Open full view of ${item.title}`}
               >
                 <ResilientImage
                   image={item.image}
                   borderless={true}
                   showCaption={false}
-                  sizes="(max-width: 640px) 92vw, (max-width: 1024px) 46vw, 340px"
-                  className={`w-full object-cover object-top transition-transform duration-300 group-hover:scale-[1.02] ${
-                    item.id === 'nalasopara-office-signboard'
-                      ? 'aspect-[16/9]'
-                      : isHeroTile
-                        ? 'aspect-[4/3] lg:h-full lg:min-h-[380px]'
-                        : 'aspect-[4/3]'
-                  }`}
+                  sizes="(max-width: 768px) 92vw, 580px"
+                  className="aspect-[16/10] w-full object-cover object-top transition-transform duration-300 group-hover:scale-[1.02] md:h-full md:min-h-[280px]"
                 />
                 <span className="pointer-events-none absolute right-3 bottom-3 inline-flex items-center gap-1 rounded-md bg-slate-900/75 px-2.5 py-1 text-[11px] font-medium text-white opacity-0 transition-opacity duration-150 group-hover:opacity-100">
                   <Expand className="h-3 w-3" />
@@ -387,36 +378,127 @@ export default function GallerySection({ onNavigate, variant = 'full' }: Gallery
                 </span>
               </button>
 
-              <div className="flex flex-1 flex-col justify-between p-4 space-y-2.5">
-                <div>
-                  <div className="flex flex-wrap items-center gap-1.5 text-[11px] text-slate-500">
+              <div className="flex flex-col justify-center gap-4 p-6 md:col-span-6 md:p-8">
+                <div className="space-y-2">
+                  <div className="flex flex-wrap items-center gap-1.5 text-xs text-slate-500">
                     <span>{item.category}</span>
                     <span aria-hidden="true">·</span>
                     <span>{item.locality}</span>
                   </div>
-                  <h3 className="mt-1 font-display text-sm font-bold text-slate-900 sm:text-base">
+                  <h3 className="font-display text-xl font-bold text-slate-900 sm:text-2xl">
                     {item.title}
                   </h3>
-                  <p className="mt-1 text-xs leading-relaxed text-slate-600">
+                  <p className="text-sm leading-relaxed text-slate-600">
                     {item.image.caption}
                   </p>
                 </div>
 
-                <div className="pt-1">
+                <div className="flex flex-wrap items-center gap-4 pt-1">
                   <a
                     href={item.targetUrl}
                     onClick={(e) => handleNav(e, item.targetUrl)}
-                    className="inline-flex items-center gap-1 text-xs font-semibold text-teal-700 hover:text-teal-800 whitespace-nowrap shrink-0"
+                    className="inline-flex items-center gap-1.5 text-sm font-semibold text-teal-700 hover:text-teal-800 whitespace-nowrap shrink-0"
                   >
                     {item.targetLabel}
-                    <ArrowRight className="h-3.5 w-3.5" />
+                    <ArrowRight className="h-4 w-4" />
                   </a>
+                  <button
+                    type="button"
+                    onClick={() => setShowAll(true)}
+                    className="inline-flex min-h-10 items-center gap-1.5 rounded-lg bg-teal-700 px-4 py-2 text-xs font-semibold text-white transition-colors hover:bg-teal-800 whitespace-nowrap shrink-0 cursor-pointer"
+                  >
+                    Show All {visiblePool.length} Photos
+                    <ChevronDown className="h-3.5 w-3.5" />
+                  </button>
                 </div>
               </div>
             </article>
           );
-        })}
-      </div>
+        })()
+      ) : (
+        <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
+          {filteredItems.map((item, idx) => {
+            const isHeroTile = category === 'All' && idx === 0;
+            return (
+              <article
+                key={item.id}
+                className={`group flex flex-col justify-between overflow-hidden rounded-xl border border-slate-200 bg-white transition-colors hover:border-teal-600 ${
+                  isHeroTile ? 'sm:col-span-2 lg:col-span-2 lg:row-span-2' : ''
+                }`}
+              >
+                <button
+                  type="button"
+                  onClick={() => setLightboxIndex(idx)}
+                  className={`relative block w-full overflow-hidden border-b border-slate-200 text-left focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-teal-700 ${
+                    item.id === 'nalasopara-office-signboard'
+                      ? 'flex aspect-[4/3] items-center justify-center bg-slate-100'
+                      : ''
+                  }`}
+                  aria-label={`Open full view of ${item.title}`}
+                >
+                  <ResilientImage
+                    image={item.image}
+                    borderless={true}
+                    showCaption={false}
+                    sizes="(max-width: 640px) 92vw, (max-width: 1024px) 46vw, 340px"
+                    className={`w-full object-cover object-top transition-transform duration-300 group-hover:scale-[1.02] ${
+                      item.id === 'nalasopara-office-signboard'
+                        ? 'aspect-[16/9]'
+                        : isHeroTile
+                          ? 'aspect-[4/3] lg:h-full lg:min-h-[380px]'
+                          : 'aspect-[4/3]'
+                    }`}
+                  />
+                  <span className="pointer-events-none absolute right-3 bottom-3 inline-flex items-center gap-1 rounded-md bg-slate-900/75 px-2.5 py-1 text-[11px] font-medium text-white opacity-0 transition-opacity duration-150 group-hover:opacity-100">
+                    <Expand className="h-3 w-3" />
+                    Zoom
+                  </span>
+                </button>
+
+                <div className="flex flex-1 flex-col justify-between p-4 space-y-2.5">
+                  <div>
+                    <div className="flex flex-wrap items-center gap-1.5 text-[11px] text-slate-500">
+                      <span>{item.category}</span>
+                      <span aria-hidden="true">·</span>
+                      <span>{item.locality}</span>
+                    </div>
+                    <h3 className="mt-1 font-display text-sm font-bold text-slate-900 sm:text-base">
+                      {item.title}
+                    </h3>
+                    <p className="mt-1 text-xs leading-relaxed text-slate-600">
+                      {item.image.caption}
+                    </p>
+                  </div>
+
+                  <div className="pt-1">
+                    <a
+                      href={item.targetUrl}
+                      onClick={(e) => handleNav(e, item.targetUrl)}
+                      className="inline-flex items-center gap-1 text-xs font-semibold text-teal-700 hover:text-teal-800 whitespace-nowrap shrink-0"
+                    >
+                      {item.targetLabel}
+                      <ArrowRight className="h-3.5 w-3.5" />
+                    </a>
+                  </div>
+                </div>
+              </article>
+            );
+          })}
+        </div>
+      )}
+
+      {variant === 'preview' && showAll && category === 'All' && (
+        <div className="flex justify-center pt-1">
+          <button
+            type="button"
+            onClick={() => setShowAll(false)}
+            className="inline-flex min-h-10 items-center gap-1.5 rounded-lg border border-slate-300 bg-white px-5 py-2 text-xs font-semibold text-slate-800 transition-colors hover:bg-slate-50 whitespace-nowrap cursor-pointer"
+          >
+            Show Only 1 Featured Photo
+            <ChevronDown className="h-3.5 w-3.5 rotate-180" />
+          </button>
+        </div>
+      )}
 
       {/* Fullscreen Lightbox Viewer */}
       {activeLightboxItem && lightboxIndex !== null && (

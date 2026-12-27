@@ -294,10 +294,11 @@ async function run() {
 
   const rawTemplateHtml = fs.readFileSync(path.join(distDir, 'index.html'), 'utf-8');
   const preparedTemplateHtml = prepareHtmlTemplate(rawTemplateHtml);
+  const rawEnvDomain = process.env.SITE_URL || process.env.VITE_SITE_URL;
   const domain = (
-    process.env.SITE_URL ||
-    process.env.VITE_SITE_URL ||
-    'https://allinonepestcontrolnallasopara.in'
+    rawEnvDomain && !/allinonepestcontrolnallasopara\.in/i.test(rawEnvDomain)
+      ? rawEnvDomain
+      : 'https://allinonepestcontrols.in'
   ).replace(/\/+$/, '');
   const trackingTags = buildOptionalTrackingTags();
 

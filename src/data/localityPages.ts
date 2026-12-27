@@ -564,7 +564,7 @@ export const LOCALITY_PAGES: PageRecord[] = MICRO_LOCALITIES.map((loc, idx) => {
       `Honest upfront inspection quotes with zero unrealistic "lifetime" claims.`,
     ],
     technicalSeoNotes: [
-      `Canonical URL: https://allinonepestcontrolnallasopara.in${loc.url}`,
+      `Canonical URL: https://allinonepestcontrols.in${loc.url}`,
       `Schema: BreadcrumbList (4-level) + Service + LocalBusiness + HowTo + Table + FAQPage + SpeakableSpecification`,
     ],
     images: [primaryImage],

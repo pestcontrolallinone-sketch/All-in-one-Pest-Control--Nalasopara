@@ -20,7 +20,7 @@ const MONTHS_SHORT = [
   'Dec',
 ];
 
-const SITE_EPOCH_MS = Date.UTC(2026, 11, 26); // 2026-12-26
+const SITE_EPOCH_MS = Date.UTC(2026, 11, 27); // 2026-12-27
 
 function hashRoute(str: string): number {
   let h = 2166136261;
@@ -50,7 +50,7 @@ export function formatIsoDateShort(iso: string): string {
 }
 
 const FIXED_PAGE_DATES: Record<string, { pub: string; mod: string }> = {
-  '/': { pub: '2025-11-12', mod: '2026-12-26' },
+  '/': { pub: '2025-11-12', mod: '2026-12-27' },
   '/sitemap/': { pub: '2026-01-15', mod: '2026-12-26' },
   '/branches/nalasopara/': { pub: '2025-11-18', mod: '2026-12-21' },
   '/branches/vasai/': { pub: '2025-11-22', mod: '2026-12-16' },

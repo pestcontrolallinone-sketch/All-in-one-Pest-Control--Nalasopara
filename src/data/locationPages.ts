@@ -238,7 +238,7 @@ const LOCATION_SEEDS: LocationSeed[] = [
     imageKey: 'locVirarWest',
     customSeoTitle: 'Pest Control Virar | Home, Society & Hotel AMC',
     customMetaDescription:
-      'Residential & commercial pest control in Virar East & West for flats, societies, hotels & shops. Branch at Sahakar Nagar (+91 9031384494), Global City & Bolinj.',
+      'Residential & commercial pest control in Virar East & West for flats, societies & hotels. Branch: Sahakar Nagar (+91 9031384494), Global City & Bolinj.',
     customH1: 'Residential & Commercial Pest Control Services in Virar',
     extraImages: buildCityWorkGallery('virar', 'Virar', false, 2, 'locVirarWest'),
     extraInternalLinks: [
@@ -2087,13 +2087,15 @@ export const LOCATION_PAGES: PageRecord[] = LOCATION_SEEDS.map((loc, idx) => {
     .map((p) => p.toLowerCase())
     .join(', ');
   const shortLandmark = primaryLandmark.replace(/\s*\(.*?\)/g, '').trim();
-  const baseCityDesc = `Pest control in ${shortArea} (${shortLandmark}) for ${pestListText} & rodents. ${
+  const hasRodentTerm = /rodent|rat/i.test(pestListText);
+  const pestTail = hasRodentTerm ? ' & pests' : ' & rodents';
+  const baseCityDesc = `Pest control in ${shortArea} (${shortLandmark}) for ${pestListText}${pestTail}. ${
     isCore ? 'Same-day local service' : 'Scheduled visits'
   } via ${branch.shortName}: ${branch.phone} (24/7).`;
   const compactCityDesc =
     baseCityDesc.length <= 160
       ? baseCityDesc
-      : `Pest control in ${shortArea} for ${pestListText} & rodents. ${
+      : `Pest control in ${shortArea} for ${pestListText}${pestTail}. ${
           isCore ? 'Same-day service' : 'Scheduled visits'
         } via ${branch.shortName}: ${branch.phone} (24/7).`;
 
@@ -2150,7 +2152,7 @@ export const LOCATION_PAGES: PageRecord[] = LOCATION_SEEDS.map((loc, idx) => {
       `Verified dispatch phone: ${branch.phone} (${branch.name}).`,
     ],
     technicalSeoNotes: [
-      `Canonical URL: https://allinonepestcontrolnallasopara.in${loc.url}`,
+      `Canonical URL: https://allinonepestcontrols.in${loc.url}`,
       `Schema: BreadcrumbList + Service + LocalBusiness & HomeAndConstructionBusiness areaServed (${loc.cityOrArea}) + ImageObject + HowTo + SpeakableSpecification + FAQPage`,
     ],
     images: [primaryImage, ...extraImages],

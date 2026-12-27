@@ -387,7 +387,7 @@ export function buildServicePageRecord(item: ServiceTemplateInput): PageRecord {
       'Zero false lifetime elimination claims or unverified chemical certifications.',
     ],
     technicalSeoNotes: [
-      `Canonical URL: https://allinonepestcontrolnallasopara.in${item.url}`,
+      `Canonical URL: https://allinonepestcontrols.in${item.url}`,
       'Schema: Service + FAQPage + BreadcrumbList',
     ],
     images: [makeImageSpec(item.imageKey, item.imageFilename, item.imageAlt, item.imageCaption)],

@@ -191,9 +191,16 @@ export default function App({ initialPath, initialRoute, eagerViews }: AppProps 
         jsonLd={seoPayload.jsonLd}
       />
 
+      <a
+        href="#main-content"
+        className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:rounded-lg focus:bg-teal-700 focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-white focus:shadow-lg"
+      >
+        Skip to main content
+      </a>
+
       <SiteHeader currentPath={routeState.path} onNavigate={navigate} />
 
-      <main className="flex-1">
+      <main id="main-content" className="flex-1">
         <ErrorBoundary resetKey={routeState.path}>
           {routeState.isHtmlSitemap ? (
             eagerViews?.HtmlSitemapView ? (

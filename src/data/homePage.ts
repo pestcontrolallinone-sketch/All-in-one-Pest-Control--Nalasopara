@@ -125,8 +125,8 @@ export const HOME_PAGE_RECORD: PageRecord = {
     'Honest IPM expectations: focuses on control, exclusion, and ongoing prevention rather than unrealistic lifetime claims.',
   ],
   technicalSeoNotes: [
-    'Canonical URL: https://allinonepestcontrolnallasopara.in/',
-    'Primary Schema: LocalBusiness + Organization + WebSite + OfferCatalog + SpeakableSpecification + FAQPage',
+    'Canonical URL: https://allinonepestcontrols.in/',
+    'Primary Schema: LocalBusiness + Organization + WebSite + OfferCatalog (36 Services) + HowTo + SpeakableSpecification + FAQPage',
     'Core Web Vitals: Preconnected Google Fonts, optimized aspect-ratio hero image with descriptive alt text.',
   ],
   images: [
@@ -187,6 +187,16 @@ export const HOME_PAGE_RECORD: PageRecord = {
       question: 'How soon can a technician visit in Nalasopara, Vasai, Virar, Naigaon, or Mumbai?',
       answer:
         'Same-day or next-slot visits are normally available across Nalasopara, Vasai, Virar, and Naigaon depending on booking time. For Mira Road, Borivali, Andheri, Vile Parle, Bandra, Kurla, Thane, and Mumbai suburbs, scheduled appointments are confirmed with an arrival window.',
+    },
+    {
+      question: 'Are the gels and sprays safe for homes with kids, senior citizens, and pets?',
+      answer:
+        'We use CIBRC-approved, low-odor formulations matched to occupied flats. Kitchen cockroach gel is applied inside concealed cabinet hinges and appliance corners away from food plates. If a room needs a targeted residual spray for bed bugs or drainage pests, our technician explains ventilation timing clearly before starting.',
+    },
+    {
+      question: 'How are pest control charges decided, and do you give a written quote before starting?',
+      answer:
+        'Charges depend on flat size (1 RK, 1 BHK, 2 BHK, 3 BHK, or bungalow), shop or society area, pest type, and whether you book a single visit or an Annual Maintenance Contract (AMC). We share the scope, visit count, and exact price upfront after inspection or WhatsApp triage—no surprise add-ons later.',
     },
   ],
   primaryBranchId: 'nalasopara',

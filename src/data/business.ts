@@ -1,12 +1,17 @@
 import { BranchContact, ExternalRef, ImageSeoSpec, SocialProfile } from '../types/seo';
 
-const ENV_SITE_URL =
+const RAW_ENV_SITE_URL =
   (typeof import.meta !== 'undefined' &&
     (import.meta as { env?: Record<string, string | undefined> }).env?.VITE_SITE_URL) ||
   (typeof process !== 'undefined' ? process.env?.SITE_URL || process.env?.VITE_SITE_URL : undefined);
 
+const ENV_SITE_URL =
+  RAW_ENV_SITE_URL && !/allinonepestcontrolnallasopara\.in/i.test(RAW_ENV_SITE_URL)
+    ? RAW_ENV_SITE_URL
+    : undefined;
+
 export const CANONICAL_DOMAIN = (
-  ENV_SITE_URL || 'https://allinonepestcontrolnallasopara.in'
+  ENV_SITE_URL || 'https://allinonepestcontrols.in'
 ).replace(/\/+$/, '');
 
 export const BUSINESS = {

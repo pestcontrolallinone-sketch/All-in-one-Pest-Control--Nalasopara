@@ -11,7 +11,6 @@ import {
 } from 'lucide-react';
 import { BRANCHES, BUSINESS, FOUNDER, getResponsiveImageMeta, makeImageSpec } from '../data/business';
 import { REGION_GROUP_TABS, RegionGroupId, SERVICE_REGIONS } from '../data/serviceRegions';
-import { REGION_LOCALITY_LINKS } from '../data/regionLinks';
 import { HOME_BLOG_PREVIEWS } from '../data/homeBlogPreviews';
 import { getPageDates } from '../data/pageDates';
 import { PageRecord } from '../types/seo';
@@ -328,7 +327,7 @@ export default function HomeView({ page, onNavigate }: HomeViewProps) {
                 <h2 className="font-display text-base font-semibold text-teal-200 sm:text-xl">
                   Pest Control, Bird Control &amp; Sanitation Service — Nalasopara, Vasai-Virar &amp; All Over Maharashtra
                 </h2>
-                <p className="max-w-xl text-sm leading-relaxed text-slate-200 sm:text-base">
+                <p data-aio-summary="true" className="max-w-xl text-sm leading-relaxed text-slate-200 sm:text-base">
                   {page.leadSummary}
                 </p>
 
@@ -386,41 +385,6 @@ export default function HomeView({ page, onNavigate }: HomeViewProps) {
 
             </div>
           </div>
-        </div>
-
-        {/* Light surface container below full-bleed hero for Summary & 4 Branch Quick Strip */}
-        <div className="bg-white text-slate-900">
-          <div className="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8">
-          <div data-aio-summary="true" className="rounded-xl border border-slate-200 bg-slate-50 px-5 py-4">
-            <p className="text-xs font-semibold tracking-wide text-teal-800 uppercase">
-              Quick Summary · 4 Local Branches · HQ: Laxmi Niwas, Nalasopara East · Updated {homeDates.displayModified}
-            </p>
-            <p className="mt-1 text-sm leading-relaxed text-slate-700">{page.aeoDirectAnswer}</p>
-          </div>
-
-          {/* 4-Column Verified Branches Quick Strip below Hero */}
-          <div className="mt-8 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
-            {Object.values(BRANCHES).map((b) => (
-              <a
-                key={b.id}
-                href={`/branches/${b.id}/`}
-                onClick={(e) => handleNav(e, `/branches/${b.id}/`)}
-                className="group rounded-xl border border-slate-200 bg-slate-50/70 p-4 transition-colors duration-150 hover:border-teal-600 hover:bg-white"
-              >
-                <p className="text-xs font-medium text-teal-800">Verified Branch Office</p>
-                <h2 className="mt-1 font-display text-base font-bold text-slate-900 group-hover:text-teal-700">
-                  {b.name}
-                </h2>
-                <p className="mt-1.5 font-mono text-sm font-medium text-slate-800 tabular-nums">
-                  {b.phone}
-                </p>
-                <p className="mt-1.5 line-clamp-2 text-xs leading-relaxed text-slate-600">
-                  {b.coverageSummary}
-                </p>
-              </a>
-            ))}
-          </div>
-        </div>
         </div>
       </section>
 
@@ -951,97 +915,6 @@ export default function HomeView({ page, onNavigate }: HomeViewProps) {
             </a>
           </div>
 
-          {/* Tier 1: Primary Target Spotlight — Nalasopara, Vasai, Virar & Naigaon (East & West) */}
-          <div className="rounded-xl border border-teal-500/40 bg-teal-950/35 p-5 sm:p-6">
-            <div className="mb-4 flex flex-col justify-between gap-2 sm:flex-row sm:items-center">
-              <p className="text-xs font-semibold tracking-wide text-teal-300 uppercase">
-                Main Target Zone · Same-Day Branch Dispatch (East &amp; West)
-              </p>
-              <span className="text-xs text-slate-300">Open 24/7 · Mon–Sun · Direct Local Technicians</span>
-            </div>
-            <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
-              {[
-                {
-                  city: 'Nalasopara',
-                  hub: '/pest-control-nalasopara/',
-                  east: '/pest-control-nalasopara-east/',
-                  west: '/pest-control-nalasopara-west/',
-                  phone: BRANCHES.nalasopara.phone,
-                  digits: BRANCHES.nalasopara.phoneDigits,
-                  note: 'Main HQ · Yashvant Viva Township',
-                },
-                {
-                  city: 'Vasai',
-                  hub: '/pest-control-vasai/',
-                  east: '/pest-control-vasai-east/',
-                  west: '/pest-control-vasai-west/',
-                  phone: BRANCHES.vasai.phone,
-                  digits: BRANCHES.vasai.phoneDigits,
-                  note: 'Branch · Shree Sai Plaza, Navghar',
-                },
-                {
-                  city: 'Virar',
-                  hub: '/pest-control-virar/',
-                  east: '/pest-control-virar-east/',
-                  west: '/pest-control-virar-west/',
-                  phone: BRANCHES.virar.phone,
-                  digits: BRANCHES.virar.phoneDigits,
-                  note: 'Branch · Vrindavan Complex, Sahakar Nagar',
-                },
-                {
-                  city: 'Naigaon',
-                  hub: '/pest-control-naigaon/',
-                  east: '/pest-control-naigaon-east/',
-                  west: '/pest-control-naigaon-west/',
-                  phone: BRANCHES.naigaon.phone,
-                  digits: BRANCHES.naigaon.phoneDigits,
-                  note: 'Branch · Rashmi Star City East',
-                },
-              ].map((core) => (
-                <div
-                  key={core.city}
-                  className="flex flex-col justify-between rounded-lg border border-teal-500/30 bg-slate-900/80 p-4"
-                >
-                  <div>
-                    <p className="text-[11px] font-medium text-teal-300">{core.note}</p>
-                    <h3 className="mt-1 font-display text-lg font-bold text-white">
-                      <a
-                        href={core.hub}
-                        onClick={(e) => handleNav(e, core.hub)}
-                        className="hover:text-teal-300"
-                      >
-                        Pest Control {core.city}
-                      </a>
-                    </h3>
-                    <div className="mt-2.5 flex flex-wrap gap-2 text-xs">
-                      <a
-                        href={core.east}
-                        onClick={(e) => handleNav(e, core.east)}
-                        className="rounded-md border border-slate-600 bg-slate-800 px-2.5 py-1 font-medium text-slate-200 hover:border-teal-400 hover:text-white"
-                      >
-                        {core.city} East
-                      </a>
-                      <a
-                        href={core.west}
-                        onClick={(e) => handleNav(e, core.west)}
-                        className="rounded-md border border-slate-600 bg-slate-800 px-2.5 py-1 font-medium text-slate-200 hover:border-teal-400 hover:text-white"
-                      >
-                        {core.city} West
-                      </a>
-                    </div>
-                  </div>
-                  <a
-                    href={`tel:${core.digits}`}
-                    className="mt-3 inline-flex items-center gap-1.5 font-mono text-xs font-semibold text-teal-300 hover:text-white tabular-nums"
-                  >
-                    <Phone className="h-3.5 w-3.5" />
-                    {core.phone}
-                  </a>
-                </div>
-              ))}
-            </div>
-          </div>
-
           <div className="inline-flex flex-wrap items-center gap-1 rounded-lg border border-slate-700 bg-slate-800 p-1">
             {REGION_GROUP_TABS.map((tab) => (
               <button
@@ -1175,122 +1048,6 @@ export default function HomeView({ page, onNavigate }: HomeViewProps) {
               </a>
             </div>
           )}
-
-          {/* Tier 3: Crawlable Complete Mumbai & Maharashtra Hub Directory (Always Rendered in SSR HTML) */}
-          <div className="rounded-xl border border-slate-700 bg-slate-800/50 p-5 sm:p-6">
-            <h3 className="font-display text-sm font-bold tracking-wide text-teal-300 uppercase">
-              Direct Links — All 32 City Hubs Across Mumbai &amp; Maharashtra
-            </h3>
-            <div className="mt-4 grid grid-cols-1 gap-6 text-xs sm:grid-cols-2 lg:grid-cols-3">
-              <div>
-                <p className="mb-2 font-semibold text-white">Mumbai Western Suburbs &amp; South/Central</p>
-                <div className="flex flex-wrap gap-x-3 gap-y-1.5 text-slate-300">
-                  {[
-                    ['Mumbai Hub', '/pest-control-mumbai/'],
-                    ['Mira Road', '/pest-control-mira-road/'],
-                    ['Bhayandar', '/pest-control-bhayandar/'],
-                    ['Dahisar', '/pest-control-dahisar/'],
-                    ['Borivali', '/pest-control-borivali/'],
-                    ['Kandivali', '/pest-control-kandivali/'],
-                    ['Malad', '/pest-control-malad/'],
-                    ['Goregaon', '/pest-control-goregaon/'],
-                    ['Jogeshwari', '/pest-control-jogeshwari/'],
-                    ['Andheri', '/pest-control-andheri/'],
-                    ['Vile Parle', '/pest-control-vile-parle/'],
-                    ['Santacruz', '/pest-control-santacruz/'],
-                    ['Khar', '/pest-control-khar/'],
-                    ['Bandra', '/pest-control-bandra/'],
-                    ['South & Central Mumbai', '/pest-control-south-mumbai/'],
-                  ].map(([label, url]) => (
-                    <a
-                      key={url}
-                      href={url}
-                      onClick={(e) => handleNav(e, url)}
-                      className="hover:text-teal-300 hover:underline underline-offset-4"
-                    >
-                      {label}
-                    </a>
-                  ))}
-                </div>
-              </div>
-              <div>
-                <p className="mb-2 font-semibold text-white">Eastern Suburbs, Thane &amp; Palghar Belt</p>
-                <div className="flex flex-wrap gap-x-3 gap-y-1.5 text-slate-300">
-                  {[
-                    ['Nalasopara', '/pest-control-nalasopara/'],
-                    ['Vasai', '/pest-control-vasai/'],
-                    ['Virar', '/pest-control-virar/'],
-                    ['Naigaon', '/pest-control-naigaon/'],
-                    ['Kurla', '/pest-control-kurla/'],
-                    ['Chembur', '/pest-control-chembur/'],
-                    ['Ghatkopar', '/pest-control-ghatkopar/'],
-                    ['Powai', '/pest-control-powai/'],
-                    ['Mulund', '/pest-control-mulund/'],
-                    ['Thane', '/pest-control-thane/'],
-                    ['Palghar', '/pest-control-palghar/'],
-                    ['Kalyan-Dombivli', '/pest-control-kalyan-dombivli/'],
-                  ].map(([label, url]) => (
-                    <a
-                      key={url}
-                      href={url}
-                      onClick={(e) => handleNav(e, url)}
-                      className="hover:text-teal-300 hover:underline underline-offset-4"
-                    >
-                      {label}
-                    </a>
-                  ))}
-                </div>
-              </div>
-              <div>
-                <p className="mb-2 font-semibold text-white">Navi Mumbai &amp; Major Maharashtra Cities</p>
-                <div className="flex flex-wrap gap-x-3 gap-y-1.5 text-slate-300">
-                  {[
-                    ['Navi Mumbai', '/pest-control-navi-mumbai/'],
-                    ['Pune & PCMC', '/pest-control-pune/'],
-                    ['Nashik', '/pest-control-nashik/'],
-                    ['Nagpur', '/pest-control-nagpur/'],
-                    ['All Maharashtra Regional', '/pest-control-maharashtra/'],
-                    ['Full HTML Sitemap', '/sitemap/'],
-                  ].map(([label, url]) => (
-                    <a
-                      key={url}
-                      href={url}
-                      onClick={(e) => handleNav(e, url)}
-                      className="hover:text-teal-300 hover:underline underline-offset-4"
-                    >
-                      {label}
-                    </a>
-                  ))}
-                </div>
-              </div>
-            </div>
-            <div className="mt-5 border-t border-slate-700/80 pt-4 text-xs">
-              <p className="mb-2 font-semibold text-white">
-                All Maharashtra District &amp; Regional City Pages ({REGION_LOCALITY_LINKS.maharashtra.length} Cities + MMR Satellites)
-              </p>
-              <div className="flex flex-wrap gap-x-3 gap-y-1.5 text-slate-300">
-                {[
-                  ...REGION_LOCALITY_LINKS.maharashtra,
-                  { label: 'Ulhasnagar', url: '/pest-control-ulhasnagar/' },
-                  { label: 'Ambernath East', url: '/pest-control-ambernath-east/' },
-                  { label: 'Ambernath West', url: '/pest-control-ambernath-west/' },
-                  { label: 'Badlapur East', url: '/pest-control-badlapur-east/' },
-                  { label: 'Badlapur West', url: '/pest-control-badlapur-west/' },
-                  { label: 'Bhiwandi', url: '/pest-control-bhiwandi/' },
-                  { label: 'Airoli', url: '/pest-control-airoli/' },
-                ].map((loc) => (
-                  <a
-                    key={loc.url}
-                    href={loc.url}
-                    onClick={(e) => handleNav(e, loc.url)}
-                    className="hover:text-teal-300 hover:underline underline-offset-4"
-                  >
-                    {loc.label}
-                  </a>
-                ))}
-              </div>
-            </div>
-          </div>
         </div>
       </section>
 

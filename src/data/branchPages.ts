@@ -44,7 +44,7 @@ export const BRANCH_PAGES: PageRecord[] = [
     ],
     eeatNotes: ['Exact street-level address and dedicated branch phone (+91 7250384494).'],
     technicalSeoNotes: [
-      'Canonical URL: https://allinonepestcontrolnallasopara.in/branches/nalasopara/',
+      'Canonical URL: https://allinonepestcontrols.in/branches/nalasopara/',
       'LocalBusiness JSON-LD with PostalAddress 401209.',
     ],
     images: [
@@ -134,7 +134,7 @@ export const BRANCH_PAGES: PageRecord[] = [
       'Sole proprietorship under Mr. Vivek Kumar Jha; Business Established 2019; Udyam MSME: UDYAM-MH-17-0196761.',
     ],
     technicalSeoNotes: [
-      'Canonical URL: https://allinonepestcontrolnallasopara.in/branches/vasai/',
+      'Canonical URL: https://allinonepestcontrols.in/branches/vasai/',
       'LocalBusiness JSON-LD with PostalAddress 401202.',
     ],
     images: [
@@ -220,7 +220,7 @@ export const BRANCH_PAGES: PageRecord[] = [
     ],
     eeatNotes: ['Verified Vrindavan Complex, Sahakar Nagar address and direct line +91 9031384494.'],
     technicalSeoNotes: [
-      'Canonical URL: https://allinonepestcontrolnallasopara.in/branches/virar/',
+      'Canonical URL: https://allinonepestcontrols.in/branches/virar/',
       'LocalBusiness JSON-LD with PostalAddress 401305.',
     ],
     images: [
@@ -306,7 +306,7 @@ export const BRANCH_PAGES: PageRecord[] = [
     ],
     eeatNotes: ['Verified Shop No. 12 storefront address and direct phone +91 9650816145.'],
     technicalSeoNotes: [
-      'Canonical URL: https://allinonepestcontrolnallasopara.in/branches/naigaon/',
+      'Canonical URL: https://allinonepestcontrols.in/branches/naigaon/',
       'LocalBusiness JSON-LD with PostalAddress 401208.',
     ],
     images: [
