@@ -551,6 +551,17 @@ async function startServer() {
       rawHost.startsWith('127.0.0.1') ||
       rawHost.startsWith('[::1]');
 
+    const rawHostname = rawHost.split(':')[0].toLowerCase();
+    const REDIRECT_TO_PRIMARY_HOSTS = new Set([
+      'www.allinonepestcontrols.in',
+      'allinonepestcontrolnallasopara.in',
+      'www.allinonepestcontrolnallasopara.in',
+    ]);
+    if (REDIRECT_TO_PRIMARY_HOSTS.has(rawHostname)) {
+      res.redirect(301, `https://allinonepestcontrols.in${req.originalUrl}`);
+      return;
+    }
+
     if (
       forwardedProto === 'http' &&
       !isLocalHost &&
@@ -560,8 +571,8 @@ async function startServer() {
       return;
     }
 
-    if (req.secure || forwardedProto === 'https' || isProd) {
-      res.setHeader('Strict-Transport-Security', 'max-age=31536000; includeSubDomains');
+    if (!isLocalHost) {
+      res.setHeader('Strict-Transport-Security', 'max-age=31536000; includeSubDomains; preload');
     }
     res.setHeader('X-Content-Type-Options', 'nosniff');
     res.setHeader('Referrer-Policy', 'strict-origin-when-cross-origin');

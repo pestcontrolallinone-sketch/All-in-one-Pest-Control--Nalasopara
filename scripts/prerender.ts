@@ -50,20 +50,12 @@ function prepareHtmlTemplate(html: string): string {
   let updated = html;
 
   if (linkMatch) {
-    const cssRel = linkMatch[1].replace(/^\//, '');
-    const cssFile = path.join(distDir, cssRel);
-    if (fs.existsSync(cssFile)) {
-      const cssContent = fs.readFileSync(cssFile, 'utf-8').replace(/<\/style>/gi, '<\\/style>');
-      updated = updated.replace(linkMatch[0], '');
-      if (/<style\s+id="app-critical-css">[\s\S]*?<\/style>/i.test(updated)) {
-        updated = updated.replace(
-          /<style\s+id="app-critical-css">[\s\S]*?<\/style>/i,
-          () => `<style id="app-critical-css">${cssContent}</style>`
-        );
-      } else {
-        updated = updated.replace('</head>', () => `  <style id="app-critical-css">${cssContent}</style>\n  </head>`);
-      }
-    }
+    const cssHref = linkMatch[1];
+    updated = updated.replace(
+      linkMatch[0],
+      () =>
+        `<link rel="preload" as="style" href="${cssHref}" /><link rel="stylesheet" href="${cssHref}" media="print" data-async-css="1" /><noscript><link rel="stylesheet" href="${cssHref}" /></noscript>`
+    );
   }
 
   const moduleScriptMatch = updated.match(
@@ -73,6 +65,13 @@ function prepareHtmlTemplate(html: string): string {
     updated = updated
       .replace(moduleScriptMatch[0], '')
       .replace('</body>', () => `  ${moduleScriptMatch[0]}\n  </body>`);
+  }
+
+  const activateScriptMatch = updated.match(/<script\s+defer\s+src="\/css-activate\.js"><\/script>/i);
+  if (activateScriptMatch) {
+    updated = updated
+      .replace(activateScriptMatch[0], '')
+      .replace('</body>', () => `  ${activateScriptMatch[0]}\n  </body>`);
   }
 
   return updated;
@@ -111,7 +110,11 @@ function buildRenderedHtml(
   let pageHtml = preparedTemplateHtml;
 
   const preloadMatch = appHtml.match(/^((?:<link\s+rel="preload"[^>]*\/>)+)/i);
-  const cleanAppHtml = preloadMatch ? appHtml.slice(preloadMatch[1].length) : appHtml;
+  const rawAppHtml = preloadMatch ? appHtml.slice(preloadMatch[1].length) : appHtml;
+  const cleanAppHtml = rawAppHtml.replace(
+    /pestcontrolallinone@gmail\.com/gi,
+    'pestcontrolallinone [at] gmail [dot] com'
+  );
   const heroPreloadTag = routeUrl === '/' ? HERO_LCP_PRELOAD_TAG : preloadMatch ? preloadMatch[1] : '';
 
   if (heroPreloadTag) {
