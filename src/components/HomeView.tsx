@@ -258,7 +258,7 @@ export default function HomeView({ page, onNavigate }: HomeViewProps) {
             className="hero-backdrop relative aspect-[16/9] w-full overflow-hidden bg-slate-900 md:absolute md:inset-0 md:aspect-auto md:h-full"
           >
             <div
-              className={`flex h-full w-full transition-transform duration-700 ease-out will-change-transform hero-track-pos-${heroIndex}`}
+              className={`hero-track flex h-full w-full transition-transform duration-700 ease-out will-change-transform hero-track-pos-${heroIndex}`}
             >
               {HERO_SLIDES.map((slide, idx) => {
                 const isFailed = Boolean(failedSlides[slide.key]);
@@ -268,7 +268,7 @@ export default function HomeView({ page, onNavigate }: HomeViewProps) {
                   <div
                     key={slide.key}
                     aria-hidden={idx !== heroIndex}
-                    className="relative h-full w-full shrink-0 bg-slate-900"
+                    className="hero-slide relative h-full w-full shrink-0 bg-slate-900"
                   >
                     {!shouldRenderImg ? (
                       <div className="h-full w-full bg-slate-900" aria-hidden="true" />
@@ -311,13 +311,13 @@ export default function HomeView({ page, onNavigate }: HomeViewProps) {
             </div>
 
             {/* Measured Contrast Scrims (lighter on right so branded technician/equipment stays crisp) */}
-            <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-slate-950/60 via-transparent to-slate-950/20 md:bg-gradient-to-r md:from-slate-950/92 md:via-slate-950/60 md:to-slate-950/10" />
+            <div className="hero-scrim pointer-events-none absolute inset-0 bg-gradient-to-t from-slate-950/60 via-transparent to-slate-950/20 md:bg-gradient-to-r md:from-slate-950/92 md:via-slate-950/60 md:to-slate-950/10" />
           </div>
 
           {/* Foreground Content Container */}
-          <div className="relative z-10 mx-auto w-full max-w-7xl px-4 py-8 sm:px-6 md:py-14 lg:px-8 lg:py-16">
+          <div className="hero-fg relative z-10 mx-auto w-full max-w-7xl px-4 py-8 sm:px-6 md:py-14 lg:px-8 lg:py-16">
             <div className="flex flex-col justify-between gap-8 lg:flex-row lg:items-end">
-              <div className="max-w-2xl space-y-5">
+              <div className="hero-copy max-w-2xl space-y-5">
                 <p className="text-xs font-medium tracking-wide text-teal-300">
                   Laxmi Niwas, Yashvant Viva Township, Nalasopara East · Vasai-Virar · Mumbai · All Over Maharashtra
                 </p>
@@ -332,7 +332,7 @@ export default function HomeView({ page, onNavigate }: HomeViewProps) {
                 </p>
 
                 {/* Clean 2x3 service focus grid (no static pill capsules) */}
-                <div className="grid grid-cols-2 gap-2 pt-1 text-xs text-slate-200 sm:grid-cols-3">
+                <div className="hero-grid grid grid-cols-2 gap-2 pt-1 text-xs text-slate-200 sm:grid-cols-3">
                   {[
                     'Cockroach Gel Control',
                     'Termite Wood Barrier',
@@ -350,7 +350,7 @@ export default function HomeView({ page, onNavigate }: HomeViewProps) {
                   ))}
                 </div>
 
-                <div className="flex flex-wrap items-center gap-3 pt-2">
+                <div className="hero-ctas flex flex-wrap items-center gap-3 pt-2">
                   <a
                     href="#free-enquiry"
                     className="inline-flex min-h-11 items-center gap-2 rounded-lg bg-teal-600 px-5 py-2.5 text-sm font-semibold text-white transition-colors duration-150 hover:bg-teal-500 whitespace-nowrap shrink-0"

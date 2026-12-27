@@ -358,7 +358,7 @@ export default function GallerySection({ onNavigate, variant = 'full' }: Gallery
         (() => {
           const item = filteredItems[0];
           return (
-            <article className="group grid grid-cols-1 overflow-hidden rounded-xl border border-slate-200 bg-white transition-colors hover:border-teal-600 md:grid-cols-12">
+            <article className="group grid grid-cols-1 items-center overflow-hidden rounded-xl border border-slate-200 bg-white transition-colors hover:border-teal-600 md:grid-cols-12">
               <button
                 type="button"
                 onClick={() => setLightboxIndex(0)}
@@ -370,7 +370,7 @@ export default function GallerySection({ onNavigate, variant = 'full' }: Gallery
                   borderless={true}
                   showCaption={false}
                   sizes="(max-width: 768px) 92vw, 580px"
-                  className="aspect-[16/10] w-full object-cover object-top transition-transform duration-300 group-hover:scale-[1.02] md:h-full md:min-h-[280px]"
+                  className="aspect-[4/3] w-full object-cover object-top transition-transform duration-300 group-hover:scale-[1.02]"
                 />
                 <span className="pointer-events-none absolute right-3 bottom-3 inline-flex items-center gap-1 rounded-md bg-slate-900/75 px-2.5 py-1 text-[11px] font-medium text-white opacity-0 transition-opacity duration-150 group-hover:opacity-100">
                   <Expand className="h-3 w-3" />

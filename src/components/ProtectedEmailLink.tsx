@@ -1,5 +1,4 @@
 import { useEffect, useState } from 'react';
-import { BUSINESS } from '../data/business';
 
 interface ProtectedEmailLinkProps {
   className?: string;
@@ -28,17 +27,27 @@ export default function ProtectedEmailLink({
     setHydrated(true);
   }, []);
 
+  const displayText = label || `${LOCAL_PART} [at] ${DOMAIN_HOST} [dot] ${DOMAIN_TLD}`;
+
   if (!hydrated) {
     return (
       <span className={className} data-protected-email="true">
-        {label || `${LOCAL_PART} [at] ${DOMAIN_HOST} [dot] ${DOMAIN_TLD}`}
+        {displayText}
       </span>
     );
   }
 
   return (
-    <a href={`mailto:${BUSINESS.email}`} className={className}>
-      {label || BUSINESS.email}
-    </a>
+    <button
+      type="button"
+      data-protected-email="true"
+      onClick={() => {
+        window.location.href = buildObfuscatedEmailHref();
+      }}
+      title="Click to open email app"
+      className={`${className} cursor-pointer bg-transparent p-0 text-left`}
+    >
+      {displayText}
+    </button>
   );
 }
