@@ -51,11 +51,22 @@ function prepareHtmlTemplate(html: string): string {
 
   if (linkMatch) {
     const cssHref = linkMatch[1];
-    updated = updated.replace(
-      linkMatch[0],
-      () =>
-        `<link rel="preload" as="style" href="${cssHref}" /><link rel="stylesheet" href="${cssHref}" media="print" data-async-css="1" /><noscript><link rel="stylesheet" href="${cssHref}" /></noscript>`
-    );
+    const cssDiskPath = path.resolve(distDir, cssHref.replace(/^\/+/, ''));
+    if (fs.existsSync(cssDiskPath)) {
+      const cssContent = fs.readFileSync(cssDiskPath, 'utf-8').trim();
+      updated = updated.replace(
+        linkMatch[0],
+        () => `<style id="app-styles">${cssContent}</style>`
+      );
+      // Drop the dev-only critical layout-lock duplicate once full CSS is inlined
+      updated = updated.replace(/<style\s+id="app-layout-lock">[\s\S]*?<\/style>\s*/i, '');
+    } else {
+      updated = updated.replace(
+        linkMatch[0],
+        () =>
+          `<link rel="preload" as="style" href="${cssHref}" /><link rel="stylesheet" href="${cssHref}" media="print" data-async-css="1" /><noscript><link rel="stylesheet" href="${cssHref}" /></noscript>`
+      );
+    }
   }
 
   const moduleScriptMatch = updated.match(
@@ -87,7 +98,11 @@ function buildOptionalTrackingTags(): { headTags: string; bodyTags: string } {
 
   const gaId = process.env.VITE_GA_MEASUREMENT_ID?.trim();
   if (gaId && /^(G|AW|GT)-[A-Z0-9]+$/i.test(gaId)) {
-    bodyTags.push(`<script defer src="/ga-init.js" data-ga-id="${escapeAttr(gaId)}"></script>`);
+    const safeGaId = escapeAttr(gaId);
+    bodyTags.push(
+      `<script async src="https://www.googletagmanager.com/gtag/js?id=${encodeURIComponent(gaId)}"></script>` +
+      `<script defer src="/ga-init.js" data-ga-id="${safeGaId}"></script>`
+    );
   }
 
   return { headTags: headTags.join(''), bodyTags: bodyTags.join('') };
@@ -275,7 +290,7 @@ function writePrecompressedSidecars(dir: string): number {
       const raw = fs.readFileSync(fullPath);
       if (raw.length < 256) continue;
 
-      const brotliQuality = ext === '.html' ? 6 : 11;
+      const brotliQuality = ext === '.html' ? 9 : 11;
       const br = zlib.brotliCompressSync(raw, {
         params: {
           [zlib.constants.BROTLI_PARAM_QUALITY]: brotliQuality,

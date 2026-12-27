@@ -250,7 +250,7 @@ export default function HomeView({ page, onNavigate }: HomeViewProps) {
         aria-label="Featured Pest Control Showcase"
         className="border-b border-slate-200 bg-slate-950 text-white"
       >
-        <div className="hero-stage relative overflow-hidden md:min-h-[640px] lg:min-h-[680px] md:flex md:items-start">
+        <div className="hero-stage relative mx-auto max-w-[1280px] overflow-hidden md:min-h-[600px] xl:aspect-[16/9] xl:min-h-0 md:flex md:items-center">
           {/* Smooth Horizontal Auto-Scrolling Photography Track */}
           <div
             onTouchStart={handleHeroTouchStart}

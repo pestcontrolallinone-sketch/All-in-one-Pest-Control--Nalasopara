@@ -17,7 +17,7 @@ Verified Business Facts:
   2. Vasai Branch (Vasai East & West, Navghar-Manikpur, Evershine, Sativali): +91 85418 12412
   3. Virar Branch (Virar East & West, Global City, Sahakar Nagar, Arnala, Agashi): +91 9031384494
   4. Naigaon Branch (Naigaon East & West, Rashmi Star City, Sunteck WestWorld, Juchandra): +91 9650816145
-- Core Services (20 specialized treatments):
+- Core Services (36 specialized treatments):
   1. Cockroach Pest Control (odorless gel baiting + hinge check, 45-75 mins, utensils stay in place, quarterly AMC available)
   2. Termite Control / Deemak (6mm drill-fill-seal chemical barrier, 2-4 hours, written service warranty)
   3. Pre & Post Construction Termite Treatment
@@ -545,7 +545,8 @@ async function startServer() {
 
   app.use((req, res, next) => {
     const forwardedProto = String(req.headers['x-forwarded-proto'] || '').split(',')[0].trim();
-    const rawHost = String(req.headers.host || '');
+    const forwardedHost = String(req.headers['x-forwarded-host'] || '').split(',')[0].trim();
+    const rawHost = forwardedHost || String(req.headers.host || '');
     const isLocalHost =
       rawHost.startsWith('localhost') ||
       rawHost.startsWith('127.0.0.1') ||

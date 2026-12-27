@@ -8,30 +8,23 @@
   function gtag() {
     window.dataLayer.push(arguments);
   }
-  window.gtag = gtag;
+  if (typeof window.gtag !== 'function') {
+    window.gtag = gtag;
+  }
 
-  function bootAnalytics() {
-    if (window.__gaBooted) return;
+  var expectedSrc = 'https://www.googletagmanager.com/gtag/js?id=' + encodeURIComponent(gaId);
+  var existing = document.querySelector('script[src="' + expectedSrc + '"]');
+  if (!existing && !window.__gaBooted) {
     window.__gaBooted = true;
     var s = document.createElement('script');
     s.async = true;
-    s.src = 'https://www.googletagmanager.com/gtag/js?id=' + encodeURIComponent(gaId);
+    s.src = expectedSrc;
     document.head.appendChild(s);
-    gtag('js', new Date());
-    gtag('config', gaId, { anonymize_ip: true });
   }
 
-  function scheduleAnalytics() {
-    if (typeof window.requestIdleCallback === 'function') {
-      window.requestIdleCallback(bootAnalytics, { timeout: 2500 });
-    } else {
-      window.setTimeout(bootAnalytics, 1500);
-    }
-  }
-
-  if (document.readyState === 'complete') {
-    scheduleAnalytics();
-  } else {
-    window.addEventListener('load', scheduleAnalytics, { once: true });
+  if (!window.__gaConfigured) {
+    window.__gaConfigured = true;
+    window.gtag('js', new Date());
+    window.gtag('config', gaId, { anonymize_ip: true });
   }
 })();
