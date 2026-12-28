@@ -219,32 +219,50 @@ function buildRenderedHtml(
     /<meta\s+property="og:description"[\s\S]*?\/>/i,
     `<meta property="og:description" content="${escapeAttr(seo.description)}" />`
   );
-  const isHeroOg = seo.ogImageUrl.includes('hero_villa_') || seo.ogImageUrl.includes('hero_branded_');
-  const isWebpOg = seo.ogImageUrl.endsWith('.webp');
+  const socialOgUrl =
+    seo.ogImageUrl && /\.(jpe?g|png)$/i.test(seo.ogImageUrl)
+      ? seo.ogImageUrl
+      : `${domain}/og-share.jpg`;
+  const isDefaultShareOg = socialOgUrl.endsWith('/og-share.jpg');
+  const isPngOg = socialOgUrl.endsWith('.png');
+  const isNalasoparaJpeg = socialOgUrl.includes('All_in_one_pestv_control__Interial_Images_Nalasopara');
+  const ogWidth = isDefaultShareOg ? '1200' : isNalasoparaJpeg ? '1079' : '1200';
+  const ogHeight = isDefaultShareOg ? '630' : isNalasoparaJpeg ? '794' : '900';
+
   pageHtml = replaceOrInsertHeadTag(
     pageHtml,
     /<meta\s+property="og:image"[\s\S]*?\/>/i,
-    `<meta property="og:image" content="${escapeAttr(seo.ogImageUrl)}" />`
+    `<meta property="og:image" content="${escapeAttr(socialOgUrl)}" />`
+  );
+  pageHtml = replaceOrInsertHeadTag(
+    pageHtml,
+    /<meta\s+property="og:image:secure_url"[\s\S]*?\/>/i,
+    `<meta property="og:image:secure_url" content="${escapeAttr(socialOgUrl)}" />`
   );
   pageHtml = replaceOrInsertHeadTag(
     pageHtml,
     /<meta\s+property="og:image:type"[\s\S]*?\/>/i,
-    `<meta property="og:image:type" content="${isWebpOg ? 'image/webp' : 'image/jpeg'}" />`
+    `<meta property="og:image:type" content="${isPngOg ? 'image/png' : 'image/jpeg'}" />`
   );
   pageHtml = replaceOrInsertHeadTag(
     pageHtml,
     /<meta\s+property="og:image:width"[\s\S]*?\/>/i,
-    `<meta property="og:image:width" content="${isHeroOg ? '1600' : isWebpOg ? '800' : '1200'}" />`
+    `<meta property="og:image:width" content="${ogWidth}" />`
   );
   pageHtml = replaceOrInsertHeadTag(
     pageHtml,
     /<meta\s+property="og:image:height"[\s\S]*?\/>/i,
-    `<meta property="og:image:height" content="${isHeroOg ? '900' : isWebpOg ? '597' : '900'}" />`
+    `<meta property="og:image:height" content="${ogHeight}" />`
   );
   pageHtml = replaceOrInsertHeadTag(
     pageHtml,
     /<meta\s+property="og:image:alt"[\s\S]*?\/>/i,
     `<meta property="og:image:alt" content="${escapeAttr(seo.ogImageAlt)}" />`
+  );
+  pageHtml = replaceOrInsertHeadTag(
+    pageHtml,
+    /<link\s+rel="image_src"[\s\S]*?\/>/i,
+    `<link rel="image_src" href="${escapeAttr(socialOgUrl)}" />`
   );
   pageHtml = replaceOrInsertHeadTag(
     pageHtml,
@@ -259,7 +277,12 @@ function buildRenderedHtml(
   pageHtml = replaceOrInsertHeadTag(
     pageHtml,
     /<meta\s+name="twitter:image"[\s\S]*?\/>/i,
-    `<meta name="twitter:image" content="${escapeAttr(seo.ogImageUrl)}" />`
+    `<meta name="twitter:image" content="${escapeAttr(socialOgUrl)}" />`
+  );
+  pageHtml = replaceOrInsertHeadTag(
+    pageHtml,
+    /<meta\s+name="twitter:image:alt"[\s\S]*?\/>/i,
+    `<meta name="twitter:image:alt" content="${escapeAttr(seo.ogImageAlt)}" />`
   );
 
   const jsonLdScript = `<script id="dynamic-page-jsonld" type="application/ld+json">${safeJsonLd}</script>`;

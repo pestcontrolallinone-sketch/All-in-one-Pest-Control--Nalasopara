@@ -45,9 +45,9 @@ export default function SeoHeadManager({
         : BUSINESS.domain;
     const fullCanonical = `${origin}${canonicalPath}`;
     const resolvedImage =
-      ogImageUrl
+      ogImageUrl && /\.(jpe?g|png)$/i.test(ogImageUrl)
         ? ogImageUrl.replace(BUSINESS.domain, origin)
-        : `${origin}/assets/aistudio/All_in_one_pestv_control__Interial_Images_Nalasopara_4b62307f.jpeg`;
+        : `${origin}/og-share.jpg`;
     const resolvedAlt = ogImageAlt || `${BUSINESS.brandName} — Verified Pest Control Services`;
 
     upsertMeta('name', 'description', metaDescription);
@@ -59,15 +59,18 @@ export default function SeoHeadManager({
     upsertMeta('name', 'ICBM', geoPosition.replace(';', ', '));
     upsertMeta('property', 'og:type', ogType);
     upsertMeta('property', 'og:locale', 'en_IN');
-    upsertMeta('property', 'article:modified_time', '2026-12-18T00:00:00+05:30');
+    upsertMeta('property', 'article:modified_time', '2026-12-27T00:00:00+05:30');
     upsertMeta('property', 'og:title', seoTitle);
     upsertMeta('property', 'og:description', metaDescription);
     upsertMeta('property', 'og:url', fullCanonical);
     upsertMeta('property', 'og:image', resolvedImage);
+    upsertMeta('property', 'og:image:secure_url', resolvedImage);
+    upsertMeta('property', 'og:image:type', resolvedImage.endsWith('.png') ? 'image/png' : 'image/jpeg');
     upsertMeta('property', 'og:image:alt', resolvedAlt);
     upsertMeta('name', 'twitter:title', seoTitle);
     upsertMeta('name', 'twitter:description', metaDescription);
     upsertMeta('name', 'twitter:image', resolvedImage);
+    upsertMeta('name', 'twitter:image:alt', resolvedAlt);
 
     let canonicalEl = document.head.querySelector('link[rel="canonical"]') as HTMLLinkElement | null;
     if (!canonicalEl) {

@@ -319,7 +319,7 @@ export function buildHomeSeoPayload(): ResolvedSeoPayload {
     description: page.metaDescription,
     canonical: page.url,
     ogType: 'website',
-    ogImageUrl: `${BUSINESS.domain}${page.images[0].src}`,
+    ogImageUrl: `${BUSINESS.domain}/og-share.jpg`,
     ogImageAlt: page.images[0].alt,
     geoPlacename: branchGeo.placename,
     geoPosition: `${branchGeo.latitude};${branchGeo.longitude}`,

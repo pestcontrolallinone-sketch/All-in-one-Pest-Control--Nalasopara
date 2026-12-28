@@ -846,7 +846,9 @@ export function resolveSeoForPath(rawPath: string): ResolvedSeoPayload {
   if (currentPath === '/') {
     return buildHomeSeoPayload();
   }
-  const defaultImg = `${BUSINESS.domain}/assets/aistudio/All_in_one_pestv_control__Interial_Images_Nalasopara_4b62307f.jpeg`;
+  const defaultImg = `${BUSINESS.domain}/og-share.jpg`;
+  const resolveSocialJpeg = (src?: string) =>
+    src && /\.(jpe?g|png)$/i.test(src) ? `${BUSINESS.domain}${src}` : defaultImg;
   const defaultGeo = BRANCH_GEO.nalasopara;
 
   if (currentPath === '/sitemap/') {
@@ -899,7 +901,7 @@ export function resolveSeoForPath(rawPath: string): ResolvedSeoPayload {
       description: matchedBlog.metaDescription,
       canonical: matchedBlog.url,
       ogType: 'article',
-      ogImageUrl: `${BUSINESS.domain}${matchedBlog.image.src}`,
+      ogImageUrl: resolveSocialJpeg(matchedBlog.image?.src),
       ogImageAlt: matchedBlog.image.alt,
       geoPlacename: g.placename,
       geoPosition: `${g.latitude};${g.longitude}`,
@@ -916,7 +918,7 @@ export function resolveSeoForPath(rawPath: string): ResolvedSeoPayload {
       description: matchedPage.metaDescription,
       canonical: matchedPage.url,
       ogType: 'website',
-      ogImageUrl: matchedPage.images[0] ? `${BUSINESS.domain}${matchedPage.images[0].src}` : defaultImg,
+      ogImageUrl: resolveSocialJpeg(matchedPage.images[0]?.src),
       ogImageAlt: matchedPage.images[0]?.alt || `${BUSINESS.brandName} — Pest Control Services`,
       geoPlacename: g.placename,
       geoPosition: `${g.latitude};${g.longitude}`,

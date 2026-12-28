@@ -391,6 +391,7 @@ function warmCriticalBootAssets(distDir: string, cache: Map<string, CachedAsset>
     '/ads.txt',
     '/favicon.ico',
     '/apple-touch-icon.png',
+    '/og-share.jpg',
     '/src/assets/images/hero_villa_mosquito_branded_1797249150387-1280w.avif',
     '/src/assets/images/hero_villa_mosquito_branded_1797249150387-1024w.avif',
     '/src/assets/images/hero_villa_mosquito_branded_1797249150387-800w.avif',
