@@ -15,7 +15,7 @@ Verified Business Facts:
 - Four Verified Local Branches (always route customers to the nearest branch):
   1. Nalasopara Branch (HQ, also serves Mira Road, Bhayandar, Borivali, Andheri, Mumbai, Thane, Palghar, Navi Mumbai, Pune & All Over Maharashtra): +91 7250384494
   2. Vasai Branch (Vasai East & West, Navghar-Manikpur, Evershine, Sativali): +91 85418 12412
-  3. Virar Branch (Virar East & West, Global City, Sahakar Nagar, Arnala, Agashi): +91 9031384494
+  3. Virar Branch (Virar East & West, Global City, Sahakar Nagar, Arnala, Agashi): +91 9031917407
   4. Naigaon Branch (Naigaon East & West, Rashmi Star City, Sunteck WestWorld, Juchandra): +91 9650816145
 - Core Services (36 specialized treatments):
   1. Cockroach Pest Control (odorless gel baiting + hinge check, 45-75 mins, utensils stay in place, quarterly AMC available)
@@ -58,7 +58,7 @@ interface ChatTurnInput {
 const WHATSAPP_BRANCH_META: Record<string, { name: string; phone: string }> = {
   nalasopara: { name: 'Nalasopara Branch (HQ)', phone: '+91 7250384494' },
   vasai: { name: 'Vasai Branch', phone: '+91 85418 12412' },
-  virar: { name: 'Virar Branch', phone: '+91 9031384494' },
+  virar: { name: 'Virar Branch', phone: '+91 9031917407' },
   naigaon: { name: 'Naigaon Branch', phone: '+91 9650816145' },
 };
 
@@ -179,7 +179,7 @@ interface CachedAsset {
 const BRANCH_PHONES: Record<string, string> = {
   nalasopara: '917250384494',
   vasai: '918541812412',
-  virar: '919031384494',
+  virar: '919031917407',
   naigaon: '919650816145',
 };
 

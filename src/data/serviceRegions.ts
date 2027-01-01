@@ -81,7 +81,7 @@ export const SERVICE_REGIONS: ServiceRegionDef[] = [
     branchId: 'virar',
     isSameDayLocal: true,
     summary:
-      'Dispatched from Vrindavan Complex in Sahakar Nagar (+91 9031384494), protecting high-rise towers in Virar West and Global City as well as independent colonies near Jivdani Road and coastal Arnala.',
+      'Dispatched from Vrindavan Complex in Sahakar Nagar (+91 9031917407), protecting high-rise towers in Virar West and Global City as well as independent colonies near Jivdani Road and coastal Arnala.',
     image: makeImageSpec(
       'areaVirarTownship',
       'all-in-one-pest-control-virar-highrise-township-service.jpg',

@@ -889,7 +889,7 @@ const REMAINING_SERVICE_INPUTS: ServiceTemplateInput[] = [
       {
         question: 'Do you cover Vasai East MIDC, Sativali, Waliv, and Palghar industrial units?',
         answer:
-          'Yes. Our Vasai (+91 85418 12412), Nalasopara (+91 7250384494), and Virar (+91 9031384494) branches regularly assess warehouses, galas, and industrial compounds across the belt.',
+          'Yes. Our Vasai (+91 85418 12412), Nalasopara (+91 7250384494), and Virar (+91 9031917407) branches regularly assess warehouses, galas, and industrial compounds across the belt.',
       },
       {
         question: 'Does warehouse pest control require an on-site assessment first?',

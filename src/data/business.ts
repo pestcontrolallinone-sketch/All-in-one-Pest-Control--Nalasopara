@@ -187,10 +187,10 @@ export const BRANCHES: Record<'nalasopara' | 'vasai' | 'virar' | 'naigaon', Bran
     id: 'virar',
     name: 'Virar Branch',
     shortName: 'Virar',
-    phone: '+91 9031384494',
-    phoneDigits: '919031384494',
+    phone: '+91 9031917407',
+    phoneDigits: '919031917407',
     whatsappUrl:
-      'https://wa.me/919031384494?text=Hello%20All%20In%20One%20Pest%20Control%2C%20I%20need%20pest%20control%20service%20in%20Virar%20/%20Palghar.',
+      'https://wa.me/919031917407?text=Hello%20All%20In%20One%20Pest%20Control%2C%20I%20need%20pest%20control%20service%20in%20Virar%20/%20Palghar.',
     address:
       'Flat No. 110, Vrindavan Complex, Jivdani Cross Road, Sahakar Nagar, Virar East, Vasai-Virar, Maharashtra 401305, India',
     pincode: '401305',
@@ -368,7 +368,7 @@ export const SOCIAL_PROFILES: SocialProfile[] = [
     id: 'google_maps_virar',
     category: 'directory',
     name: 'Google Profile – Virar',
-    handle: 'Sahakar Nagar, Virar East · +91 9031384494',
+    handle: 'Sahakar Nagar, Virar East · +91 9031917407',
     url: 'https://www.google.com/maps/search/?api=1&query=All+In+One+Pest+Control+Vrindavan+Complex+Jivdani+Cross+Road+Sahakar+Nagar+Virar+East+Maharashtra+401305',
   },
   {

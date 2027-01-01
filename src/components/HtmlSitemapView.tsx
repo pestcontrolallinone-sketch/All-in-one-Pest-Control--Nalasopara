@@ -281,7 +281,7 @@ export default function HtmlSitemapView({ onNavigate }: HtmlSitemapViewProps) {
                 Which verified branches serve Nalasopara, Vasai, Virar and Naigaon?
               </h3>
               <p className="mt-1 text-slate-600">
-                All In One Pest Control operates 4 physical branches open 24/7 (Mon–Sun): Nalasopara (+91 7250384494), Vasai (+91 85418 12412), Virar (+91 9031384494), and Naigaon (+91 9650816145).
+                All In One Pest Control operates 4 physical branches open 24/7 (Mon–Sun): Nalasopara (+91 7250384494), Vasai (+91 85418 12412), Virar (+91 9031917407), and Naigaon (+91 9650816145).
               </p>
             </div>
             <div className="py-3 last:pb-0">

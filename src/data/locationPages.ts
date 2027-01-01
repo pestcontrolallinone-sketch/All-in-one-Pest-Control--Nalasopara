@@ -234,11 +234,11 @@ const LOCATION_SEEDS: LocationSeed[] = [
       'Jivdani foothill greenery and salt-rich coastal winds off Arnala accelerate cupboard moisture, monsoon mosquitoes, wall lizards, and kitchen ants.',
     commonPests: ['Kitchen Cockroaches', 'Termites in Modular Wardrobes', 'Bed Bugs', 'Monsoon Mosquitoes'],
     localTip:
-      'Direct same-day dispatch operates from our Virar East Branch at Flat No. 110, Vrindavan Complex, Sahakar Nagar (+91 9031384494) for both East and Global City / West pockets.',
+      'Direct same-day dispatch operates from our Virar East Branch at Flat No. 110, Vrindavan Complex, Sahakar Nagar (+91 9031917407) for both East and Global City / West pockets.',
     imageKey: 'locVirarWest',
     customSeoTitle: 'Pest Control Virar | Home, Society & Hotel AMC',
     customMetaDescription:
-      'Pest control in Virar East and West for flats, societies and hotels. Verified branch: Sahakar Nagar (+91 9031384494), Global City and Bolinj.',
+      'Pest control in Virar East and West for flats, societies and hotels. Verified branch: Sahakar Nagar (+91 9031917407), Global City and Bolinj.',
     customH1: 'Residential & Commercial Pest Control Services in Virar',
     extraImages: buildCityWorkGallery('virar', 'Virar', false, 2, 'locVirarWest'),
     extraInternalLinks: [
@@ -1119,7 +1119,7 @@ const EXTRA_CITY_AREA_HIGHLIGHTS: Record<string, CityAreaHighlight[]> = {
     { label: 'Giriz, Kaular & Dindayal Nagar', landmarks: 'Giriz, Kaular, Aanand Nagar & Vasai Road West', tip: 'Same-day apartment cockroach gel, bed bug two-visit care, and bird netting.' },
   ],
   virar: [
-    { label: 'Virar East (Sahakar Nagar)', landmarks: 'Vrindavan Complex, Jivdani Cross Road & Manvelpada', tip: 'Home to our Virar East office (+91 9031384494) serving foothills & colonies.' },
+    { label: 'Virar East (Sahakar Nagar)', landmarks: 'Vrindavan Complex, Jivdani Cross Road & Manvelpada', tip: 'Home to our Virar East office (+91 9031917407) serving foothills & colonies.' },
     { label: 'Virar West (Global City)', landmarks: 'Global City, HDIL Avenue & Viva College Road', tip: 'Pre-move-in woodwork termite and odorless kitchen gel checks for high-rise flats.' },
     { label: 'Bolinj, Agashi, Nirmal & Arnala', landmarks: 'Bolinj Road, Nirmal, Agashi Village & Arnala Coast', tip: 'Moisture-resistant wardrobe protection against salt sea breeze and termites.' },
     { label: 'Dongarpada, Kopri & Tirupati Nagar', landmarks: 'Dongarpada, Kopri, Tirupati Nagar & Virar West', tip: 'Family-safe odorless kitchen gel and balcony pigeon net installation.' },

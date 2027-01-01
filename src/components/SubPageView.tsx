@@ -361,7 +361,7 @@ export default function SubPageView({ page, onNavigate }: SubPageViewProps) {
                       ? makeImageSpec(
                           'virarOffice',
                           'all-in-one-pest-control-virar-office-signboard.jpg',
-                          'All In One Pest Control Virar East Branch shopfront and signboard displaying +91 9031384494 and Vrindavan Complex Sahakar Nagar address',
+                          'All In One Pest Control Virar East Branch shopfront and signboard displaying +91 9031917407 and Vrindavan Complex Sahakar Nagar address',
                           'Verified Office & Signboard – Virar Branch'
                         )
                       : makeImageSpec(

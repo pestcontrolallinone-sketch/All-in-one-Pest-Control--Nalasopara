@@ -183,21 +183,21 @@ export const BRANCH_PAGES: PageRecord[] = [
     phase: 'Phase 2 – Branch Pages',
     title: 'Virar Branch',
     url: '/branches/virar/',
-    seoTitle: 'Virar Branch | All In One Pest Control (+91 9031384494)',
+    seoTitle: 'Virar Branch | All In One Pest Control (+91 9031917407)',
     metaDescription:
-      'All In One Pest Control Virar Branch at Vrindavan Complex, Jivdani Cross Road, Sahakar Nagar. Call +91 9031384494 for Virar East & Virar West.',
+      'All In One Pest Control Virar Branch at Vrindavan Complex, Jivdani Cross Road, Sahakar Nagar. Call +91 9031917407 for Virar East & Virar West.',
     primaryKeyword: 'All In One Pest Control Virar branch',
     secondaryKeywords: [
       'pest control Sahakar Nagar Virar East',
       'pest control Global City Virar West',
-      '9031384494 pest control Virar',
+      '9031917407 pest control Virar',
     ],
     longTailKeywords: [
       'pest control office near Jivdani Cross Road Virar East',
     ],
     h1: 'Virar Branch – Sahakar Nagar Service Office',
     leadSummary: `Operating from ${BRANCHES.virar.address}, providing fast residential and society pest control across Virar East, Virar West, Global City, Arnala, and Palghar.`,
-    aeoDirectAnswer: `All In One Pest Control Virar Branch is located at Flat No. 110, Vrindavan Complex, Jivdani Cross Road, Sahakar Nagar, Virar East, Vasai-Virar, Maharashtra 401305. Call +91 9031384494.`,
+    aeoDirectAnswer: `All In One Pest Control Virar Branch is located at Flat No. 110, Vrindavan Complex, Jivdani Cross Road, Sahakar Nagar, Virar East, Vasai-Virar, Maharashtra 401305. Call +91 9031917407.`,
     sections: [
       {
         h2: 'Serving Virar East, Virar West & Northern Palghar Towns',
@@ -210,7 +210,7 @@ export const BRANCH_PAGES: PageRecord[] = [
             h3: 'Branch Address & Direct Contact',
             body: BRANCHES.virar.address,
             bullets: [
-              'Phone / WhatsApp: +91 9031384494',
+              'Phone / WhatsApp: +91 9031917407',
               'Hours: Open 24/7 (Monday – Sunday, 24 Hours)',
               'Primary Coverage: Virar East, Virar West, Bolinj, Agashi, Arnala & Palghar',
             ],
@@ -218,7 +218,7 @@ export const BRANCH_PAGES: PageRecord[] = [
         ],
       },
     ],
-    eeatNotes: ['Verified Vrindavan Complex, Sahakar Nagar address and direct line +91 9031384494.'],
+    eeatNotes: ['Verified Vrindavan Complex, Sahakar Nagar address and direct line +91 9031917407.'],
     technicalSeoNotes: [
       'Canonical URL: https://allinonepestcontrols.in/branches/virar/',
       'LocalBusiness JSON-LD with PostalAddress 401305.',
@@ -227,7 +227,7 @@ export const BRANCH_PAGES: PageRecord[] = [
       makeImageSpec(
         'virarOffice',
         'all-in-one-pest-control-virar-office-signboard.jpg',
-        'All In One Pest Control Virar East Branch shopfront and signboard displaying +91 9031384494 and Vrindavan Complex Sahakar Nagar address',
+        'All In One Pest Control Virar East Branch shopfront and signboard displaying +91 9031917407 and Vrindavan Complex Sahakar Nagar address',
         'Verified All In One Pest Control Virar Branch office at Flat No. 110, Vrindavan Complex, Sahakar Nagar, Virar East.'
       ),
     ],
@@ -252,7 +252,7 @@ export const BRANCH_PAGES: PageRecord[] = [
       {
         question: 'Are low-odor cockroach and termite options available in Virar?',
         answer:
-          'Yes. Occupied towers and bungalows across Virar East and West receive odorless kitchen gel baiting, drill-fill-seal termite barriers, and two-stage bed bug visits via +91 9031384494.',
+          'Yes. Occupied towers and bungalows across Virar East and West receive odorless kitchen gel baiting, drill-fill-seal termite barriers, and two-stage bed bug visits via +91 9031917407.',
       },
       {
         question: 'Can Virar housing societies book monsoon mosquito fogging?',
@@ -261,7 +261,7 @@ export const BRANCH_PAGES: PageRecord[] = [
       },
     ],
     primaryBranchId: 'virar',
-    availabilityNote: 'Same-day local dispatch across Virar East & West (+91 9031384494); Palghar & outside areas via +91 7250384494.',
+    availabilityNote: 'Same-day local dispatch across Virar East & West (+91 9031917407); Palghar & outside areas via +91 7250384494.',
     schemaType: 'LocalBusiness',
   },
   {

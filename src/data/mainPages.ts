@@ -200,7 +200,7 @@ export const MAIN_PAGES: PageRecord[] = [
       {
         question: 'How can I escalate a service question directly to management?',
         answer:
-          'You can email pestcontrolallinone@gmail.com or call your nearest branch number (+91 7250384494, +91 85418 12412, +91 9031384494, or +91 9650816145) and request a callback from Founder Vivek Kumar Jha.',
+          'You can email pestcontrolallinone@gmail.com or call your nearest branch number (+91 7250384494, +91 85418 12412, +91 9031917407, or +91 9650816145) and request a callback from Founder Vivek Kumar Jha.',
       },
     ],
     primaryBranchId: 'nalasopara',
@@ -214,7 +214,7 @@ export const MAIN_PAGES: PageRecord[] = [
     url: '/branches/',
     seoTitle: 'Our 4 Branches | Nalasopara, Vasai, Virar & Naigaon',
     metaDescription:
-      'Verified branches of All In One Pest Control: Nalasopara (7250384494), Vasai (85418 12412), Virar (9031384494) & Naigaon (9650816145). Open 24/7.',
+      'Verified branches of All In One Pest Control: Nalasopara (7250384494), Vasai (85418 12412), Virar (9031917407) & Naigaon (9650816145). Open 24/7.',
     primaryKeyword: 'All In One Pest Control branches',
     secondaryKeywords: [
       'pest control Nalasopara branch address',
@@ -229,7 +229,7 @@ export const MAIN_PAGES: PageRecord[] = [
     leadSummary:
       'Established in 2019 under sole owner Mr. Vivek Kumar Jha—reach the nearest physical branch office directly for faster inspection scheduling.',
     aeoDirectAnswer:
-      'All In One Pest Control operates four verified offices under sole owner Mr. Vivek Kumar Jha: Nalasopara (+91 7250384494), Vasai (+91 85418 12412), Virar (+91 9031384494), and Naigaon (+91 9650816145).',
+      'All In One Pest Control operates four verified offices under sole owner Mr. Vivek Kumar Jha: Nalasopara (+91 7250384494), Vasai (+91 85418 12412), Virar (+91 9031917407), and Naigaon (+91 9650816145).',
     sections: [
       {
         h2: 'Verified Branch Directory (All 4 Branches Under Sole Owner Mr. Vivek Kumar Jha)',
@@ -246,7 +246,7 @@ export const MAIN_PAGES: PageRecord[] = [
             body: 'Office No. 12, Shree Sai Plaza, Near Vartak College Road, Navghar-Manikpur, Vasai West, Vasai-Virar, Palghar, Maharashtra 401202, India.',
           },
           {
-            h3: 'Virar Branch – +91 9031384494',
+            h3: 'Virar Branch – +91 9031917407',
             body: 'Flat No. 110, Vrindavan Complex, Jivdani Cross Road, Sahakar Nagar, Virar East, Vasai-Virar, Maharashtra 401305, India.',
           },
           {
@@ -294,7 +294,7 @@ export const MAIN_PAGES: PageRecord[] = [
       rows: [
         ['Nalasopara Branch (HQ)', 'Flat No. 404, B Wing, Laxmi Niwas, Alkapuri Rd, Yashvant Viva Township, 401209', '+91 7250384494', 'Nalasopara East/West, Vasai, Mira-Bhayandar, Thane & Mumbai'],
         ['Vasai Branch', 'Office No. 12, Shree Sai Plaza, Near Vartak College Rd, Vasai West, 401202', '+91 85418 12412', 'Vasai West/East, Navghar-Manikpur, Evershine City & Sativali MIDC'],
-        ['Virar Branch', 'Flat No. 110, Vrindavan Complex, Jivdani Cross Rd, Sahakar Nagar, Virar East, 401305', '+91 9031384494', 'Virar East/West, Global City, Arnala, Bolinj & Palghar Belt'],
+        ['Virar Branch', 'Flat No. 110, Vrindavan Complex, Jivdani Cross Rd, Sahakar Nagar, Virar East, 401305', '+91 9031917407', 'Virar East/West, Global City, Arnala, Bolinj & Palghar Belt'],
         ['Naigaon Branch', 'Shop No. 12, Rashmi Star City Commercial Wing, Near Station East, 401208', '+91 9650816145', 'Naigaon East/West, Rashmi Star City, Sunteck WestWorld & Juchandra'],
       ],
     },
@@ -586,7 +586,7 @@ export const MAIN_PAGES: PageRecord[] = [
     url: '/contact-us/',
     seoTitle: 'Contact Us | Book Inspection – All In One Pest Control',
     metaDescription:
-      'Call All In One Pest Control 24/7: Nalasopara (+91 7250384494), Vasai (+91 85418 12412), Virar (+91 9031384494) & Naigaon (+91 9650816145).',
+      'Call All In One Pest Control 24/7: Nalasopara (+91 7250384494), Vasai (+91 85418 12412), Virar (+91 9031917407) & Naigaon (+91 9650816145).',
     primaryKeyword: 'contact All In One Pest Control',
     secondaryKeywords: [
       'book pest inspection Vasai Virar',
@@ -599,7 +599,7 @@ export const MAIN_PAGES: PageRecord[] = [
     leadSummary:
       'Connect directly with our Nalasopara, Vasai, Virar, or Naigaon branch by phone, WhatsApp, email, or the inspection request form below.',
     aeoDirectAnswer:
-      'Contact All In One Pest Control by calling +91 7250384494 (Nalasopara), +91 85418 12412 (Vasai), +91 9031384494 (Virar), or +91 9650816145 (Naigaon), or emailing pestcontrolallinone@gmail.com.',
+      'Contact All In One Pest Control by calling +91 7250384494 (Nalasopara), +91 85418 12412 (Vasai), +91 9031917407 (Virar), or +91 9650816145 (Naigaon), or emailing pestcontrolallinone@gmail.com.',
     sections: [
       {
         h2: 'Direct Branch Contacts & Response Times',
@@ -802,8 +802,8 @@ export const MAIN_PAGES: PageRecord[] = [
       makeImageSpec(
         'virarOffice',
         'all-in-one-pest-control-virar-office-signboard.jpg',
-        'All In One Pest Control Virar East Branch shopfront and signboard displaying +91 9031384494 and Vrindavan Complex Sahakar Nagar address',
-        'Verified Virar East Branch office shopfront and signboard (Mob: 9031384494).'
+        'All In One Pest Control Virar East Branch shopfront and signboard displaying +91 9031917407 and Vrindavan Complex Sahakar Nagar address',
+        'Verified Virar East Branch office shopfront and signboard (Mob: 9031917407).'
       ),
       makeImageSpec(
         'naigaonOffice',
@@ -1405,7 +1405,7 @@ export const MAIN_PAGES: PageRecord[] = [
     faqs: [
       {
         question: 'Can I book pest control by phone without enabling browser cookies?',
-        answer: 'Yes. Call +91 7250384494 (or +91 85418 12412, +91 9031384494, +91 9650816145) directly 24/7.',
+        answer: 'Yes. Call +91 7250384494 (or +91 85418 12412, +91 9031917407, +91 9650816145) directly 24/7.',
       },
     ],
     primaryBranchId: 'nalasopara',
@@ -1432,7 +1432,7 @@ export const MAIN_PAGES: PageRecord[] = [
       {
         h2: 'Cancelling or Rescheduling an Appointment',
         paragraphs: [
-          'Plans change—simply inform your assigned branch by phone or WhatsApp (+91 7250384494 for Nalasopara HQ, +91 85418 12412 for Vasai, +91 9031384494 for Virar, +91 9650816145 for Naigaon) at least 3 hours prior to your scheduled visit slot to move or cancel without penalty.',
+          'Plans change—simply inform your assigned branch by phone or WhatsApp (+91 7250384494 for Nalasopara HQ, +91 85418 12412 for Vasai, +91 9031917407 for Virar, +91 9650816145 for Naigaon) at least 3 hours prior to your scheduled visit slot to move or cancel without penalty.',
         ],
         h3Sections: [
           {

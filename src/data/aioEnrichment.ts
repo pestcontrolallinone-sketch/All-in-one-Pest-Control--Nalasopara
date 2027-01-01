@@ -121,7 +121,7 @@ export const SERVICE_TABLE_FALLBACKS: Record<string, ComparisonTableData> = {
     rows: [
       ['Nalasopara East & West', 'Yashvant Viva Township, Nalasopara East', '+91 7250384494', 'Same-day local dispatch'],
       ['Vasai East & West', 'Navghar-Manikpur, Vasai West', '+91 85418 12412', 'Same-day local dispatch'],
-      ['Virar East & West', 'Sahakar Nagar, Virar East', '+91 9031384494', 'Same-day local dispatch'],
+      ['Virar East & West', 'Sahakar Nagar, Virar East', '+91 9031917407', 'Same-day local dispatch'],
       ['Naigaon East & West', 'Rashmi Star City, Naigaon East', '+91 9650816145', 'Same-day local dispatch'],
       ['Mumbai, Thane, Palghar & Beyond', 'Coordinated via Nalasopara HQ', '+91 7250384494', 'Scheduled slot (Mon–Sun 24/7)'],
     ],
@@ -132,7 +132,7 @@ export const SERVICE_TABLE_FALLBACKS: Record<string, ComparisonTableData> = {
     rows: [
       ['Nalasopara HQ', '+91 7250384494', 'Open 24/7 (Mon–Sun)', 'Nalasopara, Mira-Bhayandar, Thane & Mumbai'],
       ['Vasai Branch', '+91 85418 12412', 'Open 24/7 (Mon–Sun)', 'Vasai East, Vasai West, Evershine & Manikpur'],
-      ['Virar Branch', '+91 9031384494', 'Open 24/7 (Mon–Sun)', 'Virar East, Virar West, Global City & Bolinj'],
+      ['Virar Branch', '+91 9031917407', 'Open 24/7 (Mon–Sun)', 'Virar East, Virar West, Global City & Bolinj'],
       ['Naigaon Branch', '+91 9650816145', 'Open 24/7 (Mon–Sun)', 'Naigaon East, Sunteck, Juchandra & West'],
     ],
   },

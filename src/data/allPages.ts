@@ -906,7 +906,7 @@ export function resolveSeoForPath(rawPath: string): ResolvedSeoPayload {
       {
         question: 'Which verified branches serve Nalasopara, Vasai, Virar and Naigaon?',
         answer:
-          'All In One Pest Control operates 4 physical branches open 24/7 (Mon–Sun): Nalasopara (+91 7250384494), Vasai (+91 85418 12412), Virar (+91 9031384494), and Naigaon (+91 9650816145).',
+          'All In One Pest Control operates 4 physical branches open 24/7 (Mon–Sun): Nalasopara (+91 7250384494), Vasai (+91 85418 12412), Virar (+91 9031917407), and Naigaon (+91 9650816145).',
       },
       {
         question: 'Is All In One Pest Control licensed and MSME registered?',

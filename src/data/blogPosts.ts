@@ -47,7 +47,7 @@ export const BLOG_POSTS: BlogPostRecord[] = [
             bullets: [
               'Nalasopara HQ (+91 7250384494): Laxmi Niwas, Yashvant Viva Township, Nalasopara East — covering Nalasopara East/West, Mira-Bhayandar, Thane, Palghar & Mumbai.',
               'Vasai Branch (+91 85418 12412): Shree Sai Plaza, Near Vartak College Road, Vasai West — covering Navghar-Manikpur, Evershine City, Sativali & Waliv.',
-              'Virar Branch (+91 9031384494): Vrindavan Complex, Sahakar Nagar, Virar East — covering Global City, Bolinj, Manvelpada & Agashi.',
+              'Virar Branch (+91 9031917407): Vrindavan Complex, Sahakar Nagar, Virar East — covering Global City, Bolinj, Manvelpada & Agashi.',
               'Naigaon Branch (+91 9650816145): Rashmi Star City Commercial Wing, Naigaon East — covering Sunteck WestWorld, Juchandra, Tivri & Chinchoti.',
             ],
           },
@@ -185,7 +185,7 @@ export const BLOG_POSTS: BlogPostRecord[] = [
       {
         question: 'Is All In One Pest Control open on January 1st, 2027?',
         answer:
-          'Yes. All four verified branches (Nalasopara +91 7250384494, Vasai +91 85418 12412, Virar +91 9031384494, and Naigaon +91 9650816145) operate 24/7, Monday through Sunday, including New Year’s Day 2027 for emergency calls, advice, and scheduled inspections.',
+          'Yes. All four verified branches (Nalasopara +91 7250384494, Vasai +91 85418 12412, Virar +91 9031917407, and Naigaon +91 9650816145) operate 24/7, Monday through Sunday, including New Year’s Day 2027 for emergency calls, advice, and scheduled inspections.',
       },
       {
         question: 'Are there New Year 2027 pest control or AMC plans for homes and societies?',

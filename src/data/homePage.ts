@@ -52,7 +52,7 @@ export const HOME_PAGE_RECORD: PageRecord = {
   leadSummary:
     'Headquartered at Laxmi Niwas, Yashvant Viva Township, Nalasopara East (Vasai-Virar), Mr. Vivek Kumar Jha and our team deliver 24/7 pest control, bird control, and sanitation services across Nalasopara East & West, Vasai East & West, Virar East & West, Naigaon East & West, Mira-Bhayandar, Mumbai, Thane, Palghar, Pune & all over Maharashtra since 2019.',
   aeoDirectAnswer:
-    'Started in 2019 by sole owner Mr. Vivek Kumar Jha (License: LAID35010645 · Udyam: UDYAM-MH-17-0196761) at Laxmi Niwas, Yashvant Viva Township, Nalasopara East, All In One Pest Control provides pest control service, bird control service, and sanitation service 24/7 (Mon–Sun) across Nalasopara (+91 7250384494), Vasai (+91 85418 12412), Virar (+91 9031384494), Naigaon (+91 9650816145), Mumbai, Thane & all over Maharashtra.',
+    'Started in 2019 by sole owner Mr. Vivek Kumar Jha (License: LAID35010645 · Udyam: UDYAM-MH-17-0196761) at Laxmi Niwas, Yashvant Viva Township, Nalasopara East, All In One Pest Control provides pest control service, bird control service, and sanitation service 24/7 (Mon–Sun) across Nalasopara (+91 7250384494), Vasai (+91 85418 12412), Virar (+91 9031917407), Naigaon (+91 9650816145), Mumbai, Thane & all over Maharashtra.',
   sections: [
     {
       h2: 'Why Local Families & Housing Societies Prefer Checking Before Treating',
@@ -67,7 +67,7 @@ export const HOME_PAGE_RECORD: PageRecord = {
           bullets: [
             'Nalasopara Branch: +91 7250384494 (Yashvant Viva Township, 401209)',
             'Vasai Branch: +91 85418 12412 (Shree Sai Plaza, Near Vartak College Road, 401202)',
-            'Virar Branch: +91 9031384494 (Sahakar Nagar, 401305)',
+            'Virar Branch: +91 9031917407 (Sahakar Nagar, 401305)',
             'Naigaon Branch: +91 9650816145 (Near Naigaon Railway Station, 401208)',
           ],
         },
@@ -171,7 +171,7 @@ export const HOME_PAGE_RECORD: PageRecord = {
     {
       question: 'Who provides reliable pest control services near me in Vasai-Virar, Thane, and Mumbai?',
       answer:
-        'All In One Pest Control (started in 2019, License: LAID35010645, Udyam UDYAM-MH-17-0196761) provides careful home and business pest control—open 24/7—from four real local offices in Nalasopara (+91 7250384494), Vasai (+91 85418 12412), Virar (+91 9031384494), and Naigaon (+91 9650816145), along with scheduled slots for Mira Road, Borivali, Andheri, Vile Parle, Bandra, Kurla, Thane, and Mumbai.',
+        'All In One Pest Control (started in 2019, License: LAID35010645, Udyam UDYAM-MH-17-0196761) provides careful home and business pest control—open 24/7—from four real local offices in Nalasopara (+91 7250384494), Vasai (+91 85418 12412), Virar (+91 9031917407), and Naigaon (+91 9650816145), along with scheduled slots for Mira Road, Borivali, Andheri, Vile Parle, Bandra, Kurla, Thane, and Mumbai.',
     },
     {
       question: 'Do we need to empty the entire kitchen before cockroach pest control near me?',

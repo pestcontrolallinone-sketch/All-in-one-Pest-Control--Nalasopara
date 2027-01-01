@@ -269,7 +269,7 @@ export default function InspectionForm({
           >
             <option value="nalasopara">Nalasopara Branch / Mumbai / Thane / Mira-Bhayandar / Palghar (+91 7250384494)</option>
             <option value="vasai">Vasai Branch (+91 85418 12412)</option>
-            <option value="virar">Virar Branch (+91 9031384494)</option>
+            <option value="virar">Virar Branch (+91 9031917407)</option>
             <option value="naigaon">Naigaon Branch (+91 9650816145)</option>
           </select>
         </div>

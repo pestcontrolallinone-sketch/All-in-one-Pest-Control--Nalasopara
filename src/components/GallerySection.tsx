@@ -150,8 +150,8 @@ const GALLERY_ITEMS: GalleryItem[] = [
     image: {
       src: SITE_IMAGES.virarOffice,
       filename: 'all-in-one-pest-control-virar-office-signboard.jpg',
-      alt: 'All In One Pest Control Virar East Branch shopfront and signboard displaying +91 9031384494',
-      caption: 'Verified physical branch office at Flat No. 110, Vrindavan Complex, Virar East (+91 9031384494).',
+      alt: 'All In One Pest Control Virar East Branch shopfront and signboard displaying +91 9031917407',
+      caption: 'Verified physical branch office at Flat No. 110, Vrindavan Complex, Virar East (+91 9031917407).',
     },
   },
   {
