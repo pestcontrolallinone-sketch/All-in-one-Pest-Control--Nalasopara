@@ -337,11 +337,18 @@ export function buildPageJsonLd(page: PageRecord): Record<string, unknown> {
       'ULV Surface Disinfection and Sanitation Service',
       'Integrated Pest Management (IPM)',
     ],
-    identifier: {
-      '@type': 'PropertyValue',
-      name: 'Udyam Registration Number (MSME)',
-      value: BUSINESS.udyamRegistration,
-    },
+    identifier: [
+      {
+        '@type': 'PropertyValue',
+        name: 'Udyam Registration Number (MSME)',
+        value: BUSINESS.udyamRegistration,
+      },
+      {
+        '@type': 'PropertyValue',
+        name: 'Pest Control License No',
+        value: BUSINESS.pestControlLicense,
+      },
+    ],
     founder: {
       '@type': 'Person',
       name: BUSINESS.ownerName,
@@ -729,7 +736,10 @@ export function buildPageJsonLd(page: PageRecord): Record<string, unknown> {
 export function buildBlogJsonLd(post: BlogPostRecord): Record<string, unknown> {
   const canonicalUrl = `${BUSINESS.domain}${post.url}`;
   const articleDates = getPageDates(post.url, post.publishedDate);
-  const articleImageObject = buildImageObject(post.image, true);
+  const articleImages = [
+    buildImageObject(post.image, true),
+    ...(post.galleryImages || []).map((img) => buildImageObject(img, false)),
+  ];
   const branch = BRANCHES[post.primaryBranchId];
   const branchGeo = BRANCH_GEO[post.primaryBranchId];
   return {
@@ -777,19 +787,28 @@ export function buildBlogJsonLd(post: BlogPostRecord): Record<string, unknown> {
         '@type': 'BlogPosting',
         headline: post.h1,
         description: post.metaDescription,
-        image: articleImageObject,
+        image: articleImages.length === 1 ? articleImages[0] : articleImages,
         datePublished: articleDates.datePublished,
         dateModified: articleDates.dateModified,
         inLanguage: 'en-IN',
         articleSection: post.category,
         keywords: [post.primaryKeyword, ...post.secondaryKeywords].join(', '),
-        wordCount: [post.aeoSummary, ...post.sections.flatMap((s) => s.paragraphs)]
+        wordCount: [
+          post.aeoSummary,
+          ...post.sections.flatMap((s) => s.paragraphs),
+          ...(post.shareableWishes || []).map((w) => w.message),
+        ]
           .join(' ')
           .split(/\s+/)
           .filter(Boolean).length,
         speakable: {
           '@type': 'SpeakableSpecification',
-          cssSelector: ['h1', '[data-aio-summary="true"]', '[data-aio-faq="true"]'],
+          cssSelector: [
+            'h1',
+            '[data-aio-summary="true"]',
+            ...(post.comparisonTable ? ['[data-aio-table="true"]'] : []),
+            '[data-aio-faq="true"]',
+          ],
         },
         author: {
           '@type': 'Person',

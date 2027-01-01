@@ -27,15 +27,16 @@ export default function ProtectedEmailLink({
     setHydrated(true);
   }, []);
 
-  const displayText = label || `${LOCAL_PART} [at] ${DOMAIN_HOST} [dot] ${DOMAIN_TLD}`;
-
   if (!hydrated) {
+    const ssrText = label || `${LOCAL_PART} [at] ${DOMAIN_HOST} [dot] ${DOMAIN_TLD}`;
     return (
       <span className={className} data-protected-email="true">
-        {displayText}
+        {ssrText}
       </span>
     );
   }
+
+  const displayText = label || `${LOCAL_PART}@${DOMAIN_HOST}.${DOMAIN_TLD}`;
 
   return (
     <button

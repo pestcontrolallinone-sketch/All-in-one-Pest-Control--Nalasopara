@@ -4,20 +4,67 @@
   --font-display: "Plus Jakarta Sans", "Plus Jakarta Fallback", system-ui, -apple-system, sans-serif;
   --font-sans: "DM Sans", "DM Sans Fallback", system-ui, -apple-system, sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+
+  /* Refined Alabaster-Mineral & Forest-Obsidian Neutrals */
+  --color-slate-50: #f8f7f3;
+  --color-slate-100: #f1efe9;
+  --color-slate-200: #e3e0d7;
+  --color-slate-300: #cfcabc;
+  --color-slate-400: #939289;
+  --color-slate-500: #666862;
+  --color-slate-600: #4c514c;
+  --color-slate-700: #333a35;
+  --color-slate-800: #1c2823;
+  --color-slate-900: #101e1a;
+  --color-slate-950: #081310;
+
+  /* Heritage Deep Emerald Accent Scale */
+  --color-teal-50: #eef6f3;
+  --color-teal-100: #d8ebe4;
+  --color-teal-200: #b3d8cb;
+  --color-teal-300: #d9bf82;
+  --color-teal-400: #c7a257;
+  --color-teal-500: #167560;
+  --color-teal-600: #12614f;
+  --color-teal-700: #0f5243;
+  --color-teal-800: #0c4135;
+  --color-teal-900: #082e26;
+  --color-teal-950: #051d18;
+
+  /* Brushed Champagne Gold Accent Scale */
+  --color-gold-100: #f5ecd6;
+  --color-gold-200: #ead8ad;
+  --color-gold-300: #d9bf82;
+  --color-gold-400: #c7a257;
+  --color-gold-500: #b38a3b;
+  --color-gold-600: #946f2b;
+  --color-gold-700: #755620;
 }
 
 @layer base {
   html {
     font-family: var(--font-sans);
+    background-color: #f8f7f3;
+    color: #101e1a;
     scroll-behavior: smooth;
+  }
+
+  body {
+    background-color: #f8f7f3;
+    color: #101e1a;
   }
 
   h1, h2, h3, h4 {
     font-family: var(--font-display);
+    letter-spacing: -0.02em;
   }
 
   h1, h2 {
     text-wrap: balance;
+  }
+
+  a, button {
+    transition-timing-function: cubic-bezier(0.16, 1, 0.3, 1);
   }
 }
 
@@ -28,6 +75,17 @@
 .cv-auto {
   content-visibility: auto;
   contain-intrinsic-size: auto 480px;
+}
+
+.premium-surface {
+  box-shadow:
+    0 1px 2px rgba(8, 19, 16, 0.04),
+    0 16px 36px -24px rgba(8, 19, 16, 0.14);
+}
+
+.premium-hairline-top {
+  background-image: linear-gradient(90deg, rgba(199, 162, 87, 0) 0%, rgba(199, 162, 87, 0.65) 50%, rgba(199, 162, 87, 0) 100%);
+  height: 1px;
 }
 
 .hero-track-pos-0 { transform: translate3d(0%, 0, 0); }

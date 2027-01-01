@@ -9,6 +9,15 @@ export interface HomeBlogPreview {
 
 export const HOME_BLOG_PREVIEWS: HomeBlogPreview[] = [
   {
+    id: 'happy-new-year-2027',
+    url: '/blog/happy-new-year-2027-wishes-quotes-pest-free-healthy-home-guide/',
+    category: 'Local Hygiene Guide',
+    readTime: '7 min read',
+    h1: 'Happy New Year 2027 Wishes, Quotes & Healthy Pest-Free Home Guide',
+    aeoSummary:
+      'All In One Pest Control wishes every family, society, and business a joyful, healthy, and pest-free Happy New Year 2027—with copy-ready English, Hinglish, and Hindi wishes plus a 12-month home hygiene checklist.',
+  },
+  {
     id: 'cockroach-gel-guide',
     url: '/blog/why-cockroach-gel-works-better-than-spray-in-indian-kitchens/',
     category: 'Service Guide',
@@ -25,14 +34,5 @@ export const HOME_BLOG_PREVIEWS: HomeBlogPreview[] = [
     h1: '5 Early Termite Warning Signs Every Vasai-Virar Homeowner Should Check',
     aeoSummary:
       'Look for thin mud-colored tubes near skirting tiles, bubbling paint beside bathroom door frames, hollow-sounding teak wood, fine sawdust-like pellets, and discarded wings after monsoon showers.',
-  },
-  {
-    id: 'bed-bug-checklist',
-    url: '/blog/bed-bug-inspection-and-two-visit-treatment-explained/',
-    category: 'Service Guide',
-    readTime: '6 min read',
-    h1: 'How to Spot Bed Bugs Early & Why Two-Stage Treatment Matters',
-    aeoSummary:
-      'Bed bugs hide within 3–5 feet of sleeping areas inside mattress seams, wooden bed box joints, and curtain rods; effective control pairs thorough joint treatment with hot-laundering linens and a 14–21 day follow-up.',
   },
 ];

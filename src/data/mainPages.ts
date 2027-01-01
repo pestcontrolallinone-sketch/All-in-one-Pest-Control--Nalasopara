@@ -77,7 +77,7 @@ export const MAIN_PAGES: PageRecord[] = [
     eeatNotes: [
       'Founder: Vivek Kumar Jha (Founder – All In One Pest Control, All Branches; Established 2019).',
       'Education: Patliputra University, Patna, Bihar · Hometown: Madhepur, Madhubani, Bihar – 847408 · Based in Nalasopara, Mumbai, Maharashtra.',
-      'MSME Udyam Registration Number: UDYAM-MH-17-0196761.',
+      'Pest Control License No: LAID35010645 · MSME Udyam Registration Number: UDYAM-MH-17-0196761.',
     ],
     technicalSeoNotes: [
       'Canonical URL: https://allinonepestcontrols.in/about-us/',
@@ -175,7 +175,7 @@ export const MAIN_PAGES: PageRecord[] = [
       },
     ],
     eeatNotes: [
-      'Founder: Vivek Kumar Jha (All Branches — Established 2019, Udyam MSME: UDYAM-MH-17-0196761, Email: pestcontrolallinone@gmail.com).',
+      'Founder: Vivek Kumar Jha (All Branches — Established 2019, License: LAID35010645, Udyam MSME: UDYAM-MH-17-0196761, Email: pestcontrolallinone@gmail.com).',
       'Education: Patliputra University, Patna, Bihar · Hometown: Madhepur, Madhubani, Bihar – 847408 · Current Residence: Nalasopara, Mumbai, Maharashtra.',
     ],
     technicalSeoNotes: [
@@ -323,7 +323,7 @@ export const MAIN_PAGES: PageRecord[] = [
     leadSummary:
       'Thirty-six dedicated pest control, sector AMC, bird control, and sanitation services covering every residential home type (1RK–4BHK flats, bungalows, chawls, kitchens, bedrooms, Home AMC) and commercial sector (hotels, cloud kitchens, societies, offices, warehouses, hospitals, schools, malls, banks, factories & temples).',
     aeoDirectAnswer:
-      'All In One Pest Control (Est. 2019, Udyam UDYAM-MH-17-0196761) operates 24/7 with 36 dedicated services spanning Residential (Home, Flat 1RK–4BHK, Bungalow, Chawl, Kitchen, Bedroom/Bathroom, Home AMC), Commercial (Hotel & Restaurant, Cloud Kitchen & Bakery, Housing Society, Office & Shop, Bank & IT Park, Mall & Supermarket, Warehouse, Factory & Food Processing, Hospital & Clinic, School & Hostel, Banquet & Cinema Hall, Gym/Salon/Spa, Lodge & Resort, Temple & Community Hall), plus 12 core pest, bird control & sanitation treatments.',
+      'All In One Pest Control (Est. 2019, License: LAID35010645, Udyam UDYAM-MH-17-0196761) operates 24/7 with 36 dedicated services spanning Residential (Home, Flat 1RK–4BHK, Bungalow, Chawl, Kitchen, Bedroom/Bathroom, Home AMC), Commercial (Hotel & Restaurant, Cloud Kitchen & Bakery, Housing Society, Office & Shop, Bank & IT Park, Mall & Supermarket, Warehouse, Factory & Food Processing, Hospital & Clinic, School & Hostel, Banquet & Cinema Hall, Gym/Salon/Spa, Lodge & Resort, Temple & Community Hall), plus 12 core pest, bird control & sanitation treatments.',
     sections: [
       {
         h2: 'Choosing the Right Pest Control Treatment for Your Space',

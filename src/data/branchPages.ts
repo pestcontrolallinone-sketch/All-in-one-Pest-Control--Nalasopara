@@ -131,7 +131,7 @@ export const BRANCH_PAGES: PageRecord[] = [
     ],
     eeatNotes: [
       'Verified physical branch address at Office No. 12, Shree Sai Plaza, Navghar-Manikpur, Vasai West (401202).',
-      'Sole proprietorship under Mr. Vivek Kumar Jha; Business Established 2019; Udyam MSME: UDYAM-MH-17-0196761.',
+      'Sole proprietorship under Mr. Vivek Kumar Jha; Business Established 2019; Pest Control License No: LAID35010645; Udyam MSME: UDYAM-MH-17-0196761.',
     ],
     technicalSeoNotes: [
       'Canonical URL: https://allinonepestcontrols.in/branches/vasai/',

@@ -215,11 +215,12 @@ const COMPRESSIBLE_EXTS = new Set([
 
 const CSP_POLICY = [
   "default-src 'self'",
-  "script-src 'self' https://maps.googleapis.com https://www.googletagmanager.com",
+  "script-src 'self' https://maps.googleapis.com https://maps.gstatic.com https://www.googletagmanager.com",
   "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com",
   "font-src 'self' https://fonts.gstatic.com data:",
   "img-src 'self' data: blob: https:",
-  "connect-src 'self' https://maps.googleapis.com https://www.google-analytics.com https://region1.google-analytics.com https://server.arcgisonline.com https://services.arcgisonline.com",
+  "worker-src 'self' blob:",
+  "connect-src 'self' https://maps.googleapis.com https://maps.gstatic.com https://places.googleapis.com https://routes.googleapis.com https://www.google-analytics.com https://region1.google-analytics.com https://server.arcgisonline.com https://services.arcgisonline.com",
   "object-src 'none'",
   "base-uri 'self'",
   "form-action 'self'",
@@ -554,13 +555,19 @@ async function startServer() {
       rawHost.startsWith('[::1]');
 
     const rawHostname = rawHost.split(':')[0].toLowerCase();
+    const safePath = `/${(req.path || '/').replace(/^\/+/, '')}`;
+    const qIdx = req.originalUrl.indexOf('?');
+    const qs = qIdx >= 0 ? req.originalUrl.slice(qIdx) : '';
+    const hasExt = path.posix.basename(safePath).includes('.');
+    const canonicalPath = !hasExt && !safePath.endsWith('/') && !safePath.startsWith('/api') ? `${safePath}/` : safePath;
+
     const REDIRECT_TO_PRIMARY_HOSTS = new Set([
       'www.allinonepestcontrols.in',
       'allinonepestcontrolnallasopara.in',
       'www.allinonepestcontrolnallasopara.in',
     ]);
     if (REDIRECT_TO_PRIMARY_HOSTS.has(rawHostname)) {
-      res.redirect(301, `https://allinonepestcontrols.in${req.originalUrl}`);
+      res.redirect(301, `https://allinonepestcontrols.in${canonicalPath}${qs}`);
       return;
     }
 
@@ -569,7 +576,7 @@ async function startServer() {
       !isLocalHost &&
       /^[a-zA-Z0-9.-]+(?::\d+)?$/.test(rawHost)
     ) {
-      res.redirect(301, `https://${rawHost}${req.originalUrl}`);
+      res.redirect(301, `https://${rawHost}${canonicalPath}${qs}`);
       return;
     }
 
@@ -585,6 +592,7 @@ async function startServer() {
 
   app.use('/api', (_req, res, next) => {
     res.setHeader('X-Robots-Tag', 'noindex, nofollow');
+    res.setHeader('Cache-Control', 'no-store');
     next();
   });
 
@@ -598,13 +606,19 @@ async function startServer() {
       string,
       unknown
     >;
+    const honeypot = typeof body.companyWebsite === 'string' ? body.companyWebsite.trim() : '';
+    if (honeypot.length > 0) {
+      res.status(200).json({ ok: true, referenceId: 'AIO-RECEIVED' });
+      return;
+    }
     const name = typeof body.name === 'string' ? body.name.trim() : '';
     const phone = typeof body.phone === 'string' ? body.phone.replace(/\D/g, '') : '';
     const area = typeof body.area === 'string' ? body.area.trim() : '';
     const propertyType =
-      typeof body.propertyType === 'string' ? body.propertyType.trim() : 'Residential Property';
-    const service = typeof body.service === 'string' ? body.service.trim() : 'General Pest Control';
-    const branchId = typeof body.branchId === 'string' ? body.branchId.trim() : 'nalasopara';
+      typeof body.propertyType === 'string' ? body.propertyType.trim().slice(0, 120) : 'Residential Property';
+    const service = typeof body.service === 'string' ? body.service.trim().slice(0, 120) : 'General Pest Control';
+    const rawBranchId = typeof body.branchId === 'string' ? body.branchId.trim() : 'nalasopara';
+    const branchId = Object.prototype.hasOwnProperty.call(BRANCH_PHONES, rawBranchId) ? rawBranchId : 'nalasopara';
     const notes = typeof body.notes === 'string' ? body.notes.trim().slice(0, 500) : '';
 
     if (name.length < 2 || name.length > 80) {
@@ -619,7 +633,7 @@ async function startServer() {
       res.status(400).json({ ok: false, error: 'Please provide your locality name.' });
       return;
     }
-    const targetPhone = BRANCH_PHONES[branchId] || BRANCH_PHONES.nalasopara;
+    const targetPhone = BRANCH_PHONES[branchId];
     const referenceId = `AIO-${crypto.randomBytes(3).toString('hex').toUpperCase()}`;
     const plainLeadText = `Hello All In One Pest Control,\nRef ID: ${referenceId}\nName: ${name}\nPhone: ${phone}\nLocality: ${area}\nProperty: ${propertyType}\nService: ${service}${notes ? `\nNotes: ${notes}` : ''}`;
     const msg = encodeURIComponent(plainLeadText);
@@ -868,14 +882,6 @@ async function startServer() {
       const hasFileExt = path.posix.basename(cleanPath).includes('.');
       if (!hasFileExt) {
         const withSlash = (cleanPath.endsWith('/') ? cleanPath : `${cleanPath}/`).toLowerCase();
-        const redirectTarget = redirectMap.get(withSlash);
-        if (redirectTarget && redirectTarget !== withSlash) {
-          const qs = req.originalUrl.includes('?')
-            ? req.originalUrl.slice(req.originalUrl.indexOf('?'))
-            : '';
-          res.redirect(301, `${redirectTarget}${qs}`);
-          return;
-        }
         const routeAssetKey = `${withSlash}index.html`;
         const routeHtml = loadAssetFromDisk(distDir, routeAssetKey, cache);
         if (routeHtml) {
@@ -887,6 +893,14 @@ async function startServer() {
             return;
           }
           sendCachedAsset(req, res, getHostAwareAsset(req, routeAssetKey, routeHtml, cache), 200);
+          return;
+        }
+        const redirectTarget = redirectMap.get(withSlash);
+        if (redirectTarget && redirectTarget !== withSlash) {
+          const qs = req.originalUrl.includes('?')
+            ? req.originalUrl.slice(req.originalUrl.indexOf('?'))
+            : '';
+          res.redirect(301, `${redirectTarget}${qs}`);
           return;
         }
       }

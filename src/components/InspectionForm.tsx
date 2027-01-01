@@ -22,6 +22,7 @@ export default function InspectionForm({
   const [service, setService] = useState(defaultService);
   const [branchId, setBranchId] = useState<'nalasopara' | 'vasai' | 'virar' | 'naigaon'>(defaultBranchId);
   const [notes, setNotes] = useState('');
+  const [companyWebsite, setCompanyWebsite] = useState('');
   const [error, setError] = useState('');
   const [submitted, setSubmitted] = useState(false);
 
@@ -89,6 +90,7 @@ export default function InspectionForm({
           service,
           branchId,
           notes: notes.trim(),
+          companyWebsite,
         }),
       });
       if (resp.ok) {
@@ -168,7 +170,19 @@ export default function InspectionForm({
   const directWhatsappHref = `https://wa.me/${selectedBranch.phoneDigits}?text=${directWhatsappMessage}`;
 
   return (
-    <form onSubmit={handleSubmit} className="space-y-4 rounded-xl border border-slate-200 bg-white p-6">
+    <form onSubmit={handleSubmit} className="premium-surface space-y-5 rounded-xl border border-slate-200 bg-white p-6 sm:p-8">
+      <div className="sr-only" aria-hidden="true">
+        <label htmlFor="insp-company-website">Leave this field blank</label>
+        <input
+          id="insp-company-website"
+          name="companyWebsite"
+          type="text"
+          tabIndex={-1}
+          autoComplete="off"
+          value={companyWebsite}
+          onChange={(e) => setCompanyWebsite(e.target.value)}
+        />
+      </div>
       <div className="space-y-3">
         <div>
           <h3 className="font-display text-lg font-semibold text-slate-900">
@@ -360,9 +374,9 @@ export default function InspectionForm({
         <div className="grid grid-cols-1 gap-2.5 sm:flex sm:flex-wrap sm:items-center">
           <a
             href={`tel:${selectedBranch.phoneDigits}`}
-            className="inline-flex min-h-11 items-center justify-center gap-2 rounded-lg bg-slate-900 px-4 py-2.5 text-sm font-semibold text-white transition-colors duration-150 hover:bg-slate-800 whitespace-nowrap tabular-nums"
+            className="inline-flex min-h-11 items-center justify-center gap-2 rounded-lg border border-gold-400/40 bg-slate-950 px-4 py-2.5 text-sm font-semibold text-white transition-colors duration-150 hover:bg-teal-900 whitespace-nowrap tabular-nums"
           >
-            <Phone className="h-4 w-4 text-teal-300" />
+            <Phone className="h-4 w-4 text-gold-300" />
             Call {selectedBranch.phone}
           </a>
           <a

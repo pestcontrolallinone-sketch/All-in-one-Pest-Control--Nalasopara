@@ -20,6 +20,7 @@ import SiteFooter from './components/SiteFooter';
 import SeoHeadManager from './components/SeoHeadManager';
 import HomeView from './components/HomeView';
 import ErrorBoundary from './components/ErrorBoundary';
+import { GMP_QUOTA_EVENT } from './lib/gmpQuota';
 
 const LazySubPageView = lazy(() => import('./components/SubPageView'));
 const LazyBlogArticleView = lazy(() => import('./components/BlogArticleView'));
@@ -65,6 +66,7 @@ export default function App({ initialPath, initialRoute, eagerViews }: AppProps 
     };
   });
   const [showChatbot, setShowChatbot] = useState(false);
+  const [mapsQuotaExceeded, setMapsQuotaExceeded] = useState(false);
   const allPagesModRef = useRef<typeof import('./data/allPages') | null>(null);
   const latestPathRef = useRef<string>(routeState.path);
 
@@ -139,6 +141,12 @@ export default function App({ initialPath, initialRoute, eagerViews }: AppProps 
   }, [resolveAndCommitRoute]);
 
   useEffect(() => {
+    const handleQuotaExceeded = () => setMapsQuotaExceeded(true);
+    window.addEventListener(GMP_QUOTA_EVENT, handleQuotaExceeded);
+    return () => window.removeEventListener(GMP_QUOTA_EVENT, handleQuotaExceeded);
+  }, []);
+
+  useEffect(() => {
     let timeoutId: number | undefined;
     let idleId: number | undefined;
     const w = window as Window & {
@@ -197,6 +205,26 @@ export default function App({ initialPath, initialRoute, eagerViews }: AppProps 
       >
         Skip to main content
       </a>
+
+      {mapsQuotaExceeded && (
+        <div
+          role="status"
+          className="bg-amber-50 border-b border-amber-200 text-amber-900 px-4 py-2.5 text-xs md:text-sm text-center sticky top-0 z-50 shadow-sm"
+        >
+          <span>
+            Google Maps Platform quota reached. If you are the app owner, visit{' '}
+            <a
+              href="https://developers.google.com/maps/ai/ai-studio?utm_campaign=gmp_mcp_codeassist_v1_aistudio#quota_exceeded_errors"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="underline font-semibold text-amber-950 hover:text-amber-800"
+            >
+              maps developer site
+            </a>{' '}
+            for instructions to update your account.
+          </span>
+        </div>
+      )}
 
       <SiteHeader currentPath={routeState.path} onNavigate={navigate} />
 

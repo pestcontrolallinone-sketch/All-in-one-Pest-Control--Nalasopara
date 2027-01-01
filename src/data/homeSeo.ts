@@ -193,11 +193,18 @@ export function buildHomeSeoPayload(): ResolvedSeoPayload {
       'Integrated Pest Management (IPM)',
       'Commercial FSSAI Pest Audit Documentation',
     ],
-    identifier: {
-      '@type': 'PropertyValue',
-      name: 'Udyam Registration Number (MSME)',
-      value: BUSINESS.udyamRegistration,
-    },
+    identifier: [
+      {
+        '@type': 'PropertyValue',
+        name: 'Udyam Registration Number (MSME)',
+        value: BUSINESS.udyamRegistration,
+      },
+      {
+        '@type': 'PropertyValue',
+        name: 'Pest Control License No',
+        value: BUSINESS.pestControlLicense,
+      },
+    ],
     founder: {
       '@type': 'Person',
       name: BUSINESS.ownerName,

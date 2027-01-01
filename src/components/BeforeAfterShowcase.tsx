@@ -324,11 +324,11 @@ export default function BeforeAfterShowcase({
   return (
     <section
       aria-label="Before and After Pest Control Results"
-      className="rounded-xl border border-slate-200 bg-white p-6 sm:p-8 space-y-6"
+      className="premium-surface rounded-xl border border-slate-200 bg-white p-6 sm:p-10 space-y-7"
     >
       <div className="flex flex-col justify-between gap-4 lg:flex-row lg:items-end">
         <div className="space-y-1.5">
-          <p className="text-xs font-medium text-teal-800">
+          <p className="text-xs font-semibold text-gold-700">
             Real Field Comparison · Verified Inspection Photos
             {areaLabel ? ` · Available in ${areaLabel}` : ''}
           </p>
@@ -468,17 +468,17 @@ export default function BeforeAfterShowcase({
 
             <div
               ref={handleRef}
-              className="before-after-handle-default pointer-events-none absolute inset-y-0 w-0.5 bg-white shadow-md"
+              className="before-after-handle-default pointer-events-none absolute inset-y-0 w-0.5 bg-gold-300 shadow-md"
             >
-              <div className="absolute top-1/2 left-1/2 flex h-8 w-8 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full border border-slate-200 bg-white text-slate-800 shadow-md">
+              <div className="absolute top-1/2 left-1/2 flex h-9 w-9 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full border border-gold-300/70 bg-slate-950 text-gold-300 shadow-lg">
                 <SlidersHorizontal className="h-3.5 w-3.5" />
               </div>
             </div>
 
-            <span className="pointer-events-none absolute top-3 left-3 rounded bg-slate-900/80 px-2.5 py-1 text-xs font-semibold text-white">
+            <span className="pointer-events-none absolute top-3 left-3 rounded bg-slate-950/88 px-2.5 py-1 text-xs font-semibold text-white">
               Before Inspection
             </span>
-            <span className="pointer-events-none absolute top-3 right-3 rounded bg-teal-800/90 px-2.5 py-1 text-xs font-semibold text-white">
+            <span className="pointer-events-none absolute top-3 right-3 rounded bg-teal-900/92 px-2.5 py-1 text-xs font-semibold text-gold-100">
               After Treatment
             </span>
           </div>
@@ -498,22 +498,22 @@ export default function BeforeAfterShowcase({
           </div>
         </div>
       ) : (
-        <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
+        <div className="grid grid-cols-1 gap-8 md:grid-cols-2">
           {/* BEFORE CARD */}
-          <div className="overflow-hidden rounded-xl border border-slate-200 bg-slate-50/70">
-            <div className="relative aspect-[4/3] border-b border-slate-200 bg-slate-100">
+          <div className="space-y-4">
+            <div className="relative aspect-[4/3] overflow-hidden rounded-xl bg-slate-100">
               <ResilientImage
                 image={activeCase.beforeImage}
                 borderless={true}
                 showCaption={false}
                 className="h-full w-full object-cover"
               />
-              <span className="absolute top-3 left-3 rounded bg-slate-900/85 px-2.5 py-1 text-xs font-semibold text-white">
+              <span className="absolute top-3 left-3 rounded bg-slate-950/88 px-2.5 py-1 text-xs font-semibold text-white">
                 Before Inspection
               </span>
             </div>
-            <div className="space-y-3 p-5">
-              <p className="text-sm font-semibold text-slate-900">{activeCase.beforeCaption}</p>
+            <div className="space-y-2.5 border-t border-slate-200 pt-3.5">
+              <p className="text-sm font-bold text-slate-900">{activeCase.beforeCaption}</p>
               <ul className="list-disc space-y-1.5 pl-4 text-xs leading-relaxed text-slate-600">
                 {activeCase.beforePoints.map((pt) => (
                   <li key={pt}>{pt}</li>
@@ -523,20 +523,20 @@ export default function BeforeAfterShowcase({
           </div>
 
           {/* AFTER CARD */}
-          <div className="overflow-hidden rounded-xl border border-teal-200 bg-teal-50/30">
-            <div className="relative aspect-[4/3] border-b border-teal-200 bg-slate-100">
+          <div className="space-y-4">
+            <div className="relative aspect-[4/3] overflow-hidden rounded-xl bg-slate-100">
               <ResilientImage
                 image={activeCase.afterImage}
                 borderless={true}
                 showCaption={false}
                 className="h-full w-full object-cover"
               />
-              <span className="absolute top-3 left-3 rounded bg-teal-800/90 px-2.5 py-1 text-xs font-semibold text-white">
+              <span className="absolute top-3 left-3 rounded bg-teal-900/92 px-2.5 py-1 text-xs font-semibold text-gold-100">
                 After Treatment
               </span>
             </div>
-            <div className="space-y-3 p-5">
-              <p className="text-sm font-semibold text-slate-900">{activeCase.afterCaption}</p>
+            <div className="space-y-2.5 border-t border-gold-500/60 pt-3.5">
+              <p className="text-sm font-bold text-slate-900">{activeCase.afterCaption}</p>
               <ul className="space-y-1.5 text-xs leading-relaxed text-slate-700">
                 {activeCase.afterPoints.map((pt) => (
                   <li key={pt} className="flex items-start gap-2">

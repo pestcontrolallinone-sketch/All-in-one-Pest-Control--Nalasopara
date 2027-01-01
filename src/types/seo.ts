@@ -152,6 +152,8 @@ export interface BlogPostRecord {
   sections: PageSection[];
   comparisonTable?: ComparisonTableData;
   image: ImageSeoSpec;
+  galleryImages?: ImageSeoSpec[];
+  shareableWishes?: { title: string; audience: string; language: string; message: string }[];
   faqs: FaqItem[];
   internalLinks: { label: string; url: string }[];
   primaryBranchId: BranchId;

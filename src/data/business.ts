@@ -21,6 +21,7 @@ export const BUSINESS = {
   ownershipNote: 'Sole owner – All four branches are under Vivek Kumar Jha',
   establishedYear: 2019,
   udyamRegistration: 'UDYAM-MH-17-0196761',
+  pestControlLicense: 'LAID35010645',
   email: 'pestcontrolallinone@gmail.com',
   supportEmail: 'pestcontrolallinone@gmail.com',
   domain: CANONICAL_DOMAIN,
@@ -36,6 +37,15 @@ export interface ResponsiveImageMeta {
 }
 
 export function getResponsiveImageMeta(src: string): ResponsiveImageMeta {
+  if (src === '/assets/blog/happy-new-year-2027-wishes-all-in-one-pest-control.jpg') {
+    return { width: 1376, height: 768 };
+  }
+  if (
+    src === '/assets/blog/new-year-2027-healthy-pest-free-home-kitchen.jpg' ||
+    src === '/assets/blog/new-year-2027-housing-society-commercial-amc.jpg'
+  ) {
+    return { width: 1200, height: 896 };
+  }
   if (!src.startsWith('/src/assets/images/') || !src.endsWith('.webp')) {
     return { width: 1200, height: 900 };
   }

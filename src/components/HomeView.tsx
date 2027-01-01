@@ -248,7 +248,7 @@ export default function HomeView({ page, onNavigate }: HomeViewProps) {
       {/* 1. Hero Auto-Scroll Slider Showcase – Mobile-Top Image + Full-Width Desktop Auto Slider */}
       <section
         aria-label="Featured Pest Control Showcase"
-        className="border-b border-slate-200 bg-slate-950 text-white"
+        className="border-b border-gold-400/25 bg-slate-950 text-white"
       >
         <div className="hero-stage relative mx-auto max-w-[1280px] overflow-hidden md:min-h-[600px] xl:aspect-[16/9] xl:min-h-0 md:flex md:items-center">
           {/* Smooth Horizontal Auto-Scrolling Photography Track */}
@@ -318,21 +318,21 @@ export default function HomeView({ page, onNavigate }: HomeViewProps) {
           <div className="hero-fg relative z-10 mx-auto w-full max-w-7xl px-4 py-8 sm:px-6 md:py-14 lg:px-8 lg:py-16">
             <div className="flex flex-col justify-between gap-8 lg:flex-row lg:items-end">
               <div className="hero-copy max-w-2xl space-y-5">
-                <p className="text-xs font-medium tracking-wide text-teal-300">
+                <p className="text-xs font-medium tracking-wide text-gold-300">
                   Laxmi Niwas, Yashvant Viva Township, Nalasopara East · Vasai-Virar · Mumbai · All Over Maharashtra
                 </p>
                 <h1 className="font-display text-3xl font-extrabold tracking-tight text-white [text-wrap:balance] sm:text-5xl lg:text-[3.5rem] lg:leading-[1.08]">
                   {page.h1}
                 </h1>
-                <h2 className="font-display text-base font-semibold text-teal-200 sm:text-xl">
+                <h2 className="font-display text-base font-semibold text-gold-200 sm:text-xl">
                   Pest Control, Bird Control &amp; Sanitation Service — Nalasopara, Vasai-Virar &amp; All Over Maharashtra
                 </h2>
                 <p data-aio-summary="true" className="max-w-xl text-sm leading-relaxed text-slate-200 sm:text-base">
                   {page.leadSummary}
                 </p>
 
-                {/* Clean 2x3 service focus grid (no static pill capsules) */}
-                <div className="hero-grid grid grid-cols-2 gap-2 pt-1 text-xs text-slate-200 sm:grid-cols-3">
+                {/* Sleek hairline editorial capability strip (zero pill/box soup) */}
+                <div className="hero-grid grid grid-cols-2 gap-x-6 gap-y-2.5 border-t border-gold-300/30 pt-4 text-xs text-slate-100 sm:grid-cols-3">
                   {[
                     'Cockroach Gel Control',
                     'Termite Wood Barrier',
@@ -343,9 +343,10 @@ export default function HomeView({ page, onNavigate }: HomeViewProps) {
                   ].map((item) => (
                     <div
                       key={item}
-                      className="rounded-lg border border-white/15 bg-slate-900/65 px-3 py-2 font-medium text-slate-100 backdrop-blur-xs"
+                      className="flex items-center gap-2 font-medium text-slate-100"
                     >
-                      {item}
+                      <span aria-hidden="true" className="h-1.5 w-1.5 shrink-0 rounded-full bg-gold-300/90" />
+                      <span>{item}</span>
                     </div>
                   ))}
                 </div>
@@ -353,25 +354,25 @@ export default function HomeView({ page, onNavigate }: HomeViewProps) {
                 <div className="hero-ctas flex flex-wrap items-center gap-3 pt-2">
                   <a
                     href="#free-enquiry"
-                    className="inline-flex min-h-11 items-center gap-2 rounded-lg bg-teal-600 px-5 py-2.5 text-sm font-semibold text-white transition-colors duration-150 hover:bg-teal-500 whitespace-nowrap shrink-0"
+                    className="inline-flex min-h-11 items-center gap-2 rounded-lg border border-gold-300/45 bg-teal-700 px-6 py-2.5 text-sm font-semibold text-white transition-colors duration-150 hover:bg-teal-600 whitespace-nowrap shrink-0"
                   >
                     Schedule Home Inspection
-                    <ArrowRight className="h-4 w-4" />
+                    <ArrowRight className="h-4 w-4 text-gold-200" />
                   </a>
                   <a
                     href={`tel:${BRANCHES.nalasopara.phoneDigits}`}
-                    className="inline-flex min-h-11 items-center gap-2 rounded-lg border border-white/25 bg-slate-900/80 px-4 py-2.5 text-sm font-medium text-white transition-colors duration-150 hover:bg-slate-800 whitespace-nowrap shrink-0 tabular-nums"
+                    className="inline-flex min-h-11 items-center gap-2 rounded-lg border border-white/25 bg-slate-950/70 px-4 py-2.5 text-sm font-medium text-white backdrop-blur-xs transition-colors duration-150 hover:border-gold-300/60 hover:bg-slate-900 whitespace-nowrap shrink-0 tabular-nums"
                   >
-                    <Phone className="h-4 w-4 text-teal-300" />
+                    <Phone className="h-4 w-4 text-gold-300" />
                     Call +91 7250384494
                   </a>
                   <a
                     href={BRANCHES.nalasopara.whatsappUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex min-h-11 items-center gap-2 rounded-lg border border-white/25 bg-slate-900/80 px-4 py-2.5 text-sm font-medium text-white transition-colors duration-150 hover:bg-slate-800 whitespace-nowrap shrink-0"
+                    className="inline-flex min-h-11 items-center gap-2 rounded-lg border border-white/25 bg-slate-950/70 px-4 py-2.5 text-sm font-medium text-white backdrop-blur-xs transition-colors duration-150 hover:border-gold-300/60 hover:bg-slate-900 whitespace-nowrap shrink-0"
                   >
-                    <MessageCircle className="h-4 w-4 text-teal-300" />
+                    <MessageCircle className="h-4 w-4 text-gold-300" />
                     WhatsApp
                   </a>
                 </div>
@@ -388,67 +389,71 @@ export default function HomeView({ page, onNavigate }: HomeViewProps) {
         </div>
       </section>
 
-      {/* 2. About All In One Pest Control & 3. Why Choose Us? */}
-      <section className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 space-y-12">
-        <div className="rounded-xl border border-slate-200 bg-white p-6 sm:p-10 space-y-10">
-          <div className="grid grid-cols-1 items-stretch gap-10 lg:grid-cols-12">
-            <div className="flex flex-col justify-center lg:col-span-5">
-              <ResilientImage
-                image={makeImageSpec(
-                  'vasaiVirarArea',
-                  'vasai-virar-residential-society-pest-control-coverage.jpg',
-                  'Residential apartment buildings in Vasai-Virar Maharashtra served by All In One Pest Control',
-                  'Local residential societies across Vasai, Virar, Nalasopara, and Naigaon.'
-                )}
-                className="aspect-[16/9] w-full object-cover"
-                sizes="(max-width: 1024px) 92vw, 480px"
-                showCaption={true}
-              />
+      {/* 2. About All In One Pest Control & 3. Why Choose Us? — Open Editorial Layout */}
+      <section className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 space-y-14">
+        <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-12 lg:gap-14">
+          <div className="lg:col-span-5">
+            <ResilientImage
+              image={makeImageSpec(
+                'vasaiVirarArea',
+                'vasai-virar-residential-society-pest-control-coverage.jpg',
+                'Residential apartment buildings in Vasai-Virar Maharashtra served by All In One Pest Control',
+                'Local residential societies across Vasai, Virar, Nalasopara, and Naigaon.'
+              )}
+              borderless={true}
+              className="aspect-[16/9] w-full rounded-xl object-cover shadow-sm"
+              sizes="(max-width: 1024px) 92vw, 480px"
+              showCaption={true}
+            />
+          </div>
+          <div className="space-y-5 lg:col-span-7">
+            <div className="flex items-center gap-3">
+              <span aria-hidden="true" className="h-px w-8 bg-gold-500" />
+              <p className="text-xs font-semibold text-teal-800">
+                About All In One Pest Control · Est. {BUSINESS.establishedYear}
+              </p>
             </div>
-            <div className="flex flex-col justify-center space-y-5 lg:col-span-7">
-              <p className="text-xs font-medium text-teal-800">
-                About All In One Pest Control · Sole Owner: {BUSINESS.ownerName} · Est. {BUSINESS.establishedYear}
-              </p>
-              <h2 className="font-display text-2xl font-bold tracking-tight text-slate-900 sm:text-3xl">
-                Local Technicians in Nalasopara (Laxmi Niwas), Vasai-Virar &amp; Maharashtra Since 2019
-              </h2>
-              <p className="text-sm leading-relaxed text-slate-600 sm:text-base">
-                {page.sections[0].paragraphs[0]}
-              </p>
-              <p className="text-sm leading-relaxed text-slate-600 sm:text-base">
-                {page.sections[0].paragraphs[1]}
-              </p>
-              <div className="flex flex-wrap gap-5 pt-1 text-sm font-medium">
-                <a
-                  href="/about-us/"
-                  onClick={(e) => handleNav(e, '/about-us/')}
-                  className="text-teal-700 underline underline-offset-4 hover:text-teal-800"
-                >
-                  Read About Us
-                </a>
-                <a
-                  href="/owner-vivek-kumar-jha/"
-                  onClick={(e) => handleNav(e, '/owner-vivek-kumar-jha/')}
-                  className="text-slate-700 underline underline-offset-4 hover:text-slate-900"
-                >
-                  Owner Profile: {BUSINESS.ownerName}
-                </a>
-                <a
-                  href="/safety-guidelines/"
-                  onClick={(e) => handleNav(e, '/safety-guidelines/')}
-                  className="text-slate-700 underline underline-offset-4 hover:text-slate-900"
-                >
-                  Before &amp; After Safety Guidelines
-                </a>
-              </div>
+            <h2 className="font-display text-2xl font-bold tracking-tight text-slate-900 sm:text-4xl sm:leading-[1.15]">
+              Local Technicians in Nalasopara (Laxmi Niwas), Vasai-Virar &amp; Maharashtra Since 2019
+            </h2>
+            <p className="text-sm leading-relaxed text-slate-600 sm:text-base">
+              {page.sections[0].paragraphs[0]}
+            </p>
+            <p className="text-sm leading-relaxed text-slate-600 sm:text-base">
+              {page.sections[0].paragraphs[1]}
+            </p>
+            <div className="flex flex-wrap gap-6 pt-2 text-sm font-medium">
+              <a
+                href="/about-us/"
+                onClick={(e) => handleNav(e, '/about-us/')}
+                className="text-teal-800 underline decoration-gold-500 underline-offset-4 hover:text-teal-700"
+              >
+                Read About Us
+              </a>
+              <a
+                href="/owner-vivek-kumar-jha/"
+                onClick={(e) => handleNav(e, '/owner-vivek-kumar-jha/')}
+                className="text-slate-700 underline decoration-slate-300 underline-offset-4 hover:border-slate-500 hover:text-slate-900"
+              >
+                Owner Profile: {BUSINESS.ownerName}
+              </a>
+              <a
+                href="/safety-guidelines/"
+                onClick={(e) => handleNav(e, '/safety-guidelines/')}
+                className="text-slate-700 underline decoration-slate-300 underline-offset-4 hover:text-slate-900"
+              >
+                Before &amp; After Safety Guidelines
+              </a>
             </div>
           </div>
+        </div>
 
-          {/* About the Founder – Vivek Kumar Jha */}
-          <div className="border-t border-slate-200 pt-8">
-            <div className="grid grid-cols-1 items-start gap-8 rounded-xl border border-slate-200 bg-slate-50/70 p-5 sm:p-7 lg:grid-cols-12">
-              <div className="lg:col-span-4">
-                <div className="overflow-hidden rounded-xl border border-slate-200 bg-white">
+        {/* About the Founder – Vivek Kumar Jha (Unboxed Editorial Split) */}
+        <div className="border-t border-slate-200 pt-14">
+          <div className="grid grid-cols-1 items-start gap-10 lg:grid-cols-12 lg:gap-14">
+            <div className="lg:col-span-4">
+              <div className="space-y-3">
+                <div className="overflow-hidden rounded-xl bg-slate-100 premium-surface">
                   <img
                     src={FOUNDER.photo}
                     srcSet={founderMeta.srcSet}
@@ -463,114 +468,116 @@ export default function HomeView({ page, onNavigate }: HomeViewProps) {
                     referrerPolicy="no-referrer"
                     className="aspect-[3/4] w-full object-cover object-top"
                   />
-                  <div className="border-t border-slate-200 px-4 py-3">
-                    <p className="font-display text-sm font-bold text-slate-900">{FOUNDER.name}</p>
-                    <p className="mt-0.5 text-xs font-medium text-teal-800">{FOUNDER.designation}</p>
-                  </div>
+                </div>
+                <div className="border-t border-gold-500/60 pt-3">
+                  <p className="font-display text-base font-bold text-slate-900">{FOUNDER.name}</p>
+                  <p className="mt-0.5 text-xs font-medium text-teal-800">{FOUNDER.designation}</p>
                 </div>
               </div>
+            </div>
 
-              <div className="space-y-4 lg:col-span-8">
-                <div className="space-y-1">
-                  <p className="text-xs font-medium text-teal-800">Founder Profile</p>
-                  <h3 className="font-display text-xl font-bold tracking-tight text-slate-900 sm:text-2xl">
-                    About the Founder – {FOUNDER.name}
-                  </h3>
-                </div>
-
-                <div className="space-y-2.5 text-sm leading-relaxed text-slate-600">
-                  {FOUNDER.bioParagraphs.map((para, idx) => (
-                    <p key={idx}>{para}</p>
-                  ))}
-                </div>
-
-                <dl className="grid grid-cols-1 gap-3 rounded-lg border border-slate-200 bg-white p-4 text-xs sm:grid-cols-2">
-                  <div>
-                    <dt className="text-slate-500">Name</dt>
-                    <dd className="font-semibold text-slate-900">{FOUNDER.name}</dd>
-                  </div>
-                  <div>
-                    <dt className="text-slate-500">Designation</dt>
-                    <dd className="font-semibold text-slate-900">{FOUNDER.designation}</dd>
-                  </div>
-                  <div>
-                    <dt className="text-slate-500">Current Residence</dt>
-                    <dd className="font-medium text-slate-800">{FOUNDER.currentResidence}</dd>
-                  </div>
-                  <div>
-                    <dt className="text-slate-500">Hometown</dt>
-                    <dd className="font-medium text-slate-800">{FOUNDER.hometown}</dd>
-                  </div>
-                  <div>
-                    <dt className="text-slate-500">Education</dt>
-                    <dd className="font-medium text-slate-800">{FOUNDER.education}</dd>
-                  </div>
-                  <div>
-                    <dt className="text-slate-500">Company &amp; Hours</dt>
-                    <dd className="font-medium text-slate-800">
-                      {FOUNDER.company} · Open 24/7 (Mon–Sun) ·{' '}
-                      <a
-                        href="/owner-vivek-kumar-jha/"
-                        onClick={(e) => handleNav(e, '/owner-vivek-kumar-jha/')}
-                        className="text-teal-700 underline underline-offset-2 hover:text-teal-800"
-                      >
-                        Full Founder Profile
-                      </a>
-                    </dd>
-                  </div>
-                </dl>
+            <div className="space-y-6 lg:col-span-8">
+              <div className="space-y-2">
+                <p className="text-xs font-semibold text-gold-700">Founder &amp; Leadership</p>
+                <h3 className="font-display text-2xl font-bold tracking-tight text-slate-900 sm:text-3xl">
+                  About the Founder – {FOUNDER.name}
+                </h3>
               </div>
+
+              <div className="space-y-3.5 text-sm leading-relaxed text-slate-600 sm:text-[15px]">
+                {FOUNDER.bioParagraphs.map((para, idx) => (
+                  <p key={idx}>{para}</p>
+                ))}
+              </div>
+
+              <dl className="grid grid-cols-1 gap-x-10 gap-y-4 border-t border-slate-200 pt-6 text-xs sm:grid-cols-2">
+                <div>
+                  <dt className="text-slate-500">Name</dt>
+                  <dd className="mt-0.5 text-sm font-semibold text-slate-900">{FOUNDER.name}</dd>
+                </div>
+                <div>
+                  <dt className="text-slate-500">Designation</dt>
+                  <dd className="mt-0.5 text-sm font-semibold text-slate-900">{FOUNDER.designation}</dd>
+                </div>
+                <div>
+                  <dt className="text-slate-500">Current Residence</dt>
+                  <dd className="mt-0.5 font-medium text-slate-800">{FOUNDER.currentResidence}</dd>
+                </div>
+                <div>
+                  <dt className="text-slate-500">Hometown</dt>
+                  <dd className="mt-0.5 font-medium text-slate-800">{FOUNDER.hometown}</dd>
+                </div>
+                <div>
+                  <dt className="text-slate-500">Education</dt>
+                  <dd className="mt-0.5 font-medium text-slate-800">{FOUNDER.education}</dd>
+                </div>
+                <div>
+                  <dt className="text-slate-500">Company &amp; Hours</dt>
+                  <dd className="mt-0.5 font-medium text-slate-800">
+                    {FOUNDER.company} · Open 24/7 (Mon–Sun) ·{' '}
+                    <a
+                      href="/owner-vivek-kumar-jha/"
+                      onClick={(e) => handleNav(e, '/owner-vivek-kumar-jha/')}
+                      className="text-teal-800 underline decoration-gold-500 underline-offset-2 hover:text-teal-700"
+                    >
+                      Full Founder Profile
+                    </a>
+                  </dd>
+                </div>
+              </dl>
             </div>
           </div>
+        </div>
 
-          {/* Why Choose Us? */}
-          <div className="border-t border-slate-200 pt-8 space-y-5">
-            <div className="max-w-2xl space-y-1.5">
-              <p className="text-xs font-medium text-teal-800">Why Choose Us?</p>
-              <h3 className="font-display text-xl font-bold tracking-tight text-slate-900 sm:text-2xl">
-                Practical Standards Homes &amp; Societies Can Verify
-              </h3>
+        {/* Why Choose Us? — Open Editorial Hairline Columns */}
+        <div className="border-t border-slate-200 pt-14 space-y-8">
+          <div className="max-w-2xl space-y-2">
+            <p className="text-xs font-semibold text-teal-800">Why Choose Us?</p>
+            <h3 className="font-display text-2xl font-bold tracking-tight text-slate-900 sm:text-3xl">
+              Practical Standards Homes &amp; Societies Can Verify
+            </h3>
+          </div>
+          <div className="grid grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-4">
+            <div className="border-t border-gold-500/60 pt-4 space-y-2">
+              <div className="flex items-center gap-2 text-sm font-bold text-slate-900">
+                <ShieldCheck className="h-4 w-4 text-teal-700" />
+                <span>Clear Quote Before Work</span>
+              </div>
+              <p className="text-sm leading-relaxed text-slate-600">
+                We inspect drains, kitchen hinges, and door frames first and confirm exact charges upfront before starting.
+              </p>
             </div>
-            <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
-              <div className="rounded-lg border border-slate-200 bg-slate-50 p-4">
-                <div className="flex items-center gap-2 text-sm font-semibold text-slate-900">
-                  <ShieldCheck className="h-4 w-4 text-teal-700" />
-                  <span>Clear Quote Before Work</span>
-                </div>
-                <p className="mt-1.5 text-xs leading-relaxed text-slate-600">
-                  We inspect drains, kitchen hinges, and door frames first and confirm exact charges upfront before starting.
-                </p>
+            <div className="border-t border-gold-500/60 pt-4 space-y-2">
+              <div className="flex items-center gap-2 text-sm font-bold text-slate-900">
+                <MapPin className="h-4 w-4 text-teal-700" />
+                <span>4 Verified Local Branches</span>
               </div>
-              <div className="rounded-lg border border-slate-200 bg-slate-50 p-4">
-                <div className="flex items-center gap-2 text-sm font-semibold text-slate-900">
-                  <MapPin className="h-4 w-4 text-teal-700" />
-                  <span>4 Verified Local Branches</span>
-                </div>
-                <p className="mt-1.5 text-xs leading-relaxed text-slate-600">
-                  Physical dispatch desks in Nalasopara, Vasai, Virar &amp; Naigaon under sole owner {BUSINESS.ownerName}.
-                </p>
+              <p className="text-sm leading-relaxed text-slate-600">
+                Physical dispatch desks in Nalasopara, Vasai, Virar &amp; Naigaon under sole owner {BUSINESS.ownerName}.
+              </p>
+            </div>
+            <div className="border-t border-gold-500/60 pt-4 space-y-2">
+              <div className="flex items-center gap-2 text-sm font-bold text-slate-900">
+                <CheckCircle2 className="h-4 w-4 text-teal-700" />
+                <span>Low-Odor Family Options</span>
               </div>
-              <div className="rounded-lg border border-slate-200 bg-slate-50 p-4">
-                <div className="flex items-center gap-2 text-sm font-semibold text-slate-900">
-                  <CheckCircle2 className="h-4 w-4 text-teal-700" />
-                  <span>Low-Odor Family Options</span>
-                </div>
-                <p className="mt-1.5 text-xs leading-relaxed text-slate-600">
-                  Targeted gel baits and enclosed treatments tailored for occupied homes with children, elders, and pets.
-                </p>
+              <p className="text-sm leading-relaxed text-slate-600">
+                Targeted gel baits and enclosed treatments tailored for occupied homes with children, elders, and pets.
+              </p>
+            </div>
+            <div className="border-t border-gold-500/60 pt-4 space-y-2">
+              <div className="flex items-center gap-2 text-sm font-bold text-slate-900">
+                <Phone className="h-4 w-4 text-teal-700" />
+                <span>Open 24/7 Customer Desk</span>
               </div>
-              <div className="rounded-lg border border-slate-200 bg-slate-50 p-4">
-                <div className="flex items-center gap-2 text-sm font-semibold text-slate-900">
-                  <Phone className="h-4 w-4 text-teal-700" />
-                  <span>Open 24/7 Customer Desk</span>
-                </div>
-                <p className="mt-1.5 text-xs leading-relaxed text-slate-600">
-                  Round-the-clock phone &amp; WhatsApp desk Monday to Sunday (24 hours), with clear arrival windows for Mumbai &amp; Thane.
-                </p>
-              </div>
+              <p className="text-sm leading-relaxed text-slate-600">
+                Round-the-clock phone &amp; WhatsApp desk Monday to Sunday (24 hours), with clear arrival windows for Mumbai &amp; Thane.
+              </p>
             </div>
           </div>
+        </div>
 
+        <div className="border-t border-slate-200 pt-10">
           <SocialProfilesSection compact={true} />
         </div>
       </section>
@@ -601,13 +608,13 @@ export default function HomeView({ page, onNavigate }: HomeViewProps) {
         {/* AI Overview & Quick Treatment Comparison Table */}
         <div
           data-aio-table="true"
-          className="mt-8 overflow-hidden rounded-xl border border-slate-200 bg-white"
+          className="premium-surface mt-10 overflow-hidden rounded-xl border border-slate-200 bg-white"
         >
-          <div className="border-b border-slate-200 bg-slate-50 px-5 py-4">
-            <p className="text-xs font-semibold text-teal-800">
+          <div className="border-b border-gold-400/25 bg-slate-950 px-6 py-5 text-white">
+            <p className="text-xs font-semibold text-gold-300">
               Treatment Guide · Quick Scope &amp; Prep Overview
             </p>
-            <h3 className="mt-0.5 font-display text-lg font-bold text-slate-900">
+            <h3 className="mt-1 font-display text-lg font-bold text-white sm:text-xl">
               Pest Control Methods, Visit Duration &amp; Preparation Summary
             </h3>
           </div>
@@ -617,7 +624,7 @@ export default function HomeView({ page, onNavigate }: HomeViewProps) {
               className="w-full min-w-[640px] border-collapse text-left text-xs sm:text-sm"
             >
               <thead>
-                <tr className="border-b border-slate-200 bg-slate-50/60 text-slate-700">
+                <tr className="border-b border-slate-200 bg-slate-50 text-slate-700">
                   <th scope="col" className="px-4 py-3 font-semibold">Pest Service</th>
                   <th scope="col" className="px-4 py-3 font-semibold">Primary Method</th>
                   <th scope="col" className="px-4 py-3 font-semibold">Visit Time</th>
@@ -737,149 +744,160 @@ export default function HomeView({ page, onNavigate }: HomeViewProps) {
         </div>
       </section>
 
-      {/* 5. Residential Pest Control & 6. Commercial Pest Control */}
-      <section className="cv-auto border-y border-slate-200 bg-white py-16">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 space-y-8">
-          <div className="max-w-2xl space-y-2">
-            <p className="text-xs font-medium text-teal-800">
-              Residential Pest Control &amp; Commercial Pest Control
-            </p>
-            <h2 className="font-display text-2xl font-bold tracking-tight text-slate-900 sm:text-3xl">
+      {/* 5. Residential Pest Control & 6. Commercial Pest Control — Editorial Split */}
+      <section className="cv-auto border-y border-slate-200 bg-white py-16 lg:py-20">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 space-y-10">
+          <div className="max-w-2xl space-y-2.5">
+            <div className="flex items-center gap-3">
+              <span aria-hidden="true" className="h-px w-8 bg-gold-500" />
+              <p className="text-xs font-semibold text-teal-800">
+                Residential Pest Control &amp; Commercial Pest Control
+              </p>
+            </div>
+            <h2 className="font-display text-2xl font-bold tracking-tight text-slate-900 sm:text-4xl">
               Tailored Programs for Occupied Flats &amp; Commercial Facilities
             </h2>
           </div>
 
-          <div className="grid grid-cols-1 gap-8 md:grid-cols-2">
-            <div className="flex flex-col justify-between overflow-hidden rounded-xl border border-slate-200 bg-slate-50/50">
-              <ResilientImage
-                image={makeImageSpec(
-                  'kitchenHygiene',
-                  'home-kitchen-pest-control-vasai-virar.jpg',
-                  'Clean modern residential kitchen maintained with low-odor gel pest control',
-                  'Occupied home treatments focus on clean kitchens, wardrobes, and family comfort.'
-                )}
-                borderless={true}
-                className="aspect-[4/3] w-full object-cover"
-                sizes="(max-width: 768px) 92vw, 560px"
-                showCaption={false}
-              />
-              <div className="flex flex-1 flex-col justify-between p-6 space-y-4">
-                <div className="space-y-2">
-                  <p className="text-xs font-medium text-teal-800">Residential Pest Control</p>
-                  <h3 className="font-display text-xl font-bold text-slate-900">
+          <div className="grid grid-cols-1 gap-10 md:grid-cols-2 lg:gap-12">
+            <article className="flex flex-col justify-between space-y-6">
+              <div className="space-y-5">
+                <div className="overflow-hidden rounded-xl bg-slate-100 premium-surface">
+                  <ResilientImage
+                    image={makeImageSpec(
+                      'kitchenHygiene',
+                      'home-kitchen-pest-control-vasai-virar.jpg',
+                      'Clean modern residential kitchen maintained with low-odor gel pest control',
+                      'Occupied home treatments focus on clean kitchens, wardrobes, and family comfort.'
+                    )}
+                    borderless={true}
+                    className="aspect-[4/3] w-full object-cover"
+                    sizes="(max-width: 768px) 92vw, 560px"
+                    showCaption={false}
+                  />
+                </div>
+                <div className="space-y-2.5">
+                  <p className="text-xs font-semibold text-gold-700 tabular-nums">
+                    01 · Residential Pest Control
+                  </p>
+                  <h3 className="font-display text-2xl font-bold text-slate-900">
                     Apartments, Bungalows, Societies &amp; Move-In Prep
                   </h3>
-                  <p className="text-sm leading-relaxed text-slate-600">
+                  <p className="text-sm leading-relaxed text-slate-600 sm:text-[15px]">
                     Low-odor kitchen cockroach gel, pre- &amp; post-construction termite barriers for wooden wardrobes, and multi-stage bed bug inspection designed for 1RK, 1BHK, 2BHK, 3BHK, 4BHK flats, duplexes, bungalows, villas &amp; chawls — plus annual Home Pest Control AMC.
                   </p>
                   <p className="text-xs leading-relaxed text-slate-500">
                     Covers: Kitchen · Bedroom · Bathroom · Balcony · Terrace · Garden · Home AMC
                   </p>
                 </div>
-                <div className="space-y-3 pt-1">
-                  <div className="flex flex-wrap gap-4 text-sm font-medium">
-                    <a
-                      href="/residential-pest-control/"
-                      onClick={(e) => handleNav(e, '/residential-pest-control/')}
-                      className="text-teal-700 underline underline-offset-4 hover:text-teal-800"
-                    >
-                      Residential Pest Control
-                    </a>
-                    <a
-                      href="/cockroach-pest-control/"
-                      onClick={(e) => handleNav(e, '/cockroach-pest-control/')}
-                      className="text-slate-700 underline underline-offset-4 hover:text-slate-900"
-                    >
-                      Cockroach &amp; Bed Bug
-                    </a>
-                    <a
-                      href="/pre-post-construction-termite-treatment/"
-                      onClick={(e) => handleNav(e, '/pre-post-construction-termite-treatment/')}
-                      className="text-slate-700 underline underline-offset-4 hover:text-slate-900"
-                    >
-                      Termite &amp; Home AMC
-                    </a>
-                  </div>
+              </div>
+              <div className="space-y-4 border-t border-slate-200 pt-4">
+                <div className="flex flex-wrap gap-x-5 gap-y-2 text-sm font-medium">
                   <a
-                    href="#free-enquiry"
-                    onClick={() => setHomeBookingMode('residential')}
-                    className="inline-flex min-h-10 items-center gap-2 rounded-lg bg-teal-700 px-4 py-2 text-xs font-semibold text-white hover:bg-teal-800"
+                    href="/residential-pest-control/"
+                    onClick={(e) => handleNav(e, '/residential-pest-control/')}
+                    className="text-teal-800 underline decoration-gold-500 underline-offset-4 hover:text-teal-700"
                   >
-                    Book Home Pest Control
-                    <ArrowRight className="h-3.5 w-3.5" />
+                    Residential Pest Control
+                  </a>
+                  <a
+                    href="/cockroach-pest-control/"
+                    onClick={(e) => handleNav(e, '/cockroach-pest-control/')}
+                    className="text-slate-700 underline decoration-slate-300 underline-offset-4 hover:text-slate-900"
+                  >
+                    Cockroach &amp; Bed Bug
+                  </a>
+                  <a
+                    href="/pre-post-construction-termite-treatment/"
+                    onClick={(e) => handleNav(e, '/pre-post-construction-termite-treatment/')}
+                    className="text-slate-700 underline decoration-slate-300 underline-offset-4 hover:text-slate-900"
+                  >
+                    Termite &amp; Home AMC
                   </a>
                 </div>
+                <a
+                  href="#free-enquiry"
+                  onClick={() => setHomeBookingMode('residential')}
+                  className="inline-flex min-h-11 items-center gap-2 rounded-lg bg-teal-700 px-5 py-2.5 text-xs font-semibold text-white transition-colors hover:bg-teal-800 whitespace-nowrap"
+                >
+                  Book Home Pest Control
+                  <ArrowRight className="h-3.5 w-3.5 text-gold-200" />
+                </a>
               </div>
-            </div>
+            </article>
 
-            <div className="flex flex-col justify-between overflow-hidden rounded-xl border border-slate-200 bg-slate-50/50">
-              <ResilientImage
-                image={makeImageSpec(
-                  'commercialFacility',
-                  'commercial-amc-pantry-office-hygiene.jpg',
-                  'Clean commercial pantry and organized storage shelves protected by scheduled pest AMC',
-                  'Scheduled off-hour IPM logs for restaurants, offices, clinics, and godowns.'
-                )}
-                borderless={true}
-                className="aspect-[4/3] w-full object-cover"
-                sizes="(max-width: 768px) 92vw, 560px"
-                showCaption={false}
-              />
-              <div className="flex flex-1 flex-col justify-between p-6 space-y-4">
-                <div className="space-y-2">
-                  <p className="text-xs font-medium text-teal-800">Commercial Pest Control &amp; AMC (50% Focus)</p>
-                  <h3 className="font-display text-xl font-bold text-slate-900">
+            <article className="flex flex-col justify-between space-y-6">
+              <div className="space-y-5">
+                <div className="overflow-hidden rounded-xl bg-slate-100 premium-surface">
+                  <ResilientImage
+                    image={makeImageSpec(
+                      'commercialFacility',
+                      'commercial-amc-pantry-office-hygiene.jpg',
+                      'Clean commercial pantry and organized storage shelves protected by scheduled pest AMC',
+                      'Scheduled off-hour IPM logs for restaurants, offices, clinics, and godowns.'
+                    )}
+                    borderless={true}
+                    className="aspect-[4/3] w-full object-cover"
+                    sizes="(max-width: 768px) 92vw, 560px"
+                    showCaption={false}
+                  />
+                </div>
+                <div className="space-y-2.5">
+                  <p className="text-xs font-semibold text-gold-700 tabular-nums">
+                    02 · Commercial Pest Control &amp; AMC (50% Focus)
+                  </p>
+                  <h3 className="font-display text-2xl font-bold text-slate-900">
                     Hotels, Restaurants, Societies, Offices, Shops &amp; Factories
                   </h3>
-                  <p className="text-sm leading-relaxed text-slate-600">
+                  <p className="text-sm leading-relaxed text-slate-600 sm:text-[15px]">
                     Monthly, quarterly &amp; yearly contracts with FSSAI/HACCP inspection logs, commercial cockroach/rodent/termite control, and discreet off-hour visits.
                   </p>
                   <p className="text-xs leading-relaxed text-slate-500">
                     Sectors: Hotels · Resorts · Restaurants · Cloud Kitchens · Cafes · Bakeries · Bars · Housing Societies · Malls · Supermarkets · Offices · Shops · Showrooms · Warehouses · Godowns · Factories · Hospitals · Clinics · Medical Stores · Schools · Colleges · Hostels · Banks · Gyms · Salons · Spas · Cinema/Banquet Halls &amp; Temples
                   </p>
                 </div>
-                <div className="space-y-3 pt-1">
-                  <div className="flex flex-wrap gap-4 text-sm font-medium">
-                    <a
-                      href="/restaurant-hotel-pest-control/"
-                      onClick={(e) => handleNav(e, '/restaurant-hotel-pest-control/')}
-                      className="text-teal-700 underline underline-offset-4 hover:text-teal-800"
-                    >
-                      Hotels &amp; Restaurants
-                    </a>
-                    <a
-                      href="/apartment-society-pest-control/"
-                      onClick={(e) => handleNav(e, '/apartment-society-pest-control/')}
-                      className="text-slate-700 underline underline-offset-4 hover:text-slate-900"
-                    >
-                      Housing Societies
-                    </a>
-                    <a
-                      href="/office-shop-pest-control/"
-                      onClick={(e) => handleNav(e, '/office-shop-pest-control/')}
-                      className="text-slate-700 underline underline-offset-4 hover:text-slate-900"
-                    >
-                      Offices &amp; Shops
-                    </a>
-                    <a
-                      href="/warehouse-industrial-pest-control/"
-                      onClick={(e) => handleNav(e, '/warehouse-industrial-pest-control/')}
-                      className="text-slate-700 underline underline-offset-4 hover:text-slate-900"
-                    >
-                      Warehouses &amp; MIDC
-                    </a>
-                  </div>
+              </div>
+              <div className="space-y-4 border-t border-slate-200 pt-4">
+                <div className="flex flex-wrap gap-x-5 gap-y-2 text-sm font-medium">
                   <a
-                    href="#free-enquiry"
-                    onClick={() => setHomeBookingMode('commercial')}
-                    className="inline-flex min-h-10 items-center gap-2 rounded-lg bg-slate-900 px-4 py-2 text-xs font-semibold text-white hover:bg-slate-800"
+                    href="/restaurant-hotel-pest-control/"
+                    onClick={(e) => handleNav(e, '/restaurant-hotel-pest-control/')}
+                    className="text-teal-800 underline decoration-gold-500 underline-offset-4 hover:text-teal-700"
                   >
-                    Get Commercial Contract Quotation
-                    <ArrowRight className="h-3.5 w-3.5 text-teal-300" />
+                    Hotels &amp; Restaurants
+                  </a>
+                  <a
+                    href="/apartment-society-pest-control/"
+                    onClick={(e) => handleNav(e, '/apartment-society-pest-control/')}
+                    className="text-slate-700 underline decoration-slate-300 underline-offset-4 hover:text-slate-900"
+                  >
+                    Housing Societies
+                  </a>
+                  <a
+                    href="/office-shop-pest-control/"
+                    onClick={(e) => handleNav(e, '/office-shop-pest-control/')}
+                    className="text-slate-700 underline decoration-slate-300 underline-offset-4 hover:text-slate-900"
+                  >
+                    Offices &amp; Shops
+                  </a>
+                  <a
+                    href="/warehouse-industrial-pest-control/"
+                    onClick={(e) => handleNav(e, '/warehouse-industrial-pest-control/')}
+                    className="text-slate-700 underline decoration-slate-300 underline-offset-4 hover:text-slate-900"
+                  >
+                    Warehouses &amp; MIDC
                   </a>
                 </div>
+                <a
+                  href="#free-enquiry"
+                  onClick={() => setHomeBookingMode('commercial')}
+                  className="inline-flex min-h-11 items-center gap-2 rounded-lg border border-gold-400/40 bg-slate-950 px-5 py-2.5 text-xs font-semibold text-white transition-colors hover:bg-teal-900 whitespace-nowrap"
+                >
+                  Get Commercial Contract Quotation
+                  <ArrowRight className="h-3.5 w-3.5 text-gold-300" />
+                </a>
               </div>
-            </div>
+            </article>
           </div>
         </div>
       </section>
@@ -890,12 +908,13 @@ export default function HomeView({ page, onNavigate }: HomeViewProps) {
       </div>
 
       {/* 7. Our Service Areas — Primary Core Target (Nalasopara, Vasai, Virar, Naigaon) + All Mumbai & Maharashtra */}
-      <section className="cv-auto border-y border-slate-800 bg-slate-900 py-16 text-white">
+      <section className="cv-auto relative bg-slate-950 py-16 text-white lg:py-20">
+        <div aria-hidden="true" className="premium-hairline-top absolute inset-x-0 top-0" />
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 space-y-8">
           <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
             <div className="space-y-2.5">
-              <p className="text-xs font-semibold tracking-wider text-teal-300 uppercase">
-                Primary Core Belt + All Mumbai &amp; Maharashtra Network
+              <p className="text-xs font-semibold text-gold-300">
+                Primary Core Belt · All Mumbai &amp; Maharashtra Network
               </p>
               <h2 className="font-display text-2xl font-bold tracking-tight text-white sm:text-4xl">
                 Nalasopara, Vasai &amp; Virar HQ — Covering All {TOTAL_LOCATION_PAGES_COUNT} City Hubs &amp; {TOTAL_LOCALITY_PAGES_COUNT} East/West &amp; District Pages
@@ -908,14 +927,14 @@ export default function HomeView({ page, onNavigate }: HomeViewProps) {
             <a
               href="/service-areas/"
               onClick={(e) => handleNav(e, '/service-areas/')}
-              className="inline-flex items-center gap-1.5 text-sm font-semibold text-teal-300 hover:text-white whitespace-nowrap shrink-0"
+              className="inline-flex items-center gap-1.5 text-sm font-semibold text-gold-300 hover:text-white whitespace-nowrap shrink-0"
             >
               Explore All {TOTAL_AREA_PAGES_COUNT} Area Pages
               <ArrowRight className="h-4 w-4" />
             </a>
           </div>
 
-          <div className="inline-flex flex-wrap items-center gap-1 rounded-lg border border-slate-700 bg-slate-800 p-1">
+          <div className="inline-flex flex-wrap items-center gap-1 rounded-lg border border-white/10 bg-slate-900 p-1">
             {REGION_GROUP_TABS.map((tab) => (
               <button
                 key={tab.id}
@@ -941,13 +960,13 @@ export default function HomeView({ page, onNavigate }: HomeViewProps) {
               return (
                 <div
                   key={reg.id}
-                  className="group flex flex-col justify-between overflow-hidden rounded-xl border border-slate-700 bg-slate-800/75 transition-colors hover:border-teal-400/70"
+                  className="group flex flex-col justify-between overflow-hidden rounded-xl border border-white/10 bg-slate-900/90 transition-colors hover:border-gold-400/55"
                 >
                   <div>
                     <a
                       href={reg.hubUrl}
                       onClick={(e) => handleNav(e, reg.hubUrl)}
-                      className="block aspect-[4/3] w-full overflow-hidden border-b border-slate-700 bg-slate-800"
+                      className="block aspect-[4/3] w-full overflow-hidden border-b border-white/10 bg-slate-900"
                     >
                       <ResilientImage
                         image={reg.image}
@@ -1006,11 +1025,11 @@ export default function HomeView({ page, onNavigate }: HomeViewProps) {
                     </div>
                   </div>
 
-                  <div className="flex items-center justify-between gap-3 px-6 pt-3 pb-6">
+                  <div className="flex items-center justify-between gap-3 border-t border-white/10 px-6 py-4">
                     <a
                       href={reg.hubUrl}
                       onClick={(e) => handleNav(e, reg.hubUrl)}
-                      className="inline-flex items-center gap-1.5 text-xs font-semibold text-teal-300 hover:text-white"
+                      className="inline-flex items-center gap-1.5 text-xs font-semibold text-gold-300 hover:text-white"
                     >
                       <span>Open {reg.regionName} Page</span>
                       <ArrowRight className="h-3.5 w-3.5" />
@@ -1032,7 +1051,7 @@ export default function HomeView({ page, onNavigate }: HomeViewProps) {
               <button
                 type="button"
                 onClick={() => setShowAllAreas((prev) => !prev)}
-                className="inline-flex min-h-11 items-center gap-2 rounded-lg border border-slate-600 bg-slate-800 px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:border-teal-400 hover:bg-slate-700 cursor-pointer"
+                className="inline-flex min-h-11 items-center gap-2 rounded-lg border border-white/20 bg-slate-900 px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:border-gold-400/60 hover:bg-slate-800 cursor-pointer"
               >
                 {showAllAreas
                   ? 'Show Top 6 City Hubs'
@@ -1041,10 +1060,10 @@ export default function HomeView({ page, onNavigate }: HomeViewProps) {
               <a
                 href="/service-areas/"
                 onClick={(e) => handleNav(e, '/service-areas/')}
-                className="inline-flex min-h-11 items-center gap-1.5 rounded-lg bg-teal-600 px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-teal-500"
+                className="inline-flex min-h-11 items-center gap-1.5 rounded-lg border border-gold-300/40 bg-teal-700 px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-teal-600"
               >
                 Explore All {TOTAL_AREA_PAGES_COUNT} Area Pages
-                <ArrowRight className="h-4 w-4" />
+                <ArrowRight className="h-4 w-4 text-gold-200" />
               </a>
             </div>
           )}
@@ -1107,7 +1126,7 @@ export default function HomeView({ page, onNavigate }: HomeViewProps) {
               return (
                 <div
                   key={b.id}
-                  className="flex flex-col justify-between overflow-hidden rounded-xl border border-slate-200 bg-slate-50/50"
+                  className="premium-surface flex flex-col justify-between overflow-hidden rounded-xl border border-slate-200 bg-white transition-colors hover:border-gold-400/60"
                 >
                   <div>
                     {officePhoto && (
@@ -1195,11 +1214,11 @@ export default function HomeView({ page, onNavigate }: HomeViewProps) {
         </div>
       </section>
 
-      {/* 9. Why Professional Pest Control? */}
+      {/* 9. Why Professional Pest Control? — Clean De-boxed Editorial List */}
       <section className="cv-auto mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div className="rounded-xl border border-slate-200 bg-white p-6 sm:p-10 grid grid-cols-1 gap-8 lg:grid-cols-12 items-center">
+        <div className="premium-surface rounded-xl border border-slate-200 bg-white p-6 sm:p-10 lg:p-12 grid grid-cols-1 gap-10 lg:grid-cols-12 items-center">
           <div className="space-y-4 lg:col-span-7">
-            <p className="text-xs font-medium text-teal-800">Why Professional Pest Control?</p>
+            <p className="text-xs font-semibold text-teal-800">Why Professional Pest Control?</p>
             <h2 className="font-display text-2xl font-bold tracking-tight text-slate-900 sm:text-3xl">
               Why DIY Sprays Often Push Colonies Deeper Instead of Solving Them
             </h2>
@@ -1209,42 +1228,51 @@ export default function HomeView({ page, onNavigate }: HomeViewProps) {
             <p className="text-sm leading-relaxed text-slate-600 sm:text-base">
               Professional Integrated Pest Management pairs slow-acting non-repellent gel baits, moisture-zone barrier drilling for termites, and entry-gap proofing so nesting colonies decline without soaking kitchen counters in harsh fumes.
             </p>
-            <div className="flex flex-wrap gap-4 pt-1 text-sm font-medium">
+            <div className="flex flex-wrap gap-6 pt-2 text-sm font-medium">
               <a
                 href="/safety-guidelines/"
                 onClick={(e) => handleNav(e, '/safety-guidelines/')}
-                className="text-teal-700 underline underline-offset-4 hover:text-teal-800"
+                className="text-teal-800 underline decoration-gold-500 underline-offset-4 hover:text-teal-700"
               >
                 Read Before &amp; After Safety Guidelines
               </a>
               <a
                 href="/our-process/"
                 onClick={(e) => handleNav(e, '/our-process/')}
-                className="text-slate-700 underline underline-offset-4 hover:text-slate-900"
+                className="text-slate-700 underline decoration-slate-300 underline-offset-4 hover:text-slate-900"
               >
                 See Our 4-Step Process
               </a>
             </div>
           </div>
 
-          <div className="space-y-3 lg:col-span-5">
-            <div className="rounded-lg border border-slate-200 bg-slate-50 p-4">
-              <p className="text-xs font-semibold text-slate-900">1. Targets Root Nesting Cracks</p>
-              <p className="mt-1 text-xs leading-relaxed text-slate-600">
-                Reaches concealed cabinet hinges, mattress piping, and door-frame joints rather than only surface spray spots.
-              </p>
+          <div className="divide-y divide-slate-200 border-t border-slate-200 lg:col-span-5 lg:border-t-0">
+            <div className="flex gap-4 py-4 first:pt-0">
+              <span className="font-display text-lg font-bold text-gold-600 tabular-nums">01</span>
+              <div>
+                <p className="text-sm font-bold text-slate-900">Targets Root Nesting Cracks</p>
+                <p className="mt-1 text-xs leading-relaxed text-slate-600">
+                  Reaches concealed cabinet hinges, mattress piping, and door-frame joints rather than only surface spray spots.
+                </p>
+              </div>
             </div>
-            <div className="rounded-lg border border-slate-200 bg-slate-50 p-4">
-              <p className="text-xs font-semibold text-slate-900">2. CIB&amp;RC-Aligned Formulations</p>
-              <p className="mt-1 text-xs leading-relaxed text-slate-600">
-                Measured low-odor public-health formulations with clear child, elder, and pet ventilation guidance.
-              </p>
+            <div className="flex gap-4 py-4">
+              <span className="font-display text-lg font-bold text-gold-600 tabular-nums">02</span>
+              <div>
+                <p className="text-sm font-bold text-slate-900">CIB&amp;RC-Aligned Formulations</p>
+                <p className="mt-1 text-xs leading-relaxed text-slate-600">
+                  Measured low-odor public-health formulations with clear child, elder, and pet ventilation guidance.
+                </p>
+              </div>
             </div>
-            <div className="rounded-lg border border-slate-200 bg-slate-50 p-4">
-              <p className="text-xs font-semibold text-slate-900">3. Structural Sealing &amp; Hygiene Advice</p>
-              <p className="mt-1 text-xs leading-relaxed text-slate-600">
-                Practical advice on drain traps, door sweeps, and damp leaks so infestations do not rebound quickly.
-              </p>
+            <div className="flex gap-4 py-4 last:pb-0">
+              <span className="font-display text-lg font-bold text-gold-600 tabular-nums">03</span>
+              <div>
+                <p className="text-sm font-bold text-slate-900">Structural Sealing &amp; Hygiene Advice</p>
+                <p className="mt-1 text-xs leading-relaxed text-slate-600">
+                  Practical advice on drain traps, door sweeps, and damp leaks so infestations do not rebound quickly.
+                </p>
+              </div>
             </div>
           </div>
         </div>
@@ -1274,12 +1302,12 @@ export default function HomeView({ page, onNavigate }: HomeViewProps) {
         </div>
       </section>
 
-      {/* 11. Our Working Process */}
-      <section className="border-y border-slate-200 bg-white py-16">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 space-y-8">
+      {/* 11. Our Working Process — Editorial Numbered Columns */}
+      <section className="border-y border-slate-200 bg-white py-16 lg:py-20">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 space-y-10">
           <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
             <div className="max-w-2xl space-y-2">
-              <p className="text-xs font-medium text-teal-800">Our Working Process</p>
+              <p className="text-xs font-semibold text-teal-800">Our Working Process</p>
               <h2 className="font-display text-2xl font-bold tracking-tight text-slate-900 sm:text-3xl">
                 {page.sections[2]?.h2 || 'How Our 4-Step Visit Works'}
               </h2>
@@ -1290,19 +1318,22 @@ export default function HomeView({ page, onNavigate }: HomeViewProps) {
             <a
               href="/our-process/"
               onClick={(e) => handleNav(e, '/our-process/')}
-              className="inline-flex items-center gap-1.5 text-sm font-semibold text-teal-700 hover:text-teal-800 whitespace-nowrap shrink-0"
+              className="inline-flex items-center gap-1.5 text-sm font-semibold text-teal-800 hover:text-teal-700 whitespace-nowrap shrink-0"
             >
               Detailed process guide
               <ArrowRight className="h-4 w-4" />
             </a>
           </div>
 
-          <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
-            {page.sections[2]?.h3Sections?.map((step) => (
+          <div className="grid grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-4">
+            {page.sections[2]?.h3Sections?.map((step, idx) => (
               <div
                 key={step.h3}
-                className="rounded-xl border border-slate-200 bg-slate-50/60 p-5 space-y-2.5"
+                className="border-t border-gold-500/50 pt-5 space-y-2.5"
               >
+                <span className="font-display text-3xl font-light text-gold-600 tabular-nums">
+                  {String(idx + 1).padStart(2, '0')}
+                </span>
                 <h3 className="font-display text-base font-bold text-slate-900">{step.h3}</h3>
                 <p className="text-sm leading-relaxed text-slate-600">{step.body}</p>
               </div>
@@ -1311,15 +1342,16 @@ export default function HomeView({ page, onNavigate }: HomeViewProps) {
         </div>
       </section>
 
-      {/* 12. Annual Maintenance Contract (AMC) & Genuine Value Offers */}
+      {/* 12. Annual Maintenance Contract (AMC) — Executive Obsidian Showcase */}
       <section className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div className="rounded-xl border border-slate-200 bg-white p-6 sm:p-10 space-y-8">
-          <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
-            <div className="max-w-2xl space-y-2">
-              <p className="text-xs font-medium text-teal-800">
+        <div className="relative overflow-hidden rounded-2xl border border-gold-400/20 bg-slate-950 p-7 text-white sm:p-12 space-y-10">
+          <div aria-hidden="true" className="premium-hairline-top absolute inset-x-0 top-0" />
+          <div className="flex flex-col justify-between gap-6 sm:flex-row sm:items-end">
+            <div className="max-w-2xl space-y-2.5">
+              <p className="text-xs font-semibold text-gold-300">
                 Annual Maintenance Contract (AMC) &amp; Seasonal Offers
               </p>
-              <h2 className="font-display text-2xl font-bold tracking-tight text-slate-900 sm:text-3xl">
+              <h2 className="font-display text-2xl font-bold tracking-tight text-white sm:text-4xl">
                 Year-Round Protection Plans for Homes, Societies &amp; Businesses
               </h2>
             </div>
@@ -1327,46 +1359,46 @@ export default function HomeView({ page, onNavigate }: HomeViewProps) {
               <a
                 href="/annual-maintenance-contract/"
                 onClick={(e) => handleNav(e, '/annual-maintenance-contract/')}
-                className="inline-flex min-h-10 items-center gap-1.5 rounded-lg bg-teal-700 px-4 py-2 text-xs font-medium text-white hover:bg-teal-800 whitespace-nowrap shrink-0"
+                className="inline-flex min-h-11 items-center gap-2 rounded-lg border border-gold-300/45 bg-teal-700 px-5 py-2.5 text-xs font-semibold text-white transition-colors hover:bg-teal-600 whitespace-nowrap shrink-0"
               >
                 Explore AMC Plans
-                <ArrowRight className="h-3.5 w-3.5" />
+                <ArrowRight className="h-3.5 w-3.5 text-gold-200" />
               </a>
               <a
                 href="/offers/"
                 onClick={(e) => handleNav(e, '/offers/')}
-                className="inline-flex min-h-10 items-center gap-1.5 rounded-lg border border-slate-300 bg-white px-4 py-2 text-xs font-medium text-slate-800 hover:bg-slate-50 whitespace-nowrap shrink-0"
+                className="inline-flex min-h-11 items-center gap-1.5 rounded-lg border border-white/20 bg-slate-900 px-5 py-2.5 text-xs font-medium text-white transition-colors hover:border-gold-300/60 hover:bg-slate-800 whitespace-nowrap shrink-0"
               >
                 Current Offers
               </a>
             </div>
           </div>
 
-          <div className="grid grid-cols-1 gap-5 md:grid-cols-3">
-            <div className="rounded-xl border border-slate-200 bg-slate-50/70 p-5 space-y-2">
-              <p className="text-xs font-medium text-teal-800">01 · Home &amp; Flat Quarterly Care</p>
-              <h3 className="font-display text-base font-bold text-slate-900">
+          <div className="grid grid-cols-1 gap-8 md:grid-cols-3">
+            <div className="border-t border-white/15 pt-5 space-y-2">
+              <p className="text-xs font-semibold text-gold-300 tabular-nums">01 · Home &amp; Flat Quarterly Care</p>
+              <h3 className="font-display text-lg font-bold text-white">
                 Scheduled 3- or 4-Visit Home AMC
               </h3>
-              <p className="text-sm leading-relaxed text-slate-600">
+              <p className="text-sm leading-relaxed text-slate-300">
                 Routine kitchen cockroach gel refresh, ant &amp; drain-fly checks, and seasonal pre-monsoon inspection without repeating heavy sprays.
               </p>
             </div>
-            <div className="rounded-xl border border-slate-200 bg-slate-50/70 p-5 space-y-2">
-              <p className="text-xs font-medium text-teal-800">02 · Co-operative Housing Societies</p>
-              <h3 className="font-display text-base font-bold text-slate-900">
+            <div className="border-t border-white/15 pt-5 space-y-2">
+              <p className="text-xs font-semibold text-gold-300 tabular-nums">02 · Co-operative Housing Societies</p>
+              <h3 className="font-display text-lg font-bold text-white">
                 Common-Area Drain, Mosquito &amp; Rodent AMC
               </h3>
-              <p className="text-sm leading-relaxed text-slate-600">
+              <p className="text-sm leading-relaxed text-slate-300">
                 Coordinated meter-room, basement pump-room, garden fogging, and stairwell pest logs for managing committees.
               </p>
             </div>
-            <div className="rounded-xl border border-slate-200 bg-slate-50/70 p-5 space-y-2">
-              <p className="text-xs font-medium text-teal-800">03 · Food Outlets &amp; Offices</p>
-              <h3 className="font-display text-base font-bold text-slate-900">
+            <div className="border-t border-white/15 pt-5 space-y-2">
+              <p className="text-xs font-semibold text-gold-300 tabular-nums">03 · Food Outlets &amp; Offices</p>
+              <h3 className="font-display text-lg font-bold text-white">
                 Documented Commercial Audit Logs
               </h3>
-              <p className="text-sm leading-relaxed text-slate-600">
+              <p className="text-sm leading-relaxed text-slate-300">
                 Monthly or bi-monthly service records covering pantries, storage racks, and rodent exclusion checkpoints.
               </p>
             </div>
@@ -1409,19 +1441,19 @@ export default function HomeView({ page, onNavigate }: HomeViewProps) {
               </div>
             </div>
 
-            <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:col-span-5">
-              <div className="rounded-xl border border-slate-200 bg-slate-50 p-5 space-y-1.5">
-                <p className="text-xs font-semibold text-teal-800">Nalasopara Google Rating</p>
-                <p className="font-display text-base font-bold text-slate-900">
-                  4.9 / 5 Stars · 179 Reviews
+            <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:col-span-5">
+              <div className="border-t border-gold-500/70 pt-4 space-y-1.5">
+                <p className="text-xs font-semibold text-gold-700">Nalasopara Google Rating</p>
+                <p className="font-display text-3xl font-bold tracking-tight text-slate-900 tabular-nums">
+                  4.9 <span className="text-base font-semibold text-slate-500">/ 5 · 179 Reviews</span>
                 </p>
                 <p className="text-xs leading-relaxed text-slate-600">
                   Authentic homeowner reviews posted publicly on our Nalasopara Google Business Profile.
                 </p>
               </div>
-              <div className="rounded-xl border border-slate-200 bg-slate-50 p-5 space-y-1.5">
-                <p className="text-xs font-semibold text-teal-800">Direct Escalation</p>
-                <p className="font-display text-base font-bold text-slate-900">
+              <div className="border-t border-gold-500/70 pt-4 space-y-1.5">
+                <p className="text-xs font-semibold text-gold-700">Direct Escalation</p>
+                <p className="font-display text-xl font-bold text-slate-900">
                   Follow-Up Accountability
                 </p>
                 <p className="text-xs leading-relaxed text-slate-600">
@@ -1477,26 +1509,29 @@ export default function HomeView({ page, onNavigate }: HomeViewProps) {
           </a>
         </div>
 
-        <div className="mt-7 grid grid-cols-1 gap-5 md:grid-cols-3">
+        <div className="mt-8 grid grid-cols-1 gap-6 md:grid-cols-3">
           {HOME_BLOG_PREVIEWS.map((post) => (
             <a
               key={post.id}
               href={post.url}
               onClick={(e) => handleNav(e, post.url)}
-              className="group flex flex-col justify-between rounded-xl border border-slate-200 bg-white p-5 transition-colors hover:border-teal-600"
+              className="premium-surface group flex flex-col justify-between rounded-xl border border-slate-200 bg-white p-6 transition-colors hover:border-gold-400/70"
             >
-              <div className="space-y-2.5">
+              <div className="space-y-3">
                 <div className="flex items-center gap-2 text-xs text-slate-500">
-                  <span>{post.category}</span>
+                  <span className="font-medium text-gold-700">{post.category}</span>
                   <span aria-hidden="true">·</span>
                   <span>{post.readTime}</span>
                 </div>
-                <h3 className="font-display text-base font-bold text-slate-900 group-hover:text-teal-700">
+                <h3 className="font-display text-base font-bold text-slate-900 group-hover:text-teal-800">
                   {post.h1}
                 </h3>
                 <p className="text-sm leading-relaxed text-slate-600">{post.aeoSummary}</p>
               </div>
-              <p className="mt-4 text-xs font-semibold text-teal-700">Read guide</p>
+              <p className="mt-5 inline-flex items-center gap-1.5 text-xs font-semibold text-teal-800 group-hover:text-teal-700">
+                <span>Read guide</span>
+                <ArrowRight className="h-3.5 w-3.5" />
+              </p>
             </a>
           ))}
         </div>
@@ -1520,9 +1555,9 @@ export default function HomeView({ page, onNavigate }: HomeViewProps) {
             />
           </div>
 
-          <div className="flex flex-col justify-between rounded-xl border border-slate-200 bg-white p-6 space-y-6 lg:col-span-5">
+          <div className="premium-surface flex flex-col justify-between rounded-xl border border-slate-200 bg-white p-6 sm:p-8 space-y-6 lg:col-span-5">
             <div className="space-y-3">
-              <p className="text-xs font-medium text-teal-800">Contact / Get Free Enquiry</p>
+              <p className="text-xs font-semibold text-teal-800">Contact / Get Free Enquiry</p>
               <h2 className="font-display text-2xl font-bold text-slate-900">
                 Direct Branch Phone &amp; WhatsApp Lines
               </h2>
@@ -1531,11 +1566,11 @@ export default function HomeView({ page, onNavigate }: HomeViewProps) {
               </p>
             </div>
 
-            <div className="space-y-3">
+            <div className="divide-y divide-slate-200 border-y border-slate-200">
               {Object.values(BRANCHES).map((b) => (
                 <div
                   key={b.id}
-                  className="flex flex-wrap items-center justify-between gap-2 rounded-lg border border-slate-200 bg-slate-50 px-4 py-3"
+                  className="flex flex-wrap items-center justify-between gap-2 py-3.5"
                 >
                   <div>
                     <p className="text-sm font-bold text-slate-900">{b.name}</p>
@@ -1544,7 +1579,7 @@ export default function HomeView({ page, onNavigate }: HomeViewProps) {
                   <div className="flex items-center gap-2">
                     <a
                       href={`tel:${b.phoneDigits}`}
-                      className="inline-flex min-h-9 items-center gap-1 rounded-md bg-teal-700 px-3 py-1.5 text-xs font-medium text-white hover:bg-teal-800"
+                      className="inline-flex min-h-9 items-center gap-1 rounded-md bg-teal-700 px-3 py-1.5 text-xs font-medium text-white hover:bg-teal-800 whitespace-nowrap"
                     >
                       <Phone className="h-3.5 w-3.5" />
                       Call
@@ -1553,7 +1588,7 @@ export default function HomeView({ page, onNavigate }: HomeViewProps) {
                       href={b.whatsappUrl}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex min-h-9 items-center gap-1 rounded-md border border-slate-300 bg-white px-3 py-1.5 text-xs font-medium text-slate-800 hover:bg-slate-50"
+                      className="inline-flex min-h-9 items-center gap-1 rounded-md border border-slate-300 bg-white px-3 py-1.5 text-xs font-medium text-slate-800 hover:bg-slate-50 whitespace-nowrap"
                     >
                       <MessageCircle className="h-3.5 w-3.5 text-teal-700" />
                       WhatsApp
@@ -1563,7 +1598,7 @@ export default function HomeView({ page, onNavigate }: HomeViewProps) {
               ))}
             </div>
 
-            <div className="border-t border-slate-200 pt-4 text-xs text-slate-600 space-y-1.5">
+            <div className="pt-1 text-xs text-slate-600 space-y-1.5">
               <p className="flex items-center gap-2">
                 <Mail className="h-3.5 w-3.5 text-teal-700" />
                 <ProtectedEmailLink className="font-medium text-slate-800 hover:text-teal-700" />

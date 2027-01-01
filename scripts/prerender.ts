@@ -378,10 +378,18 @@ async function run() {
   fs.writeFileSync(path.join(distDir, 'sitemap.xml'), sitemapXml, 'utf-8');
   fs.writeFileSync(path.join(publicDir, 'sitemap.xml'), sitemapXml, 'utf-8');
 
+  let writtenRedirectCount = 0;
   if (ALL_REDIRECT_ALIASES && typeof ALL_REDIRECT_ALIASES === 'object') {
+    const activeRouteSet = new Set((ALL_PRERENDER_ROUTES as string[]).map((r) => r.toLowerCase()));
+    const safeRedirects = Object.fromEntries(
+      Object.entries(ALL_REDIRECT_ALIASES as Record<string, string>).filter(
+        ([from, to]) => !activeRouteSet.has(from.toLowerCase()) && from.toLowerCase() !== to.toLowerCase()
+      )
+    );
+    writtenRedirectCount = Object.keys(safeRedirects).length;
     fs.writeFileSync(
       path.join(distDir, 'redirects.json'),
-      JSON.stringify(ALL_REDIRECT_ALIASES),
+      JSON.stringify(safeRedirects),
       'utf-8'
     );
   }
@@ -396,7 +404,7 @@ async function run() {
 
   const compressedCount = writePrecompressedSidecars(distDir);
   console.log(
-    `Pre-rendered ${count} static HTML pages + 404.html, wrote ${Object.keys(ALL_REDIRECT_ALIASES || {}).length} 301 redirect rules, pre-compressed ${compressedCount} assets (.br/.gz), and synced sitemap.xml.`
+    `Pre-rendered ${count} static HTML pages + 404.html, wrote ${writtenRedirectCount} 301 redirect rules, pre-compressed ${compressedCount} assets (.br/.gz), and synced sitemap.xml.`
   );
 }
 

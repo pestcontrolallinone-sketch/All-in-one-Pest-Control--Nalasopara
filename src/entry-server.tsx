@@ -32,7 +32,9 @@ export const ALL_PRERENDER_ROUTES: string[] = Array.from(
   ])
 );
 
-export const ALL_REDIRECT_ALIASES: Record<string, string> = {
+const PRERENDER_ROUTE_SET = new Set(ALL_PRERENDER_ROUTES.map((r) => r.toLowerCase()));
+
+const RAW_REDIRECT_ALIASES: Record<string, string> = {
   '/amc-plans/': '/annual-maintenance-contract/',
   '/annual-pest-control-amc/': '/annual-maintenance-contract/',
   '/services/': '/pest-control-services/',
@@ -51,6 +53,15 @@ export const ALL_REDIRECT_ALIASES: Record<string, string> = {
   ...CONSOLIDATED_CITY_ALIASES,
   ...RETIRED_LOCALITY_REDIRECTS,
 };
+
+// Never let a redirect alias shadow a live canonical page in ALL_PRERENDER_ROUTES / sitemap.xml
+export const ALL_REDIRECT_ALIASES: Record<string, string> = Object.fromEntries(
+  Object.entries(RAW_REDIRECT_ALIASES).filter(([from, to]) => {
+    const normFrom = from.toLowerCase();
+    const normTo = to.toLowerCase();
+    return !PRERENDER_ROUTE_SET.has(normFrom) && normFrom !== normTo;
+  })
+);
 
 export function renderRoute(routeUrl: string) {
   const normalizedPath = normalizeRoutePath(routeUrl);

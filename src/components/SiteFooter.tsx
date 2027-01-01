@@ -70,27 +70,34 @@ export default function SiteFooter({ onNavigate }: SiteFooterProps) {
   };
 
   return (
-    <footer className="border-t border-slate-200 bg-slate-900 text-slate-300">
+    <footer className="border-t border-slate-800 bg-slate-950 text-slate-300">
+      <div aria-hidden="true" className="premium-hairline-top w-full" />
       <div className="mx-auto max-w-7xl px-4 pt-12 pb-24 sm:px-6 sm:pb-12 lg:px-8">
         <div className="grid grid-cols-1 gap-10 md:grid-cols-2 lg:grid-cols-4">
           {/* Brand, Owner, Protected Email & Key Profiles */}
           <div className="space-y-4">
-            <p className="font-display text-lg font-bold text-white">{BUSINESS.brandName}</p>
+            <p className="font-display text-lg font-bold tracking-tight text-white">{BUSINESS.brandName}</p>
             <p className="text-xs leading-relaxed text-slate-400">
               Established {BUSINESS.establishedYear} · {BUSINESS.ownershipNote}. Careful home, housing society, and commercial pest control across Vasai-Virar, Palghar, Thane &amp; Mumbai.
             </p>
-            <div className="space-y-1 text-xs text-slate-400">
+            <div className="space-y-1.5 text-xs text-slate-300">
               <p>
-                Sole Owner: <span className="text-slate-200">{BUSINESS.ownerName}</span>
+                Sole Owner: <span className="font-semibold text-white">{BUSINESS.ownerName}</span>
               </p>
               <p>
                 Udyam (MSME):{' '}
-                <span className="font-mono text-slate-200">{BUSINESS.udyamRegistration}</span>
+                <span className="font-mono font-semibold text-white">{BUSINESS.udyamRegistration}</span>
               </p>
               <p>
-                Email: <ProtectedEmailLink className="text-slate-200 hover:text-teal-400" />
+                Pest Control License No:{' '}
+                <span className="font-mono font-bold text-gold-300">{BUSINESS.pestControlLicense}</span>
               </p>
-              <p>Hours: {BUSINESS.serviceHours}</p>
+              <p>
+                Email: <ProtectedEmailLink className="font-semibold text-white hover:text-teal-300" />
+              </p>
+              <p>
+                Hours: <span className="font-semibold text-slate-200">{BUSINESS.serviceHours}</span>
+              </p>
             </div>
 
             <div className="pt-2 space-y-2">
@@ -114,21 +121,24 @@ export default function SiteFooter({ onNavigate }: SiteFooterProps) {
           {/* 4 Verified Branch Addresses & Direct Phone Numbers */}
           <div className="space-y-3">
             <h2 className="text-sm font-semibold text-white">Verified Branches (4)</h2>
-            <ul className="space-y-3 text-xs leading-relaxed text-slate-400">
+            <ul className="space-y-3.5 text-xs leading-relaxed text-slate-300">
               {Object.values(BRANCHES).map((b) => (
                 <li key={b.id}>
                   <a
                     href={`/branches/${b.id}/`}
                     onClick={(e) => handleNav(e, `/branches/${b.id}/`)}
-                    className="font-medium text-slate-200 hover:text-teal-400"
+                    className="font-bold text-white hover:text-teal-300"
                   >
                     {b.name}
                   </a>{' '}
                   ·{' '}
-                  <a href={`tel:${b.phoneDigits}`} className="tabular-nums text-teal-300 hover:text-white">
+                  <a
+                    href={`tel:${b.phoneDigits}`}
+                    className="font-bold tabular-nums text-teal-200 hover:text-white"
+                  >
                     {b.phone}
                   </a>
-                  <p className="mt-0.5 text-slate-500">{b.address}</p>
+                  <p className="mt-0.5 font-semibold text-slate-200 leading-snug">{b.address}</p>
                 </li>
               ))}
             </ul>

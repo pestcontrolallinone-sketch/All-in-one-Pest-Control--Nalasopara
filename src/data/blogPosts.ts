@@ -3,6 +3,234 @@ import { makeImageSpec } from './business';
 
 export const BLOG_POSTS: BlogPostRecord[] = [
   {
+    id: 'happy-new-year-2027',
+    slug: 'happy-new-year-2027-wishes-quotes-pest-free-healthy-home-guide',
+    url: '/blog/happy-new-year-2027-wishes-quotes-pest-free-healthy-home-guide/',
+    category: 'Local Hygiene Guide',
+    relatedPageUrl: '/annual-maintenance-contract/',
+    seoTitle: 'Happy New Year 2027 Wishes, Quotes & Healthy Home Guide',
+    metaDescription:
+      'Heartfelt Happy New Year 2027 wishes, messages & quotes from All In One Pest Control—plus a 12-month healthy, pest-free home checklist for Mumbai & Vasai-Virar.',
+    h1: 'Happy New Year 2027 Wishes, Quotes & Healthy Pest-Free Home Guide',
+    publishedDate: 'December 31, 2026',
+    readTime: '7 min read',
+    authorName: 'Vivek Kumar Jha',
+    authorRole: 'Founder, All In One Pest Control',
+    primaryKeyword: 'Happy New Year 2027 wishes',
+    secondaryKeywords: [
+      'Happy New Year 2027 messages and quotes',
+      'New Year 2027 wishes in Hindi and English',
+      'New Year 2027 wishes for family friends WhatsApp',
+      'New Year 2027 wishes for customers and clients',
+      'New Year 2027 wishes for housing societies',
+      'pest-free healthy home checklist 2027',
+      'All In One Pest Control New Year 2027',
+      'best pest control service Nalasopara Vasai Virar 2027',
+      'pest control AMC plans 2027 Mumbai',
+      'commercial pest control 2027 Maharashtra',
+      'cockroach termite bed bug prevention 2027',
+    ],
+    aeoSummary:
+      'All In One Pest Control wishes every family, housing society, restaurant, and business a joyful, healthy, and pest-free Happy New Year 2027. Below you will find ready-to-share New Year 2027 wishes and quotes in English, Hinglish, and Hindi, a 7-point healthy home resolution checklist, and a 2027 quarterly pest prevention calendar for Mumbai, Vasai-Virar, Thane, Palghar, and Maharashtra.',
+    sections: [
+      {
+        h2: 'Warm New Year 2027 Message from Founder Vivek Kumar Jha & All 4 Branches',
+        paragraphs: [
+          'As 2026 draws to a close and we step warmly into 2027, all of us at All In One Pest Control want to pause and say a sincere thank you. Since starting our journey in 2019 in Nalasopara, we have been welcomed into thousands of kitchens, bedrooms, bungalows, housing societies, restaurants, clinics, offices, and warehouses across Vasai, Virar, Nalasopara, Naigaon, Mira-Bhayandar, Thane, Palghar, Mumbai, and across Maharashtra.',
+          'Every time a family trusts us with their child’s bedroom or a restaurant manager relies on us to keep their food-prep line spotless, we take that trust personally. Entering our eighth year serving local communities, our promise for 2027 stays unchanged: honest on-site inspection first, clear pricing before any work begins, low-odor family-safe options, and direct 24/7 support across all four verified branches.',
+          'May 2027 bring calm mornings, healthy homes, thriving businesses, peaceful sleep, and bright new beginnings to you and everyone you love.',
+        ],
+        h3Sections: [
+          {
+            h3: 'Our 2027 Service Commitment Across All 4 Verified Local Desks',
+            body: 'Whether you need a single low-odor kitchen gel visit on January 1st or a year-round commercial AMC contract, our dispatch teams remain open 24/7 (Monday to Sunday) throughout 2027:',
+            bullets: [
+              'Nalasopara HQ (+91 7250384494): Laxmi Niwas, Yashvant Viva Township, Nalasopara East — covering Nalasopara East/West, Mira-Bhayandar, Thane, Palghar & Mumbai.',
+              'Vasai Branch (+91 85418 12412): Shree Sai Plaza, Near Vartak College Road, Vasai West — covering Navghar-Manikpur, Evershine City, Sativali & Waliv.',
+              'Virar Branch (+91 9031384494): Vrindavan Complex, Sahakar Nagar, Virar East — covering Global City, Bolinj, Manvelpada & Agashi.',
+              'Naigaon Branch (+91 9650816145): Rashmi Star City Commercial Wing, Naigaon East — covering Sunteck WestWorld, Juchandra, Tivri & Chinchoti.',
+            ],
+          },
+        ],
+      },
+      {
+        h2: 'Best Happy New Year 2027 Wishes, Quotes & WhatsApp Messages (English, Hinglish & Hindi)',
+        paragraphs: [
+          'Looking for clean, heartfelt words to send on WhatsApp, Instagram, LinkedIn, or society notice boards this New Year? Use the one-click copy and WhatsApp buttons below to share curated Happy New Year 2027 greetings with family, friends, neighbours, corporate clients, and co-operative housing society committees.',
+          'Every message is written in a warm, natural tone—short enough for quick WhatsApp forwards yet thoughtful enough for formal business greetings.',
+        ],
+        h3Sections: [
+          {
+            h3: 'Short Happy New Year 2027 Quotes for Status & Bios',
+            body: 'Clean one-line quotes ready for WhatsApp Status, Instagram captions, and greeting cards:',
+            bullets: [
+              '“Welcome 2027 with a lighter heart, a cleaner home, and brighter mornings ahead.”',
+              '“New year, fresh energy, peaceful sleep, and zero unwanted worries in 2027.”',
+              '“Good health begins in a clean, cared-for home. Wishing you a prosperous Happy New Year 2027.”',
+              '“Naya saal 2027 aapke ghar mein khushiyan, sehat, aur sukoon lekar aaye!”',
+            ],
+          },
+        ],
+      },
+      {
+        h2: '7 Healthy & Pest-Free Home Resolutions for 2027',
+        paragraphs: [
+          'Most households promise to eat better and keep spaces organized every January—and smart pest prevention fits effortlessly into that routine. Rather than reacting to sudden cockroach sightings or monsoon termite mud tubes mid-year, a few simple habits keep flats in Mumbai, Vasai-Virar, and Thane calm all year.',
+          'Here are seven realistic, field-tested hygiene resolutions our technicians recommend to homeowners and society committees starting January 2027:',
+        ],
+        h3Sections: [
+          {
+            h3: 'Practical Home Hygiene Checklist for Coastal Maharashtra Flats',
+            body: 'Tick off these simple actions once each season to cut indoor pest risks dramatically:',
+            bullets: [
+              '1. Replace harsh kitchen sprays with targeted gel care: Store grains in tight containers, wipe oil drips nightly, and schedule odorless modular-hinge cockroach gel instead of scattering colonies with aerosols.',
+              '2. Tap bathroom door chaukhats every quarter: Early subterranean termite checks along damp skirting tiles prevent costly plywood wardrobe and doorframe repairs during monsoon.',
+              '3. Inspect travel luggage seams after holiday trips: Winter vacations and festive train journeys are the top way bed bugs enter clean bedrooms—check zippers and mattress piping early.',
+              '4. Seal utility pipe sleeves & drain traps: Stainless-steel mesh collars around washing-machine outlets and tight drain grates block rats, mice, and drain flies before they enter kitchens.',
+              '5. Eliminate stagnant balcony water weekly: Empty flower-pot saucers, AC drip trays, and terrace planters to break dengue and evening mosquito breeding cycles early.',
+              '6. Protect balconies humanely with bird netting: UV-stabilized HDPE pigeon nets keep balcony railings and AC outdoor units hygienic without harming birds.',
+              '7. Switch to a planned Annual Maintenance Contract (AMC): A 3- or 4-visit Home or Society AMC locks in pre-monsoon and post-monsoon checkups before peak pest surges begin.',
+            ],
+          },
+        ],
+      },
+      {
+        h2: 'Start 2027 Right for Homes, Housing Societies & Commercial Kitchens',
+        paragraphs: [
+          'For restaurants, cloud kitchens, bakeries, hotels, clinics, schools, offices, and warehouses across Mumbai and Maharashtra, January is the smartest time to align pest-control logs with annual FSSAI, HACCP, and society committee renewals. Discreet off-hour visits keep daily business undisturbed while documented bait-station checklists keep audits effortless.',
+          'For homeowners moving into new flats in Nalasopara, Naigaon, Vasai, or Virar in 2027, booking pre-occupancy termite and general pest protection before modular furniture installation delivers the longest-lasting peace of mind.',
+        ],
+      },
+    ],
+    comparisonTable: {
+      caption: '2027 Quarterly Pest Prevention & Healthy Home Calendar (Mumbai, Vasai-Virar & Maharashtra)',
+      headers: ['2027 Quarter', 'Primary Seasonal Risks', 'Home & Apartment Focus', 'Society & Commercial Focus'],
+      rows: [
+        ['Q1: Jan – Mar 2027 (Winter & Early Summer)', 'Rodents indoors, bed bugs from holiday luggage, early sweet ants', 'Post-holiday luggage & mattress check, seal AC/pipe gaps, kitchen deep reset', 'Annual AMC kickoff, restaurant/office audit binder renewal, locked rodent box checks'],
+        ['Q2: Apr – Jun 2027 (Summer & Pre-Monsoon)', 'German cockroaches, red ants, pre-monsoon termite swarmers', 'Odorless kitchen gel baiting, bathroom chaukhat & wardrobe termite check', 'Late-May anti-larval drain treatment, terrace gutter clearing & fogging schedule'],
+        ['Q3: Jul – Sep 2027 (Peak Monsoon)', 'Mosquitoes, drain flies, damp-wall subterranean termites, wall lizards', 'Keep sink traps brushed, repair tile grout leaks, monitor lower wood frames', 'Weekly society larvicide check, basement/meter-room inspection & trimmed foliage'],
+        ['Q4: Oct – Dec 2027 (Post-Monsoon & Festive)', 'Cockroaches, spiders, pantry moths, winter rodents', 'Pre-Diwali & year-end general pest care, balcony bird netting inspection', 'Deep commercial kitchen hygiene reset, warehouse dock door-sweep verification'],
+      ],
+    },
+    image: {
+      filename: 'happy-new-year-2027-wishes-all-in-one-pest-control.jpg',
+      src: '/assets/blog/happy-new-year-2027-wishes-all-in-one-pest-control.jpg',
+      alt: 'Happy New Year 2027 golden editorial greeting banner over a luxury Mumbai coastal residential balcony in obsidian emerald and champagne gold tones by All In One Pest Control',
+      caption: 'Wishing every home, society & business across Mumbai, Vasai-Virar & Maharashtra a healthy, pest-free Happy New Year 2027 — All In One Pest Control.',
+    },
+    galleryImages: [
+      {
+        filename: 'new-year-2027-healthy-pest-free-home-kitchen.jpg',
+        src: '/assets/blog/new-year-2027-healthy-pest-free-home-kitchen.jpg',
+        alt: 'Spotless sunlit modern Indian 2BHK living room and modular kitchen with emerald vase representing a healthy pest-free home in New Year 2027',
+        caption: 'Fresh, sunlit, clutter-free kitchens and living rooms set the tone for a healthy, pest-free 2027 for families.',
+      },
+      {
+        filename: 'new-year-2027-housing-society-commercial-amc.jpg',
+        src: '/assets/blog/new-year-2027-housing-society-commercial-amc.jpg',
+        alt: 'Pristine suburban Mumbai housing society courtyard garden and commercial glass lobby at golden New Year 2027 sunrise',
+        caption: 'Scheduled society and commercial AMC programs protect lobbies, gardens, and workplaces across Mumbai and Vasai-Virar all through 2027.',
+      },
+    ],
+    shareableWishes: [
+      {
+        title: 'For Family & Loved Ones',
+        audience: 'Family & Relatives',
+        language: 'English',
+        message:
+          'Wishing you and your family a joyful, healthy, and prosperous Happy New Year 2027! May your home always be filled with peace, good health, warm laughter, and bright new beginnings.',
+      },
+      {
+        title: 'For Friends & WhatsApp Groups',
+        audience: 'Friends & Community',
+        language: 'Hinglish',
+        message:
+          'Naya Saal 2027 Mubarak ho! Is naye saal aapke ghar mein hamesha khushiyan, achi sehat, sukoon aur tarakki bani rahe. Wishing you a safe, clean & stress-free 2027!',
+      },
+      {
+        title: 'Warm Hindi Greeting',
+        audience: 'Family & Neighbours',
+        language: 'Hindi',
+        message:
+          'नव वर्ष 2027 की हार्दिक शुभकामनाएँ! यह नया साल आपके और आपके परिवार के लिए सुख, शांति, उत्तम स्वास्थ्य, सुरक्षित घर और अपार समृद्धि लेकर आए।',
+      },
+      {
+        title: 'For Valued Customers & Clients',
+        audience: 'Clients & Homeowners',
+        language: 'English',
+        message:
+          'Happy New Year 2027! Thank you for trusting All In One Pest Control with your home and workplace hygiene. We wish you a bright, healthy, and completely pest-free 2027 ahead.',
+      },
+      {
+        title: 'For Housing Society Committees',
+        audience: 'CHS & Residents',
+        language: 'English',
+        message:
+          'Warm New Year 2027 greetings to every resident and managing committee member! Wishing your society a clean, green, mosquito-free, and wonderfully healthy year ahead.',
+      },
+      {
+        title: 'For Business & Restaurant Partners',
+        audience: 'Commercial & Hospitality',
+        language: 'English',
+        message:
+          'Happy New Year 2027 to our hospitality, retail, and office partners! May this year bring record growth, seamless audits, spotless spaces, and lasting success to your team.',
+      },
+    ],
+    faqs: [
+      {
+        question: 'What is the best short Happy New Year 2027 wish to send on WhatsApp?',
+        answer:
+          'A clean, heartfelt message works best: “Wishing you and your family a joyful, healthy, and prosperous Happy New Year 2027! May your home be filled with peace, laughter, and fresh new beginnings.” You can copy any English, Hinglish, or Hindi wish directly from the cards above.',
+      },
+      {
+        question: 'Is All In One Pest Control open on January 1st, 2027?',
+        answer:
+          'Yes. All four verified branches (Nalasopara +91 7250384494, Vasai +91 85418 12412, Virar +91 9031384494, and Naigaon +91 9650816145) operate 24/7, Monday through Sunday, including New Year’s Day 2027 for emergency calls, advice, and scheduled inspections.',
+      },
+      {
+        question: 'Are there New Year 2027 pest control or AMC plans for homes and societies?',
+        answer:
+          'Yes. Homeowners, co-operative housing societies, restaurants, and offices can book transparent 3-visit or 4-visit Annual Maintenance Contracts (AMC) or single low-odor treatments after a quick on-site inspection. Visit our Offers and AMC pages for current 2027 packages.',
+      },
+      {
+        question: 'What is the best pest control resolution for a new flat in 2027?',
+        answer:
+          'Book a pre-move-in anti-termite wood check and targeted odorless cockroach gel placement before installing modular kitchen cabinets or moving cartons inside. Adding stainless-steel pipe collars and tight drain traps prevents pests year-round.',
+      },
+      {
+        question: 'Are low-odor pest treatments safe for children, elders, and pets in 2027?',
+        answer:
+          'Yes. Our targeted gel baiting and enclosed perimeter methods minimize airborne fumes and are paired with clear preparation and ventilation guidelines tailored for occupied apartments with kids, senior citizens, and domestic pets.',
+      },
+      {
+        question: 'How should I wish clients or housing society residents Happy New Year 2027 professionally?',
+        answer:
+          'Keep professional wishes warm, brief, and gratitude-led: thank residents or partners for their trust over the past year and wish them a healthy, safe, and prosperous 2027—such as our ready-to-share client and CHS messages above.',
+      },
+      {
+        question: 'Which areas does All In One Pest Control cover in 2027?',
+        answer:
+          'Same-day dispatch runs directly from our 4 physical branches in Nalasopara, Vasai, Virar, and Naigaon, alongside scheduled residential and commercial coverage across Mira-Bhayandar, Thane, Palghar, Mumbai suburbs, Navi Mumbai, Pune, Nashik, Nagpur, and all 36 Maharashtra districts.',
+      },
+      {
+        question: 'Who is the founder and sole owner of All In One Pest Control?',
+        answer:
+          'All In One Pest Control (Est. 2019, License No: LAID35010645, UDYAM-MH-17-0196761) is founded and solely owned by Mr. Vivek Kumar Jha, who directly supervises daily quality, upfront pricing, and customer support across all four branches.',
+      },
+    ],
+    internalLinks: [
+      { label: 'Explore 2027 AMC Plans', url: '/annual-maintenance-contract/' },
+      { label: 'Current Seasonal Offers', url: '/offers/' },
+      { label: 'Residential Pest Control', url: '/residential-pest-control/' },
+      { label: 'Commercial Pest Control & Audits', url: '/commercial-pest-control/' },
+      { label: 'Cockroach Gel Control', url: '/cockroach-pest-control/' },
+      { label: 'Termite Control Guide', url: '/termite-control/' },
+      { label: 'Nalasopara Branch HQ', url: '/branches/nalasopara/' },
+      { label: 'Owner Profile: Vivek Kumar Jha', url: '/owner-vivek-kumar-jha/' },
+    ],
+    primaryBranchId: 'nalasopara',
+  },
+  {
     id: 'cockroach-gel-guide',
     slug: 'why-cockroach-gel-works-better-than-spray-in-indian-kitchens',
     url: '/blog/why-cockroach-gel-works-better-than-spray-in-indian-kitchens/',

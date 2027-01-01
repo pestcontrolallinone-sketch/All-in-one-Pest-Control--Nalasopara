@@ -827,31 +827,73 @@ export default function SubPageView({ page, onNavigate }: SubPageViewProps) {
               </div>
             </div>
             <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
-              {filteredBlogs.map((post) => (
-                <a
-                  key={post.id}
-                  href={post.url}
-                  onClick={(e) => handleNav(e, post.url)}
-                  className="group flex flex-col justify-between rounded-xl border border-slate-200 bg-white p-6 transition-colors hover:border-teal-600"
-                >
-                  <div className="space-y-2.5">
-                    <div className="flex items-center gap-2 text-xs text-slate-500">
-                      <span>{post.category}</span>
-                      <span aria-hidden="true">·</span>
-                      <span>{post.publishedDate}</span>
-                      <span aria-hidden="true">·</span>
-                      <span>{post.readTime}</span>
+              {filteredBlogs.map((post) => {
+                const isFeatured = post.id === 'happy-new-year-2027';
+                return (
+                  <a
+                    key={post.id}
+                    href={post.url}
+                    onClick={(e) => handleNav(e, post.url)}
+                    className={`premium-surface group overflow-hidden rounded-xl border bg-white transition-colors hover:border-gold-400/70 ${
+                      isFeatured
+                        ? 'border-gold-400/45 md:col-span-2 grid grid-cols-1 md:grid-cols-12'
+                        : 'border-slate-200 flex flex-col justify-between'
+                    }`}
+                  >
+                    <div
+                      className={`overflow-hidden bg-slate-100 ${
+                        isFeatured
+                          ? 'md:col-span-7 border-b md:border-b-0 md:border-r border-slate-200'
+                          : 'border-b border-slate-200'
+                      }`}
+                    >
+                      <ResilientImage
+                        image={post.image}
+                        borderless={true}
+                        showCaption={false}
+                        sizes={
+                          isFeatured
+                            ? '(max-width: 768px) 92vw, 680px'
+                            : '(max-width: 768px) 92vw, 560px'
+                        }
+                        className={`${
+                          isFeatured ? 'aspect-[16/9]' : 'aspect-[4/3]'
+                        } h-full w-full object-cover object-center transition-transform duration-300 group-hover:scale-[1.02]`}
+                      />
                     </div>
-                    <h3 className="font-display text-lg font-bold text-slate-900 group-hover:text-teal-700">
-                      {post.h1}
-                    </h3>
-                    <p className="text-sm leading-relaxed text-slate-600">{post.aeoSummary}</p>
-                  </div>
-                  <p className="mt-4 inline-flex items-center gap-1 text-xs font-semibold text-teal-700">
-                    Read complete article <ArrowRight className="h-3.5 w-3.5" />
-                  </p>
-                </a>
-              ))}
+                    <div
+                      className={`flex flex-col justify-between p-6 ${
+                        isFeatured ? 'md:col-span-5 md:p-8' : 'flex-1'
+                      }`}
+                    >
+                      <div className="space-y-2.5">
+                        <div className="flex flex-wrap items-center gap-2 text-xs text-slate-500">
+                          <span className="font-semibold text-gold-700">
+                            {isFeatured ? 'Featured · ' : ''}
+                            {post.category}
+                          </span>
+                          <span aria-hidden="true">·</span>
+                          <span>{post.publishedDate}</span>
+                          <span aria-hidden="true">·</span>
+                          <span>{post.readTime}</span>
+                        </div>
+                        <h3
+                          className={`font-display font-bold text-slate-900 group-hover:text-teal-800 ${
+                            isFeatured ? 'text-xl sm:text-2xl' : 'text-lg'
+                          }`}
+                        >
+                          {post.h1}
+                        </h3>
+                        <p className="text-sm leading-relaxed text-slate-600">{post.aeoSummary}</p>
+                      </div>
+                      <p className="mt-5 inline-flex items-center gap-1.5 text-xs font-semibold text-teal-800 group-hover:text-teal-700">
+                        {isFeatured ? 'Open Wishes & 2027 Guide' : 'Read complete article'}{' '}
+                        <ArrowRight className="h-3.5 w-3.5" />
+                      </p>
+                    </div>
+                  </a>
+                );
+              })}
             </div>
           </section>
         )}

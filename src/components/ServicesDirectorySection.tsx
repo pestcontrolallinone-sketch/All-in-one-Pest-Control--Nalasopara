@@ -334,7 +334,7 @@ function ServiceShowcaseCard({
   const branch = BRANCHES[svc.primaryBranchId];
 
   return (
-    <article className="flex flex-col justify-between overflow-hidden rounded-xl border border-slate-200 bg-white transition-colors duration-150 hover:border-teal-600/70">
+    <article className="premium-surface flex flex-col justify-between overflow-hidden rounded-xl border border-slate-200 bg-white transition-colors duration-150 hover:border-gold-400/70">
       <div>
         <a
           href={svc.url}
@@ -352,7 +352,7 @@ function ServiceShowcaseCard({
 
         <div className="p-5 space-y-3.5">
           <div className="space-y-2">
-            <p className="text-xs font-medium text-teal-800 tabular-nums">
+            <p className="text-xs font-semibold text-gold-700 tabular-nums">
               {String(index + 1).padStart(2, '0')} · {svc.serviceMeta?.recommendedFor.slice(0, 3).join(' · ')}
             </p>
             <h3 className="font-display text-xl font-bold text-slate-900">
@@ -523,7 +523,7 @@ function ServiceShowcaseCard({
       </div>
 
       {/* Clean Card Footer Actions */}
-      <div className="flex flex-wrap items-center justify-between gap-3 border-t border-slate-200 bg-slate-50/70 px-6 py-3.5">
+      <div className="flex flex-wrap items-center justify-between gap-3 border-t border-slate-200 bg-slate-50/60 px-6 py-3.5">
         <a
           href={svc.url}
           onClick={(e) => onNav(e, svc.url)}
