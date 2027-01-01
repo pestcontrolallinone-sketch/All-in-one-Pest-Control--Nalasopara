@@ -69,16 +69,17 @@ function fitMetaDescription(
   const firstLandmark = loc.landmarks.split(',')[0].trim();
   const isCore = loc.dispatchType === 'Same-Day Local Branch Dispatch';
   const mode = isCore ? 'Same-day' : 'Scheduled';
+  const htmlLen = (s: string) => s.replace(/&/g, '&amp;').length;
   const c1 = `Pest control in ${place} (${firstLandmark}) for cockroach, termite, bed bug & rodents. ${mode} ${branchShort} desk: ${branchPhone} (24/7).`;
-  if (c1.length >= 120 && c1.length <= 160) return c1;
+  if (c1.length >= 120 && htmlLen(c1) <= 160) return c1;
   const c2 = `Pest control in ${place} for cockroach, termite, bed bug & rodents. ${mode} via ${branchShort}: ${branchPhone}, open 24/7.`;
-  if (c2.length >= 120 && c2.length <= 160) return c2;
+  if (c2.length >= 120 && htmlLen(c2) <= 160) return c2;
   const c3 = `Trusted pest control in ${place} (${firstLandmark}). Odorless gel, termite & bed bug care. Call ${branchPhone} (24/7).`;
-  if (c3.length >= 120 && c3.length <= 160) return c3;
+  if (c3.length >= 120 && htmlLen(c3) <= 160) return c3;
   const c4 = `Pest control in ${place} for cockroach, termite, bed bug & rat removal. Odorless gel & inspection quotes. Call ${branchPhone} (24/7).`;
-  if (c4.length >= 120 && c4.length <= 160) return c4;
+  if (c4.length >= 120 && htmlLen(c4) <= 160) return c4;
   const padded = `${c2} Call today for an upfront inspection quote.`;
-  return padded.slice(0, 160).replace(/\s+\S*$/, '.');
+  return padded.slice(0, 156).replace(/\s+\S*$/, '.');
 }
 
 function getRegionalToneNote(zone: MicroLocalityDef['regionZone'], parentCity: string): string {

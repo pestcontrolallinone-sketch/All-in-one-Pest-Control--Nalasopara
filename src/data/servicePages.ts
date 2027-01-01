@@ -387,7 +387,7 @@ const REMAINING_SERVICE_INPUTS: ServiceTemplateInput[] = [
     url: '/general-pest-control/',
     seoTitle: 'General Pest Control | Complete Home Hygiene Package',
     metaDescription:
-      'Combined general pest control covering cockroaches, ants, spiders, and silverfish for 1 RK, 1 BHK, 2 BHK & 3 BHK homes in Vasai, Nalasopara, Virar & Naigaon.',
+      'General pest control for cockroaches, ants, spiders and silverfish in 1RK, 1BHK, 2BHK and 3BHK flats across Vasai, Nalasopara, Virar and Naigaon.',
     primaryKeyword: 'general pest control service Vasai Virar',
     secondaryKeywords: ['1 BHK 2 BHK home pest control package', 'quarterly home pest control Nalasopara'],
     longTailKeywords: ['complete flat pest control before shifting into new home'],
@@ -730,7 +730,7 @@ const REMAINING_SERVICE_INPUTS: ServiceTemplateInput[] = [
     url: '/office-shop-pest-control/',
     seoTitle: 'Office & Shop Pest Control | Workplaces & Retail Stores',
     metaDescription:
-      'Low-disruption pest control for corporate offices, retail shops, medical clinics, coaching classes & salons in Nalasopara, Vasai, Virar, Naigaon & Mumbai.',
+      'Low-disruption pest control for offices, shops, clinics, coaching classes and salons in Nalasopara, Vasai, Virar, Naigaon and Mumbai. Call 24/7.',
     primaryKeyword: 'office and shop pest control Vasai Virar',
     secondaryKeywords: [
       'retail shop rat cockroach control Nalasopara',
@@ -790,7 +790,7 @@ const REMAINING_SERVICE_INPUTS: ServiceTemplateInput[] = [
     url: '/apartment-society-pest-control/',
     seoTitle: 'Housing Society Pest Control | Vasai-Virar & Mumbai',
     metaDescription:
-      'Coordinated pest control for co-operative housing societies and residential complexes: staircases, meter rooms, drain chambers, gardens, parking & member flats.',
+      'Housing society pest control for staircases, meter rooms, drain chambers, gardens, parking and member flats across Vasai-Virar, Thane and Mumbai.',
     primaryKeyword: 'housing society pest control Vasai Virar',
     secondaryKeywords: [
       'apartment building common area pest control',
@@ -1069,7 +1069,7 @@ const REMAINING_SERVICE_INPUTS: ServiceTemplateInput[] = [
     url: '/sanitation-service/',
     seoTitle: 'Sanitation Service | Commercial & Home Disinfection Mumbai',
     metaDescription:
-      'Thorough home, clinic, office & kitchen sanitation service in Nalasopara, Vasai-Virar, Thane & Mumbai using measured ULV fogging and surface disinfection.',
+      'Home, clinic, office and kitchen sanitation in Nalasopara, Vasai-Virar, Thane and Mumbai using measured ULV fogging and surface disinfection.',
     primaryKeyword: 'sanitation service Nalasopara Vasai Virar Mumbai',
     secondaryKeywords: [
       'home disinfection and sanitization service Vasai Virar',

@@ -214,7 +214,7 @@ export const MAIN_PAGES: PageRecord[] = [
     url: '/branches/',
     seoTitle: 'Our 4 Branches | Nalasopara, Vasai, Virar & Naigaon',
     metaDescription:
-      'Verified branch addresses for All In One Pest Control: Nalasopara (+91 7250384494), Vasai (+91 85418 12412), Virar (+91 9031384494) & Naigaon (+91 9650816145).',
+      'Verified branches of All In One Pest Control: Nalasopara (7250384494), Vasai (85418 12412), Virar (9031384494) & Naigaon (9650816145). Open 24/7.',
     primaryKeyword: 'All In One Pest Control branches',
     secondaryKeywords: [
       'pest control Nalasopara branch address',
@@ -387,7 +387,7 @@ export const MAIN_PAGES: PageRecord[] = [
     url: '/service-areas/',
     seoTitle: 'Service Areas | Mumbai, Vasai-Virar, Thane & Maharashtra',
     metaDescription:
-      'Check live pest control service coverage across Nalasopara, Vasai, Virar, Naigaon, Palghar, Mira-Bhayandar, Thane & Mumbai suburbs with honest dispatch times.',
+      'Check live pest control coverage across Nalasopara, Vasai, Virar, Naigaon, Palghar, Mira-Bhayandar, Thane and Mumbai with honest dispatch times.',
     primaryKeyword: 'pest control service areas Vasai Virar Mumbai',
     secondaryKeywords: [
       'pest control coverage Palghar Thane',

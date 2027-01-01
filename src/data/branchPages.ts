@@ -9,7 +9,7 @@ export const BRANCH_PAGES: PageRecord[] = [
     url: '/branches/nalasopara/',
     seoTitle: 'Nalasopara Branch | All In One Pest Control (+91 7250384494)',
     metaDescription:
-      'Visit or call All In One Pest Control Nalasopara Branch at Yashvant Viva Township, Alkapuri Road. Call +91 7250384494 for cockroach, termite & bed bug control.',
+      'Visit All In One Pest Control Nalasopara HQ at Yashvant Viva Township, Alkapuri Road. Call +91 7250384494 for cockroach, termite and bed bug care.',
     primaryKeyword: 'All In One Pest Control Nalasopara branch',
     secondaryKeywords: [
       'pest control Yashvant Viva Township Nalasopara East',

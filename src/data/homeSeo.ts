@@ -205,6 +205,20 @@ export function buildHomeSeoPayload(): ResolvedSeoPayload {
         value: BUSINESS.pestControlLicense,
       },
     ],
+    hasCredential: [
+      {
+        '@type': 'EducationalOccupationalCredential',
+        credentialCategory: 'Government Pest Control License',
+        name: `Pest Control License No ${BUSINESS.pestControlLicense}`,
+        identifier: BUSINESS.pestControlLicense,
+      },
+      {
+        '@type': 'EducationalOccupationalCredential',
+        credentialCategory: 'MSME Udyam Registration',
+        name: `Udyam MSME Registration ${BUSINESS.udyamRegistration}`,
+        identifier: BUSINESS.udyamRegistration,
+      },
+    ],
     founder: {
       '@type': 'Person',
       name: BUSINESS.ownerName,

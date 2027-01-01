@@ -82,6 +82,118 @@ export const SERVICE_TABLE_FALLBACKS: Record<string, ComparisonTableData> = {
       ['Woodwork & Wardrobe Care', 'Targeted oil/water-based wood preservative', 'Localized room airing (2–3 hrs)', 'Shields ply & door frames'],
     ],
   },
+  '/about-us/': {
+    caption: 'All In One Pest Control — Verified Company Credentials & Facts',
+    headers: ['Detail', 'Verified Record'],
+    rows: [
+      ['Business Name', 'All In One Pest Control'],
+      ['Founded / Sole Owner', '2019 · Mr. Vivek Kumar Jha'],
+      ['Pest Control License No', 'LAID35010645'],
+      ['MSME Udyam Registration', 'UDYAM-MH-17-0196761'],
+      ['Physical Branches (Open 24/7)', 'Nalasopara, Vasai, Virar & Naigaon'],
+      ['Core Service Coverage', 'Vasai-Virar, Palghar, Mira-Bhayandar, Thane, Mumbai & Maharashtra'],
+    ],
+  },
+  '/owner-vivek-kumar-jha/': {
+    caption: 'Founder Profile — Mr. Vivek Kumar Jha (All In One Pest Control)',
+    headers: ['Attribute', 'Verified Fact'],
+    rows: [
+      ['Role', 'Founder & Sole Proprietor (Est. 2019)'],
+      ['Education', 'Patliputra University, Patna, Bihar'],
+      ['Licensed Operations', 'Pest Control License No: LAID35010645 · UDYAM-MH-17-0196761'],
+      ['Primary Branches Overseen', 'Nalasopara HQ, Vasai West, Virar East & Naigaon East'],
+      ['Quality Standard', 'Inspection-first IPM, transparent written quote & permanent team'],
+    ],
+  },
+  '/pest-control-services/': {
+    caption: 'Quick Guide to Pest Control, Bird Control & Sanitation Services',
+    headers: ['Category', 'Key Treatments', 'Ideal Property'],
+    rows: [
+      ['Household Pests', 'Cockroach gel, bed bugs, ants, lizards, spiders, flies', '1RK–4BHK flats, bungalows & chawls'],
+      ['Structural & Vector Care', 'Termite drill-fill-seal, rodent proofing, mosquito fogging', 'Occupied homes, new flats & societies'],
+      ['Bird & Hygiene Services', 'Balcony pigeon netting, ledge spikes & ULV sanitation', 'Towers, clinics, offices & kitchens'],
+      ['Commercial & AMC Plans', 'Monthly/quarterly IPM with audit-ready service sheets', 'Restaurants, hotels, offices, godowns'],
+    ],
+  },
+  '/service-areas/': {
+    caption: 'Regional Pest Control Dispatch Zones & Branch Desks',
+    headers: ['Zone', 'Primary Branch Desk', 'Direct Phone', 'Typical Scheduling'],
+    rows: [
+      ['Nalasopara East & West', 'Yashvant Viva Township, Nalasopara East', '+91 7250384494', 'Same-day local dispatch'],
+      ['Vasai East & West', 'Navghar-Manikpur, Vasai West', '+91 85418 12412', 'Same-day local dispatch'],
+      ['Virar East & West', 'Sahakar Nagar, Virar East', '+91 9031384494', 'Same-day local dispatch'],
+      ['Naigaon East & West', 'Rashmi Star City, Naigaon East', '+91 9650816145', 'Same-day local dispatch'],
+      ['Mumbai, Thane, Palghar & Beyond', 'Coordinated via Nalasopara HQ', '+91 7250384494', 'Scheduled slot (Mon–Sun 24/7)'],
+    ],
+  },
+  '/contact-us/': {
+    caption: 'Direct Branch Contacts & 24/7 Booking Directory',
+    headers: ['Branch', 'Phone', 'Hours', 'Primary Coverage'],
+    rows: [
+      ['Nalasopara HQ', '+91 7250384494', 'Open 24/7 (Mon–Sun)', 'Nalasopara, Mira-Bhayandar, Thane & Mumbai'],
+      ['Vasai Branch', '+91 85418 12412', 'Open 24/7 (Mon–Sun)', 'Vasai East, Vasai West, Evershine & Manikpur'],
+      ['Virar Branch', '+91 9031384494', 'Open 24/7 (Mon–Sun)', 'Virar East, Virar West, Global City & Bolinj'],
+      ['Naigaon Branch', '+91 9650816145', 'Open 24/7 (Mon–Sun)', 'Naigaon East, Sunteck, Juchandra & West'],
+    ],
+  },
+  '/our-process/': {
+    caption: '4-Step Inspection-Led Pest Control Workflow',
+    headers: ['Step', 'Action Performed', 'Customer Benefit'],
+    rows: [
+      ['1. Phone Triage', 'Confirm pest type, flat/shop size & preferred slot', 'Accurate visit prep before arrival'],
+      ['2. On-Site Inspection', 'Check hinges, drains, skirtings, wood & entry gaps', 'Targets hidden breeding nests'],
+      ['3. Clear Quote & Method', 'Share exact treatment plan & price upfront', 'Zero surprise billing'],
+      ['4. Treatment & Guidance', 'Apply measured gel/barrier/proofing + airing tips', 'Safer re-entry & longer relief'],
+    ],
+  },
+  '/safety-guidelines/': {
+    caption: 'Treatment Preparation & Re-Entry Safety Quick Reference',
+    headers: ['Treatment Type', 'Pre-Visit Prep', 'Typical Re-Entry'],
+    rows: [
+      ['Cockroach Gel Baiting', 'Wipe open grease; no utensil emptying needed', 'Immediate normal use'],
+      ['Termite Drill-Fill-Seal', 'Shift light items off wall skirting', '2–3 hours light airing'],
+      ['Bed Bug Two-Stage Care', 'Wash linens hot; cover food & aquariums', '3–4 hours ventilation'],
+      ['Rodent Proofing & Traps', 'Flag behind-fridge & ceiling gap sightings', 'Immediate (tamper-safe placement)'],
+    ],
+  },
+  '/reviews/': {
+    caption: 'Where to Read Verified Customer Feedback',
+    headers: ['Platform', 'Listing Scope', 'Verification'],
+    rows: [
+      ['Google Business Profile', 'Nalasopara, Vasai, Virar & Naigaon visits', 'Real customer-posted reviews'],
+      ['Justdial & IndiaMART', 'Residential & commercial service inquiries', 'Public verified business listings'],
+      ['Direct On-Site Quotes', 'Written scope before treatment begins', 'Transparent post-visit follow-up'],
+    ],
+  },
+  '/faqs/': {
+    caption: 'Quick Answers — Pest Control Booking, Safety & Licensing',
+    headers: ['Common Question', 'Direct Answer'],
+    rows: [
+      ['Are you open on Sundays & nights?', 'Yes — all 4 branches accept bookings 24/7 (Mon–Sun).'],
+      ['Do I have to empty my kitchen for gel?', 'No — odorless cockroach gel dots go safely inside hinges.'],
+      ['Are you licensed & MSME registered?', 'Yes — License No LAID35010645 · UDYAM-MH-17-0196761.'],
+      ['How is pricing decided?', 'Based on pest type, BHK/area size & severity after inspection.'],
+    ],
+  },
+  '/blog/': {
+    caption: 'Featured Pest Prevention, Cost & Seasonal Home Guides',
+    headers: ['Guide Category', 'What You Will Learn'],
+    rows: [
+      ['New Year 2027 Guide', 'Heartfelt wishes, shareable quotes & 12-month pest-free home plan'],
+      ['Kitchen & Flat Care', 'Cockroach gel vs spray, ants, lizards, spiders & move-in prep'],
+      ['Structural & Vector Care', 'Early termite warning signs, two-visit bed bug plan & monsoon mosquitoes'],
+      ['Costs & Commercial AMC', 'Pricing factors for Mumbai/Vasai-Virar & restaurant/office checklists'],
+    ],
+  },
+  '/gallery/': {
+    caption: 'Verified Field Work Gallery Categories',
+    headers: ['Work Category', 'Location Focus', 'Method Shown'],
+    rows: [
+      ['Kitchen & Flat IPM', 'Nalasopara, Vasai & Virar homes', 'Precision gel baiting & crevice care'],
+      ['Termite & Woodwork', 'Residential towers & interiors', 'Clean skirting drill-fill-seal'],
+      ['Commercial & Perimeter', 'Offices, restaurants & societies', 'Branded uniform technician service'],
+    ],
+  },
 };
 
 export const SERVICE_HOWTO_FALLBACKS: Record<string, HowToStepItem[]> = {

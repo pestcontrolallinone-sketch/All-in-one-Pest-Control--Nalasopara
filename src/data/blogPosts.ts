@@ -10,7 +10,7 @@ export const BLOG_POSTS: BlogPostRecord[] = [
     relatedPageUrl: '/annual-maintenance-contract/',
     seoTitle: 'Happy New Year 2027 Wishes, Quotes & Healthy Home Guide',
     metaDescription:
-      'Heartfelt Happy New Year 2027 wishes, messages & quotes from All In One Pest Control—plus a 12-month healthy, pest-free home checklist for Mumbai & Vasai-Virar.',
+      'Happy New Year 2027 wishes, messages and quotes from All In One Pest Control, plus a 12-month healthy, pest-free home checklist for Mumbai & Vasai-Virar.',
     h1: 'Happy New Year 2027 Wishes, Quotes & Healthy Pest-Free Home Guide',
     publishedDate: 'December 31, 2026',
     readTime: '7 min read',
@@ -1022,7 +1022,7 @@ export const BLOG_POSTS: BlogPostRecord[] = [
     relatedPageUrl: '/annual-maintenance-contract/',
     seoTitle: 'Seasonal Pest Calendar for Maharashtra Homes & Societies',
     metaDescription:
-      'Plan summer ant care, pre-monsoon termite & mosquito checks, post-monsoon kitchen gel & winter rodent proofing across Mumbai, Thane, Pune & Vasai-Virar.',
+      'Plan summer ant care, monsoon termite and mosquito checks, kitchen gel and winter rodent proofing across Mumbai, Thane, Pune and Vasai-Virar.',
     h1: 'All-Season Pest Prevention Calendar for Maharashtra Homes & Housing Societies',
     publishedDate: 'December 2026',
     readTime: '6 min read',

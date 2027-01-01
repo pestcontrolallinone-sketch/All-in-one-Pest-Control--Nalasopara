@@ -238,7 +238,7 @@ const LOCATION_SEEDS: LocationSeed[] = [
     imageKey: 'locVirarWest',
     customSeoTitle: 'Pest Control Virar | Home, Society & Hotel AMC',
     customMetaDescription:
-      'Residential & commercial pest control in Virar East & West for flats, societies & hotels. Branch: Sahakar Nagar (+91 9031384494), Global City & Bolinj.',
+      'Pest control in Virar East and West for flats, societies and hotels. Verified branch: Sahakar Nagar (+91 9031384494), Global City and Bolinj.',
     customH1: 'Residential & Commercial Pest Control Services in Virar',
     extraImages: buildCityWorkGallery('virar', 'Virar', false, 2, 'locVirarWest'),
     extraInternalLinks: [
@@ -2093,7 +2093,7 @@ export const LOCATION_PAGES: PageRecord[] = LOCATION_SEEDS.map((loc, idx) => {
     isCore ? 'Same-day local service' : 'Scheduled visits'
   } via ${branch.shortName}: ${branch.phone} (24/7).`;
   const compactCityDesc =
-    baseCityDesc.length <= 160
+    baseCityDesc.replace(/&/g, '&amp;').length <= 160
       ? baseCityDesc
       : `Pest control in ${shortArea} for ${pestListText}${pestTail}. ${
           isCore ? 'Same-day service' : 'Scheduled visits'

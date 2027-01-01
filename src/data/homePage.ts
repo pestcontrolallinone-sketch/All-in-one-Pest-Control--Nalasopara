@@ -8,7 +8,7 @@ export const HOME_PAGE_RECORD: PageRecord = {
   url: '/',
   seoTitle: 'All In One Pest Control ! Nalasopara, Vasai-Virar & Mumbai',
   metaDescription:
-    'Trusted pest control service near Laxmi Niwas, Nalasopara East, Vasai-Virar & all over Maharashtra. Bird control, sanitation & IPM for homes & offices.',
+    'Trusted pest control near Laxmi Niwas, Nalasopara East, Vasai-Virar and Maharashtra. Bird control, sanitation and IPM for homes and offices.',
   primaryKeyword: 'Pest Control Service Nalasopara Vasai-Virar Maharashtra',
   secondaryKeywords: [
     'Pest Control',

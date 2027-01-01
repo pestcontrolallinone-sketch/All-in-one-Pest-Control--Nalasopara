@@ -349,6 +349,20 @@ export function buildPageJsonLd(page: PageRecord): Record<string, unknown> {
         value: BUSINESS.pestControlLicense,
       },
     ],
+    hasCredential: [
+      {
+        '@type': 'EducationalOccupationalCredential',
+        credentialCategory: 'Government Pest Control License',
+        name: `Pest Control License No ${BUSINESS.pestControlLicense}`,
+        identifier: BUSINESS.pestControlLicense,
+      },
+      {
+        '@type': 'EducationalOccupationalCredential',
+        credentialCategory: 'MSME Udyam Registration',
+        name: `Udyam MSME Registration ${BUSINESS.udyamRegistration}`,
+        identifier: BUSINESS.udyamRegistration,
+      },
+    ],
     founder: {
       '@type': 'Person',
       name: BUSINESS.ownerName,
@@ -753,6 +767,18 @@ export function buildBlogJsonLd(post: BlogPostRecord): Record<string, unknown> {
         telephone: branch.phone,
         email: BUSINESS.email,
         priceRange: '₹₹',
+        identifier: [
+          {
+            '@type': 'PropertyValue',
+            name: 'Pest Control License No',
+            value: BUSINESS.pestControlLicense,
+          },
+          {
+            '@type': 'PropertyValue',
+            name: 'Udyam Registration Number (MSME)',
+            value: BUSINESS.udyamRegistration,
+          },
+        ],
         hasMap: branch.googleMapsUrl,
         geo: {
           '@type': 'GeoCoordinates',
@@ -871,10 +897,26 @@ export function resolveSeoForPath(rawPath: string): ResolvedSeoPayload {
   const defaultGeo = BRANCH_GEO.nalasopara;
 
   if (currentPath === '/sitemap/') {
+    const sitemapFaqs = [
+      {
+        question: 'How many pages are listed in the All In One Pest Control directory?',
+        answer:
+          'This HTML sitemap links to all 215 canonical pages across 4 verified physical branches, 36 pest control, bird control and sanitation services, 32 Mumbai and Maharashtra city hubs, neighborhood pages, 11 hygiene guides, and company policies.',
+      },
+      {
+        question: 'Which verified branches serve Nalasopara, Vasai, Virar and Naigaon?',
+        answer:
+          'All In One Pest Control operates 4 physical branches open 24/7 (Mon–Sun): Nalasopara (+91 7250384494), Vasai (+91 85418 12412), Virar (+91 9031384494), and Naigaon (+91 9650816145).',
+      },
+      {
+        question: 'Is All In One Pest Control licensed and MSME registered?',
+        answer: `Yes. All In One Pest Control holds Pest Control License No ${BUSINESS.pestControlLicense} and MSME Udyam Registration ${BUSINESS.udyamRegistration}, founded in ${BUSINESS.establishedYear} by ${BUSINESS.ownerName}.`,
+      },
+    ];
     return {
       title: 'HTML Sitemap & Directory | All In One Pest Control',
       description:
-        'Browse all verified branches, 36 pest control, bird control & sanitation treatments, Mumbai & Maharashtra city service areas, hygiene guides, and policies.',
+        'Browse 4 verified branches, 36 pest control, bird net and sanitation services, Mumbai and Maharashtra service areas, hygiene guides and policies.',
       canonical: '/sitemap/',
       ogType: 'website',
       ogImageUrl: defaultImg,
@@ -889,7 +931,7 @@ export function resolveSeoForPath(rawPath: string): ResolvedSeoPayload {
             '@type': 'CollectionPage',
             name: 'HTML Sitemap – All In One Pest Control',
             description:
-              'Complete directory of verified physical branches, 36 pest control, bird control & sanitation treatments, city service areas, hygiene guides, and policies.',
+              'Complete directory of 4 verified physical branches, 36 pest control, bird control and sanitation treatments, city service areas, hygiene guides and policies.',
             datePublished: getPageDates('/sitemap/').datePublished,
             dateModified: getPageDates('/sitemap/').dateModified,
             inLanguage: 'en-IN',
@@ -897,8 +939,24 @@ export function resolveSeoForPath(rawPath: string): ResolvedSeoPayload {
             url: `${BUSINESS.domain}/sitemap/`,
             speakable: {
               '@type': 'SpeakableSpecification',
-              cssSelector: ['h1', '[data-aio-summary="true"]'],
+              cssSelector: ['h1', '[data-aio-summary="true"]', '[data-aio-table="true"]', '[data-aio-faq="true"]'],
             },
+          },
+          {
+            '@type': 'Table',
+            name: 'All In One Pest Control Site Directory Summary',
+            about: 'Counts of verified branches, service pages, city hubs, localities and guides.',
+            dateModified: getPageDates('/sitemap/').dateModified,
+            inLanguage: 'en-IN',
+            isPartOf: { '@id': `${BUSINESS.domain}/sitemap/` },
+          },
+          {
+            '@type': 'FAQPage',
+            mainEntity: sitemapFaqs.map((f) => ({
+              '@type': 'Question',
+              name: f.question,
+              acceptedAnswer: { '@type': 'Answer', text: f.answer },
+            })),
           },
           {
             '@type': 'BreadcrumbList',

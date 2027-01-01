@@ -44,6 +44,7 @@ const FOOTER_COMPANY_LINKS = [
   { label: 'Customer Reviews', url: '/reviews/' },
   { label: 'Privacy Policy', url: '/privacy-policy/' },
   { label: 'Terms & Conditions', url: '/terms-and-conditions/' },
+  { label: 'HTML Sitemap', url: '/sitemap/' },
   { label: 'Contact Us', url: '/contact-us/' },
 ];
 

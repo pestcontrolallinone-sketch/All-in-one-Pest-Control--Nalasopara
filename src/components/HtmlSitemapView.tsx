@@ -215,6 +215,85 @@ export default function HtmlSitemapView({ onNavigate }: HtmlSitemapViewProps) {
             ))}
           </div>
         </section>
+
+        <section className="rounded-xl border border-slate-200 bg-white p-6 space-y-4 lg:col-span-2">
+          <h2 className="font-display text-xl font-bold text-slate-900">
+            Site Directory Quick Summary
+          </h2>
+          <div className="overflow-x-auto">
+            <table data-aio-table="true" className="w-full min-w-[480px] border-collapse text-left text-sm">
+              <thead>
+                <tr className="bg-slate-950 text-white">
+                  <th className="px-4 py-2.5 font-semibold">Section</th>
+                  <th className="px-4 py-2.5 font-semibold">Pages</th>
+                  <th className="px-4 py-2.5 font-semibold">Highlights</th>
+                </tr>
+              </thead>
+              <tbody className="divide-y divide-slate-200 text-slate-700">
+                <tr>
+                  <td className="px-4 py-2.5 font-semibold text-slate-900">Verified Branches</td>
+                  <td className="px-4 py-2.5 tabular-nums">{BRANCH_PAGES.length}</td>
+                  <td className="px-4 py-2.5">Nalasopara, Vasai, Virar &amp; Naigaon (Open 24/7)</td>
+                </tr>
+                <tr>
+                  <td className="px-4 py-2.5 font-semibold text-slate-900">Pest, Bird &amp; Sanitation Services</td>
+                  <td className="px-4 py-2.5 tabular-nums">{SERVICE_PAGES.length}</td>
+                  <td className="px-4 py-2.5">Residential, commercial, society &amp; industrial IPM</td>
+                </tr>
+                <tr>
+                  <td className="px-4 py-2.5 font-semibold text-slate-900">Cities &amp; Regional Hubs</td>
+                  <td className="px-4 py-2.5 tabular-nums">{LOCATION_PAGES.length}</td>
+                  <td className="px-4 py-2.5">Vasai-Virar, Palghar, Thane, Mumbai &amp; Maharashtra</td>
+                </tr>
+                <tr>
+                  <td className="px-4 py-2.5 font-semibold text-slate-900">Neighborhood Landing Pages</td>
+                  <td className="px-4 py-2.5 tabular-nums">{LOCALITY_PAGES.length}</td>
+                  <td className="px-4 py-2.5">Local dispatch details &amp; tailored area guides</td>
+                </tr>
+                <tr>
+                  <td className="px-4 py-2.5 font-semibold text-slate-900">Hygiene &amp; Prevention Guides</td>
+                  <td className="px-4 py-2.5 tabular-nums">{BLOG_POSTS.length}</td>
+                  <td className="px-4 py-2.5">Seasonal checklists, cost guides &amp; New Year 2027 wishes</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <section
+          data-aio-faq="true"
+          className="rounded-xl border border-slate-200 bg-white p-6 space-y-4 lg:col-span-2"
+        >
+          <h2 className="font-display text-xl font-bold text-slate-900">
+            Directory FAQs
+          </h2>
+          <div className="divide-y divide-slate-200 text-sm">
+            <div className="py-3 first:pt-0">
+              <h3 className="font-semibold text-slate-900">
+                How many pages are listed in the All In One Pest Control directory?
+              </h3>
+              <p className="mt-1 text-slate-600">
+                This HTML sitemap links to all {totalUrls} canonical pages across 4 verified physical branches, 36 pest control, bird control and sanitation services, 32 Mumbai and Maharashtra city hubs, neighborhood pages, {BLOG_POSTS.length} hygiene guides, and company policies.
+              </p>
+            </div>
+            <div className="py-3">
+              <h3 className="font-semibold text-slate-900">
+                Which verified branches serve Nalasopara, Vasai, Virar and Naigaon?
+              </h3>
+              <p className="mt-1 text-slate-600">
+                All In One Pest Control operates 4 physical branches open 24/7 (Mon–Sun): Nalasopara (+91 7250384494), Vasai (+91 85418 12412), Virar (+91 9031384494), and Naigaon (+91 9650816145).
+              </p>
+            </div>
+            <div className="py-3 last:pb-0">
+              <h3 className="font-semibold text-slate-900">
+                Is All In One Pest Control licensed and MSME registered?
+              </h3>
+              <p className="mt-1 text-slate-600">
+                Yes. All In One Pest Control holds Pest Control License No {BUSINESS.pestControlLicense} and MSME Udyam Registration {BUSINESS.udyamRegistration}, founded in {BUSINESS.establishedYear} by {BUSINESS.ownerName}.
+              </p>
+            </div>
+          </div>
+        </section>
       </div>
     </div>
   );

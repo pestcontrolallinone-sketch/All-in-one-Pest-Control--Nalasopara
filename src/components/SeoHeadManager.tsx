@@ -59,7 +59,27 @@ export default function SeoHeadManager({
     upsertMeta('name', 'ICBM', geoPosition.replace(';', ', '));
     upsertMeta('property', 'og:type', ogType);
     upsertMeta('property', 'og:locale', 'en_IN');
-    upsertMeta('property', 'article:modified_time', '2026-12-27T00:00:00+05:30');
+
+    const graphNodes = Array.isArray((jsonLd as { '@graph'?: unknown[] })?.['@graph'])
+      ? ((jsonLd as { '@graph': Record<string, unknown>[] })['@graph'])
+      : [];
+    const modNode = graphNodes.find((n) => typeof n?.dateModified === 'string');
+    const pubNode = graphNodes.find((n) => typeof n?.datePublished === 'string');
+    const blogNode = graphNodes.find((n) => n?.['@type'] === 'BlogPosting');
+    if (typeof modNode?.dateModified === 'string') {
+      const modIso = `${modNode.dateModified}T00:00:00+05:30`;
+      upsertMeta('property', 'article:modified_time', modIso);
+      upsertMeta('property', 'og:updated_time', modIso);
+    }
+    if (ogType === 'article' && typeof pubNode?.datePublished === 'string') {
+      upsertMeta('property', 'article:published_time', `${pubNode.datePublished}T00:00:00+05:30`);
+      const authorObj = blogNode?.author as { name?: string } | undefined;
+      upsertMeta('property', 'article:author', authorObj?.name || 'Mr. Vivek Kumar Jha');
+      if (typeof blogNode?.articleSection === 'string' && blogNode.articleSection.trim()) {
+        upsertMeta('property', 'article:section', blogNode.articleSection.trim());
+      }
+    }
+
     upsertMeta('property', 'og:title', seoTitle);
     upsertMeta('property', 'og:description', metaDescription);
     upsertMeta('property', 'og:url', fullCanonical);

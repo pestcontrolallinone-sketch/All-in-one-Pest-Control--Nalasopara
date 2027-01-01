@@ -186,6 +186,8 @@ function buildRenderedHtml(
   );
   const graphList = Array.isArray(seo.jsonLd?.['@graph']) ? seo.jsonLd['@graph'] : [];
   const modNode = graphList.find((n: any) => typeof n?.dateModified === 'string');
+  const pubNode = graphList.find((n: any) => typeof n?.datePublished === 'string');
+  const blogNode = graphList.find((n: any) => n?.['@type'] === 'BlogPosting');
   if (modNode?.dateModified) {
     const modIso = `${modNode.dateModified}T00:00:00+05:30`;
     pageHtml = replaceOrInsertHeadTag(
@@ -198,6 +200,27 @@ function buildRenderedHtml(
       /<meta\s+property="og:updated_time"[\s\S]*?\/>/i,
       `<meta property="og:updated_time" content="${escapeAttr(modIso)}" />`
     );
+  }
+  if (seo.ogType === 'article' && pubNode?.datePublished) {
+    const pubIso = `${pubNode.datePublished}T00:00:00+05:30`;
+    pageHtml = replaceOrInsertHeadTag(
+      pageHtml,
+      /<meta\s+property="article:published_time"[\s\S]*?\/>/i,
+      `<meta property="article:published_time" content="${escapeAttr(pubIso)}" />`
+    );
+    const authorName = typeof blogNode?.author?.name === 'string' ? blogNode.author.name : 'Mr. Vivek Kumar Jha';
+    pageHtml = replaceOrInsertHeadTag(
+      pageHtml,
+      /<meta\s+property="article:author"[\s\S]*?\/>/i,
+      `<meta property="article:author" content="${escapeAttr(authorName)}" />`
+    );
+    if (typeof blogNode?.articleSection === 'string' && blogNode.articleSection.trim()) {
+      pageHtml = replaceOrInsertHeadTag(
+        pageHtml,
+        /<meta\s+property="article:section"[\s\S]*?\/>/i,
+        `<meta property="article:section" content="${escapeAttr(blogNode.articleSection.trim())}" />`
+      );
+    }
   }
   pageHtml = replaceOrInsertHeadTag(
     pageHtml,
@@ -226,8 +249,9 @@ function buildRenderedHtml(
   const isDefaultShareOg = socialOgUrl.endsWith('/og-share.jpg');
   const isPngOg = socialOgUrl.endsWith('.png');
   const isNalasoparaJpeg = socialOgUrl.includes('All_in_one_pestv_control__Interial_Images_Nalasopara');
-  const ogWidth = isDefaultShareOg ? '1200' : isNalasoparaJpeg ? '1079' : '1200';
-  const ogHeight = isDefaultShareOg ? '630' : isNalasoparaJpeg ? '794' : '900';
+  const isNewYear2027Hero = socialOgUrl.includes('happy-new-year-2027-wishes-all-in-one-pest-control');
+  const ogWidth = isDefaultShareOg ? '1200' : isNewYear2027Hero ? '1376' : isNalasoparaJpeg ? '1079' : '1200';
+  const ogHeight = isDefaultShareOg ? '630' : isNewYear2027Hero ? '768' : isNalasoparaJpeg ? '794' : '900';
 
   pageHtml = replaceOrInsertHeadTag(
     pageHtml,
