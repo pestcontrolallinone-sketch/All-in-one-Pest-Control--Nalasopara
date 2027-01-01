@@ -210,7 +210,8 @@ function buildCollectionListForUrl(url: string): Record<string, unknown> | null 
 
 export function buildPageJsonLd(page: PageRecord): Record<string, unknown> {
   const branch = BRANCHES[page.primaryBranchId];
-  const branchGeo = BRANCH_GEO[page.primaryBranchId];
+  const hqBranch = BRANCHES.nalasopara;
+  const hqGeo = BRANCH_GEO.nalasopara;
   const pageDates = getPageDates(page.url);
   const canonicalUrl = `${BUSINESS.domain}${page.url}`;
   const fallbackImage: ImageSeoSpec = {
@@ -226,6 +227,7 @@ export function buildPageJsonLd(page: PageRecord): Record<string, unknown> {
     page.url === '/' ||
     page.url === '/branches/' ||
     page.url === '/contact-us/' ||
+    page.url === '/about-us/' ||
     page.url === '/pest-control-services/';
 
   const faqSchema =
@@ -243,38 +245,85 @@ export function buildPageJsonLd(page: PageRecord): Record<string, unknown> {
         }
       : null;
 
+  const buildBranchEntity = (b: (typeof BRANCHES)[keyof typeof BRANCHES]) => {
+    const coords = BRANCH_GEO[b.id];
+    const e164Phone = `+${b.phoneDigits}`;
+    return {
+      '@type': ['LocalBusiness', 'HomeAndConstructionBusiness', 'ProfessionalService'],
+      '@id': `${BUSINESS.domain}/branches/${b.id}/#branch`,
+      name: `${BUSINESS.brandName} – ${b.name}`,
+      url: `${BUSINESS.domain}/branches/${b.id}/`,
+      telephone: e164Phone,
+      email: BUSINESS.email,
+      priceRange: '₹₹',
+      currenciesAccepted: 'INR',
+      paymentAccepted: 'Cash, UPI, Bank Transfer, Cheque',
+      hasMap: b.googleMapsUrl,
+      sameAs: [b.googleMapsUrl],
+      parentOrganization: { '@id': `${BUSINESS.domain}/#organization` },
+      identifier: [
+        {
+          '@type': 'PropertyValue',
+          name: 'Pest Control License No',
+          value: BUSINESS.pestControlLicense,
+        },
+        {
+          '@type': 'PropertyValue',
+          name: 'Udyam Registration Number (MSME)',
+          value: BUSINESS.udyamRegistration,
+        },
+      ],
+      hasCredential: [
+        {
+          '@type': 'EducationalOccupationalCredential',
+          credentialCategory: 'Government Pest Control License',
+          name: `Pest Control License No ${BUSINESS.pestControlLicense}`,
+          identifier: BUSINESS.pestControlLicense,
+        },
+        {
+          '@type': 'EducationalOccupationalCredential',
+          credentialCategory: 'MSME Udyam Registration',
+          name: `Udyam MSME Registration ${BUSINESS.udyamRegistration}`,
+          identifier: BUSINESS.udyamRegistration,
+        },
+      ],
+      contactPoint: {
+        '@type': 'ContactPoint',
+        telephone: e164Phone,
+        email: BUSINESS.email,
+        contactType: 'customer service',
+        areaServed: b.shortName,
+        availableLanguage: ['English', 'Hindi', 'Marathi'],
+      },
+      openingHours: 'Mo-Su 00:00-23:59',
+      openingHoursSpecification: {
+        '@type': 'OpeningHoursSpecification',
+        dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'],
+        opens: '00:00',
+        closes: '23:59',
+      },
+      areaServed: {
+        '@type': 'AdministrativeArea',
+        name: b.coverageSummary,
+      },
+      geo: {
+        '@type': 'GeoCoordinates',
+        latitude: coords.latitude,
+        longitude: coords.longitude,
+      },
+      address: {
+        '@type': 'PostalAddress',
+        streetAddress: b.address,
+        addressLocality: b.shortName,
+        addressRegion: 'Maharashtra',
+        postalCode: b.pincode,
+        addressCountry: 'IN',
+      },
+    };
+  };
+
   const allBranchSchemas = isRichDirectoryRoute
-    ? Object.values(BRANCHES).map((b) => {
-        const coords = BRANCH_GEO[b.id];
-        return {
-          '@type': ['LocalBusiness', 'HomeAndConstructionBusiness'],
-          '@id': `${BUSINESS.domain}/branches/${b.id}/#branch`,
-          name: `${BUSINESS.brandName} – ${b.name}`,
-          url: `${BUSINESS.domain}/branches/${b.id}/`,
-          telephone: b.phone,
-          email: BUSINESS.email,
-          priceRange: '₹₹',
-          hasMap: b.googleMapsUrl,
-          openingHours: 'Mo-Su 00:00-23:59',
-          areaServed: {
-            '@type': 'AdministrativeArea',
-            name: b.coverageSummary,
-          },
-          geo: {
-            '@type': 'GeoCoordinates',
-            latitude: coords.latitude,
-            longitude: coords.longitude,
-          },
-          address: {
-            '@type': 'PostalAddress',
-            streetAddress: b.address,
-            addressLocality: b.shortName,
-            addressRegion: 'Maharashtra',
-            postalCode: b.pincode,
-            addressCountry: 'IN',
-          },
-        };
-      })
+    ? Object.values(BRANCHES).map(buildBranchEntity)
     : undefined;
 
   const websiteSchema = {
@@ -369,17 +418,17 @@ export function buildPageJsonLd(page: PageRecord): Record<string, unknown> {
       url: `${BUSINESS.domain}/owner-vivek-kumar-jha/`,
       alumniOf: { '@type': 'CollegeOrUniversity', name: 'Patliputra University, Patna, Bihar' },
     },
-    telephone: branch.phone,
-    hasMap: branch.googleMapsUrl,
+    telephone: `+${hqBranch.phoneDigits}`,
+    hasMap: hqBranch.googleMapsUrl,
     geo: {
       '@type': 'GeoCoordinates',
-      latitude: branchGeo.latitude,
-      longitude: branchGeo.longitude,
+      latitude: hqGeo.latitude,
+      longitude: hqGeo.longitude,
     },
     contactPoint: isRichDirectoryRoute
       ? Object.values(BRANCHES).map((b) => ({
           '@type': 'ContactPoint',
-          telephone: b.phone,
+          telephone: `+${b.phoneDigits}`,
           email: BUSINESS.email,
           contactType: 'customer service',
           areaServed: b.shortName,
@@ -387,19 +436,20 @@ export function buildPageJsonLd(page: PageRecord): Record<string, unknown> {
         }))
       : {
           '@type': 'ContactPoint',
-          telephone: branch.phone,
+          telephone: `+${branch.phoneDigits}`,
           email: BUSINESS.email,
           contactType: 'customer service',
+          areaServed: branch.shortName,
           availableLanguage: ['English', 'Hindi', 'Marathi'],
         },
     ...(offerCatalog ? { hasOfferCatalog: offerCatalog } : {}),
     areaServed: { '@type': 'AdministrativeArea', name: 'Mumbai Metropolitan Region, Maharashtra' },
     address: {
       '@type': 'PostalAddress',
-      streetAddress: branch.address,
-      addressLocality: branch.shortName,
+      streetAddress: hqBranch.address,
+      addressLocality: hqBranch.shortName,
       addressRegion: 'Maharashtra',
-      postalCode: branch.pincode,
+      postalCode: hqBranch.pincode,
       addressCountry: 'IN',
     },
     openingHours: 'Mo-Su 00:00-23:59',
@@ -409,7 +459,7 @@ export function buildPageJsonLd(page: PageRecord): Record<string, unknown> {
       opens: '00:00',
       closes: '23:59',
     },
-    ...(allBranchSchemas ? { subOrganization: allBranchSchemas } : {}),
+    ...(allBranchSchemas ? { department: allBranchSchemas, subOrganization: allBranchSchemas } : {}),
     sameAs: SOCIAL_PROFILES.filter((s) => s.id !== 'whatsapp' && s.id !== 'google_reviews').map(
       (s) => s.url
     ),
@@ -529,12 +579,21 @@ export function buildPageJsonLd(page: PageRecord): Record<string, unknown> {
       ])
     ).join(', ');
 
+    if (page.primaryBranchId !== 'nalasopara') {
+      graph.push(buildBranchEntity(branch));
+    }
+
     graph.push({
       '@type': 'Service',
       name: page.h1,
       serviceType: page.primaryKeyword,
       description: page.metaDescription,
-      provider: { '@id': `${BUSINESS.domain}/#organization` },
+      provider: {
+        '@id':
+          page.primaryBranchId !== 'nalasopara'
+            ? `${BUSINESS.domain}/branches/${page.primaryBranchId}/#branch`
+            : `${BUSINESS.domain}/#organization`,
+      },
       areaServed: serviceAreaValue,
       offers: {
         '@type': 'Offer',
@@ -609,43 +668,9 @@ export function buildPageJsonLd(page: PageRecord): Record<string, unknown> {
       ? `${BUSINESS.domain}/branches/${page.primaryBranchId}/#branch`
       : `${BUSINESS.domain}/#organization`;
     if (isSingleBranchPage) {
-      const b = BRANCHES[page.primaryBranchId];
-      const coords = BRANCH_GEO[page.primaryBranchId];
       graph.push({
-        '@type': ['LocalBusiness', 'HomeAndConstructionBusiness', 'ProfessionalService'],
-        '@id': branchEntityId,
-        name: `${BUSINESS.brandName} – ${b.name}`,
-        url: canonicalUrl,
-        telephone: b.phone,
-        email: BUSINESS.email,
-        priceRange: '₹₹',
-        hasMap: b.googleMapsUrl,
-        parentOrganization: { '@id': `${BUSINESS.domain}/#organization` },
+        ...buildBranchEntity(BRANCHES[page.primaryBranchId]),
         image: primaryImageObject,
-        openingHours: 'Mo-Su 00:00-23:59',
-        openingHoursSpecification: {
-          '@type': 'OpeningHoursSpecification',
-          dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'],
-          opens: '00:00',
-          closes: '23:59',
-        },
-        areaServed: {
-          '@type': 'AdministrativeArea',
-          name: b.coverageSummary,
-        },
-        geo: {
-          '@type': 'GeoCoordinates',
-          latitude: coords.latitude,
-          longitude: coords.longitude,
-        },
-        address: {
-          '@type': 'PostalAddress',
-          streetAddress: b.address,
-          addressLocality: b.shortName,
-          addressRegion: 'Maharashtra',
-          postalCode: b.pincode,
-          addressCountry: 'IN',
-        },
       });
     }
     graph.push({
@@ -754,17 +779,17 @@ export function buildBlogJsonLd(post: BlogPostRecord): Record<string, unknown> {
     buildImageObject(post.image, true),
     ...(post.galleryImages || []).map((img) => buildImageObject(img, false)),
   ];
-  const branch = BRANCHES[post.primaryBranchId];
-  const branchGeo = BRANCH_GEO[post.primaryBranchId];
+  const hqBranch = BRANCHES.nalasopara;
+  const hqGeo = BRANCH_GEO.nalasopara;
   return {
     '@context': 'https://schema.org',
     '@graph': [
       {
-        '@type': ['LocalBusiness', 'HomeAndConstructionBusiness'],
+        '@type': ['Organization', 'LocalBusiness', 'HomeAndConstructionBusiness'],
         '@id': `${BUSINESS.domain}/#organization`,
         name: BUSINESS.brandName,
         url: `${BUSINESS.domain}/`,
-        telephone: branch.phone,
+        telephone: `+${hqBranch.phoneDigits}`,
         email: BUSINESS.email,
         priceRange: '₹₹',
         identifier: [
@@ -779,18 +804,19 @@ export function buildBlogJsonLd(post: BlogPostRecord): Record<string, unknown> {
             value: BUSINESS.udyamRegistration,
           },
         ],
-        hasMap: branch.googleMapsUrl,
+        hasMap: hqBranch.googleMapsUrl,
+        sameAs: [hqBranch.googleMapsUrl],
         geo: {
           '@type': 'GeoCoordinates',
-          latitude: branchGeo.latitude,
-          longitude: branchGeo.longitude,
+          latitude: hqGeo.latitude,
+          longitude: hqGeo.longitude,
         },
         address: {
           '@type': 'PostalAddress',
-          streetAddress: branch.address,
-          addressLocality: branch.shortName,
+          streetAddress: hqBranch.address,
+          addressLocality: hqBranch.shortName,
           addressRegion: 'Maharashtra',
-          postalCode: branch.pincode,
+          postalCode: hqBranch.pincode,
           addressCountry: 'IN',
         },
         openingHours: 'Mo-Su 00:00-23:59',

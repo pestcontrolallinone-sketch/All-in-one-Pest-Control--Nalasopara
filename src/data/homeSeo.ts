@@ -63,16 +63,47 @@ export function buildHomeSeoPayload(): ResolvedSeoPayload {
 
   const allBranchSchemas = Object.values(BRANCHES).map((b) => {
     const coords = BRANCH_GEO[b.id];
+    const e164Phone = `+${b.phoneDigits}`;
     return {
-      '@type': ['LocalBusiness', 'HomeAndConstructionBusiness'],
+      '@type': ['LocalBusiness', 'HomeAndConstructionBusiness', 'ProfessionalService'],
       '@id': `${BUSINESS.domain}/branches/${b.id}/#branch`,
       name: `${BUSINESS.brandName} – ${b.name}`,
       url: `${BUSINESS.domain}/branches/${b.id}/`,
-      telephone: b.phone,
+      telephone: e164Phone,
       email: BUSINESS.email,
       priceRange: '₹₹',
+      currenciesAccepted: 'INR',
+      paymentAccepted: 'Cash, UPI, Bank Transfer, Cheque',
       hasMap: b.googleMapsUrl,
+      sameAs: [b.googleMapsUrl],
+      parentOrganization: { '@id': `${BUSINESS.domain}/#organization` },
+      identifier: [
+        {
+          '@type': 'PropertyValue',
+          name: 'Pest Control License No',
+          value: BUSINESS.pestControlLicense,
+        },
+        {
+          '@type': 'PropertyValue',
+          name: 'Udyam Registration Number (MSME)',
+          value: BUSINESS.udyamRegistration,
+        },
+      ],
+      contactPoint: {
+        '@type': 'ContactPoint',
+        telephone: e164Phone,
+        email: BUSINESS.email,
+        contactType: 'customer service',
+        areaServed: b.shortName,
+        availableLanguage: ['English', 'Hindi', 'Marathi'],
+      },
       openingHours: 'Mo-Su 00:00-23:59',
+      openingHoursSpecification: {
+        '@type': 'OpeningHoursSpecification',
+        dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'],
+        opens: '00:00',
+        closes: '23:59',
+      },
       areaServed: {
         '@type': 'AdministrativeArea',
         name: b.coverageSummary,
@@ -225,7 +256,7 @@ export function buildHomeSeoPayload(): ResolvedSeoPayload {
       url: `${BUSINESS.domain}/owner-vivek-kumar-jha/`,
       alumniOf: { '@type': 'CollegeOrUniversity', name: 'Patliputra University, Patna, Bihar' },
     },
-    telephone: branch.phone,
+    telephone: `+${branch.phoneDigits}`,
     hasMap: branch.googleMapsUrl,
     geo: {
       '@type': 'GeoCoordinates',
@@ -234,7 +265,7 @@ export function buildHomeSeoPayload(): ResolvedSeoPayload {
     },
     contactPoint: Object.values(BRANCHES).map((b) => ({
       '@type': 'ContactPoint',
-      telephone: b.phone,
+      telephone: `+${b.phoneDigits}`,
       email: BUSINESS.email,
       contactType: 'customer service',
       areaServed: b.shortName,
@@ -308,6 +339,7 @@ export function buildHomeSeoPayload(): ResolvedSeoPayload {
       opens: '00:00',
       closes: '23:59',
     },
+    department: allBranchSchemas,
     subOrganization: allBranchSchemas,
     sameAs: SOCIAL_PROFILES.filter((s) => s.id !== 'whatsapp' && s.id !== 'google_reviews').map(
       (s) => s.url
